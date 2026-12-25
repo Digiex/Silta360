@@ -234,25 +234,13 @@ static void report(room *joined)
 		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads());
 }
 
-void plugin_main(HANDLE module)
-{
-	(void)module;
-#ifdef LOG_FILE
-	xsdk_plugin_log_open(LOG_FILE);
-#else
-	plat_xenon_log_file(0);
-#endif
-	if (plat_xenon_start(ARENA_BYTES, LOG_ADDRESS, LOG_PORT)) {
-		xsdk_plugin_log("main: no memory for the plugin; leaving");
-		return;
-	}
-	plat_log("main: started, kernel %u.%u.%u.%u, clock %u", XboxKrnlVersion->major, XboxKrnlVersion->minor,
-		XboxKrnlVersion->build, XboxKrnlVersion->qfe, (unsigned)plat_unix_time());
-	const int roots = ws_set_roots(link_roots, sizeof link_roots);
-	plat_log("main: built-in roots: %s", roots ? "NONE PARSED" : "parsed");
-	bridge.mutex = plat_mutex_new();
-	report(NULL);
+static volatile int control_done;
 
+// The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
+// system dialog waits for the player (a title update prompt as a game starts, for one).
+static void control_run(void *context)
+{
+	(void)context;
 	const int32_t control = NetDll_socket(CALLER_SYSTEM, 2, 2, 17);
 	const uint32_t on = 1;
 	const ADDRESS any = { 2, CONTROL_PORT, 0, { 0 } };
@@ -316,14 +304,40 @@ void plugin_main(HANDLE module)
 			plat_log("main: left the room");
 		}
 	}
+	if (control >= 0)
+		(void)NetDll_closesocket(CALLER_SYSTEM, control);
+	control_done = 1;
+}
+
+void plugin_main(HANDLE module)
+{
+	(void)module;
+#ifdef LOG_FILE
+	xsdk_plugin_log_open(LOG_FILE);
+#else
+	plat_xenon_log_file(0);
+#endif
+	if (plat_xenon_start(ARENA_BYTES, LOG_ADDRESS, LOG_PORT)) {
+		xsdk_plugin_log("main: no memory for the plugin; leaving");
+		return;
+	}
+	plat_log("main: started, kernel %u.%u.%u.%u, clock %u", XboxKrnlVersion->major, XboxKrnlVersion->minor,
+		XboxKrnlVersion->build, XboxKrnlVersion->qfe, (unsigned)plat_unix_time());
+	const int roots = ws_set_roots(link_roots, sizeof link_roots);
+	plat_log("main: built-in roots: %s", roots ? "NONE PARSED" : "parsed");
+	bridge.mutex = plat_mutex_new();
+	report(NULL);
+
+	if (plat_thread(control_run, NULL))
+		control_done = 1;
+	while (!control_done)
+		plat_sleep(200);
 	// Returning unloads the image: every thread of ours must be out of it first.
 	for (uint32_t waited = 0; (plat_xenon_threads() || juice_shim_threads()) && waited < 100; waited++)
 		plat_sleep(100);
 	report(NULL);
 	const uint32_t left = plat_xenon_threads() + juice_shim_threads();
 	plat_log("main: leaving, %u thread(s) still running", (unsigned)left);
-	if (control >= 0)
-		(void)NetDll_closesocket(CALLER_SYSTEM, control);
 	plat_xenon_stop();
 	if (!left)
 		plat_xenon_release();
