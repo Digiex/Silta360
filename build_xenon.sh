@@ -1,0 +1,51 @@
+#!/bin/bash
+# build_xenon.sh BASE [ICE]: the room code as an Xbox 360 system plugin (out/silta360.xex) and its development
+# loader title (out/default.xex), built against xsdk. BASE is the address the plugin loads at; ICE is juice
+# (default) or none. Needs xsdk and its toolchain plus checkouts of Mbed TLS, secp256k1 and libjuice; see
+# docs/BUILDING.md. Optional: LOG_ADDRESS=0x........ (a PC that receives log lines), LOG_FILE (a path on the
+# console, backslashes doubled).
+set -e
+BASE=${1:?base address, such as 0x916C0000}; ICE=${2:-juice}
+S=$(cd "$(dirname "$0")" && pwd); O=${BUILD:-$HOME/build/silta-xenon}
+X=${XSDK:-$HOME/xsdk-adk}; T=${XSDK_GCC:-$HOME/xsdk-gcc/bin/powerpc-xsdk-elf-}
+M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:?path to libjuice}
+rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $S/out
+printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" -DLINK_XENON > $O/cfg.rsp
+[ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
+[ -n "$LOG_FILE" ] && printf '%s\n' "-DLOG_FILE=\"$LOG_FILE\"" >> $O/cfg.rsp
+CC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -Os -g -msoft-float -mno-altivec -fno-tree-loop-distribute-patterns -ffunction-sections -fdata-sections"
+for f in $M/library/*.c; do
+	o=$O/mbed/$(basename ${f%.c}).o
+	if [ ! -e $o ] || [ $f -nt $o ] || [ $S/cfg/mbedtls_config.h -nt $o ]; then echo "$CC -w @$O/cfg.rsp -I$M/include -c $f -o $o"; fi
+done | xargs -P 8 -I{} sh -c '{}'
+# secp256k1: signing only, the smallest tables, its allocator and failure calls pointed at ours.
+for f in secp256k1 precomputed_ecmult precomputed_ecmult_gen; do
+	$CC -w -DSECP256K1_STATIC -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_SCHNORRSIG=1 -DECMULT_WINDOW_SIZE=2 \
+		-DCOMB_BLOCKS=2 -DCOMB_TEETH=5 -DUSE_EXTERNAL_DEFAULT_CALLBACKS \
+		-I$K/include -I$K -c $K/src/$f.c -o $O/own/$f.o
+done
+JUICE=
+if [ $ICE = juice ]; then
+	# libjuice without its log.c (ours is in juice_shim.c), every file with the port header ahead of it.
+	for f in $J/src/*.c; do
+		[ $(basename $f) = log.c ] && continue
+		$CC -w -DJUICE_STATIC -include $S/shim/juice_port.h -I$J/include -I$J/include/juice -I$S/shim -I$X/include \
+			-c $f -o $O/juice/$(basename ${f%.c}).o
+	done
+	JUICE="$O/juice/*.o"
+fi
+OWN="util nostr ws relay room ice_$ICE plat_xenon libc_min juice_shim main_xenon link_calloc secp_calls"
+for f in $OWN; do
+	$CC -Wall -Wextra @$O/cfg.rsp -DSECP256K1_STATIC -I$X/include -I$M/include -I$K/include -DJUICE_STATIC \
+		-include $S/shim/juice_port.h -I$J/include -I$S/shim -c $S/src/$f.c -o $O/own/$f.o
+done
+${T}gcc -static -nostdlib -T $X/src/xsdk_plugin.ld -Wl,--defsym=xsdk_plugin_base=$BASE -Wl,--gc-sections \
+	-Wl,-Map,$O/silta360.map -o $O/silta360.elf $O/own/*.o $JUICE $O/mbed/*.o $X/build/libxsdk_plugin.a -lgcc
+cd $X
+${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
+${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
+python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
+${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -Wall -Iinclude -c $S/src/loader.c -o $O/loader.o
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
+cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; ls -la $S/out/*.xex

@@ -1,0 +1,78 @@
+# Building
+
+Both targets are built on Linux or WSL. Nothing is fetched automatically yet; point the scripts at your own checkouts.
+
+## Dependencies
+
+| Variable | What | Notes |
+|---|---|---|
+| `MBEDTLS` | Mbed TLS 3.x source tree | TLS 1.2 client, configured by `cfg/mbedtls_config.h` |
+| `SECP256K1` | bitcoin-core/secp256k1 source tree | Schnorr signatures for Nostr events |
+| `LIBJUICE` | libjuice source tree | ICE; use the commit xenia-edge pins to stay compatible |
+| `XSDK` | xsdk checkout, built (console plugin only) | Default `~/xsdk-adk`; needs `build/libxsdk_plugin.a` and `build/libxsdk.a` |
+| `XSDK_GCC` | Toolchain prefix (console plugin only) | Default `~/xsdk-gcc/bin/powerpc-xsdk-elf-` |
+| `BUILD` | Where object files go | Default `~/build/silta-pc` or `~/build/silta-xenon` |
+
+A checkout of xenia-edge has matching copies of secp256k1 and libjuice under `third_party/`.
+
+## PC development program
+
+Needs `x86_64-w64-mingw32-gcc`.
+
+```sh
+MBEDTLS=... SECP256K1=... LIBJUICE=... ./build_pc.sh
+```
+
+Output: `out/silta.exe`.
+
+```
+silta ROOM [ADDRESS|-] [SECONDS]
+```
+
+It joins the room, lists peers and counts their frames. Environment variables:
+
+| Variable | Effect |
+|---|---|
+| `SILTA_ROOTS` | PEM file of root certificates to use in place of the built-in ones |
+| `SILTA_LOG` | Write the log to this file |
+| `SILTA_DEBUG`, `SILTA_ICE_DEBUG` | More log output |
+| `SILTA_NO_STUN` | Use host addresses only |
+| `SILTA_BIND` | Local IPv4 address for the ICE socket |
+| `SILTA_TUNNEL` | Address to listen on as the peer of a xenia instance's LAN tunnel on this PC |
+
+## Console plugin
+
+```sh
+MBEDTLS=... SECP256K1=... LIBJUICE=... ./build_xenon.sh 0x916C0000
+```
+
+The first argument is the address the plugin loads at. It must be free on the console: other plugins occupy
+their own ranges. A second argument `none` builds without direct connections (relay code only).
+
+Output: `out/silta360.xex` (the plugin) and `out/default.xex` (a development loader title that loads the plugin
+from its own folder; kernel 17559 only).
+
+Optional environment variables for development builds:
+
+| Variable | Effect |
+|---|---|
+| `LOG_ADDRESS` | IPv4 address of a PC as a 32-bit hex number; log lines go to its UDP port 4701 |
+| `LOG_FILE` | Path of a log file on the console, backslashes doubled |
+
+The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
+not use.
+
+## Controlling the plugin
+
+Until the configuration UI exists, the plugin takes one-line commands on UDP port 4703:
+
+| Command | Effect |
+|---|---|
+| `j ROOM` | Join the room named ROOM |
+| `l` | Leave the room |
+| `s` | Log state, counters and memory use |
+| `t` | Test TLS to the first relay |
+| `d` | Turn on connection debug logging |
+| `q` | Leave and unload |
+
+This port is unauthenticated and for development only. It will be replaced before any release.

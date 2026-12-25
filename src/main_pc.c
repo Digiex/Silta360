@@ -1,0 +1,179 @@
+// silta ROOM [ADDRESS] [SECONDS]: joins a room from a PC, for development. Without an address it only reports
+// peers and the frames they send. With one it carries System Link frames for whatever sends them tagged to UDP
+// port 36021 and takes tagged frames on its port 36020; with SILTA_TUNNEL that is a xenia instance on this PC.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <winsock2.h>
+
+#include "plat.h"
+#include "room.h"
+#include "ws.h"
+
+void plat_win_start(const char *log_path);
+
+enum { HELPER_PORT = 36021, CONSOLE_PORT = 36020, MACS = 32 };
+
+static struct {
+	room *room;
+	SOCKET udp;
+	struct sockaddr_in console;
+	int has_console;
+	CRITICAL_SECTION section;
+	struct {
+		uint8_t mac[6];
+		uint64_t peer;
+	} macs[MACS];
+	int mac_count;
+	volatile LONG from_peers, to_peers, from_peer_bytes, to_peer_bytes, directed_out, flooded_out;
+} helper;
+
+static void on_frame(void *context, uint64_t peer, const uint8_t *data, size_t bytes)
+{
+	(void)context;
+	if (bytes < 14 || bytes > 1514)
+		return;
+	InterlockedIncrement(&helper.from_peers);
+	InterlockedExchangeAdd(&helper.from_peer_bytes, (LONG)bytes);
+	// Whoever a hardware address was last heard from gets the frames sent to it.
+	EnterCriticalSection(&helper.section);
+	int slot = -1;
+	for (int i = 0; i < helper.mac_count && slot < 0; i++)
+		if (!memcmp(helper.macs[i].mac, data + 6, 6))
+			slot = i;
+	if (slot < 0 && helper.mac_count < MACS)
+		slot = helper.mac_count++;
+	if (slot >= 0) {
+		memcpy(helper.macs[slot].mac, data + 6, 6);
+		helper.macs[slot].peer = peer;
+	}
+	LeaveCriticalSection(&helper.section);
+	if (helper.has_console) {
+		char packet[4 + 1514] = { 'X', 'E', 'S', 'L' };
+		memcpy(packet + 4, data, bytes);
+		sendto(helper.udp, packet, (int)bytes + 4, 0, (const struct sockaddr *)&helper.console, sizeof helper.console);
+	}
+}
+
+static void on_connected(void *context, uint64_t peer, const char *path)
+{
+	(void)context;
+	(void)peer;
+	(void)path;
+}
+
+static void on_gone(void *context, uint64_t peer, const char *reason)
+{
+	(void)context;
+	(void)reason;
+	EnterCriticalSection(&helper.section);
+	for (int i = 0; i < helper.mac_count; i++)
+		if (helper.macs[i].peer == peer)
+			helper.macs[i--] = helper.macs[--helper.mac_count];
+	LeaveCriticalSection(&helper.section);
+}
+
+int main(int argc, char **argv)
+{
+	if (argc < 2) {
+		printf("silta ROOM [ADDRESS] [SECONDS]\n");
+		return 2;
+	}
+	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;
+	const int seconds = argc > 3 ? atoi(argv[3]) : 0;
+	plat_win_start(getenv("SILTA_LOG"));
+	extern int link_debug;
+	link_debug = getenv("SILTA_DEBUG") != NULL;
+	InitializeCriticalSection(&helper.section);
+
+	size_t roots_bytes = 0;
+	char *roots = plat_read_file(getenv("SILTA_ROOTS") ? getenv("SILTA_ROOTS") : "cacert.pem", &roots_bytes);
+	if (!roots || ws_set_roots(roots, roots_bytes + 1))
+		plat_log("main: no root certificates; relays will NOT be verified");
+	free(roots);
+
+	helper.udp = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+	if (console) {
+		struct sockaddr_in any = { 0 };
+		any.sin_family = AF_INET;
+		any.sin_port = htons(HELPER_PORT);
+		// SILTA_TUNNEL=ADDRESS: stand where xenia's LAN tunnel sends (its tunnel port on that address), so the
+		// "console" is a xenia instance on this PC.
+		if (getenv("SILTA_TUNNEL")) {
+			any.sin_port = htons(CONSOLE_PORT);
+			any.sin_addr.s_addr = inet_addr(getenv("SILTA_TUNNEL"));
+		}
+		if (bind(helper.udp, (const struct sockaddr *)&any, sizeof any)) {
+			plat_log("main: UDP port %u is taken", HELPER_PORT);
+			return 1;
+		}
+		helper.console.sin_family = AF_INET;
+		helper.console.sin_port = htons(CONSOLE_PORT);
+		helper.console.sin_addr.s_addr = inet_addr(console);
+		helper.has_console = 1;
+	}
+
+	static const char *const relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
+	room_config config = { 0 };
+	config.secret = (const uint8_t *)argv[1];
+	config.secret_bytes = strlen(argv[1]);
+	config.relays = relays;
+	config.relay_count = 3;
+	config.stun_host = getenv("SILTA_NO_STUN") ? NULL : "stun.cloudflare.com";
+	config.stun_port = 3478;
+	config.frame = on_frame;
+	config.connected = on_connected;
+	config.gone = on_gone;
+	helper.room = room_join(&config);
+	if (!helper.room)
+		return 1;
+
+	const uint64_t end = seconds ? plat_ms() + (uint64_t)seconds * 1000 : UINT64_MAX;
+	uint64_t next_report = plat_ms() + 10000, next_keepalive = 0;
+	DWORD wait_ms = 250;
+	setsockopt(helper.udp, SOL_SOCKET, SO_RCVTIMEO, (const char *)&wait_ms, sizeof wait_ms);
+	while (plat_ms() < end) {
+		char packet[2048];
+		const int got = console ? recv(helper.udp, packet, sizeof packet, 0) : (Sleep(250), 0);
+		if (got >= 4 + 14 && !memcmp(packet, "XESL", 4)) {
+			const uint8_t *frame = (const uint8_t *)packet + 4;
+			const size_t bytes = (size_t)got - 4;
+			uint64_t peer = 0;
+			int known = 0;
+			if (!(frame[0] & 1)) {
+				EnterCriticalSection(&helper.section);
+				for (int i = 0; i < helper.mac_count && !known; i++)
+					if (!memcmp(helper.macs[i].mac, frame, 6)) {
+						peer = helper.macs[i].peer;
+						known = 1;
+					}
+				LeaveCriticalSection(&helper.section);
+			}
+			if (known && !room_send(helper.room, peer, frame, bytes)) {
+				InterlockedIncrement(&helper.directed_out);
+			} else {
+				room_send_all(helper.room, frame, bytes);
+				InterlockedIncrement(&helper.flooded_out);
+			}
+			InterlockedIncrement(&helper.to_peers);
+			InterlockedExchangeAdd(&helper.to_peer_bytes, (LONG)bytes);
+		}
+		// A firewall lets the console's datagrams in only as answers to ours, so it hears from us every 2 s.
+		// The other end drops what has no tag.
+		if (console && plat_ms() >= next_keepalive) {
+			next_keepalive = plat_ms() + 2000;
+			sendto(helper.udp, "k", 1, 0, (const struct sockaddr *)&helper.console, sizeof helper.console);
+		}
+		if (plat_ms() >= next_report) {
+			next_report = plat_ms() + 10000;
+			plat_log("main: relays up %d, peers %d, frames from peers %ld (%ld bytes), from console %ld (%ld bytes; "
+				"%ld to one peer, %ld to all)", room_relays_up(helper.room), room_connected(helper.room),
+				helper.from_peers, helper.from_peer_bytes, helper.to_peers, helper.to_peer_bytes, helper.directed_out,
+				helper.flooded_out);
+		}
+	}
+	room_leave(helper.room);
+	plat_log("main: left the room");
+	return 0;
+}

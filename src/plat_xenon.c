@@ -1,0 +1,491 @@
+// The console backend: an Xbox 360 system plugin built with xsdk. Kernel and XAM calls only; no C library.
+#include "plat.h"
+
+#include <string.h>
+
+#include "xsdk/kernel.h"
+#include "xsdk/plugin.h"
+
+enum {
+	CALLER_SYSTEM = 2,
+	AF_INET_ = 2,
+	SOCK_STREAM_ = 1,
+	SOCK_DGRAM_ = 2,
+	PROTO_TCP = 6,
+	PROTO_UDP = 17,
+	SOL_SOCKET_ = 0xFFFF,
+	OPTION_INSECURE = 0x5801,
+	TCP_NODELAY_ = 1,
+	DNS_PENDING = 10036,
+	ARENA_ALIGN = 16,
+	THREAD_STACK = 128 * 1024,
+	// A system thread on hardware thread 4, away from the title's main threads.
+	THREAD_FLAGS = 2 | 1u << (24 + 4),
+};
+
+typedef struct {
+	uint16_t family;
+	uint16_t port;
+	uint32_t address;
+	uint8_t zero[8];
+} ADDRESS;
+
+// --- memory: one region taken at start, first fit, neighbours merged on free ---
+
+typedef struct block {
+	uint32_t bytes; // Of the whole block, header included; the low bit says it is in use.
+	uint32_t before; // Bytes of the block before this one, 0 for the first.
+} block;
+
+static struct {
+	uint8_t *base;
+	uint32_t bytes, used, peak, failed;
+	RTL_CRITICAL_SECTION section;
+} arena;
+
+static RTL_CRITICAL_SECTION log_section;
+static int32_t log_socket = -1;
+static ADDRESS log_to;
+static int64_t clock_offset;
+static volatile int log_to_file = 1;
+
+// The file is opened for every line, too slow for debug output; this leaves only the network copy.
+void plat_xenon_log_file(int on)
+{
+	log_to_file = on;
+}
+
+int plat_xenon_start(uint32_t arena_bytes, uint32_t log_address, uint16_t log_port)
+{
+	RtlInitializeCriticalSection(&arena.section);
+	RtlInitializeCriticalSection(&log_section);
+	// The system's share of memory is small on a retail console: take what was asked for, or half, or a quarter.
+	void *base = NULL;
+	uint32_t bytes = 0;
+	for (uint32_t want = arena_bytes; want >= arena_bytes / 4 && !base; want /= 2) {
+		bytes = want;
+		if (!NT_SUCCESS(NtAllocateVirtualMemory(&base, &bytes, 0x3000, 4, 0)))
+			base = NULL;
+	}
+	if (!base)
+		return -1;
+	arena.base = base;
+	arena.bytes = bytes & ~(uint32_t)(ARENA_ALIGN - 1);
+	*(block *)base = (block){ arena.bytes, 0 };
+	if (log_address) {
+		log_to = (ADDRESS){ AF_INET_, log_port, log_address, { 0 } };
+		const int32_t handle = NetDll_socket(CALLER_SYSTEM, AF_INET_, SOCK_DGRAM_, PROTO_UDP);
+		const uint32_t on = 1;
+		if (handle >= 0) {
+			(void)NetDll_setsockopt(CALLER_SYSTEM, handle, SOL_SOCKET_, OPTION_INSECURE, &on, sizeof on);
+			log_socket = handle;
+		}
+	}
+	return 0;
+}
+
+void plat_xenon_stop(void)
+{
+	const int32_t handle = log_socket;
+	log_socket = -1;
+	if (handle >= 0)
+		(void)NetDll_closesocket(CALLER_SYSTEM, handle);
+}
+
+// Gives the region back. Only once every thread that used it has ended.
+void plat_xenon_release(void)
+{
+	void *base = arena.base;
+	uint32_t bytes = 0;
+	arena.base = NULL;
+	if (base)
+		(void)NtFreeVirtualMemory(&base, &bytes, 0x8000, 0);
+}
+
+void plat_xenon_memory(uint32_t *base, uint32_t *bytes, uint32_t *used, uint32_t *peak, uint32_t *failed)
+{
+	*base = (uint32_t)(uintptr_t)arena.base;
+	*bytes = arena.bytes;
+	*used = arena.used;
+	*peak = arena.peak;
+	*failed = arena.failed;
+}
+
+void plat_xenon_set_time(int64_t unix_seconds)
+{
+	clock_offset = 0;
+	clock_offset = unix_seconds - plat_unix_time();
+}
+
+void *plat_alloc(size_t bytes)
+{
+	if (!arena.base || bytes > 0x40000000u)
+		return NULL;
+	const uint32_t need = ((uint32_t)bytes + sizeof(block) + ARENA_ALIGN - 1) & ~(uint32_t)(ARENA_ALIGN - 1);
+	void *found = NULL;
+	RtlEnterCriticalSection(&arena.section);
+	for (uint32_t at = 0; at < arena.bytes;) {
+		block *b = (block *)(arena.base + at);
+		const uint32_t size = b->bytes & ~1u;
+		if (!(b->bytes & 1) && size >= need) {
+			if (size - need >= 2 * ARENA_ALIGN) {
+				block *rest = (block *)(arena.base + at + need);
+				*rest = (block){ size - need, need };
+				if (at + size < arena.bytes)
+					((block *)(arena.base + at + size))->before = size - need;
+				b->bytes = need;
+			}
+			b->bytes |= 1;
+			arena.used += b->bytes & ~1u;
+			if (arena.used > arena.peak)
+				arena.peak = arena.used;
+			found = b + 1;
+			break;
+		}
+		at += size;
+	}
+	if (!found)
+		arena.failed++;
+	RtlLeaveCriticalSection(&arena.section);
+	if (found)
+		memset(found, 0, need - sizeof(block));
+	return found;
+}
+
+// How many bytes the caller of plat_alloc may use in this block.
+uint32_t plat_xenon_block_bytes(const void *pointer)
+{
+	return (((const block *)pointer - 1)->bytes & ~1u) - sizeof(block);
+}
+
+void plat_free(void *pointer)
+{
+	if (!pointer)
+		return;
+	RtlEnterCriticalSection(&arena.section);
+	block *b = (block *)pointer - 1;
+	uint32_t at = (uint32_t)((uint8_t *)b - arena.base);
+	uint32_t size = b->bytes & ~1u;
+	arena.used -= size;
+	if (at + size < arena.bytes) {
+		block *next = (block *)(arena.base + at + size);
+		if (!(next->bytes & 1))
+			size += next->bytes;
+	}
+	if (b->before) {
+		block *previous = (block *)(arena.base + at - b->before);
+		if (!(previous->bytes & 1)) {
+			size += previous->bytes;
+			at -= b->before;
+			b = previous;
+		}
+	}
+	b->bytes = size;
+	if (at + size < arena.bytes)
+		((block *)(arena.base + at + size))->before = size;
+	RtlLeaveCriticalSection(&arena.section);
+}
+
+// --- time, random, log ---
+
+uint64_t plat_ms(void)
+{
+	uint64_t now = 0;
+	KeQuerySystemTime(&now);
+	return now / 10000;
+}
+
+int64_t plat_unix_time(void)
+{
+	uint64_t now = 0;
+	KeQuerySystemTime(&now);
+	return (int64_t)(now / 10000000u) - 11644473600ll + clock_offset;
+}
+
+void plat_random(void *out, size_t bytes)
+{
+	XeCryptRandom(out, (uint32_t)bytes);
+}
+
+void plat_log(const char *format, ...)
+{
+	char line[400];
+	va_list arguments;
+	va_start(arguments, format);
+	int32_t length = _vsnprintf(line, sizeof line - 1, format, arguments);
+	va_end(arguments);
+	if (length < 0 || length > (int32_t)sizeof line - 1)
+		length = sizeof line - 1;
+	line[length] = 0;
+	RtlEnterCriticalSection(&log_section);
+	if (log_to_file)
+		xsdk_plugin_log("%s", line);
+	if (log_socket >= 0)
+		(void)NetDll_sendto(CALLER_SYSTEM, log_socket, line, length, 0, &log_to, sizeof log_to);
+	RtlLeaveCriticalSection(&log_section);
+}
+
+int plat_format(char *out, size_t size, const char *format, ...)
+{
+	if (!size)
+		return -1;
+	va_list arguments;
+	va_start(arguments, format);
+	const int32_t length = _vsnprintf(out, (uint32_t)size, format, arguments);
+	va_end(arguments);
+	if (length < 0 || (size_t)length >= size) {
+		out[size - 1] = 0;
+		return -1;
+	}
+	return length;
+}
+
+void plat_sleep(uint32_t ms)
+{
+	const int64_t interval = -(int64_t)ms * 10000;
+	(void)KeDelayExecutionThread(0, 0, &interval);
+}
+
+// --- TCP ---
+
+uint32_t plat_xenon_resolve(const char *host)
+{
+	// Dotted numbers need no lookup.
+	uint32_t address = 0, part = 0, parts = 0, digits = 0;
+	const char *at = host;
+	for (;; at++) {
+		if (*at >= '0' && *at <= '9') {
+			part = part * 10 + (uint32_t)(*at - '0');
+			digits++;
+		} else if ((*at == '.' || !*at) && digits && part < 256) {
+			address = address << 8 | part;
+			part = digits = 0;
+			parts++;
+			if (!*at)
+				break;
+		} else {
+			parts = 0;
+			break;
+		}
+	}
+	if (parts == 4)
+		return address;
+	XNDNS *result = NULL;
+	address = 0;
+	if (NetDll_XNetDnsLookup(CALLER_SYSTEM, host, 0, &result) != 0 || !result)
+		return 0;
+	for (uint32_t waited = 0; result->status == DNS_PENDING && waited < 8000; waited += 50)
+		plat_sleep(50);
+	if (result->status == 0 && result->count)
+		address = result->addresses[0];
+	(void)NetDll_XNetDnsRelease(CALLER_SYSTEM, result);
+	return address;
+}
+
+int plat_tcp_connect(const char *host, uint16_t port, uint32_t timeout_ms)
+{
+	(void)timeout_ms; // The stack's own limit applies.
+	const uint32_t address = plat_xenon_resolve(host);
+	if (!address)
+		return -1;
+	const int32_t handle = NetDll_socket(CALLER_SYSTEM, AF_INET_, SOCK_STREAM_, PROTO_TCP);
+	if (handle < 0)
+		return -1;
+	const uint32_t on = 1;
+	(void)NetDll_setsockopt(CALLER_SYSTEM, handle, SOL_SOCKET_, OPTION_INSECURE, &on, sizeof on);
+	const ADDRESS to = { AF_INET_, port, address, { 0 } };
+	if (NetDll_connect(CALLER_SYSTEM, handle, &to, sizeof to) != 0) {
+		(void)NetDll_closesocket(CALLER_SYSTEM, handle);
+		return -1;
+	}
+	(void)NetDll_setsockopt(CALLER_SYSTEM, handle, PROTO_TCP, TCP_NODELAY_, &on, sizeof on);
+	return handle;
+}
+
+int plat_tcp_send(int handle, const void *data, int bytes)
+{
+	const char *at = data;
+	int left = bytes;
+	while (left) {
+		const int32_t sent = NetDll_send(CALLER_SYSTEM, handle, at, left, 0);
+		if (sent <= 0)
+			return -1;
+		at += sent;
+		left -= sent;
+	}
+	return bytes;
+}
+
+int plat_tcp_receive(int handle, void *data, int bytes, uint32_t wait_ms)
+{
+	WSA_FD_SET readable = { 1, { handle } };
+	const WSA_TIMEVAL limit = { (int32_t)(wait_ms / 1000), (int32_t)(wait_ms % 1000) * 1000 };
+	const int32_t ready = NetDll_select(CALLER_SYSTEM, 0, &readable, NULL, NULL, &limit);
+	if (ready == 0)
+		return 0;
+	if (ready < 0)
+		return -1;
+	const int32_t got = NetDll_recv(CALLER_SYSTEM, handle, data, bytes, 0);
+	return got > 0 ? got : -1;
+}
+
+void plat_tcp_close(int handle)
+{
+	(void)NetDll_closesocket(CALLER_SYSTEM, handle);
+}
+
+// --- threads ---
+
+struct plat_mutex {
+	RTL_CRITICAL_SECTION section;
+};
+
+plat_mutex *plat_mutex_new(void)
+{
+	plat_mutex *mutex = plat_alloc(sizeof *mutex);
+	if (mutex)
+		RtlInitializeCriticalSection(&mutex->section);
+	return mutex;
+}
+
+void plat_lock(plat_mutex *mutex)
+{
+	RtlEnterCriticalSection(&mutex->section);
+}
+
+void plat_unlock(plat_mutex *mutex)
+{
+	RtlLeaveCriticalSection(&mutex->section);
+}
+
+typedef struct {
+	void (*run)(void *);
+	void *context;
+} thread_start;
+
+static volatile uint32_t threads_running;
+
+static uint32_t thread_entry(void *parameter)
+{
+	const thread_start start = *(thread_start *)parameter;
+	plat_free(parameter);
+	start.run(start.context);
+	__sync_fetch_and_sub(&threads_running, 1);
+	return 0;
+}
+
+uint32_t plat_xenon_threads(void)
+{
+	return threads_running;
+}
+
+int plat_thread(void (*run)(void *), void *context)
+{
+	thread_start *start = plat_alloc(sizeof *start);
+	if (!start)
+		return -1;
+	*start = (thread_start){ run, context };
+	HANDLE thread = 0;
+	uint32_t id = 0;
+	__sync_fetch_and_add(&threads_running, 1);
+	if (!NT_SUCCESS(ExCreateThread(&thread, THREAD_STACK, &id, NULL, (void *)thread_entry, start, THREAD_FLAGS))) {
+		__sync_fetch_and_sub(&threads_running, 1);
+		plat_free(start);
+		return -1;
+	}
+	(void)NtClose(thread);
+	return 0;
+}
+
+char *plat_read_file(const char *path, size_t *bytes)
+{
+	(void)path;
+	(void)bytes;
+	return NULL; // Nothing on the console reads files yet; the roots are built in.
+}
+
+// --- what Mbed TLS and secp256k1 ask of a C library ---
+
+void *link_malloc(size_t bytes)
+{
+	return plat_alloc(bytes);
+}
+
+long long link_time(long long *out)
+{
+	const long long now = plat_unix_time();
+	if (out)
+		*out = now;
+	return now;
+}
+
+long long mbedtls_ms_time(void)
+{
+	return (long long)plat_ms();
+}
+
+int link_snprintf(char *out, size_t size, const char *format, ...)
+{
+	if (!size)
+		return -1;
+	va_list arguments;
+	va_start(arguments, format);
+	const int32_t length = _vsnprintf(out, (uint32_t)size, format, arguments);
+	va_end(arguments);
+	if (length < 0 || (size_t)length >= size) {
+		out[size - 1] = 0;
+		return -1;
+	}
+	return length;
+}
+
+int link_vsnprintf(char *out, size_t size, const char *format, va_list arguments)
+{
+	if (!size)
+		return -1;
+	const int32_t length = _vsnprintf(out, (uint32_t)size, format, arguments);
+	if (length < 0 || (size_t)length >= size) {
+		out[size - 1] = 0;
+		return -1;
+	}
+	return length;
+}
+
+int link_printf(const char *format, ...)
+{
+	(void)format;
+	return 0;
+}
+
+void link_exit(int code)
+{
+	plat_log("plat: a library gave up, code %d; this thread sleeps for good", code);
+	for (;;)
+		plat_sleep(60000);
+}
+
+#include <time.h>
+// Days to a date, for certificate validity (Howard Hinnant's civil_from_days).
+struct tm *mbedtls_platform_gmtime_r(const long long *seconds, struct tm *out)
+{
+	long long days = *seconds / 86400, left = *seconds % 86400;
+	if (left < 0) {
+		left += 86400;
+		days--;
+	}
+	days += 719468;
+	const long long era = (days >= 0 ? days : days - 146096) / 146097;
+	const unsigned day_of_era = (unsigned)(days - era * 146097);
+	const unsigned year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36524 - day_of_era / 146096) / 365;
+	const unsigned day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+	const unsigned month_index = (5 * day_of_year + 2) / 153;
+	const unsigned month = month_index < 10 ? month_index + 3 : month_index - 9;
+	memset(out, 0, sizeof *out);
+	out->tm_year = (int)(year_of_era + era * 400 + (month <= 2)) - 1900;
+	out->tm_mon = (int)month - 1;
+	out->tm_mday = (int)(day_of_year - (153 * month_index + 2) / 5 + 1);
+	out->tm_hour = (int)(left / 3600);
+	out->tm_min = (int)(left % 3600 / 60);
+	out->tm_sec = (int)(left % 60);
+	return out;
+}
