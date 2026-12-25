@@ -49,8 +49,10 @@ MBEDTLS=... SECP256K1=... LIBJUICE=... ./build_xenon.sh 0x916C0000
 The first argument is the address the plugin loads at. It must be free on the console: other plugins occupy
 their own ranges. A second argument `none` builds without direct connections (relay code only).
 
-Output: `out/silta360.xex` (the plugin) and `out/default.xex` (a development loader title that loads the plugin
-from its own folder; kernel 17559 only).
+Output: `out/silta360.xex` (the plugin), `out/default.xex` (a development loader title that loads the plugin
+from its own folder) and `out/siltaload.dll` (the load call for apps; see [LOADING.md](LOADING.md)). With `ADK` set
+to an Xbox 360 ADK checkout the script also writes `out/siltaload.relocs`, which lets an app's build move the DLL;
+`DLL_BASE` changes the address it is linked at (default 0x8B000000).
 
 Optional environment variables for development builds:
 

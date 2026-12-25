@@ -73,13 +73,13 @@ the part it would share.
 
 ## Known problems
 
-- **Plugin stalls.** On a retail-mode console, all plugins with open sockets sometimes stop responding around a
-  title change. The cause is not known. A restart clears it.
+- **Plugin stalls.** On a retail-mode console, plugins with open sockets sometimes stop responding around a
+  title change, such as a game starting. The cause is not known. A restart clears it.
 - **First connection can drop.** On a mobile-network path the first connection of a session dropped twice while
   idle and was re-established automatically. Not seen on a LAN.
 - **Scale.** Only two-player rooms have been tested.
-- **Loading.** The development loader works on one kernel version. Loading from a launcher plugin slot is not
-  tested.
+- **Loading.** Loading from a launcher plugin slot and on software-only exploits is not tested
+  ([LOADING.md](LOADING.md)).
 - **Trust.** The built-in root certificates cover only the three default relays.
 - **Clock.** A console clock more than 60 s off real time cannot join a room. Setting the time from the network
   is not built yet.

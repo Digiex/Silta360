@@ -43,7 +43,8 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | PC development program (`silta.exe`) | Working |
 | Automatic per-game lobbies | Designed, not built |
 | Configuration UI (Silverdash plugin, .NET app) | Not started |
-| Installer / plugin slot loading | Not started; a development loader is included |
+| Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working from a native title; .NET binding not written |
+| Loading from a launcher's plugin slot, and on software-only exploits | Not tested; see [docs/LOADING.md](docs/LOADING.md) |
 | Live-style session matchmaking | Research only |
 
 Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
@@ -55,10 +56,10 @@ Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
 | `src/room.c`, `relay.c`, `ws.c`, `nostr.c`, `util.c` | The room protocol, portable |
 | `src/ice_juice.c`, `ice_none.c` | Direct connections (libjuice), or a stub |
 | `src/main_xenon.c`, `plat_xenon.c`, `juice_shim.c`, `libc_min.c` | The console plugin |
-| `src/loader.c` | Development loader title for the plugin |
+| `src/load.c`, `load_dll.c`, `loader.c` | Loading the plugin from an app: the call, its DLL for .NET apps, a development loader title |
 | `src/main_pc.c`, `plat_win.c` | The PC development program |
 | `cfg/`, `shim/` | Build configuration for Mbed TLS and libjuice on the console |
-| `docs/` | Design and build notes |
+| `docs/` | Design, loading, build notes and the [roadmap](docs/ROADMAP.md) |
 
 ## Building
 

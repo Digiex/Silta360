@@ -2,7 +2,8 @@
 # build_xenon.sh BASE [ICE]: the room code as an Xbox 360 system plugin (out/silta360.xex) and its development
 # loader title (out/default.xex), built against xsdk. BASE is the address the plugin loads at; ICE is juice
 # (default) or none. Needs xsdk and its toolchain plus checkouts of Mbed TLS, secp256k1 and libjuice; see
-# docs/BUILDING.md. Optional: LOG_ADDRESS=0x........ (a PC that receives log lines), LOG_FILE (a path on the
+# docs/BUILDING.md. Also builds siltaload.dll, the load call for apps (ADK: the kit's folder, for its relocations
+# file; DLL_BASE). Optional: LOG_ADDRESS=0x........ (a PC that receives log lines), LOG_FILE (a path on the
 # console, backslashes doubled).
 set -e
 BASE=${1:?base address, such as 0x916C0000}; ICE=${2:-juice}
@@ -45,7 +46,15 @@ cd $X
 ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
-${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -Wall -Iinclude -c $S/src/loader.c -o $O/loader.o
-${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -Wall -Wextra -Iinclude -I$S/src"
+for f in loader load load_dll; do $TC -c $S/src/$f.c -o $O/$f.o; done
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
-cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; ls -la $S/out/*.xex
+# siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
+mkdir -p $O/dll
+${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
+	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o build/libxsdk.a -lgcc
+python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
+cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; cp $O/dll/siltaload.dll $S/out/siltaload.dll
+if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $S/out/siltaload.relocs; fi
+ls -la $S/out/*.xex $S/out/siltaload.*

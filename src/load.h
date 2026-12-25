@@ -1,0 +1,25 @@
+// Loading the plugin from a running title: by an app, a dashboard or the development loader.
+#ifndef SILTA_LOAD_H
+#define SILTA_LOAD_H
+
+#include <stdint.h>
+
+enum {
+	SILTA_LOAD_ALREADY = 1,           // a module of that name is loaded; nothing done
+	SILTA_LOAD_BUSY = -1,             // another load is under way
+	SILTA_LOAD_NO_KERNEL_CALL = -2,   // the kernel's loader wasn't found
+	SILTA_LOAD_NO_THREAD = -3,        // the system thread couldn't be made
+	SILTA_LOAD_TIMEOUT = -4,          // the load didn't end in time; it may still
+	SILTA_LOAD_BAD_PATH = -5,
+};
+
+// Loads the system plugin at path, a device path (the plugin's file under "\\Device\\Harddisk0\\Partition1", for
+// one on the hard drive), so that it stays loaded across titles until the console restarts. 0 when it loaded,
+// SILTA_LOAD_ALREADY when it was, a negative SILTA_LOAD_ value, or the kernel's status (0xC...... as a negative
+// number) when the kernel refused it. One call at a time.
+int32_t silta_load(const char *path);
+
+// Whether a module with this file name, such as "silta360.xex", is loaded.
+int32_t silta_is_loaded(const char *name);
+
+#endif
