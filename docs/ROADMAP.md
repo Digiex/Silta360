@@ -13,7 +13,9 @@ the README's table.
   on screen.
 - [ ] **Starting while a dialog is up.** The plugin's first thread is still on hardware thread 2 (xsdk starts it
   there), so a plugin loaded while a dialog waits starts only once the dialog is closed.
-- [ ] **Load from a launcher's plugin slot** (`launch.ini`), for consoles that have one. Not tested.
+- [x] **Load from a launcher's plugin slot** (`launch.ini`). The plugin waits for the network, takes the time and
+  joins its kept room with no app involved. Its clock and timers run on the processor's time base, because the
+  console's clock is not set yet that early.
 - [ ] **Softmod consoles** (see [LOADING.md](LOADING.md)): test the app-loaded path there.
 - [x] **Stay in the room** across titles, and be in it again after a restart: the room is kept in `silta360.ini`
   beside the plugin and joined when the plugin loads.

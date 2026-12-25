@@ -27,6 +27,7 @@ void plat_xenon_memory(uint32_t *base, uint32_t *bytes, uint32_t *used, uint32_t
 uint32_t plat_xenon_threads(void);
 uint32_t juice_shim_threads(void);
 void plat_xenon_log_file(int on);
+void plat_xenon_log_socket(void);
 int plat_xenon_sntp(const char *host, uint32_t timeout_ms);
 int32_t plat_xenon_read_file(const char *path, char *out, uint32_t max);
 int32_t plat_xenon_write_file(const char *path, const char *data, uint32_t bytes);
@@ -230,11 +231,11 @@ static void report(room *joined)
 	uint32_t base, bytes, used, peak, failed;
 	plat_xenon_memory(&base, &bytes, &used, &peak, &failed);
 	plat_log("main: room %s, relays up %d, peers %d; frames out %u (%u to one peer), in %u, dropped %u, refused %u; "
-		"memory at 0x%08X: %u of %u bytes in use, peak %u, %u refused; threads %u+%u",
+		"memory at 0x%08X: %u of %u bytes in use, peak %u, %u refused; threads %u+%u; clock %u",
 		joined ? "joined" : "none", joined ? room_relays_up(joined) : 0, joined ? room_connected(joined) : 0,
 		(unsigned)bridge.out, (unsigned)bridge.out_directed, (unsigned)bridge.in, (unsigned)bridge.dropped,
 		(unsigned)bridge.refused, (unsigned)base, (unsigned)used, (unsigned)bytes, (unsigned)peak, (unsigned)failed,
-		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads());
+		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads(), (unsigned)plat_unix_time());
 }
 
 // --- Settings: silta360.ini beside the plugin, "room=NAME" for the room to be in. ---
@@ -327,11 +328,26 @@ static volatile int control_done;
 static void control_run(void *context)
 {
 	(void)context;
-	const int32_t control = NetDll_socket(CALLER_SYSTEM, 2, 2, 17);
+	// Loaded from a launcher's slot, the plugin starts before the system's network does: wait for it.
+	int32_t control = -1, bound = -1;
 	const uint32_t on = 1;
 	const ADDRESS any = { 2, CONTROL_PORT, 0, { 0 } };
-	(void)NetDll_setsockopt(CALLER_SYSTEM, control, 0xFFFF, 0x5801, &on, sizeof on);
-	const int32_t bound = NetDll_bind(CALLER_SYSTEM, control, &any, sizeof any);
+	for (uint32_t tries = 0; bound != 0; tries++) {
+		if (tries)
+			plat_sleep(2000);
+		if (tries < 5 || tries % 30 == 0)
+			plat_log("main: opening the control socket, try %u, at %u ms", (unsigned)tries, (unsigned)plat_ms());
+		control = NetDll_socket(CALLER_SYSTEM, 2, 2, 17);
+		if (control < 0)
+			continue;
+		(void)NetDll_setsockopt(CALLER_SYSTEM, control, 0xFFFF, 0x5801, &on, sizeof on);
+		bound = NetDll_bind(CALLER_SYSTEM, control, &any, sizeof any);
+		if (bound != 0) {
+			(void)NetDll_closesocket(CALLER_SYSTEM, control);
+			control = -1;
+		}
+	}
+	plat_xenon_log_socket();
 	plat_log("main: control socket %d, bound: %d", (int)control, (int)bound);
 
 	settings_load();
@@ -341,6 +357,7 @@ static void control_run(void *context)
 	for (int running = control >= 0 && bound == 0; running;) {
 		// The network may not be up yet when the plugin loads as the console starts.
 		if (!clock_set && plat_ms() >= clock_try_ms) {
+			plat_log("main: asking for the time, at %u ms", (unsigned)plat_ms());
 			const int64_t before = plat_unix_time();
 			clock_set = !plat_xenon_sntp("time.cloudflare.com", 2000);
 			clock_try_ms = plat_ms() + 20000;
@@ -404,6 +421,7 @@ void plugin_main(HANDLE module)
 #else
 	plat_xenon_log_file(0);
 #endif
+	xsdk_plugin_log("main: loaded");
 	if (plat_xenon_start(ARENA_BYTES, LOG_ADDRESS, LOG_PORT)) {
 		xsdk_plugin_log("main: no memory for the plugin; leaving");
 		return;

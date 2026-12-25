@@ -59,7 +59,7 @@ Optional environment variables for development builds:
 | Variable | Effect |
 |---|---|
 | `LOG_ADDRESS` | IPv4 address of a PC as a 32-bit hex number; log lines go to its UDP port 4701 |
-| `LOG_FILE` | Path of a log file on the console, backslashes doubled |
+| `LOG_FILE` | Path of a log file on the console, as a device path with single backslashes |
 
 The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
 not use.

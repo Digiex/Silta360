@@ -6,7 +6,7 @@ to get it loaded, and Silta360 aims to support all of them.
 | Way | Who it is for | State |
 |---|---|---|
 | **From an app** (`silta_load`, `siltaload.dll`) | Everyone: Silverdash, the standalone app, any other program | Works on a retail-mode console from the loader title; the .NET binding is not written yet |
-| **Launcher plugin slot** (`launch.ini`) | Consoles with a launcher that loads plugins at boot | Not tested |
+| **Launcher plugin slot** (`launch.ini`) | Consoles with a launcher that loads plugins at boot | Working on a retail-mode console |
 | **Development loader** (`out/default.xex`) | Development | Works |
 
 ## From an app

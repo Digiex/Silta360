@@ -13,7 +13,8 @@ M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:
 rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $S/out
 printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" -DLINK_XENON > $O/cfg.rsp
 [ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
-[ -n "$LOG_FILE" ] && printf '%s\n' "-DLOG_FILE=\"$LOG_FILE\"" >> $O/cfg.rsp
+# The path as it is on the console, with single backslashes: escaped here once for the response file and once for C.
+[ -n "$LOG_FILE" ] && printf '%s\n' "-DLOG_FILE=\\\"$(printf '%s' "$LOG_FILE" | sed 's/\\/\\\\\\\\/g')\\\"" >> $O/cfg.rsp
 CC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -Os -g -msoft-float -mno-altivec -fno-tree-loop-distribute-patterns -ffunction-sections -fdata-sections"
 for f in $M/library/*.c; do
 	o=$O/mbed/$(basename ${f%.c}).o

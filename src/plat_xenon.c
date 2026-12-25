@@ -46,7 +46,9 @@ static struct {
 static RTL_CRITICAL_SECTION log_section;
 static int32_t log_socket = -1;
 static ADDRESS log_to;
-static int64_t clock_offset;
+static volatile int clock_set;
+static uint64_t clock_base_ms;
+static int64_t clock_base_seconds;
 static volatile int log_to_file = 1;
 
 // The file is opened for every line, too slow for debug output; this leaves only the network copy.
@@ -72,16 +74,22 @@ int plat_xenon_start(uint32_t arena_bytes, uint32_t log_address, uint16_t log_po
 	arena.base = base;
 	arena.bytes = bytes & ~(uint32_t)(ARENA_ALIGN - 1);
 	*(block *)base = (block){ arena.bytes, 0 };
-	if (log_address) {
+	if (log_address)
 		log_to = (ADDRESS){ AF_INET_, log_port, log_address, { 0 } };
-		const int32_t handle = NetDll_socket(CALLER_SYSTEM, AF_INET_, SOCK_DGRAM_, PROTO_UDP);
-		const uint32_t on = 1;
-		if (handle >= 0) {
-			(void)NetDll_setsockopt(CALLER_SYSTEM, handle, SOL_SOCKET_, OPTION_INSECURE, &on, sizeof on);
-			log_socket = handle;
-		}
-	}
 	return 0;
+}
+
+// Opens the socket log lines go out on, once the network is up. Nothing without a log address.
+void plat_xenon_log_socket(void)
+{
+	if (!log_to.address || log_socket >= 0)
+		return;
+	const int32_t handle = NetDll_socket(CALLER_SYSTEM, AF_INET_, SOCK_DGRAM_, PROTO_UDP);
+	const uint32_t on = 1;
+	if (handle >= 0) {
+		(void)NetDll_setsockopt(CALLER_SYSTEM, handle, SOL_SOCKET_, OPTION_INSECURE, &on, sizeof on);
+		log_socket = handle;
+	}
 }
 
 void plat_xenon_stop(void)
@@ -111,10 +119,14 @@ void plat_xenon_memory(uint32_t *base, uint32_t *bytes, uint32_t *used, uint32_t
 	*failed = arena.failed;
 }
 
+// From then on the time counts from here on the processor's own counter: the console's clock may be wrong, and
+// early in a start it is not set yet and jumps later.
 void plat_xenon_set_time(int64_t unix_seconds)
 {
-	clock_offset = 0;
-	clock_offset = unix_seconds - plat_unix_time();
+	clock_set = 0;
+	clock_base_ms = plat_ms();
+	clock_base_seconds = unix_seconds;
+	clock_set = 1;
 }
 
 void *plat_alloc(size_t bytes)
@@ -188,18 +200,22 @@ void plat_free(void *pointer)
 
 // --- time, random, log ---
 
+// Since the console started, from the processor's time base, which no clock change moves.
 uint64_t plat_ms(void)
 {
-	uint64_t now = 0;
-	KeQuerySystemTime(&now);
-	return now / 10000;
+	static uint32_t per_ms;
+	if (!per_ms)
+		per_ms = (uint32_t)(KeQueryPerformanceFrequency() / 1000);
+	return __builtin_ppc_get_timebase() / per_ms;
 }
 
 int64_t plat_unix_time(void)
 {
+	if (clock_set)
+		return clock_base_seconds + (int64_t)((plat_ms() - clock_base_ms) / 1000);
 	uint64_t now = 0;
 	KeQuerySystemTime(&now);
-	return (int64_t)(now / 10000000u) - 11644473600ll + clock_offset;
+	return (int64_t)(now / 10000000u) - 11644473600ll;
 }
 
 void plat_random(void *out, size_t bytes)
