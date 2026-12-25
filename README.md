@@ -46,7 +46,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Configuration app for the console (.NET, Xbox 360 ADK) | Working on a retail-mode console |
 | Silverdash plugin with the same page | Not built |
 | Control channel for apps on the console | Working |
-| Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working from a native title; the .NET app has only met a plugin that was already loaded |
+| Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working, from a native title and from the .NET app |
 | Loading from a launcher's plugin slot | Working; see [docs/LOADING.md](docs/LOADING.md) |
 | Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |
