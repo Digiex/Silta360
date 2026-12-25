@@ -36,17 +36,29 @@ This is the test-room protocol of xenia-edge, implemented independently so that 
 
 Relays only ever see the tag and sealed signalling. Game traffic never passes through them.
 
-## Lobbies (planned)
+## Lobbies
 
-- **Named rooms.** Players agree on a name and type it once. Private by obscurity of the name; the UI should
-  generate long random names and offer them as something easy to share.
-- **Automatic per-game lobbies.** When the plugin sees a game broadcast for System Link hosts, or host one, it
-  joins a room derived from the title (and probably the title version, since players on different versions
-  usually cannot join each other). Open questions:
-  - A room is a full mesh. It needs a member cap and overflow lobbies.
-  - Everyone in a lobby learns the others' public IP addresses. Public lobbies must be opt-in with a clear notice.
-  - xenia-edge does not join such rooms by itself; its users can set the same room name by hand.
-- **A named room overrides the automatic lobby** while it is set.
+A **named room** is one the player chose; everyone who gives the same name is in it. The plugin keeps it across
+titles and restarts.
+
+**Automatic lobbies** are off unless the player turns them on. With them on and no named room, the plugin
+watches the frames the console sends. When a game sends System Link traffic, the plugin joins the room named
+`Silta360 lobby XXXXXXXX`, with the game's title ID as eight hexadecimal digits, and carries the game's frames
+there. It leaves when the game ends or has sent no System Link traffic for two minutes. A named room always
+wins over the automatic one.
+
+Things to know:
+
+- The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
+  meet a console's lobby only by setting that same room name.
+- Members of a room connect to each other directly and so see each other's IP addresses. The configuration UI
+  must say so before the player turns automatic lobbies on.
+- To see a game's first frame the plugin holds the network stack's frame callbacks for as long as automatic
+  lobbies are on. Only one module can hold them, so another plugin that wants them cannot work at the same
+  time. With automatic lobbies off they are held only while in a room.
+- The frames that start the lobby are sent before the room is joined; games repeat their searches, so the next
+  ones get through.
+- There is no member cap or overflow lobby yet.
 
 ## Configuration (planned)
 

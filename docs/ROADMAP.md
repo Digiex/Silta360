@@ -39,10 +39,12 @@ the README's table.
 
 ## 4. Automatic per-game lobbies
 
-- [ ] Join a room derived from the title when a game searches or hosts; leave when idle.
+- [x] Join a room derived from the title when it sends System Link traffic; leave when idle or when the game
+  ends. Tested with the `linktest` title and a PC in the same lobby; not yet with a game.
 - [ ] Member cap and overflow lobbies.
-- [ ] Opt-in, with a notice that members see each other's IP address.
-- [ ] A named room overrides the automatic one.
+- [x] Off by default (`a 1` turns it on).
+- [ ] The notice in the configuration UI that members see each other's IP address.
+- [ ] A named room overrides the automatic one. Built, not tested on the console.
 
 ## 5. xenia-edge compatibility, proven
 

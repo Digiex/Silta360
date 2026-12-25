@@ -52,7 +52,9 @@ their own ranges. A second argument `none` builds without direct connections (re
 Output: `out/silta360.xex` (the plugin), `out/default.xex` (a development loader title that loads the plugin
 from its own folder) and `out/siltaload.dll` (the load call for apps; see [LOADING.md](LOADING.md)). With `ADK` set
 to an Xbox 360 ADK checkout the script also writes `out/siltaload.relocs`, which lets an app's build move the DLL;
-`DLL_BASE` changes the address it is linked at (default 0x8B000000).
+`DLL_BASE` changes the address it is linked at (default 0x8B000000). Also `out/linktest.xex`, a test title that sends System Link broadcasts for a
+minute and a half, for testing automatic lobbies without a game (put it on the console as a `default.xex` in a
+folder of its own).
 
 Optional environment variables for development builds:
 
@@ -75,6 +77,7 @@ commands as UDP datagrams on that port:
 |---|---|
 | `j ROOM` | Join the room named ROOM and keep it in `silta360.ini`, to be joined again when the plugin next loads |
 | `l` | Leave the room and forget it |
+| `a 1`, `a 0` | Automatic lobbies on, off; kept in `silta360.ini` |
 | `s` | Log state, counters and memory use |
 | `t` | Test TLS to the first relay |
 | `d` | Turn on connection debug logging |

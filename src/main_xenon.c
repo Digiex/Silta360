@@ -3,7 +3,7 @@
 // A build with LOG_ADDRESS also sends every log line to that address (UDP port 4701), and one with LOG_FILE
 // writes them to that file:
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
-//   t        TLS to the first relay alone   q   leave and unload
+//   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
 #include <string.h>
@@ -67,6 +67,7 @@ static struct {
 	FrameCall inject;
 	volatile uint32_t registered, stop, running, next;
 	volatile uint32_t out, out_directed, in, dropped, refused;
+	volatile uint32_t link_seen; // System Link frames the console sent, in a room or not
 	struct {
 		uint8_t mac[6];
 		uint64_t peer;
@@ -89,6 +90,7 @@ static uint32_t on_transmit(void *context, uint8_t *frame, uint32_t length)
 {
 	if (!context || !frame || !link_frame(frame, length))
 		return 0;
+	bridge.link_seen++;
 	const uint32_t index = __sync_fetch_and_add(&bridge.next, 1) % SLOTS;
 	bridge.slot[index].length = 0;
 	for (uint32_t i = 0; i < length; i++)
@@ -191,14 +193,20 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 	plat_unlock(bridge.mutex);
 }
 
-static void bridge_start(room *joined)
+// The network stack's frame callbacks: one module at a time can hold them, so they are taken only while needed.
+static void callbacks(int on)
 {
-	bridge.joined = joined;
-	bridge.mac_count = 0;
-	bridge.stop = 0;
-	bridge.running = 1;
-	if (plat_thread(sender, NULL))
-		bridge.running = 0;
+	if (!on) {
+		if (bridge.registered) {
+			(void)bridge.set_callbacks(CALLER_SYSTEM, NULL, NULL, NULL, 0);
+			bridge.registered = 0;
+			plat_sleep(500); // Lets a callback already running finish.
+			plat_log("main: frame callbacks given up");
+		}
+		return;
+	}
+	if (bridge.registered)
+		return;
 	HANDLE xam = 0;
 	void *set = NULL, *inject = NULL;
 	if (XexGetModuleHandle("xam.xex", &xam) == 0 && NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_SET_CALLBACKS, &set)) &&
@@ -213,13 +221,19 @@ static void bridge_start(room *joined)
 	}
 }
 
+static void bridge_start(room *joined)
+{
+	bridge.joined = joined;
+	bridge.mac_count = 0;
+	bridge.stop = 0;
+	bridge.running = 1;
+	if (plat_thread(sender, NULL))
+		bridge.running = 0;
+	callbacks(1);
+}
+
 static void bridge_stop(void)
 {
-	if (bridge.registered) {
-		(void)bridge.set_callbacks(CALLER_SYSTEM, NULL, NULL, NULL, 0);
-		bridge.registered = 0;
-		plat_sleep(500); // Lets a callback already running finish.
-	}
 	bridge.stop = 1;
 	for (uint32_t waited = 0; bridge.running && waited < 50; waited++)
 		plat_sleep(100);
@@ -240,8 +254,10 @@ static void report(room *joined)
 // --- Settings: silta360.ini beside the plugin, "room=NAME" for the room to be in. ---
 
 static char settings_path[280];
-static char room_name[80];
+static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
+static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
 static room *joined;
+static uint32_t in_lobby, lobby_title;
 
 // The plugin's folder, from the name the kernel loaded it under (16-bit characters).
 static void settings_locate(HANDLE module)
@@ -274,29 +290,32 @@ static void settings_load(void)
 		*end = 0;
 		if (!strncmp(line, "room=", 5) && strlen(line + 5) < sizeof room_name)
 			strcpy(room_name, line + 5);
+		if (!strncmp(line, "auto=", 5))
+			automatic = line[5] == '1';
 		line = last ? end + 1 : NULL;
 	}
 }
 
 static void settings_save(void)
 {
-	static char text[100];
+	static char text[SILTA_ROOM_NAME_BYTES + 32];
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
 	strcpy(text + 5, room_name);
-	strcpy(text + strlen(text), "\r\n");
+	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	if (plat_xenon_write_file(settings_path, text, (uint32_t)strlen(text)))
 		plat_log("main: settings not written to %s", settings_path);
 }
 
-static void join(void)
+// A room's name is its secret: everyone who gives the same name is in the same room.
+static void join_room(const char *name, uint32_t lobby)
 {
-	if (joined || !room_name[0])
+	if (joined || !name[0])
 		return;
 	room_config config = { 0 };
-	config.secret = (const uint8_t *)room_name;
-	config.secret_bytes = strlen(room_name);
+	config.secret = (const uint8_t *)name;
+	config.secret_bytes = strlen(name);
 	config.relays = relays;
 	config.relay_count = 3;
 	config.stun_host = "stun.cloudflare.com";
@@ -305,9 +324,15 @@ static void join(void)
 	config.connected = on_connected;
 	config.gone = on_gone;
 	joined = room_join(&config);
-	plat_log("main: join: %s", joined ? "ok" : "FAILED");
+	in_lobby = joined && lobby;
+	plat_log("main: join%s: %s", lobby ? " (lobby)" : "", joined ? "ok" : "FAILED");
 	if (joined)
 		bridge_start(joined);
+}
+
+static void join(void)
+{
+	join_room(room_name, 0);
 }
 
 static void leave(void)
@@ -317,13 +342,73 @@ static void leave(void)
 	bridge_stop();
 	room_leave(joined);
 	joined = NULL;
+	in_lobby = 0;
+	if (!automatic)
+		callbacks(0);
 	plat_log("main: left the room");
+}
+
+// --- Automatic lobbies: one room per game, joined when the game uses System Link and no room was chosen. ---
+
+static uint32_t running_title(void)
+{
+	enum { ORDINAL_CURRENT_TITLE = 0x1CF, DASHBOARD = 0xFFFE07D1 };
+	static uint32_t (*call)(void);
+	HANDLE xam = 0;
+	void *address = NULL;
+	if (!call && XexGetModuleHandle("xam.xex", &xam) == 0 &&
+		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_CURRENT_TITLE, &address)))
+		call = (uint32_t (*)(void))address;
+	const uint32_t title = call ? call() : 0;
+	return title == DASHBOARD ? 0 : title;
+}
+
+// The lobby's name is public by design: anyone, on any software that speaks the room protocol, who names the same
+// room is in it.
+static void lobby_name(uint32_t title, char *out)
+{
+	static const char PREFIX[] = "Silta360 lobby ", HEX[] = "0123456789ABCDEF";
+	memcpy(out, PREFIX, sizeof PREFIX - 1);
+	for (int i = 0; i < 8; i++)
+		out[sizeof PREFIX - 1 + i] = HEX[title >> (28 - 4 * i) & 15];
+	out[sizeof PREFIX - 1 + 8] = 0;
+}
+
+static void lobby_tick(void)
+{
+	enum { IDLE_MS = 120000 };
+	static uint32_t seen;
+	static uint64_t seen_ms;
+	if (!automatic || room_name[0]) {
+		if (in_lobby)
+			leave();
+		if (!joined)
+			callbacks(0);
+		return;
+	}
+	callbacks(1); // To see the game's first System Link frame.
+	const uint64_t now = plat_ms();
+	const uint32_t count = bridge.link_seen, title = running_title();
+	const int fresh = count != seen;
+	if (fresh) {
+		seen = count;
+		seen_ms = now;
+	}
+	if (joined && in_lobby && (title != lobby_title || now - seen_ms > IDLE_MS)) {
+		plat_log("main: lobby of %08X: %s", (unsigned)lobby_title, title != lobby_title ? "the game ended" : "idle");
+		leave();
+	}
+	if (!joined && fresh && title) {
+		char name[32];
+		lobby_name(title, name);
+		lobby_title = title;
+		plat_log("main: System Link traffic from %08X: joining \"%s\"", (unsigned)title, name);
+		join_room(name, 1);
+	}
 }
 
 static volatile int control_done;
 
-// The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
-// system dialog waits for the player (a title update prompt as a game starts, for one).
 // --- Control from apps on this console (control.h). Called on the app's threads: memory of ours only. ---
 
 static volatile uint32_t request_state; // 0 free, 1 being written, 2 waiting for the plugin's thread
@@ -375,6 +460,9 @@ static void state_publish(void)
 	next.frames_dropped = bridge.dropped;
 	next.clock_from_network = (uint32_t)clock_set;
 	next.unix_time = (uint32_t)plat_unix_time();
+	next.automatic = automatic;
+	next.in_lobby = in_lobby;
+	next.title_id = running_title();
 	strcpy(next.room, room_name);
 	state_sequence++;
 	__sync_synchronize();
@@ -409,11 +497,16 @@ static int execute(const char *command)
 	// A room set by command is kept: the plugin is in it again after the console restarts. Joining while in a
 	// room moves to the new one.
 	if (command[0] == 'j' && command[1] == ' ' && command[2] && strlen(command + 2) < sizeof room_name) {
-		if (joined && strcmp(room_name, command + 2))
+		if (joined && (in_lobby || strcmp(room_name, command + 2)))
 			leave();
 		strcpy(room_name, command + 2);
 		settings_save();
 		join();
+	}
+	// Automatic lobbies on or off, kept.
+	if (command[0] == 'a' && command[1] == ' ') {
+		automatic = command[2] == '1';
+		settings_save();
 	}
 	if (command[0] == 'l') {
 		room_name[0] = 0;
@@ -462,6 +555,8 @@ static int dev_command(char *command, uint32_t bytes, uint32_t wait_ms)
 }
 #endif
 
+// The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
+// system dialog waits for the player (a title update prompt as a game starts, for one).
 static void control_run(void *context)
 {
 	enum { TICK_MS = 200, CLOCK_SOON_MS = 3000, CLOCK_LATER_MS = 20000, CLOCK_SOON_TRIES = 20, JOIN_WITHOUT_CLOCK_TRIES = 3 };
@@ -506,8 +601,11 @@ static void control_run(void *context)
 			request_state = 0;
 			running = execute(command);
 		}
+		if (running && started)
+			lobby_tick();
 		state_publish();
 	}
+	callbacks(0);
 #ifdef SILTA_DEV_PORT
 	if (dev_socket >= 0)
 		(void)NetDll_closesocket(CALLER_SYSTEM, dev_socket);

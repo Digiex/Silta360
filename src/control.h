@@ -27,10 +27,14 @@ typedef struct {
 	uint32_t frames_dropped;
 	uint32_t clock_from_network; // 1 once the time came from the network
 	uint32_t unix_time; // the plugin's clock
+	uint32_t automatic; // 1 when automatic lobbies are on
+	uint32_t in_lobby; // 1 while the room it is in is a game's automatic lobby
+	uint32_t title_id; // the running game, 0 for none
 	char room[SILTA_ROOM_NAME_BYTES]; // the kept room's name, "" for none
 } silta_state_t;
 
-// Requests are the plugin's one-line commands: "j ROOM" joins and keeps the room ROOM, "l" leaves and forgets it.
+// Requests are the plugin's one-line commands: "j ROOM" joins and keeps the room ROOM, "l" leaves and forgets it,
+// "a 1" and "a 0" turn automatic lobbies on and off.
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {
 	char magic[16];

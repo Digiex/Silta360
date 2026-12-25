@@ -49,14 +49,16 @@ ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
 TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -Wall -Wextra -Iinclude -I$S/src"
-for f in loader load load_dll control_client; do $TC -c $S/src/$f.c -o $O/$f.o; done
+for f in loader linktest load load_dll control_client; do $TC -c $S/src/$f.c -o $O/$f.o; done
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/linktest.elf $O/linktest.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+python3 tools/elf2xex.py $O/linktest.elf $O/linktest.xex
 # siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
 mkdir -p $O/dll
 ${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
 	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o build/libxsdk.a -lgcc
 python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
-cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; cp $O/dll/siltaload.dll $S/out/siltaload.dll
+cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; cp $O/linktest.xex $S/out/linktest.xex; cp $O/dll/siltaload.dll $S/out/siltaload.dll
 if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $S/out/siltaload.relocs; fi
 ls -la $S/out/*.xex $S/out/siltaload.*
