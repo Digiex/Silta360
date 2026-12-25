@@ -4,6 +4,8 @@
 
 #include <stdint.h>
 
+#include "control.h"
+
 enum {
 	SILTA_LOAD_ALREADY = 1,           // a module of that name is loaded; nothing done
 	SILTA_LOAD_BUSY = -1,             // another load is under way
@@ -21,5 +23,10 @@ int32_t silta_load(const char *path);
 
 // Whether a module with this file name, such as "silta360.xex", is loaded.
 int32_t silta_is_loaded(const char *name);
+
+// To the loaded plugin, which must be named "silta360.xex" (control.h): a one-line command, and what it is doing.
+// 0, SILTA_NOT_LOADED, or SILTA_REQUEST_BUSY when the request before hasn't been taken yet.
+int32_t silta_request(const char *command);
+int32_t silta_state(silta_state_t *out, uint32_t bytes);
 
 #endif

@@ -1,5 +1,5 @@
-// Development loader: a title that loads silta360.xex from beside itself and exits; the plugin stays loaded until the
-// console restarts. An app or dashboard does the same through silta_load (load.h), or siltaload.dll.
+// Development loader: a title that loads silta360.xex from beside itself, asks it for its state and exits; the
+// plugin stays loaded until the console restarts. An app or dashboard does the same through silta_load (load.h), or siltaload.dll.
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -28,5 +28,13 @@ int main(void)
 	// Long enough for the plugin's thread to start before the title ends.
 	if (status == 0)
 		sleep(2);
+	// The control channel, as an app would use it.
+	silta_state_t state;
+	const int32_t got = silta_state(&state, sizeof state);
+	xsdk_log_write("loader: state %d: in a room %u, relays %u of %u, peers %u, frames out %u in %u, clock %u (%s)",
+		(int)got, (unsigned)state.in_room, (unsigned)state.relays_up, (unsigned)state.relays, (unsigned)state.peers,
+		(unsigned)state.frames_out, (unsigned)state.frames_in, (unsigned)state.unix_time,
+		state.clock_from_network ? "network" : "console");
+	xsdk_log_write("loader: request for a report: %d", (int)silta_request("s"));
 	return status == 0 || status == SILTA_LOAD_ALREADY ? 0 : 1;
 }

@@ -1,6 +1,8 @@
 // siltaload.dll: silta_load for apps that call native code by ordinal, such as .NET apps on the Xbox 360 ADK:
 //   [DllImport("siltaload.dll", EntryPoint = "#1")] static extern int silta_load(string path);
 //   [DllImport("siltaload.dll", EntryPoint = "#2")] static extern int silta_is_loaded(string name);
+//   [DllImport("siltaload.dll", EntryPoint = "#3")] static extern int silta_request(string command);
+//   [DllImport("siltaload.dll", EntryPoint = "#4")] static extern int silta_state(out SiltaState state, uint bytes);
 #include "load.h"
 
 #include "xsdk/export.h"
@@ -16,3 +18,5 @@ uint32_t DllMain(HANDLE module, uint32_t reason, void *reserved)
 
 XSDK_EXPORT(1, silta_load);
 XSDK_EXPORT(2, silta_is_loaded);
+XSDK_EXPORT(3, silta_request);
+XSDK_EXPORT(4, silta_state);

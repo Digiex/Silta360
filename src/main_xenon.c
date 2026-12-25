@@ -1,4 +1,5 @@
-// silta360.xex: the room code as an Xbox 360 system plugin. Commands arrive on UDP port 4703, one per datagram.
+// silta360.xex: the room code as an Xbox 360 system plugin. Apps on the console command it through its control
+// table (control.h); a build with SILTA_DEV_PORT also takes the commands on that UDP port, one per datagram.
 // A build with LOG_ADDRESS also sends every log line to that address (UDP port 4701), and one with LOG_FILE
 // writes them to that file:
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
@@ -11,6 +12,7 @@
 #include "xsdk/plugin.h"
 
 #include "plat.h"
+#include "control.h"
 #include "room.h"
 #include "roots.h"
 #include "ws.h"
@@ -33,9 +35,6 @@ int32_t plat_xenon_read_file(const char *path, char *out, uint32_t max);
 int32_t plat_xenon_write_file(const char *path, const char *data, uint32_t bytes);
 void ice_set_debug(int on);
 
-#ifndef CONTROL_PORT
-#define CONTROL_PORT 4703
-#endif
 enum {
 	CALLER_TITLE = 1,
 	CALLER_SYSTEM = 2,
@@ -325,97 +324,201 @@ static volatile int control_done;
 
 // The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
 // system dialog waits for the player (a title update prompt as a game starts, for one).
-static void control_run(void *context)
+// --- Control from apps on this console (control.h). Called on the app's threads: memory of ours only. ---
+
+static volatile uint32_t request_state; // 0 free, 1 being written, 2 waiting for the plugin's thread
+static char request_text[SILTA_REQUEST_BYTES];
+static volatile uint32_t state_sequence; // odd while the plugin's thread writes state_now
+static silta_state_t state_now;
+static int clock_set;
+
+static int32_t control_request(const char *command)
 {
-	(void)context;
-	// Loaded from a launcher's slot, the plugin starts before the system's network does: wait for it.
-	int32_t control = -1, bound = -1;
-	const uint32_t on = 1;
-	const ADDRESS any = { 2, CONTROL_PORT, 0, { 0 } };
-	for (uint32_t tries = 0; bound != 0; tries++) {
-		if (tries)
-			plat_sleep(2000);
-		if (tries < 5 || tries % 30 == 0)
-			plat_log("main: opening the control socket, try %u, at %u ms", (unsigned)tries, (unsigned)plat_ms());
-		control = NetDll_socket(CALLER_SYSTEM, 2, 2, 17);
-		if (control < 0)
-			continue;
-		(void)NetDll_setsockopt(CALLER_SYSTEM, control, 0xFFFF, 0x5801, &on, sizeof on);
-		bound = NetDll_bind(CALLER_SYSTEM, control, &any, sizeof any);
-		if (bound != 0) {
-			(void)NetDll_closesocket(CALLER_SYSTEM, control);
-			control = -1;
+	if (!command || !command[0] || strlen(command) >= sizeof request_text)
+		return SILTA_REQUEST_BAD;
+	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
+		return SILTA_REQUEST_BUSY;
+	strcpy(request_text, command);
+	__sync_synchronize();
+	request_state = 2;
+	return 0;
+}
+
+static int32_t control_state(silta_state_t *out, uint32_t bytes)
+{
+	if (!out || bytes < sizeof *out)
+		return SILTA_REQUEST_BAD;
+	for (;;) {
+		const uint32_t before = state_sequence;
+		if (!(before & 1)) {
+			*out = state_now;
+			__sync_synchronize();
+			if (state_sequence == before)
+				return 0;
 		}
 	}
-	plat_xenon_log_socket();
-	plat_log("main: control socket %d, bound: %d", (int)control, (int)bound);
+}
 
+silta_control_table silta_control = { SILTA_CONTROL_MAGIC, 0, SILTA_CONTROL_VERSION, control_request,
+	control_state };
+
+static void state_publish(void)
+{
+	silta_state_t next = { 0 };
+	next.bytes = sizeof next;
+	next.in_room = joined != NULL;
+	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : 0;
+	next.relays = sizeof relays / sizeof relays[0];
+	next.peers = joined ? (uint32_t)room_connected(joined) : 0;
+	next.frames_out = bridge.out;
+	next.frames_in = bridge.in;
+	next.frames_dropped = bridge.dropped;
+	next.clock_from_network = (uint32_t)clock_set;
+	next.unix_time = (uint32_t)plat_unix_time();
+	strcpy(next.room, room_name);
+	state_sequence++;
+	__sync_synchronize();
+	state_now = next;
+	__sync_synchronize();
+	state_sequence++;
+}
+
+// One command, from an app or from the development port. 0 for the one that unloads the plugin.
+static int execute(const char *command)
+{
+	plat_log("main: command %s", command[0] == 'j' ? "j" : command);
+	if (command[0] == 'q') {
+		leave();
+		return 0;
+	}
+	if (command[0] == 's')
+		report(joined);
+	if (command[0] == 'd') {
+		plat_xenon_log_file(0);
+		ice_set_debug(1);
+	}
+	if (command[0] == 't') {
+		const uint64_t start = plat_ms();
+		ws *socket = ws_open(relays[0], 15000);
+		plat_log("main: %s: %s after %u ms", relays[0], socket ? ws_suite(socket) : "FAILED",
+			(unsigned)(plat_ms() - start));
+		if (socket)
+			ws_close(socket);
+		report(joined);
+	}
+	// A room set by command is kept: the plugin is in it again after the console restarts. Joining while in a
+	// room moves to the new one.
+	if (command[0] == 'j' && command[1] == ' ' && command[2] && strlen(command + 2) < sizeof room_name) {
+		if (joined && strcmp(room_name, command + 2))
+			leave();
+		strcpy(room_name, command + 2);
+		settings_save();
+		join();
+	}
+	if (command[0] == 'l') {
+		room_name[0] = 0;
+		settings_save();
+		leave();
+	}
+	return 1;
+}
+
+#ifdef SILTA_DEV_PORT
+// Development builds also take the commands from the network, one per datagram: anyone on the network can send
+// them, so no release build has this.
+static int32_t dev_socket = -1;
+
+static void dev_open(void)
+{
+	const uint32_t on = 1;
+	const ADDRESS any = { 2, SILTA_DEV_PORT, 0, { 0 } };
+	const int32_t handle = NetDll_socket(CALLER_SYSTEM, 2, 2, 17);
+	if (handle < 0)
+		return;
+	(void)NetDll_setsockopt(CALLER_SYSTEM, handle, 0xFFFF, 0x5801, &on, sizeof on);
+	if (NetDll_bind(CALLER_SYSTEM, handle, &any, sizeof any) != 0) {
+		(void)NetDll_closesocket(CALLER_SYSTEM, handle);
+		return;
+	}
+	dev_socket = handle;
+	plat_xenon_log_socket();
+	plat_log("main: development port %d open", SILTA_DEV_PORT);
+}
+
+// Waits up to wait_ms for a command; 1 with one in command.
+static int dev_command(char *command, uint32_t bytes, uint32_t wait_ms)
+{
+	WSA_FD_SET readable = { 1, { dev_socket } };
+	const WSA_TIMEVAL limit = { 0, (int32_t)wait_ms * 1000 };
+	if (NetDll_select(CALLER_SYSTEM, 0, &readable, NULL, NULL, &limit) <= 0)
+		return 0;
+	int32_t got = NetDll_recvfrom(CALLER_SYSTEM, dev_socket, command, bytes - 1, 0, NULL, NULL);
+	if (got <= 0)
+		return 0;
+	while (got && (command[got - 1] == '\n' || command[got - 1] == '\r'))
+		got--;
+	command[got] = 0;
+	return got > 0;
+}
+#endif
+
+static void control_run(void *context)
+{
+	enum { TICK_MS = 200, CLOCK_SOON_MS = 3000, CLOCK_LATER_MS = 20000, CLOCK_SOON_TRIES = 20, JOIN_WITHOUT_CLOCK_TRIES = 3 };
+	(void)context;
 	settings_load();
 	plat_log("main: settings %s, room %s", settings_path[0] ? settings_path : "nowhere", room_name[0] ? "set" : "none");
 	uint64_t clock_try_ms = 0;
-	int clock_set = 0;
-	for (int running = control >= 0 && bound == 0; running;) {
-		// The network may not be up yet when the plugin loads as the console starts.
+	uint32_t clock_tries = 0;
+	int started = 0;
+	for (int running = 1; running;) {
+		char command[SILTA_REQUEST_BYTES];
+		int have = 0;
+		plat_xenon_log_socket();
+#ifdef SILTA_DEV_PORT
+		if (dev_socket < 0)
+			dev_open();
+		if (dev_socket >= 0)
+			have = dev_command(command, sizeof command, TICK_MS);
+		else
+#endif
+			plat_sleep(TICK_MS);
+		// Loaded from a launcher's slot, the plugin starts before the network does, so this is tried until it
+		// works. The kept room is joined once the time is known: with a clock that is off the room stays empty.
+		// Where the time can't be had, the console's own clock has to do.
 		if (!clock_set && plat_ms() >= clock_try_ms) {
-			plat_log("main: asking for the time, at %u ms", (unsigned)plat_ms());
 			const int64_t before = plat_unix_time();
 			clock_set = !plat_xenon_sntp("time.cloudflare.com", 2000);
-			clock_try_ms = plat_ms() + 20000;
+			clock_try_ms = plat_ms() + (++clock_tries < CLOCK_SOON_TRIES ? CLOCK_SOON_MS : CLOCK_LATER_MS);
 			if (clock_set)
-				plat_log("main: clock set from the network, it was %d s off", (int)(before - plat_unix_time()));
-			// The kept room, once the clock was asked for: with a clock that is off the room stays empty.
-			join();
+				plat_log("main: clock set from the network after %u tries, it was %d s off", (unsigned)clock_tries,
+					(int)(before - plat_unix_time()));
+			if (!started && (clock_set || clock_tries >= JOIN_WITHOUT_CLOCK_TRIES)) {
+				started = 1;
+				join();
+			}
 		}
-		WSA_FD_SET readable = { 1, { control } };
-		const WSA_TIMEVAL limit = { 1, 0 };
-		if (NetDll_select(CALLER_SYSTEM, 0, &readable, NULL, NULL, &limit) <= 0)
-			continue;
-		char command[100];
-		const int32_t got = NetDll_recvfrom(CALLER_SYSTEM, control, command, sizeof command - 1, 0, NULL, NULL);
-		if (got <= 0)
-			continue;
-		command[got] = 0;
-		while (got && (command[strlen(command) - 1] == '\n' || command[strlen(command) - 1] == '\r'))
-			command[strlen(command) - 1] = 0;
-		plat_log("main: command %s", command);
-		if (command[0] == 'q')
-			running = 0;
-		if (command[0] == 's')
-			report(joined);
-		if (command[0] == 'd') {
-			plat_xenon_log_file(0);
-			ice_set_debug(1);
+		if (have)
+			running = execute(command);
+		if (running && request_state == 2) {
+			strcpy(command, request_text);
+			__sync_synchronize();
+			request_state = 0;
+			running = execute(command);
 		}
-		if (command[0] == 't') {
-			const uint64_t start = plat_ms();
-			ws *socket = ws_open(relays[0], 15000);
-			plat_log("main: %s: %s after %u ms", relays[0], socket ? ws_suite(socket) : "FAILED",
-				(unsigned)(plat_ms() - start));
-			if (socket)
-				ws_close(socket);
-			report(joined);
-		}
-		// A room set by command is kept: the plugin is in it again after the console restarts.
-		if (command[0] == 'j' && command[1] == ' ' && !joined && strlen(command + 2) < sizeof room_name) {
-			strcpy(room_name, command + 2);
-			settings_save();
-			join();
-		}
-		if (command[0] == 'l') {
-			room_name[0] = 0;
-			settings_save();
-		}
-		if (command[0] == 'l' || command[0] == 'q')
-			leave();
+		state_publish();
 	}
-	if (control >= 0)
-		(void)NetDll_closesocket(CALLER_SYSTEM, control);
+#ifdef SILTA_DEV_PORT
+	if (dev_socket >= 0)
+		(void)NetDll_closesocket(CALLER_SYSTEM, dev_socket);
+#endif
 	control_done = 1;
 }
 
 void plugin_main(HANDLE module)
 {
 	settings_locate(module);
+	silta_control.self = (uint32_t)(uintptr_t)&silta_control;
 #ifdef LOG_FILE
 	xsdk_plugin_log_open(LOG_FILE);
 #else

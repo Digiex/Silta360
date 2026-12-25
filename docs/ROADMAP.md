@@ -26,9 +26,10 @@ the README's table.
 ## 2. Settings and a control channel
 
 - [ ] Settings file on the console: room (done), relays, automatic lobbies on or off.
-- [ ] A local control channel for apps on the same console (join, leave, state, peers), replacing the
-  development UDP commands.
-- [ ] State a UI can show: relays up, peers, kind of connection, counters.
+- [x] A local control channel for apps on the same console (join, leave, state), see
+  [DESIGN.md](DESIGN.md). The UDP commands are now a development build option.
+- [x] State a UI can show: relays up, peers, counters, clock.
+- [ ] Per-peer state: who is connected and over what kind of path.
 
 ## 3. Configuration UI
 

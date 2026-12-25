@@ -4,7 +4,7 @@
 # (default) or none. Needs xsdk and its toolchain plus checkouts of Mbed TLS, secp256k1 and libjuice; see
 # docs/BUILDING.md. Also builds siltaload.dll, the load call for apps (ADK: the kit's folder, for its relocations
 # file; DLL_BASE). Optional: LOG_ADDRESS=0x........ (a PC that receives log lines), LOG_FILE (a path on the
-# console, backslashes doubled).
+# console), DEV_PORT (a UDP port for commands from the network: development only).
 set -e
 BASE=${1:?base address, such as 0x916C0000}; ICE=${2:-juice}
 S=$(cd "$(dirname "$0")" && pwd); O=${BUILD:-$HOME/build/silta-xenon}
@@ -13,6 +13,7 @@ M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:
 rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $S/out
 printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" -DLINK_XENON > $O/cfg.rsp
 [ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
+[ -n "$DEV_PORT" ] && echo "-DSILTA_DEV_PORT=$DEV_PORT" >> $O/cfg.rsp
 # The path as it is on the console, with single backslashes: escaped here once for the response file and once for C.
 [ -n "$LOG_FILE" ] && printf '%s\n' "-DLOG_FILE=\\\"$(printf '%s' "$LOG_FILE" | sed 's/\\/\\\\\\\\/g')\\\"" >> $O/cfg.rsp
 CC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -Os -g -msoft-float -mno-altivec -fno-tree-loop-distribute-patterns -ffunction-sections -fdata-sections"
@@ -48,13 +49,13 @@ ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
 TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -Wall -Wextra -Iinclude -I$S/src"
-for f in loader load load_dll; do $TC -c $S/src/$f.c -o $O/$f.o; done
-${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+for f in loader load load_dll control_client; do $TC -c $S/src/$f.c -o $O/$f.o; done
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
 # siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
 mkdir -p $O/dll
 ${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
-	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o build/libxsdk.a -lgcc
+	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o build/libxsdk.a -lgcc
 python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
 cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; cp $O/dll/siltaload.dll $S/out/siltaload.dll
 if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $S/out/siltaload.relocs; fi

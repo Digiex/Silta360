@@ -60,13 +60,16 @@ Optional environment variables for development builds:
 |---|---|
 | `LOG_ADDRESS` | IPv4 address of a PC as a 32-bit hex number; log lines go to its UDP port 4701 |
 | `LOG_FILE` | Path of a log file on the console, as a device path with single backslashes |
+| `DEV_PORT` | A UDP port on which the plugin also takes its commands from the network. Development only |
 
 The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
 not use.
 
 ## Controlling the plugin
 
-Until the configuration UI exists, the plugin takes one-line commands on UDP port 4703:
+Apps on the console send the plugin one-line commands and read its state through `siltaload.dll`
+(`silta_request`, `silta_state`; see [DESIGN.md](DESIGN.md)). A build made with `DEV_PORT` takes the same
+commands as UDP datagrams on that port:
 
 | Command | Effect |
 |---|---|
@@ -77,4 +80,5 @@ Until the configuration UI exists, the plugin takes one-line commands on UDP por
 | `d` | Turn on connection debug logging |
 | `q` | Leave and unload |
 
-This port is unauthenticated and for development only. It will be replaced before any release.
+The port is unauthenticated: anyone on the network can send commands. A build without `DEV_PORT` has no such
+port, and releases are built that way.

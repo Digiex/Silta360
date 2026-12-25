@@ -55,9 +55,23 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 - a **Silverdash plugin**, so players configure from the dashboard;
 - a **standalone .NET app** for consoles running another dashboard.
 
-Both talk to the console plugin over a local control channel, which replaces the development UDP commands. The
+Both talk to the console plugin over a local control channel (below). The
 plugin keeps its settings itself, in `silta360.ini` beside it (`room=NAME`), and joins that room when it loads, so
 a room survives a title change and a restart.
+
+## The control channel
+
+Nothing of it crosses the network. The plugin holds one control table in its image: a 16-byte mark, the table's
+own address, a version, and two functions (`src/control.h`). An app finds the plugin's module by name
+(`silta360.xex`), searches the image for the table and calls through it. `siltaload.dll` does this for apps:
+
+- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`) for the plugin's own thread, which takes
+  them one at a time. A second request before the first was taken is answered "busy".
+- `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
+  peers, frame counters, its clock, the kept room's name. The plugin republishes about five times a second.
+
+The functions run on the app's thread and touch only memory of the plugin's; they make no network or room calls.
+A system plugin built with xsdk has no export table, which is why the table is found by search.
 
 ## Memory and threads on the console
 
