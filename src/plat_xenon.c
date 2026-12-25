@@ -282,6 +282,82 @@ uint32_t plat_xenon_resolve(const char *host)
 	return address;
 }
 
+// The time from an SNTP server, kept as an offset to the console's clock, which the room's messages need to be
+// within a minute of real time. 0 when it was set.
+int plat_xenon_sntp(const char *host, uint32_t timeout_ms)
+{
+	enum { NTP_PORT = 123, PACKET_BYTES = 48, TRANSMIT_SECONDS = 40 };
+	const uint32_t address = plat_xenon_resolve(host);
+	if (!address)
+		return -1;
+	const int32_t handle = NetDll_socket(CALLER_SYSTEM, AF_INET_, SOCK_DGRAM_, PROTO_UDP);
+	if (handle < 0)
+		return -1;
+	const uint32_t on = 1;
+	(void)NetDll_setsockopt(CALLER_SYSTEM, handle, SOL_SOCKET_, OPTION_INSECURE, &on, sizeof on);
+	const ADDRESS to = { AF_INET_, NTP_PORT, address, { 0 } };
+	uint8_t packet[PACKET_BYTES] = { 0x1B }; // version 3, client
+	int result = -1;
+	if (NetDll_sendto(CALLER_SYSTEM, handle, packet, sizeof packet, 0, &to, sizeof to) == (int32_t)sizeof packet) {
+		WSA_FD_SET readable = { 1, { handle } };
+		const WSA_TIMEVAL limit = { (int32_t)(timeout_ms / 1000), (int32_t)(timeout_ms % 1000) * 1000 };
+		if (NetDll_select(CALLER_SYSTEM, 0, &readable, NULL, NULL, &limit) > 0 &&
+			NetDll_recvfrom(CALLER_SYSTEM, handle, packet, sizeof packet, 0, NULL, NULL) == (int32_t)sizeof packet) {
+			const uint32_t seconds = (uint32_t)packet[TRANSMIT_SECONDS] << 24 | (uint32_t)packet[TRANSMIT_SECONDS + 1] << 16 |
+				(uint32_t)packet[TRANSMIT_SECONDS + 2] << 8 | packet[TRANSMIT_SECONDS + 3];
+			// Seconds since 1900; a zero answer is a server that doesn't know the time.
+			if (seconds > 2208988800u) {
+				plat_xenon_set_time((int64_t)seconds - 2208988800ll);
+				result = 0;
+			}
+		}
+	}
+	(void)NetDll_closesocket(CALLER_SYSTEM, handle);
+	return result;
+}
+
+// --- Files, whole ---
+
+static NTSTATUS open_file(const char *path, uint32_t access, uint32_t disposition, HANDLE *file)
+{
+	uint16_t bytes = 0;
+	while (path[bytes])
+		bytes++;
+	const ANSI_STRING name = { .length = bytes, .maximum_length = (uint16_t)(bytes + 1), .pointer = path };
+	const OBJECT_ATTRIBUTES attributes = { .name = &name };
+	IO_STATUS_BLOCK io_status;
+	return NtCreateFile(file, access | SYNCHRONIZE, &attributes, &io_status, NULL, FILE_ATTRIBUTE_NORMAL,
+		FILE_SHARE_READ, disposition, FILE_SYNCHRONOUS_IO_NONALERT | FILE_NON_DIRECTORY_FILE);
+}
+
+// The bytes read, fewer than max, with a 0 after them; -1 without the file.
+int32_t plat_xenon_read_file(const char *path, char *out, uint32_t max)
+{
+	HANDLE file;
+	if (!max || !NT_SUCCESS(open_file(path, GENERIC_READ, FILE_OPEN, &file)))
+		return -1;
+	IO_STATUS_BLOCK io_status = { 0 };
+	const uint64_t start = 0;
+	const NTSTATUS status = NtReadFile(file, 0, NULL, NULL, &io_status, out, max - 1, &start);
+	(void)NtClose(file);
+	if (!NT_SUCCESS(status) || io_status.information >= max)
+		return -1;
+	out[io_status.information] = 0;
+	return (int32_t)io_status.information;
+}
+
+int32_t plat_xenon_write_file(const char *path, const char *data, uint32_t bytes)
+{
+	HANDLE file;
+	if (!NT_SUCCESS(open_file(path, GENERIC_WRITE, FILE_OVERWRITE_IF, &file)))
+		return -1;
+	IO_STATUS_BLOCK io_status = { 0 };
+	const uint64_t start = 0;
+	const NTSTATUS status = NtWriteFile(file, 0, NULL, NULL, &io_status, data, bytes, &start);
+	(void)NtClose(file);
+	return NT_SUCCESS(status) ? 0 : -1;
+}
+
 int plat_tcp_connect(const char *host, uint16_t port, uint32_t timeout_ms)
 {
 	(void)timeout_ms; // The stack's own limit applies.

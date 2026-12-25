@@ -1,7 +1,7 @@
 // silta360.xex: the room code as an Xbox 360 system plugin. Commands arrive on UDP port 4703, one per datagram.
 // A build with LOG_ADDRESS also sends every log line to that address (UDP port 4701), and one with LOG_FILE
 // writes them to that file:
-//   j ROOM   join the test room ROOM        l   leave it        s   state and memory
+//   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
 //   t        TLS to the first relay alone   q   leave and unload
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
@@ -27,6 +27,9 @@ void plat_xenon_memory(uint32_t *base, uint32_t *bytes, uint32_t *used, uint32_t
 uint32_t plat_xenon_threads(void);
 uint32_t juice_shim_threads(void);
 void plat_xenon_log_file(int on);
+int plat_xenon_sntp(const char *host, uint32_t timeout_ms);
+int32_t plat_xenon_read_file(const char *path, char *out, uint32_t max);
+int32_t plat_xenon_write_file(const char *path, const char *data, uint32_t bytes);
 void ice_set_debug(int on);
 
 #ifndef CONTROL_PORT
@@ -234,6 +237,89 @@ static void report(room *joined)
 		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads());
 }
 
+// --- Settings: silta360.ini beside the plugin, "room=NAME" for the room to be in. ---
+
+static char settings_path[280];
+static char room_name[80];
+static room *joined;
+
+// The plugin's folder, from the name the kernel loaded it under (16-bit characters).
+static void settings_locate(HANDLE module)
+{
+	static const char FILE_NAME[] = "silta360.ini";
+	const LDR_DATA_TABLE_ENTRY *const entry = (const LDR_DATA_TABLE_ENTRY *)(uintptr_t)module;
+	const uint32_t units = (entry->full_dll_name[0] >> 16) / 2;
+	const uint16_t *const name = (const uint16_t *)(uintptr_t)entry->full_dll_name[1];
+	uint32_t folder = 0;
+	for (uint32_t i = 0; name && i < units; i++)
+		if (name[i] == '\\')
+			folder = i + 1;
+	if (!folder || folder + sizeof FILE_NAME > sizeof settings_path)
+		return;
+	for (uint32_t i = 0; i < folder; i++)
+		settings_path[i] = (char)name[i];
+	memcpy(settings_path + folder, FILE_NAME, sizeof FILE_NAME);
+}
+
+static void settings_load(void)
+{
+	static char text[512];
+	if (!settings_path[0] || plat_xenon_read_file(settings_path, text, sizeof text) < 0)
+		return;
+	for (char *line = text; line && *line;) {
+		char *end = line;
+		while (*end && *end != '\n' && *end != '\r')
+			end++;
+		const char last = *end;
+		*end = 0;
+		if (!strncmp(line, "room=", 5) && strlen(line + 5) < sizeof room_name)
+			strcpy(room_name, line + 5);
+		line = last ? end + 1 : NULL;
+	}
+}
+
+static void settings_save(void)
+{
+	static char text[100];
+	if (!settings_path[0])
+		return;
+	strcpy(text, "room=");
+	strcpy(text + 5, room_name);
+	strcpy(text + strlen(text), "\r\n");
+	if (plat_xenon_write_file(settings_path, text, (uint32_t)strlen(text)))
+		plat_log("main: settings not written to %s", settings_path);
+}
+
+static void join(void)
+{
+	if (joined || !room_name[0])
+		return;
+	room_config config = { 0 };
+	config.secret = (const uint8_t *)room_name;
+	config.secret_bytes = strlen(room_name);
+	config.relays = relays;
+	config.relay_count = 3;
+	config.stun_host = "stun.cloudflare.com";
+	config.stun_port = 3478;
+	config.frame = on_frame;
+	config.connected = on_connected;
+	config.gone = on_gone;
+	joined = room_join(&config);
+	plat_log("main: join: %s", joined ? "ok" : "FAILED");
+	if (joined)
+		bridge_start(joined);
+}
+
+static void leave(void)
+{
+	if (!joined)
+		return;
+	bridge_stop();
+	room_leave(joined);
+	joined = NULL;
+	plat_log("main: left the room");
+}
+
 static volatile int control_done;
 
 // The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
@@ -248,9 +334,21 @@ static void control_run(void *context)
 	const int32_t bound = NetDll_bind(CALLER_SYSTEM, control, &any, sizeof any);
 	plat_log("main: control socket %d, bound: %d", (int)control, (int)bound);
 
-	room *joined = NULL;
-	static char name[80];
+	settings_load();
+	plat_log("main: settings %s, room %s", settings_path[0] ? settings_path : "nowhere", room_name[0] ? "set" : "none");
+	uint64_t clock_try_ms = 0;
+	int clock_set = 0;
 	for (int running = control >= 0 && bound == 0; running;) {
+		// The network may not be up yet when the plugin loads as the console starts.
+		if (!clock_set && plat_ms() >= clock_try_ms) {
+			const int64_t before = plat_unix_time();
+			clock_set = !plat_xenon_sntp("time.cloudflare.com", 2000);
+			clock_try_ms = plat_ms() + 20000;
+			if (clock_set)
+				plat_log("main: clock set from the network, it was %d s off", (int)(before - plat_unix_time()));
+			// The kept room, once the clock was asked for: with a clock that is off the room stays empty.
+			join();
+		}
 		WSA_FD_SET readable = { 1, { control } };
 		const WSA_TIMEVAL limit = { 1, 0 };
 		if (NetDll_select(CALLER_SYSTEM, 0, &readable, NULL, NULL, &limit) <= 0)
@@ -280,29 +378,18 @@ static void control_run(void *context)
 				ws_close(socket);
 			report(joined);
 		}
-		if (command[0] == 'j' && command[1] == ' ' && !joined) {
-			strncpy(name, command + 2, sizeof name - 1);
-			room_config config = { 0 };
-			config.secret = (const uint8_t *)name;
-			config.secret_bytes = strlen(name);
-			config.relays = relays;
-			config.relay_count = 3;
-			config.stun_host = "stun.cloudflare.com";
-			config.stun_port = 3478;
-			config.frame = on_frame;
-			config.connected = on_connected;
-			config.gone = on_gone;
-			joined = room_join(&config);
-			plat_log("main: join: %s", joined ? "ok" : "FAILED");
-			if (joined)
-				bridge_start(joined);
+		// A room set by command is kept: the plugin is in it again after the console restarts.
+		if (command[0] == 'j' && command[1] == ' ' && !joined && strlen(command + 2) < sizeof room_name) {
+			strcpy(room_name, command + 2);
+			settings_save();
+			join();
 		}
-		if ((command[0] == 'l' || command[0] == 'q') && joined) {
-			bridge_stop();
-			room_leave(joined);
-			joined = NULL;
-			plat_log("main: left the room");
+		if (command[0] == 'l') {
+			room_name[0] = 0;
+			settings_save();
 		}
+		if (command[0] == 'l' || command[0] == 'q')
+			leave();
 	}
 	if (control >= 0)
 		(void)NetDll_closesocket(CALLER_SYSTEM, control);
@@ -311,7 +398,7 @@ static void control_run(void *context)
 
 void plugin_main(HANDLE module)
 {
-	(void)module;
+	settings_locate(module);
 #ifdef LOG_FILE
 	xsdk_plugin_log_open(LOG_FILE);
 #else

@@ -38,6 +38,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Room protocol (relays, sealing, signalling) in portable C | Working |
 | Direct connections through NAT (libjuice) | Working |
 | Console plugin carrying System Link frames | Working in tests on a retail-mode console |
+| Room kept across titles and restarts, time from the network | Working |
 | Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race |
 | Console ↔ xenia-edge across two networks | Worked through the PC program in this repo in front of xenia; xenia's own room code on that path is not tested yet |
 | PC development program (`silta.exe`) | Working |

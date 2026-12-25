@@ -8,17 +8,22 @@ the README's table.
 - [x] **Load from a running app, on any kernel.** `silta_load` (`src/load.h`) loads the plugin from a title through
   a thread of the system process; `siltaload.dll` gives the same call to .NET apps. The plugin then stays until the
   console restarts. Tested on a retail-mode console from the loader title.
-- [ ] **Stalls around title changes.** The plugin (and other plugins with sockets) can stop answering when a game
-  starts. Seen again right after the load test above. Everything else rests on this.
+- [x] **Stalls around title changes.** Cause found: while a system dialog waits for the player, hardware thread 2
+  gets no time, and the plugin's command loop ran there. It now runs on a thread of its own. Tested with a dialog
+  on screen.
+- [ ] **Starting while a dialog is up.** The plugin's first thread is still on hardware thread 2 (xsdk starts it
+  there), so a plugin loaded while a dialog waits starts only once the dialog is closed.
 - [ ] **Load from a launcher's plugin slot** (`launch.ini`), for consoles that have one. Not tested.
 - [ ] **Softmod consoles** (see [LOADING.md](LOADING.md)): test the app-loaded path there.
-- [ ] **Stay in the room** across titles, and rejoin after a restart.
-- [ ] **Clock.** Set the time from the network when the console's clock is more than a minute off.
+- [x] **Stay in the room** across titles, and be in it again after a restart: the room is kept in `silta360.ini`
+  beside the plugin and joined when the plugin loads.
+- [x] **Clock.** The plugin asks an SNTP server for the time when it starts and keeps the difference to itself;
+  the console's clock is not changed.
 - [ ] **Certificates.** Roots for more relays than the three defaults.
 
 ## 2. Settings and a control channel
 
-- [ ] Settings file on the console: room, relays, automatic lobbies on or off.
+- [ ] Settings file on the console: room (done), relays, automatic lobbies on or off.
 - [ ] A local control channel for apps on the same console (join, leave, state, peers), replacing the
   development UDP commands.
 - [ ] State a UI can show: relays up, peers, kind of connection, counters.

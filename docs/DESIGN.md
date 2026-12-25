@@ -56,7 +56,8 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 - a **standalone .NET app** for consoles running another dashboard.
 
 Both talk to the console plugin over a local control channel, which replaces the development UDP commands. The
-plugin keeps its settings itself, so a room survives a title change and a restart.
+plugin keeps its settings itself, in `silta360.ini` beside it (`room=NAME`), and joins that room when it loads, so
+a room survives a title change and a restart.
 
 ## Memory and threads on the console
 
@@ -73,15 +74,16 @@ the part it would share.
 
 ## Known problems
 
-- **Plugin stalls.** On a retail-mode console, plugins with open sockets sometimes stop responding around a
-  title change, such as a game starting. The cause is not known. A restart clears it.
+- **Starting under a dialog.** While a system dialog waits for the player, hardware thread 2 gets no time. The
+  plugin keeps its own work off that thread, but its first thread starts there, so a plugin loaded while a dialog
+  is up starts only when the dialog closes.
 - **First connection can drop.** On a mobile-network path the first connection of a session dropped twice while
   idle and was re-established automatically. Not seen on a LAN.
 - **Scale.** Only two-player rooms have been tested.
 - **Loading.** Loading from a launcher plugin slot and on software-only exploits is not tested
   ([LOADING.md](LOADING.md)).
 - **Trust.** The built-in root certificates cover only the three default relays.
-- **Clock.** A console clock more than 60 s off real time cannot join a room. Setting the time from the network
-  is not built yet.
+- **Clock.** Members whose clocks differ by more than 60 s ignore each other. The plugin takes the time from an
+  SNTP server (`time.cloudflare.com`); where that is blocked, the console's own clock has to be right.
 - **Ping limit.** Games refuse System Link hosts that answer too slowly unless the console's launcher removes
   that limit.
