@@ -325,6 +325,11 @@ static void join_room(const char *name, uint32_t lobby, int listen)
 	config.connected = on_connected;
 	config.gone = on_gone;
 	config.listen = listen;
+	// One id while the plugin is loaded: see room.h.
+	static uint64_t own_id;
+	while (!own_id)
+		plat_random(&own_id, sizeof own_id);
+	config.self = own_id;
 	joined = room_join(&config);
 	in_lobby = joined && lobby;
 	lobby_listening = joined && listen;

@@ -22,8 +22,9 @@ public sealed class SiltaView : UserControl
     }
 
     const string IpNotice = "In a room, the consoles connect to each other directly, so everyone in the room can see "
-        + "your public IP address, as in any peer-to-peer game. An automatic lobby is open to anyone playing the same "
-        + "game. Turn automatic lobbies on?";
+        + "your public IP address, as in any peer-to-peer game. With automatic lobbies on, this console joins a game's "
+        + "lobby when the game looks for System Link players, and also when anyone else looks for players of the game "
+        + "you are running, even if you are playing alone. Turn automatic lobbies on?";
 
     readonly TextBlock heading = new() { Text = "Silta360", FontSize = 40, Foreground = Brushes.White };
     readonly TextBlock status = new() { FontSize = 22, Foreground = Brushes.Gainsboro, TextWrapping = TextWrapping.Wrap };

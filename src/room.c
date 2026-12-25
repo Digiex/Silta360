@@ -62,6 +62,7 @@ struct room {
 	uint64_t next_session;
 	uint64_t next_hello_ms, last_hello_reply_ms;
 	volatile int stopping, running, listening, heard;
+	uint64_t heard_from;
 };
 
 static void id_text(char out[17], uint64_t id)
@@ -324,8 +325,16 @@ static void received(room *r, const char *event_text)
 		description[0] = 0;
 		const int has_description = !json_member(signal, "sdp", &member);
 		if (r->listening) {
-			if (!strcmp(type, "hello"))
+			// Someone who has left since is nobody to join for.
+			if (!strcmp(type, "hello")) {
+				r->heard_from = from;
 				r->heard = 1;
+				char name[17];
+				id_text(name, from);
+				plat_log("room: heard %s", name);
+			} else if (!strcmp(type, "bye") && from == r->heard_from) {
+				r->heard = 0;
+			}
 		} else if (to_us && (!has_description || json_string(member, description, SIGNAL_LIMIT) >= 0)) {
 			if (!strcmp(type, "hello"))
 				hello(r, from);
@@ -431,6 +440,7 @@ room *room_join(const room_config *config)
 	nostr_derive(tag, config->secret, config->secret_bytes, "xenia room tag");
 	hex_encode(r->tag, tag, sizeof tag);
 	nostr_derive(r->key, config->secret, config->secret_bytes, "xenia room key");
+	r->self = config->self;
 	while (!r->self)
 		plat_random(&r->self, sizeof r->self);
 	r->port = random_port();

@@ -10,7 +10,9 @@ BASE=${1:?base address, such as 0x916C0000}; ICE=${2:-juice}
 S=$(cd "$(dirname "$0")" && pwd); O=${BUILD:-$HOME/build/silta-xenon}
 X=${XSDK:-$HOME/xsdk-adk}; T=${XSDK_GCC:-$HOME/xsdk-gcc/bin/powerpc-xsdk-elf-}
 M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:?path to libjuice}
-rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $S/out
+# A build with any development option goes to out/dev, so that out/ only ever holds what can be given to others.
+D=$S/out; [ -n "$DEV_PORT$LOG_ADDRESS$LOG_FILE" ] && D=$S/out/dev
+rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $D
 printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" -DLINK_XENON > $O/cfg.rsp
 [ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
 [ -n "$DEV_PORT" ] && echo "-DSILTA_DEV_PORT=$DEV_PORT" >> $O/cfg.rsp
@@ -59,6 +61,6 @@ mkdir -p $O/dll
 ${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
 	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o build/libxsdk.a -lgcc
 python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
-cp $O/silta360.xex $S/out/silta360.xex; cp $O/loader.xex $S/out/default.xex; cp $O/linktest.xex $S/out/linktest.xex; cp $O/dll/siltaload.dll $S/out/siltaload.dll
-if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $S/out/siltaload.relocs; fi
-ls -la $S/out/*.xex $S/out/siltaload.*
+cp $O/silta360.xex $D/silta360.xex; cp $O/loader.xex $D/default.xex; cp $O/linktest.xex $D/linktest.xex; cp $O/dll/siltaload.dll $D/siltaload.dll
+if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $D/siltaload.relocs; fi
+ls -la $D/*.xex $D/siltaload.*

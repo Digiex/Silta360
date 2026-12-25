@@ -49,6 +49,8 @@ the README's table.
 - [x] **Hosts.** A console that hosts sends nothing until it is asked. The plugin therefore listens in the lobby
   without joining and joins when someone else announces themselves. Tested with the silent phase of `linktest`
   and a PC joining the lobby; not yet with a game.
+- [ ] **Know a host for what it is.** Joining for anyone who announces also pulls in consoles playing alone. A
+  game that hosts creates a session key, which a search does not; catching that would let only hosts join.
 - [ ] Member cap and overflow lobbies.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.

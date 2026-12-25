@@ -64,6 +64,12 @@ Optional environment variables for development builds:
 | `LOG_FILE` | Path of a log file on the console, as a device path with single backslashes |
 | `DEV_PORT` | A UDP port on which the plugin also takes its commands from the network. Development only |
 
+A build with any of these three goes to `out/dev/` instead of `out/`, so `out/` only ever holds a build that can
+be given to others; the app and the Silverdash plugin take their console parts from `out/`.
+
+| | |
+|---|---|
+
 The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
 not use.
 

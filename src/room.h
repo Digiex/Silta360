@@ -24,6 +24,9 @@ typedef struct {
 	// Start by listening only: nothing is published and no one is connected to, until room_activate. Others in
 	// the room cannot tell a listener is there.
 	int listen;
+	// This member's id; 0 for a new random one. A member that leaves and comes back under the same id is not
+	// taken for someone else by itself: relays can replay its own last announcements.
+	uint64_t self;
 } room_config;
 
 room *room_join(const room_config *config);
