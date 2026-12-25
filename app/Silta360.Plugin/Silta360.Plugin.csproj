@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Silverdash360 plugin: the same page as the standalone app, inside the dashboard. Needs a Silverdash360
+       checkout that has been built (the Silverdash360Dir property, else a clone beside this repository), for its
+       plugin build file, and the console parts from ..\..\out (build_xenon.sh). The result is
+       bin\<configuration>\Plugins\silta360, which goes into the Plugins folder beside Silverdash's default.xex. -->
+  <PropertyGroup>
+    <PluginId>silta360</PluginId>
+    <AssemblyName>Silta360.Plugin</AssemblyName>
+    <RootNamespace>Silta360</RootNamespace>
+    <DefineConstants>$(DefineConstants);SILTA_IN_PLUGIN</DefineConstants>
+    <Silverdash360Dir Condition="'$(Silverdash360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Silverdash360\</Silverdash360Dir>
+    <Silverdash360Dir Condition="!HasTrailingSlash('$(Silverdash360Dir)')">$(Silverdash360Dir)\</Silverdash360Dir>
+    <Silverdash360Bin Condition="'$(Silverdash360Bin)' == ''">$(Silverdash360Dir)src\Silverdash360\bin\$(Configuration)\net10.0\</Silverdash360Bin>
+    <SiltaOut>$(MSBuildThisFileDirectory)..\..\out\</SiltaOut>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+  </ItemGroup>
+  <Import Project="$(Silverdash360Dir)plugins\Plugin.targets" />
+  <!-- The native parts go in the plugin's own folder: the DLL is named by that path in Shared\Silta.cs. It is not
+       moved at run time, so it must be linked at an address that is free in Silverdash (DLL_BASE). -->
+  <Target Name="LayOutNative" AfterTargets="LayOutPlugin">
+    <Copy SourceFiles="$(SiltaOut)siltaload.dll;$(SiltaOut)silta360.xex" DestinationFolder="$(PluginLayout)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -41,8 +41,12 @@ public sealed class SiltaView : UserControl
     string message = "";
     bool busy;
 
-    public SiltaView()
+    readonly string pluginPath;
+
+    // pluginPath: the console plugin's file, from the folder of the running app or dashboard.
+    public SiltaView(string pluginPath = Silta.PluginFile)
     {
+        this.pluginPath = pluginPath;
         list.TileTemplate = new RowTemplate(item =>
         {
             var row = (Row)item;
@@ -65,7 +69,7 @@ public sealed class SiltaView : UserControl
     public void EnsureLoaded()
     {
         if (!Silta.IsLoaded)
-            message = Silta.Load() ?? "";
+            message = Silta.Load(pluginPath) ?? "";
         Refresh();
     }
 
@@ -77,7 +81,7 @@ public sealed class SiltaView : UserControl
         status.Text = Describe(state) + (message.Length > 0 ? "\n" + message : "");
         var rows = new List<object>();
         if (!state.Loaded)
-            rows.Add(new Row { Title = "Start Silta360", Detail = "until the console restarts", Run = () => { message = Silta.Load() ?? ""; return Task.CompletedTask; } });
+            rows.Add(new Row { Title = "Start Silta360", Detail = "until the console restarts", Run = () => { message = Silta.Load(pluginPath) ?? ""; return Task.CompletedTask; } });
         else
         {
             rows.Add(new Row { Title = "Room", Detail = state.Room.Length > 0 ? state.Room : "none", Run = EnterRoom });

@@ -61,7 +61,7 @@ struct room {
 	int queued;
 	uint64_t next_session;
 	uint64_t next_hello_ms, last_hello_reply_ms;
-	volatile int stopping, running;
+	volatile int stopping, running, listening, heard;
 };
 
 static void id_text(char out[17], uint64_t id)
@@ -323,7 +323,10 @@ static void received(room *r, const char *event_text)
 			(json_string(member, to_text, sizeof to_text) > 0 && !id_parse(to_text, &to) && to == r->self);
 		description[0] = 0;
 		const int has_description = !json_member(signal, "sdp", &member);
-		if (to_us && (!has_description || json_string(member, description, SIGNAL_LIMIT) >= 0)) {
+		if (r->listening) {
+			if (!strcmp(type, "hello"))
+				r->heard = 1;
+		} else if (to_us && (!has_description || json_string(member, description, SIGNAL_LIMIT) >= 0)) {
 			if (!strcmp(type, "hello"))
 				hello(r, from);
 			else if (!strcmp(type, "offer"))
@@ -387,7 +390,7 @@ static void run(void *context)
 			plat_free(t.text);
 		}
 		const uint64_t now = plat_ms();
-		if (now >= r->next_hello_ms) {
+		if (!r->listening && now >= r->next_hello_ms) {
 			publish(r, "hello", 0, 0, NULL);
 			r->next_hello_ms = now + HELLO_MS;
 		}
@@ -423,6 +426,7 @@ room *room_join(const room_config *config)
 		return NULL;
 	uint8_t tag[32];
 	r->config = *config;
+	r->listening = config->listen != 0;
 	r->mutex = plat_mutex_new();
 	nostr_derive(tag, config->secret, config->secret_bytes, "xenia room tag");
 	hex_encode(r->tag, tag, sizeof tag);
@@ -442,7 +446,7 @@ room *room_join(const room_config *config)
 	}
 	char name[17];
 	id_text(name, r->self);
-	plat_log("room: joined as %s, UDP port %u", name, r->port);
+	plat_log("room: %s as %s, UDP port %u", r->listening ? "listening" : "joined", name, r->port);
 	return r;
 }
 
@@ -474,6 +478,19 @@ int room_connected(room *r)
 	return count;
 }
 
+int room_heard(room *r)
+{
+	const int heard = r->heard;
+	r->heard = 0;
+	return heard;
+}
+
+void room_activate(room *r)
+{
+	r->next_hello_ms = 0;
+	r->listening = 0;
+}
+
 int room_relays_up(room *r)
 {
 	return relays_up(r->relays);
@@ -484,7 +501,8 @@ void room_leave(room *r)
 	r->stopping = 1;
 	while (r->running)
 		plat_sleep(20);
-	publish(r, "bye", 0, 0, NULL);
+	if (!r->listening)
+		publish(r, "bye", 0, 0, NULL);
 	relays_stop(r->relays);
 	for (int i = 0; i < ROOM_PEERS; i++) {
 		if (r->peers[i].connection)

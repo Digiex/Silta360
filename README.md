@@ -42,9 +42,9 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race |
 | Console ↔ xenia-edge across two networks | Worked through the PC program in this repo in front of xenia; xenia's own room code on that path is not tested yet |
 | PC development program (`silta.exe`) | Working |
-| Automatic per-game lobbies (off by default) | Joins on a search, tested with a test title; a host alone does not join yet, and no game has been tried |
+| Automatic per-game lobbies (off by default) | Working with a test title, for searching and for hosting; no game has been tried |
 | Configuration app for the console (.NET, Xbox 360 ADK) | Working on a retail-mode console |
-| Silverdash plugin with the same page | Not built |
+| Silverdash plugin with the same page | Working on a retail-mode console |
 | Control channel for apps on the console | Working |
 | Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working, from a native title and from the .NET app |
 | Loading from a launcher's plugin slot | Working; see [docs/LOADING.md](docs/LOADING.md) |
@@ -62,7 +62,7 @@ Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
 | `src/main_xenon.c`, `plat_xenon.c`, `juice_shim.c`, `libc_min.c` | The console plugin |
 | `src/load.c`, `control_client.c`, `load_dll.c` | For apps: loading the plugin and talking to it, and the DLL that gives both to .NET apps |
 | `src/loader.c`, `linktest.c` | Development titles: a loader, and a sender of System Link broadcasts |
-| `app/Shared`, `app/Silta360.App` | The configuration page and logic in C#, and the standalone app |
+| `app/Shared`, `app/Silta360.App`, `app/Silta360.Plugin` | The configuration page and logic in C#, the standalone app, and the Silverdash plugin |
 | `src/main_pc.c`, `plat_win.c` | The PC development program |
 | `cfg/`, `shim/` | Build configuration for Mbed TLS and libjuice on the console |
 | `docs/` | Design, loading, build notes and the [roadmap](docs/ROADMAP.md) |

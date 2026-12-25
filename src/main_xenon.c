@@ -258,6 +258,7 @@ static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player
 static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
 static room *joined;
 static uint32_t in_lobby, lobby_title;
+static uint32_t lobby_listening; // in the lobby's room without the others knowing, waiting for a reason to join
 
 // The plugin's folder, from the name the kernel loaded it under (16-bit characters).
 static void settings_locate(HANDLE module)
@@ -309,7 +310,7 @@ static void settings_save(void)
 }
 
 // A room's name is its secret: everyone who gives the same name is in the same room.
-static void join_room(const char *name, uint32_t lobby)
+static void join_room(const char *name, uint32_t lobby, int listen)
 {
 	if (joined || !name[0])
 		return;
@@ -323,16 +324,18 @@ static void join_room(const char *name, uint32_t lobby)
 	config.frame = on_frame;
 	config.connected = on_connected;
 	config.gone = on_gone;
+	config.listen = listen;
 	joined = room_join(&config);
 	in_lobby = joined && lobby;
-	plat_log("main: join%s: %s", lobby ? " (lobby)" : "", joined ? "ok" : "FAILED");
+	lobby_listening = joined && listen;
+	plat_log("main: join%s: %s", listen ? " (lobby, listening)" : lobby ? " (lobby)" : "", joined ? "ok" : "FAILED");
 	if (joined)
 		bridge_start(joined);
 }
 
 static void join(void)
 {
-	join_room(room_name, 0);
+	join_room(room_name, 0, 0);
 }
 
 static void leave(void)
@@ -342,7 +345,7 @@ static void leave(void)
 	bridge_stop();
 	room_leave(joined);
 	joined = NULL;
-	in_lobby = 0;
+	in_lobby = lobby_listening = 0;
 	if (!automatic)
 		callbacks(0);
 	plat_log("main: left the room");
@@ -374,11 +377,16 @@ static void lobby_name(uint32_t title, char *out)
 	out[sizeof PREFIX - 1 + 8] = 0;
 }
 
+// With automatic lobbies on and no room chosen, the plugin listens in the running game's lobby without joining:
+// it connects to the relays but says nothing. It joins when the console sends System Link traffic (a search), or
+// when someone else announces themselves there, because a console that hosts sends nothing until a search
+// reaches it. It goes back to listening after two minutes without traffic of its own. A console that joined for
+// someone else and never sent anything was not hosting: it then ignores others for a while.
 static void lobby_tick(void)
 {
-	enum { IDLE_MS = 120000 };
-	static uint32_t seen;
-	static uint64_t seen_ms;
+	enum { IDLE_MS = 120000, DEAF_MS = 600000 };
+	static uint32_t seen, sent_at_join;
+	static uint64_t seen_ms, deaf_until_ms;
 	if (!automatic || room_name[0]) {
 		if (in_lobby)
 			leave();
@@ -394,16 +402,36 @@ static void lobby_tick(void)
 		seen = count;
 		seen_ms = now;
 	}
-	if (joined && in_lobby && (title != lobby_title || now - seen_ms > IDLE_MS)) {
-		plat_log("main: lobby of %08X: %s", (unsigned)lobby_title, title != lobby_title ? "the game ended" : "idle");
+	if (joined && in_lobby && title != lobby_title) {
+		plat_log("main: lobby of %08X: the game ended", (unsigned)lobby_title);
 		leave();
 	}
-	if (!joined && fresh && title) {
+	if (!joined && title) {
 		char name[32];
 		lobby_name(title, name);
 		lobby_title = title;
-		plat_log("main: System Link traffic from %08X: joining \"%s\"", (unsigned)title, name);
-		join_room(name, 1);
+		join_room(name, 1, 1);
+		return;
+	}
+	if (!joined || !in_lobby)
+		return;
+	if (lobby_listening) {
+		const int heard = room_heard(joined) && now >= deaf_until_ms;
+		if (fresh || heard) {
+			plat_log("main: lobby of %08X: joining, %s", (unsigned)title,
+				fresh ? "the game uses System Link" : "someone is looking for players");
+			lobby_listening = 0;
+			sent_at_join = fresh ? count - 1 : count;
+			seen_ms = now;
+			room_activate(joined);
+		}
+	} else if (now - seen_ms > IDLE_MS) {
+		// Leaving says bye; the next tick listens again.
+		const int sent_nothing = count == sent_at_join;
+		plat_log("main: lobby of %08X: idle%s", (unsigned)lobby_title, sent_nothing ? ", and this console sent nothing" : "");
+		if (sent_nothing)
+			deaf_until_ms = now + DEAF_MS;
+		leave();
 	}
 }
 
@@ -454,7 +482,7 @@ static void state_publish(void)
 {
 	silta_state_t next = { 0 };
 	next.bytes = sizeof next;
-	next.in_room = joined != NULL;
+	next.in_room = joined != NULL && !lobby_listening;
 	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : 0;
 	next.relays = sizeof relays / sizeof relays[0];
 	next.peers = joined ? (uint32_t)room_connected(joined) : 0;
@@ -464,7 +492,7 @@ static void state_publish(void)
 	next.clock_from_network = (uint32_t)clock_set;
 	next.unix_time = (uint32_t)plat_unix_time();
 	next.automatic = automatic;
-	next.in_lobby = in_lobby;
+	next.in_lobby = in_lobby && !lobby_listening;
 	next.title_id = running_title();
 	strcpy(next.room, room_name);
 	state_sequence++;

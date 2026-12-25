@@ -52,8 +52,8 @@ their own ranges. A second argument `none` builds without direct connections (re
 Output: `out/silta360.xex` (the plugin), `out/default.xex` (a development loader title that loads the plugin
 from its own folder) and `out/siltaload.dll` (the load call for apps; see [LOADING.md](LOADING.md)). With `ADK` set
 to an Xbox 360 ADK checkout the script also writes `out/siltaload.relocs`, which lets an app's build move the DLL;
-`DLL_BASE` changes the address it is linked at (default 0x8B000000). Also `out/linktest.xex`, a test title that sends System Link broadcasts for a
-minute and a half, for testing automatic lobbies without a game (put it on the console as a `default.xex` in a
+`DLL_BASE` changes the address it is linked at (default 0x8B000000). Also `out/linktest.xex`, a test title that is silent for a minute and then sends System Link
+broadcasts for half a minute, for testing automatic lobbies without a game (put it on the console as a `default.xex` in a
 folder of its own).
 
 Optional environment variables for development builds:
@@ -81,6 +81,20 @@ dotnet build -c Release app/Silta360.App
 The package is `app/Silta360.App/bin/Release/xbox`: copy the folder to the console, such as to
 `Hdd1:\Apps\Silta360`, and start its `default.xex`. The app starts the plugin from its own folder, and the
 plugin keeps its settings there.
+
+## The Silverdash plugin
+
+`app/Silta360.Plugin` puts the same page into Silverdash360. It needs a built Silverdash360 checkout (the
+`Silverdash360Dir` property, or a clone beside this repository) and the console parts in `out/`.
+
+```sh
+dotnet build -c Release app/Silta360.Plugin
+```
+
+Copy `app/Silta360.Plugin/bin/Release/Plugins/silta360` into the `Plugins` folder beside Silverdash's
+`default.xex`. Silverdash loads it at its next start, and the plugin starts `silta360.xex` from its own folder.
+`siltaload.dll` is loaded from the plugin's folder at the address it was linked for and is not moved, so
+`DLL_BASE` must be free in Silverdash; the default was.
 
 ## Controlling the plugin
 

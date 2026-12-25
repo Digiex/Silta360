@@ -38,15 +38,17 @@ the README's table.
   loaded. Compiled into each host rather than shipped as a library of its own.
 - [x] A standalone app (`app/Silta360.App`), which ships with the plugin and starts it. Tested on a retail-mode
   console: state, new room, leave, automatic lobbies with their notice, the room-name keyboard opening.
-- [ ] A Silverdash plugin made from the same code.
+- [x] A Silverdash plugin made from the same code (`app/Silta360.Plugin`): an entry in Apps and in Settings, and
+  it starts Silta360 when the dashboard starts. Tested on a retail-mode console.
 - [ ] Install step: the app puts the plugin in place, and adds a plugin slot where the console has them.
 
 ## 4. Automatic per-game lobbies
 
 - [x] Join a room derived from the title when it sends System Link traffic; leave when idle or when the game
   ends. Tested with the `linktest` title and a PC in the same lobby; not yet with a game.
-- [ ] **Hosts.** A console that hosts sends nothing until it is asked, so it never joins the lobby by itself: two
-  searchers meet, but no host is there. Needs another trigger than the console's own frames.
+- [x] **Hosts.** A console that hosts sends nothing until it is asked. The plugin therefore listens in the lobby
+  without joining and joins when someone else announces themselves. Tested with the silent phase of `linktest`
+  and a PC joining the lobby; not yet with a game.
 - [ ] Member cap and overflow lobbies.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.

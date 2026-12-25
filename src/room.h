@@ -21,6 +21,9 @@ typedef struct {
 	void (*connected)(void *context, uint64_t peer, const char *path);
 	void (*gone)(void *context, uint64_t peer, const char *reason);
 	void *context;
+	// Start by listening only: nothing is published and no one is connected to, until room_activate. Others in
+	// the room cannot tell a listener is there.
+	int listen;
 } room_config;
 
 room *room_join(const room_config *config);
@@ -28,5 +31,7 @@ int room_send(room *r, uint64_t peer, const uint8_t *data, size_t bytes); // 0 w
 void room_send_all(room *r, const uint8_t *data, size_t bytes);
 int room_connected(room *r); // How many peers.
 int room_relays_up(room *r);
+int room_heard(room *r);     // While listening: whether another member announced itself since the last call.
+void room_activate(room *r); // Ends listening: announces and connects as a member.
 void room_leave(room *r);    // Says bye, stops everything, frees the room.
 #endif

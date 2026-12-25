@@ -42,25 +42,33 @@ A **named room** is one the player chose; everyone who gives the same name is in
 titles and restarts.
 
 **Automatic lobbies** are off unless the player turns them on. With them on and no named room, the plugin
-watches the frames the console sends. When a game sends System Link traffic, the plugin joins the room named
-`Silta360 lobby XXXXXXXX`, with the game's title ID as eight hexadecimal digits, and carries the game's frames
-there. It leaves when the game ends or has sent no System Link traffic for two minutes. A named room always
-wins over the automatic one.
+takes the room named `Silta360 lobby XXXXXXXX`, with the running game's title ID as eight hexadecimal digits,
+and at first only **listens** there: it connects to the relays and reads the room's announcements, but publishes
+nothing, so nobody can tell it is there or learn its address. It **joins** when either happens:
+
+- the console sends System Link traffic, which is a game searching for sessions, or
+- someone else announces themselves in the lobby. A game that hosts a session sends nothing until a search
+  reaches it, so this is what brings a host in.
+
+Joined, it carries the game's frames. After two minutes without System Link traffic of its own it leaves and
+listens again. A console that joined because of someone else and then sent nothing was not hosting; it ignores
+other people's announcements for ten minutes, so a single-player session is not pulled into the lobby over and
+over. It leaves for good when the game ends. A named room always wins over the automatic one.
 
 Things to know:
 
 - The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
   meet a console's lobby only by setting that same room name.
-- Members of a room connect to each other directly and so see each other's IP addresses. The configuration UI
-  must say so before the player turns automatic lobbies on.
+- Members of a room connect to each other directly and so see each other's IP addresses. With automatic
+  lobbies on, that can happen whenever a game runs and someone else looks for players of it, for up to two
+  minutes at a time, even if this console is playing alone. The configuration UI says so before the player
+  turns automatic lobbies on.
+- While listening, the relays see this console's address and which lobby it reads, as they do for any member.
 - To see a game's first frame the plugin holds the network stack's frame callbacks for as long as automatic
   lobbies are on. Only one module can hold them, so another plugin that wants them cannot work at the same
   time. With automatic lobbies off they are held only while in a room.
 - The frames that start the lobby are sent before the room is joined; games repeat their searches, so the next
   ones get through.
-- **A host alone does not join.** A game that hosts a System Link session sends nothing until a search reaches
-  it, so the plugin sees no traffic and stays out of the lobby. Until another trigger is built, automatic lobbies
-  bring searchers together but not a host; use a named room to host.
 - There is no member cap or overflow lobby yet.
 
 ## Configuration (planned)

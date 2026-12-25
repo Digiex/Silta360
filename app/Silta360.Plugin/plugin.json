@@ -1,0 +1,9 @@
+{
+  "id": "silta360",
+  "name": "Silta360",
+  "version": "0.1.0",
+  "api": 1,
+  "assembly": "Silta360.Plugin",
+  "author": "Digiex",
+  "description": "System Link games over the internet: choose a room, or let games find a lobby by themselves."
+}

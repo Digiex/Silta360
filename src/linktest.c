@@ -1,5 +1,6 @@
-// Development test title: sends System Link broadcasts, as a game looking for sessions does, for a minute and a
-// half, then pauses, so the plugin's automatic lobbies can be tested without a game. Its title ID is xsdk's default.
+// Development test title, for testing the plugin's automatic lobbies without a game: silent for a minute, as a
+// game that hosts is, then sends System Link broadcasts for half a minute, as a game looking for sessions does,
+// then is silent again. Its title ID is xsdk's default.
 #include <stdint.h>
 #include <unistd.h>
 
@@ -10,7 +11,7 @@
 
 int xsdk_network_start(void); // xsdk's socket layer: starts the title's network
 
-enum { CALLER_TITLE = 1, PORT = 3074, SOL_SOCKET_ = 0xFFFF, SO_BROADCAST_ = 0x20, SEND_SECONDS = 90, QUIET_SECONDS = 150 };
+enum { CALLER_TITLE = 1, PORT = 3074, SOL_SOCKET_ = 0xFFFF, SO_BROADCAST_ = 0x20, HOST_SECONDS = 60, SEND_SECONDS = 30, QUIET_SECONDS = 150 };
 
 typedef struct {
 	uint16_t family;
@@ -41,11 +42,13 @@ int main(void)
 	const int32_t option = NetDll_setsockopt(CALLER_TITLE, handle, SOL_SOCKET_, SO_BROADCAST_, &on, sizeof on);
 	xsdk_log_write("linktest: socket %d, broadcast option %d", (int)handle, (int)option);
 	show("start");
+	sleep(HOST_SECONDS);
+	show("after the silent minute");
 	static const char payload[32] = "Silta360 link test";
 	int32_t sent = 0;
 	for (int second = 0; second < SEND_SECONDS; second++) {
 		sent = NetDll_sendto(CALLER_TITLE, handle, payload, sizeof payload, 0, &all, sizeof all);
-		if (second == 0 || second == 20 || second == SEND_SECONDS - 1)
+		if (second == 0 || second == SEND_SECONDS - 1)
 			xsdk_log_write("linktest: sendto %d", (int)sent);
 		if (second == 20)
 			show("after 20 s of broadcasts");
