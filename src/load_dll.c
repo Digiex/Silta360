@@ -2,7 +2,8 @@
 //   [DllImport("siltaload.dll", EntryPoint = "#1")] static extern int silta_load(string path);
 //   [DllImport("siltaload.dll", EntryPoint = "#2")] static extern int silta_is_loaded(string name);
 //   [DllImport("siltaload.dll", EntryPoint = "#3")] static extern int silta_request(string command);
-//   [DllImport("siltaload.dll", EntryPoint = "#4")] static extern int silta_state(out SiltaState state, uint bytes);
+//   [DllImport("siltaload.dll", EntryPoint = "#4")] static extern int silta_state(byte[] state, uint bytes);
+//   [DllImport("siltaload.dll", EntryPoint = "#5")] static extern int silta_load_near(string relative);
 #include "load.h"
 
 #include "xsdk/export.h"
@@ -20,3 +21,4 @@ XSDK_EXPORT(1, silta_load);
 XSDK_EXPORT(2, silta_is_loaded);
 XSDK_EXPORT(3, silta_request);
 XSDK_EXPORT(4, silta_state);
+XSDK_EXPORT(5, silta_load_near);

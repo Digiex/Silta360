@@ -33,8 +33,11 @@ the README's table.
 
 ## 3. Configuration UI
 
-- [ ] One .NET library with the pages and logic, which also loads the plugin when it isn't loaded.
-- [ ] A Silverdash plugin and a standalone app for other dashboards, both made from that library.
+- [x] Shared .NET code with the page and the logic (`app/Shared`), which also loads the plugin when it isn't
+  loaded. Compiled into each host rather than shipped as a library of its own.
+- [x] A standalone app (`app/Silta360.App`), which ships with the plugin and starts it. Tested on a retail-mode
+  console: state, new room, leave, automatic lobbies with their notice, the room-name keyboard opening.
+- [ ] A Silverdash plugin made from the same code.
 - [ ] Install step: the app puts the plugin in place, and adds a plugin slot where the console has them.
 
 ## 4. Automatic per-game lobbies
@@ -43,7 +46,7 @@ the README's table.
   ends. Tested with the `linktest` title and a PC in the same lobby; not yet with a game.
 - [ ] Member cap and overflow lobbies.
 - [x] Off by default (`a 1` turns it on).
-- [ ] The notice in the configuration UI that members see each other's IP address.
+- [x] The notice in the configuration UI that members see each other's IP address.
 - [ ] A named room overrides the automatic one. Built, not tested on the console.
 
 ## 5. xenia-edge compatibility, proven

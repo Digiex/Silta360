@@ -87,3 +87,23 @@ int32_t silta_load(const char *path)
 	__sync_lock_release(&job.busy);
 	return status;
 }
+
+// The folder of the running title, then relative: where an app keeps the plugin it ships with.
+int32_t silta_load_near(const char *relative)
+{
+	static char path[260]; // Static: a load that timed out may still read it.
+	const char *const self = ExLoadedImageName ? ExLoadedImageName : "";
+	uint32_t folder = 0, bytes = 0;
+	for (uint32_t i = 0; self[i]; i++)
+		if (self[i] == '\\')
+			folder = i + 1;
+	while (relative && relative[bytes])
+		bytes++;
+	if (!folder || !bytes || folder + bytes >= sizeof path)
+		return SILTA_LOAD_BAD_PATH;
+	for (uint32_t i = 0; i < folder; i++)
+		path[i] = self[i];
+	for (uint32_t i = 0; i <= bytes; i++)
+		path[folder + i] = relative[i];
+	return silta_load(path);
+}

@@ -42,10 +42,13 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race |
 | Console ↔ xenia-edge across two networks | Worked through the PC program in this repo in front of xenia; xenia's own room code on that path is not tested yet |
 | PC development program (`silta.exe`) | Working |
-| Automatic per-game lobbies | Designed, not built |
-| Configuration UI (Silverdash plugin, .NET app) | Not started |
-| Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working from a native title; .NET binding not written |
-| Loading from a launcher's plugin slot, and on software-only exploits | Not tested; see [docs/LOADING.md](docs/LOADING.md) |
+| Automatic per-game lobbies (off by default) | Working with a test title; not yet tried with a game |
+| Configuration app for the console (.NET, Xbox 360 ADK) | Working on a retail-mode console |
+| Silverdash plugin with the same page | Not built |
+| Control channel for apps on the console | Working |
+| Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working from a native title; the .NET app has only met a plugin that was already loaded |
+| Loading from a launcher's plugin slot | Working; see [docs/LOADING.md](docs/LOADING.md) |
+| Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |
 
 Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
@@ -57,7 +60,9 @@ Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
 | `src/room.c`, `relay.c`, `ws.c`, `nostr.c`, `util.c` | The room protocol, portable |
 | `src/ice_juice.c`, `ice_none.c` | Direct connections (libjuice), or a stub |
 | `src/main_xenon.c`, `plat_xenon.c`, `juice_shim.c`, `libc_min.c` | The console plugin |
-| `src/load.c`, `load_dll.c`, `loader.c` | Loading the plugin from an app: the call, its DLL for .NET apps, a development loader title |
+| `src/load.c`, `control_client.c`, `load_dll.c` | For apps: loading the plugin and talking to it, and the DLL that gives both to .NET apps |
+| `src/loader.c`, `linktest.c` | Development titles: a loader, and a sender of System Link broadcasts |
+| `app/Shared`, `app/Silta360.App` | The configuration page and logic in C#, and the standalone app |
 | `src/main_pc.c`, `plat_win.c` | The PC development program |
 | `cfg/`, `shim/` | Build configuration for Mbed TLS and libjuice on the console |
 | `docs/` | Design, loading, build notes and the [roadmap](docs/ROADMAP.md) |

@@ -2,3 +2,5 @@ out/
 *.o
 *.elf
 *.map
+bin/
+obj/

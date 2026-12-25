@@ -67,6 +67,21 @@ Optional environment variables for development builds:
 The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
 not use.
 
+## The app
+
+`app/Silta360.App` is the configuration app for the console, built on the Xbox 360 ADK. It needs the .NET 10 SDK
+and an ADK checkout (the `Adk360Dir` property, the `ADK360` environment variable, or a clone beside this
+repository), and takes `silta360.xex`, `siltaload.dll` and `siltaload.relocs` from `out/`, so build the console
+parts first, without `DEV_PORT` for anything you give to others.
+
+```sh
+dotnet build -c Release app/Silta360.App
+```
+
+The package is `app/Silta360.App/bin/Release/xbox`: copy the folder to the console, such as to
+`Hdd1:\Apps\Silta360`, and start its `default.xex`. The app starts the plugin from its own folder, and the
+plugin keeps its settings there.
+
 ## Controlling the plugin
 
 Apps on the console send the plugin one-line commands and read its state through `siltaload.dll`

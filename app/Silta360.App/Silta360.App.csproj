@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Needs the Xbox 360 ADK: the Adk360Dir property, else the ADK360 environment variable, else a clone beside
+       this repository. Build the native parts first (build_xenon.sh): they are taken from ..\..\out. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Silta360</AssemblyName>
+    <RootNamespace>Silta360</RootNamespace>
+    <Adk360TitleName>Silta360</Adk360TitleName>
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
+    <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
+    <SiltaOut>$(MSBuildThisFileDirectory)..\..\out\</SiltaOut>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Import Project="$(Adk360Dir)msbuild\Adk360.targets" />
+</Project>

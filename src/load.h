@@ -21,6 +21,10 @@ enum {
 // number) when the kernel refused it. One call at a time.
 int32_t silta_load(const char *path);
 
+// The same for a plugin file given relative to the running title's folder, such as "silta360.xex" or
+// "Plugins\\silta360\\silta360.xex".
+int32_t silta_load_near(const char *relative);
+
 // Whether a module with this file name, such as "silta360.xex", is loaded.
 int32_t silta_is_loaded(const char *name);
 
