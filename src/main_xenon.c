@@ -421,6 +421,9 @@ static int32_t control_request(const char *command)
 {
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
+	// Apps choose rooms; unloading and the test commands are for development builds' network port.
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a')
+		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
 	strcpy(request_text, command);

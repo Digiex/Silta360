@@ -30,6 +30,21 @@ the one call. It needs no kernel offsets and nothing from a launcher. It answers
 The plugin loads at a fixed address (the first argument of `build_xenon.sh`), which must be free of other
 plugins.
 
+## From a launcher's plugin slot
+
+On a console whose launcher loads plugins as the console starts, give one of the `plugin` lines in `launch.ini`
+the plugin's path, such as `plugin3 = Hdd:\Apps\Silta360\silta360.xex`. The plugin then starts with the console,
+waits for the network and joins its kept room.
+
+**A plugin that misbehaves this early can stop the console from starting.** That happened once in testing, with
+an early build, and the cause was not found; later builds started every time. Before using a slot:
+
+- Keep a copy of the working `launch.ini`.
+- Know how you would put it back without the console starting: the drive in a PC, or a second way to start
+  the console that does not read that file.
+- Prefer loading from the app unless you need the plugin before any app runs. A plugin loaded by the app cannot
+  affect the console's start.
+
 ## Software-only exploits
 
 Consoles started with a software-only exploit (Bad Update and the entry points built on it, such as ABadAvatar)

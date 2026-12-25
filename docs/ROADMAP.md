@@ -13,8 +13,9 @@ the README's table.
   on screen.
 - [ ] **Starting while a dialog is up.** The plugin's first thread is still on hardware thread 2 (xsdk starts it
   there), so a plugin loaded while a dialog waits starts only once the dialog is closed.
-- [x] **Load from a launcher's plugin slot** (`launch.ini`). The plugin waits for the network, takes the time and
-  joins its kept room with no app involved. Its clock and timers run on the processor's time base, because the
+- [x] **Load from a launcher's plugin slot** (`launch.ini`). The plugin keeps trying until the network is up, takes
+  the time and joins its kept room with no app involved. The first build tried this way hung the console's start
+  once; the cause was not found, and later builds started every time (see [LOADING.md](LOADING.md)). Its clock and timers run on the processor's time base, because the
   console's clock is not set yet that early.
 - [ ] **Softmod consoles** (see [LOADING.md](LOADING.md)): test the app-loaded path there.
 - [x] **Stay in the room** across titles, and be in it again after a restart: the room is kept in `silta360.ini`
@@ -44,6 +45,8 @@ the README's table.
 
 - [x] Join a room derived from the title when it sends System Link traffic; leave when idle or when the game
   ends. Tested with the `linktest` title and a PC in the same lobby; not yet with a game.
+- [ ] **Hosts.** A console that hosts sends nothing until it is asked, so it never joins the lobby by itself: two
+  searchers meet, but no host is there. Needs another trigger than the console's own frames.
 - [ ] Member cap and overflow lobbies.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.

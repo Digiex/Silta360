@@ -58,6 +58,9 @@ Things to know:
   time. With automatic lobbies off they are held only while in a room.
 - The frames that start the lobby are sent before the room is joined; games repeat their searches, so the next
   ones get through.
+- **A host alone does not join.** A game that hosts a System Link session sends nothing until a search reaches
+  it, so the plugin sees no traffic and stays out of the lobby. Until another trigger is built, automatic lobbies
+  bring searchers together but not a host; use a named room to host.
 - There is no member cap or overflow lobby yet.
 
 ## Configuration (planned)

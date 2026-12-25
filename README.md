@@ -42,7 +42,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race |
 | Console ↔ xenia-edge across two networks | Worked through the PC program in this repo in front of xenia; xenia's own room code on that path is not tested yet |
 | PC development program (`silta.exe`) | Working |
-| Automatic per-game lobbies (off by default) | Working with a test title; not yet tried with a game |
+| Automatic per-game lobbies (off by default) | Joins on a search, tested with a test title; a host alone does not join yet, and no game has been tried |
 | Configuration app for the console (.NET, Xbox 360 ADK) | Working on a retail-mode console |
 | Silverdash plugin with the same page | Not built |
 | Control channel for apps on the console | Working |

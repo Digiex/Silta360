@@ -16,6 +16,8 @@ enum {
 };
 
 // What the plugin is doing, as of at most a quarter of a second ago. 32-bit fields, most significant byte first.
+// A plugin and an app's siltaload.dll can be of different builds: new fields go at the end, and a change to the
+// ones here needs a new SILTA_CONTROL_VERSION.
 typedef struct {
 	uint32_t bytes; // of this structure as the plugin knows it
 	uint32_t in_room; // 1 while the plugin is in a room
@@ -31,10 +33,11 @@ typedef struct {
 	uint32_t in_lobby; // 1 while the room it is in is a game's automatic lobby
 	uint32_t title_id; // the running game, 0 for none
 	char room[SILTA_ROOM_NAME_BYTES]; // the kept room's name, "" for none
+	// New fields go here.
 } silta_state_t;
 
-// Requests are the plugin's one-line commands: "j ROOM" joins and keeps the room ROOM, "l" leaves and forgets it,
-// "a 1" and "a 0" turn automatic lobbies on and off.
+// Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "l" leaves and
+// forgets it, "a 1" and "a 0" turn automatic lobbies on and off.
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {
 	char magic[16];
