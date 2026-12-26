@@ -43,8 +43,14 @@ It joins the room, lists peers and counts their frames. Environment variables:
 ## Console plugin
 
 ```sh
-MBEDTLS=... SECP256K1=... LIBJUICE=... ./build_xenon.sh 0x916C0000
+MBEDTLS=... SECP256K1=... LIBJUICE=... ./build_xenon.sh 0x90400000
 ```
+
+The address is where the plugin loads, and it must be clear of every system module, because those load at
+fixed addresses of their own and one that finds its place taken does not load at all. `0x916C0000`, used
+before, covered the storage device picker (`0x916D0000`): with the plugin loaded, a game that asked where to
+save got "This feature is temporarily unavailable" instead. `0x90400000` is clear of the system modules of
+the last system version and of the launcher plugins seen so far.
 
 The first argument is the address the plugin loads at. It must be free on the console: other plugins occupy
 their own ranges. A second argument `none` builds without direct connections (relay code only).

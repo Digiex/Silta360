@@ -6,7 +6,7 @@
 # file; DLL_BASE). Optional: LOG_ADDRESS=0x........ (a PC that receives log lines), LOG_FILE (a path on the
 # console), DEV_PORT (a UDP port for commands from the network: development only).
 set -e
-BASE=${1:?base address, such as 0x916C0000}; ICE=${2:-juice}
+BASE=${1:?base address, such as 0x90400000}; ICE=${2:-juice}
 S=$(cd "$(dirname "$0")" && pwd); O=${BUILD:-$HOME/build/silta-xenon}
 X=${XSDK:-$HOME/xsdk-adk}; T=${XSDK_GCC:-$HOME/xsdk-gcc/bin/powerpc-xsdk-elf-}
 M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:?path to libjuice}
