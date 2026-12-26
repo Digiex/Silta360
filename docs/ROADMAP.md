@@ -81,11 +81,10 @@ the README's table.
   with a question up is survived.
 - [x] **Real games are seen as hosting.** A game that hosts through the system's session functions never
   registers its session key itself: the system makes the key and registers it with a second pair of calls,
-  which the plugin now counts too. Tested on a retail-mode console with five real games that have System Link,
-  from three publishers: in each, choosing to host brought the naming question by itself, Back kept the game on
-  its own network, and leaving the game's lobby was seen as the end of hosting. With one of them xenia-edge,
-  given the room name, joined the console's match. A sixth game keeps System Link behind a save profile and was
-  not driven that far. Not tested: the searcher's side with a real search in these games, and two consoles.
+  which the plugin now counts too. Tested on a retail-mode console with six real games that have System Link:
+  in each, choosing to host brought the naming question by itself. In five, Back kept the game on its own
+  network and leaving the game's lobby was seen as the end of hosting; in the sixth a lobby was named and
+  opened. With one of them xenia-edge, given the room name, joined the console's match. Not tested: the searcher's side with a real search in these games, and two consoles.
 - [x] **The plugin loads clear of the system's modules.** At its first address it covered the place the storage
   device picker loads at, and a game that asked where to save got an error box. See BUILDING.md.
 
