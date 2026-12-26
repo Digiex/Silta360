@@ -28,6 +28,8 @@ public sealed class SiltaState
     public int PeerCount;
     public List<SiltaPeer> PeerList = new();
     public List<string> RelayList = new();
+    public bool Notifications = true;
+    public bool HasNotifications; // false with a plugin older than the setting
 }
 
 // Another member of the room.
@@ -49,7 +51,8 @@ public static class Silta
     public const string PluginFile = "silta360.xex";
     public const int RoomNameMax = 79;
     const int PeerSlots = 8, PeerBytes = 32, RelaySlots = 4, RelayBytes = 64;
-    const int StateBytes = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
+    const int PeersEnd = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
+    const int StateBytes = PeersEnd + 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -139,6 +142,11 @@ public static class Silta
         }
         if (Word(raw, 0) >= StateBytes)
         {
+            state.HasNotifications = true;
+            state.Notifications = Word(raw, PeersEnd / 4) != 0;
+        }
+        if (Word(raw, 0) >= PeersEnd)
+        {
             int at = RoomAt + RoomBytes + 8;
             state.LobbyNumber = (int)Word(raw, at / 4);
             state.PeerCount = (int)Word(raw, at / 4 + 1);
@@ -178,6 +186,7 @@ public static class Silta
     // Relays to use in place of the built-in ones: up to four, each "wss://host".
     public const int RelayMax = 63;
     public static bool AddRelay(string url) => Request("r " + url);
+    public static bool SetNotifications(bool on) => Request(on ? "n 1" : "n 0");
     public static bool BuiltInRelays() => Request("r");
 
     static bool Request(string command)

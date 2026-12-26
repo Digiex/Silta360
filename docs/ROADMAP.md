@@ -32,6 +32,8 @@ the README's table.
 - [x] A local control channel for apps on the same console (join, leave, state), see
   [DESIGN.md](DESIGN.md). The UDP commands are now a development build option.
 - [x] State a UI can show: relays up, peers, counters, clock.
+- [x] Pop-up notifications when the plugin joins or leaves a lobby or room and when a player connects or leaves,
+  with a setting to turn them off. On the console the system took them; nobody has looked at them on a screen yet.
 - [x] Per-peer state: who is connected and over what kind of path. Shown in the page.
 
 ## 3. Configuration UI

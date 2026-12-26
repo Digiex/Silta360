@@ -49,6 +49,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working, from a native title and from the .NET app |
 | Loading from a launcher's plugin slot | Working, and the page can set the slot; see [docs/LOADING.md](docs/LOADING.md) |
 | Lobbies that fill up, own relays, more root certificates, per-player state | Working in tests |
+| Pop-up notifications for lobbies, rooms and players | Sent on the console; not yet seen on a screen |
 | Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |
 

@@ -119,6 +119,8 @@ public sealed class SiltaView : UserControl
             if (state.Room.Length > 0)
                 rows.Add(new Row { Title = "Leave the room", Detail = "", Run = () => { Silta.Leave(); return Task.CompletedTask; } });
             rows.Add(new Row { Title = "Automatic lobbies", Detail = state.Automatic ? "on" : "off", Run = () => ToggleAutomatic(state.Automatic) });
+            if (state.HasNotifications)
+                rows.Add(new Row { Title = "Notifications", Detail = state.Notifications ? "on" : "off", Run = () => { Silta.SetNotifications(!state.Notifications); return Task.CompletedTask; } });
             if (slot == Silta.SlotOn || slot == Silta.SlotOff)
                 rows.Add(new Row { Title = "Start with the console", Detail = slot == Silta.SlotOn ? "on" : "off", Run = () => ToggleSlot(slot == Silta.SlotOn) });
             bool builtIn = state.RelayList.Count == 0 || state.RelayList[0] == BuiltInFirst;

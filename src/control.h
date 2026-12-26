@@ -51,12 +51,14 @@ typedef struct {
 	uint32_t peer_count; // members being connected to or connected; the first SILTA_PEERS of them follow
 	silta_peer_t peer[SILTA_PEERS];
 	char relay[SILTA_RELAYS][SILTA_RELAY_BYTES]; // the relays in use, "" for none
+	uint32_t notifications; // 1 when the plugin shows the system's pop-up notifications
 	// New fields go here.
 } silta_state_t;
 
 // Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "l" leaves and
 // forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "r URL" adds a relay to use in place of the
-// built-in ones (up to four, kept), "r" goes back to the built-in ones.
+// built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
+// notifications on and off.
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {
 	char magic[16];

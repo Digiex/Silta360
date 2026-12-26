@@ -5,6 +5,7 @@
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 //   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
+//   n 1 / n 0   pop-up notifications on / off, kept
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
 #include <string.h>
@@ -280,6 +281,62 @@ static void report(room *joined)
 		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads(), (unsigned)plat_unix_time());
 }
 
+// --- Notifications: the system's pop-ups, so a player in a game sees what the plugin did. ---
+
+static uint32_t notifications = 1; // on unless the player turned them off
+static room *joined;
+static int lobby_listening_now(void);
+static uint32_t rooms_made; // counts the rooms made: a new room can have the address of the one before
+
+static void notify(const char *text)
+{
+	enum { ORDINAL_NOTIFY = 0x290, TYPE_STAR = 14, ANY_USER = 0xFF, PRIORITY_HIGH = 2, TEXTS = 4, CHARS = 120 };
+	static void (*call)(uint32_t type, uint32_t user, uint64_t priority, const uint16_t *text, void *context);
+	// The system may read the text after the call returns: each of the last few has its own memory.
+	static uint16_t wide[TEXTS][CHARS];
+	static uint32_t next;
+	static const char PREFIX[] = "Silta360: ";
+	plat_log("main: notification%s: %s", notifications ? "" : " (off)", text);
+	if (!notifications)
+		return;
+	HANDLE xam = 0;
+	void *address = NULL;
+	if (!call && XexGetModuleHandle("xam.xex", &xam) == 0 && NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_NOTIFY, &address)))
+		call = address;
+	if (!call) {
+		plat_log("main: notification: the system's function was NOT FOUND");
+		return;
+	}
+	uint16_t *const out = wide[next++ % TEXTS];
+	uint32_t at = 0;
+	for (uint32_t i = 0; PREFIX[i] && at < CHARS - 1; i++)
+		out[at++] = (uint8_t)PREFIX[i];
+	for (uint32_t i = 0; text[i] && at < CHARS - 1; i++)
+		out[at++] = (uint8_t)text[i];
+	out[at] = 0;
+	call(TYPE_STAR, ANY_USER, PRIORITY_HIGH, out, NULL);
+	plat_log("main: notification: handed to the system");
+}
+
+// A player came or went: said once per change, from the plugin's own thread.
+static void notify_players(void)
+{
+	static int before;
+	static uint32_t before_room;
+	if (rooms_made != before_room) { // another room: the players of the one before did not leave the player
+		before_room = rooms_made;
+		before = 0;
+	}
+	if (!joined)
+		before = 0;
+	const int now = joined && !lobby_listening_now() ? room_connected(joined) : 0;
+	if (now > before)
+		notify(now == 1 ? "a player connected" : "another player connected");
+	else if (now < before)
+		notify(now ? "a player left" : "the other player left");
+	before = now;
+}
+
 // --- More root certificates: roots.pem beside the plugin, for relays the built-in roots don't cover. ---
 
 static char settings_path[280];
@@ -305,9 +362,13 @@ static void roots_load(void)
 
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
 static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
-static room *joined;
 static uint32_t in_lobby, lobby_title;
 static uint32_t lobby_listening; // in the lobby's room without the others knowing, waiting for a reason to join
+
+static int lobby_listening_now(void)
+{
+	return lobby_listening != 0;
+}
 
 // The plugin's folder, from the name the kernel loaded it under (16-bit characters).
 static void settings_locate(HANDLE module)
@@ -344,18 +405,21 @@ static void settings_load(void)
 			automatic = line[5] == '1';
 		if (!strncmp(line, "relay=", 6))
 			(void)relay_add(line + 6);
+		if (!strncmp(line, "notify=", 7))
+			notifications = line[7] != '0';
 		line = last ? end + 1 : NULL;
 	}
 }
 
 static void settings_save(void)
 {
-	static char text[SILTA_ROOM_NAME_BYTES + 32 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
+	static char text[SILTA_ROOM_NAME_BYTES + 48 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
 	strcpy(text + 5, room_name);
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
+	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
 	for (int i = 0; i < own_relay_count; i++) {
 		strcpy(text + strlen(text), "relay=");
 		strcpy(text + strlen(text), own_relay[i]);
@@ -386,6 +450,7 @@ static void join_room(const char *name, uint32_t lobby, int listen)
 		plat_random(&own_id, sizeof own_id);
 	config.self = own_id;
 	joined = room_join(&config);
+	rooms_made++;
 	in_lobby = joined && lobby;
 	lobby_listening = joined && listen;
 	plat_log("main: join%s: %s", listen ? " (lobby, listening)" : lobby ? " (lobby)" : "", joined ? "ok" : "FAILED");
@@ -541,6 +606,7 @@ static void lobby_tick(void)
 				lobby_number++;
 				return;
 			}
+			notify(lobby_number > 1 ? "joined another lobby of this game, the first is full" : "joined this game's lobby");
 			plat_log("main: lobby %u of %08X: joining, %s", (unsigned)lobby_number, (unsigned)title,
 				want_fresh ? "the game uses System Link"
 				: hosting ? "the game hosts and someone is looking for players" : "someone is looking for players");
@@ -557,6 +623,7 @@ static void lobby_tick(void)
 		if (sent_nothing)
 			deaf_until_ms = now + DEAF_MS;
 		leave();
+		notify("left the lobby, nobody is playing");
 		lobby_number = 1;
 	}
 }
@@ -576,7 +643,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -638,6 +705,7 @@ static void state_publish(void)
 	next.host_watch = (uint32_t)host_watching();
 	next.hosting = (uint32_t)host_hosting();
 	next.lobby_number = in_lobby ? lobby_number : 0;
+	next.notifications = notifications;
 	if (joined && !lobby_listening) {
 		static room_peer peers[SILTA_PEERS];
 		const int count = room_peers(joined, peers, SILTA_PEERS);
@@ -694,6 +762,16 @@ static int execute(const char *command)
 		strcpy(room_name, command + 2);
 		settings_save();
 		join();
+		if (joined) {
+			static char text[16 + SILTA_ROOM_NAME_BYTES];
+			strcpy(text, "in the room ");
+			strcpy(text + strlen(text), room_name);
+			notify(text);
+		}
+	}
+	if (command[0] == 'n' && command[1] == ' ') {
+		notifications = command[2] == '1';
+		settings_save();
 	}
 	// Automatic lobbies on or off, kept.
 	if (command[0] == 'a' && command[1] == ' ') {
@@ -811,6 +889,8 @@ static void control_run(void *context)
 		}
 		if (running && started)
 			lobby_tick();
+		if (running)
+			notify_players();
 		state_publish();
 	}
 	callbacks(0);

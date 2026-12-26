@@ -102,11 +102,20 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 Both talk to the console plugin over a local control channel (below). The
 plugin keeps its settings itself, in `silta360.ini` beside it, and joins the kept room when it loads, so a room
 survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` or `auto=0` for automatic lobbies,
+`notify=1` or `notify=0` for the pop-up notifications,
 and a `relay=wss://...` line for each relay to use in place of the built-in three (up to four). Everyone in a
 room has to share at least one relay.
 
 Relays are checked against ten built-in root certificates. A relay that chains to another root needs that root,
 as PEM, in `roots.pem` beside the plugin (up to 24 KB), which is read when the plugin starts.
+
+## Notifications
+
+The plugin tells the player what it did with the system's own pop-up notifications, so it is seen inside a game:
+when it joins a game's lobby (or another lobby because the first is full), when it leaves a lobby nobody plays
+in, when it joins a named room, and when a player connects or leaves. Listening in a lobby says nothing.
+`notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
+over a title that is presenting frames, and apart from the picture a screenshot takes.
 
 ## The control channel
 
@@ -114,7 +123,7 @@ Nothing of it crosses the network. The plugin holds one control table in its ima
 own address, a version, and two functions (`src/control.h`). An app finds the plugin's module by name
 (`silta360.xex`), searches the image for the table and calls through it. `siltaload.dll` does this for apps:
 
-- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`) for the plugin's
+- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`) for the plugin's
   own thread, which takes them one at a time. A second request before the first was taken is answered "busy".
 - `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
   frame counters, its clock, the kept room's name, the relays in use, and up to eight of the room's other members
