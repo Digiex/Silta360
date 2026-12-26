@@ -16,6 +16,7 @@
 #include "xsdk/plugin.h"
 
 #include "plat.h"
+#include "ask.h"
 #include "control.h"
 #include "host.h"
 #include "directory.h"
@@ -53,6 +54,15 @@ enum {
 	SLOTS = 64,
 	MACS = 32,
 };
+
+#ifdef SILTA_DEV_PORT
+// Development: a made-up title id for the running game and a made-up answer to "does the game host", so that the
+// lobby logic can be driven on a console without a second machine or a pad.
+static int dev_hosting = -1;
+static uint32_t dev_title;
+#define host_hosting() (dev_hosting >= 0 ? dev_hosting : host_hosting())
+#define host_watching() (dev_hosting >= 0 ? 1 : host_watching())
+#endif
 
 typedef int32_t (*SetCallbacksCall)(uint32_t caller, void *transmit, void *receive, void *context, uint32_t unknown);
 typedef int32_t (*FrameCall)(uint32_t caller, void *frame, uint32_t length);
@@ -369,6 +379,13 @@ static void roots_load(void)
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
 static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
 static uint32_t in_lobby, lobby_title;
+// A host's own lobby the plugin is in (directory.h): its code, the name its host typed, whether the game here is
+// that host.
+static char lobby_code[DIRECTORY_CODE_BYTES], lobby_label[DIRECTORY_LABEL_BYTES];
+static int lobby_own;
+// The game's shared lobby is left alone: a question is on screen, the player said no, or the game here hosts and
+// has no lobby of its own.
+static int lobby_hold;
 static uint32_t lobby_listening; // in the lobby's room without the others knowing, waiting for a reason to join
 
 static int lobby_listening_now(void)
@@ -477,6 +494,8 @@ static void leave(void)
 	room_leave(joined);
 	joined = NULL;
 	in_lobby = lobby_listening = 0;
+	lobby_code[0] = lobby_label[0] = 0;
+	lobby_own = 0;
 	if (!automatic)
 		callbacks(0);
 	plat_log("main: left the room");
@@ -494,6 +513,10 @@ static uint32_t running_title(void)
 		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_CURRENT_TITLE, &address)))
 		call = (uint32_t (*)(void))address;
 	const uint32_t title = call ? call() : 0;
+#ifdef SILTA_DEV_PORT
+	if (dev_title && title && title != DASHBOARD)
+		return dev_title;
+#endif
 	return title == DASHBOARD ? 0 : title;
 }
 
@@ -576,13 +599,14 @@ static void lobby_tick(void)
 		seen = count;
 		seen_ms = now;
 	}
+	const int hosts_own = lobby_own && hosting, coded = lobby_code[0] != 0;
 	if (joined && in_lobby && title != lobby_title) {
 		plat_log("main: lobby of %08X: the game ended", (unsigned)lobby_title);
 		leave();
 		want = 0;
 		lobby_number = 1;
 	}
-	if (!joined && title) {
+	if (!joined && title && !lobby_hold) {
 		char name[40];
 		lobby_name(title, lobby_number, name);
 		lobby_title = title;
@@ -594,7 +618,9 @@ static void lobby_tick(void)
 		return;
 	if (lobby_listening) {
 		const int heard = room_heard(joined) && (host_watching() ? hosting : now >= deaf_until_ms);
-		if ((fresh || heard) && !want) {
+		if (lobby_hold)
+			want = 0;
+		else if ((fresh || heard) && !want) {
 			want = 1;
 			want_fresh = fresh;
 		}
@@ -622,9 +648,11 @@ static void lobby_tick(void)
 			want = 0;
 			room_activate(joined);
 		}
+	} else if (hosts_own) {
+		seen_ms = now; // A host waits in its own lobby for as long as it hosts.
 	} else if (now - seen_ms > IDLE_MS) {
 		// Leaving says bye; the next tick listens again.
-		const int sent_nothing = count == sent_at_join;
+		const int sent_nothing = !coded && count == sent_at_join;
 		plat_log("main: lobby of %08X: idle%s", (unsigned)lobby_title, sent_nothing ? ", and this console sent nothing" : "");
 		if (sent_nothing)
 			deaf_until_ms = now + DEAF_MS;
@@ -713,14 +741,16 @@ static void directory_tick(void)
 	static int have_keys, published;
 	static int64_t published_at;
 	static uint32_t published_players, published_title, published_lobby;
+	static char published_code[DIRECTORY_CODE_BYTES], published_label[DIRECTORY_LABEL_BYTES];
 	static char name[DIRECTORY_NAME_BYTES];
 	static uint32_t name_title;
 	static char text[1400];
 	if (browsing && plat_ms() > browse_until_ms)
 		browse_stop();
 	const uint32_t title = running_title();
+	// A lobby of someone else's is theirs to list, and a host without a lobby of its own keeps its game local.
 	const int hosting = automatic && !room_name[0] && joined && in_lobby && title && title == lobby_title &&
-		host_watching() && host_hosting();
+		host_watching() && host_hosting() && !lobby_hold && (lobby_own || !lobby_code[0]);
 	if (!hosting && !published)
 		return;
 	if (!have_keys && nostr_keys_generate(&keys))
@@ -729,7 +759,7 @@ static void directory_tick(void)
 	const int64_t now = plat_unix_time();
 	const uint32_t players = hosting ? (lobby_listening ? 1 : 1 + (uint32_t)room_connected(joined)) : 0;
 	if (hosting && published && title == published_title && lobby_number == published_lobby &&
-		now - published_at < DIRECTORY_REFRESH_SECONDS && (players == published_players || now - published_at < 20))
+		!strcmp(lobby_code, published_code) && now - published_at < DIRECTORY_REFRESH_SECONDS && (players == published_players || now - published_at < 20))
 		return;
 	if (hosting && name_title != title) {
 		name_title = title;
@@ -737,7 +767,8 @@ static void directory_tick(void)
 	}
 	buffer message = { text, 0, sizeof text, 0 };
 	if (directory_entry(&message, &keys, now, hosting ? title : published_title, name,
-		hosting ? lobby_number : published_lobby, players, hosting)) {
+		hosting ? lobby_number : published_lobby, hosting ? lobby_code : published_code,
+		hosting ? lobby_label : published_label, players, hosting)) {
 		plat_log("main: directory: the entry could not be made");
 		published = 0;
 		return;
@@ -755,6 +786,191 @@ static void directory_tick(void)
 	published_players = players;
 	published_title = title;
 	published_lobby = lobby_number;
+	if (hosting) {
+		strcpy(published_code, lobby_code);
+		strcpy(published_label, lobby_label);
+	}
+}
+
+// --- Hosts' own lobbies. A game that starts hosting asks its player for a name: with one, the plugin opens a
+// lobby of the host's own, with a code friends can be told, and lists it; cancelled, the game stays on the
+// player's own network. A game that searches is put in the one lobby its title has, or the player is asked
+// which. With none listed, the game's shared lobby is used as before. ---
+
+static void lobby_enter(uint32_t title, const char *code, const char *label, int own)
+{
+	char name[40];
+	leave(); // The shared lobby the plugin listened in.
+	directory_lobby_name(title, 1, code, name);
+	lobby_title = title;
+	lobby_number = 1;
+	join_room(name, 1, 0);
+	if (!joined)
+		return;
+	strcpy(lobby_code, code);
+	strncpy(lobby_label, label, sizeof lobby_label - 1);
+	lobby_label[sizeof lobby_label - 1] = 0;
+	lobby_own = own;
+	plat_log("main: lobby %s of %08X: %s", code, (unsigned)title, own ? "opened" : "joined");
+}
+
+// "NAME's lobby" for the first signed-in player.
+static void lobby_default_label(char *out, size_t size)
+{
+	char name[20] = "";
+	for (uint32_t user = 0; user < 4 && !name[0]; user++)
+		if (XamUserGetSigninState(user) && XamUserGetName(user, name, 16))
+			name[0] = 0;
+	name[15] = 0;
+	buffer text = { out, 0, size - 1, 0 };
+	put(&text, name[0] ? name : "My");
+	put(&text, name[0] ? "'s lobby" : " lobby");
+	out[text.length] = 0;
+}
+
+static void named_tick(void)
+{
+	enum { NOTHING, NAME, LOBBY };
+	enum { RETRY_MS = 5000, QUIET_MS = 60000, BROWSE_MS = 90000, LOBBIES = 12, PAGE = 2 };
+	static int asking, declined, page, shown[ASK_BUTTONS], lobby_count;
+	static int ask_again; // The chooser is owed: its next page was asked for, or the system was showing something else.
+	static uint32_t seen, asked_title;
+	static uint64_t retry_ms, quiet_until_ms;
+	static directory_lobby lobbies[LOBBIES];
+	const uint64_t now = plat_ms();
+	const uint32_t title = running_title(), count = bridge.link_seen;
+	const int active = automatic && !room_name[0] && title;
+	const int hosting = active && host_watching() && host_hosting();
+	const int fresh = count != seen;
+	seen = count;
+
+	char typed[80] = "";
+	const int answer = asking ? ask_poll(typed, sizeof typed) : ASK_PENDING;
+	if (asking && answer != ASK_PENDING) {
+		const int was = asking, still = active && title == asked_title;
+		asking = NOTHING;
+		if (was == NAME && answer == ASK_CANCELLED) {
+			declined = 1;
+			plat_log("main: the host named no lobby: the game stays on its own network");
+			notify("this game stays on your own network");
+		} else if (was == NAME && still && hosting && !lobby_own) {
+			char code[DIRECTORY_CODE_BYTES], label[DIRECTORY_LABEL_BYTES];
+			directory_code_make(code);
+			if (!typed[0])
+				lobby_default_label(typed, sizeof typed);
+			strncpy(label, typed, sizeof label - 1);
+			label[sizeof label - 1] = 0;
+			lobby_enter(title, code, label, 1);
+			if (lobby_own) {
+				char text[80];
+				buffer line = { text, 0, sizeof text - 1, 0 };
+				put(&line, "lobby ");
+				put(&line, code);
+				put(&line, " is open, tell friends the code");
+				text[line.length] = 0;
+				notify(text);
+			}
+		} else if (was == LOBBY && answer == ASK_CANCELLED) {
+			quiet_until_ms = now + QUIET_MS;
+			plat_log("main: no lobby chosen");
+		} else if (was == LOBBY && still && answer >= 0 && answer < ASK_BUTTONS) {
+			if (shown[answer] < 0) {
+				page++;
+				ask_again = 1;
+			} else {
+				const directory_lobby *const chosen = &lobbies[shown[answer]];
+				char text[80];
+				buffer line = { text, 0, sizeof text - 1, 0 };
+				lobby_enter(title, chosen->code, chosen->label, 0);
+				put(&line, "joined lobby ");
+				put(&line, chosen->code);
+				put(&line, ", search again");
+				text[line.length] = 0;
+				if (joined)
+					notify(text);
+			}
+		}
+	}
+	if (!hosting)
+		declined = 0; // Asked once each time the game starts hosting.
+	if (!active || title != asked_title)
+		ask_again = 0;
+	if (!active) {
+		lobby_hold = asking != NOTHING;
+		return;
+	}
+	// The list is read for as long as a game runs, so that it is there when the game searches.
+	browse_until_ms = now + BROWSE_MS;
+	if (!browsing) {
+		int urls = 0;
+		const char *const *const list = relays_in_use(&urls);
+		browsing = directory_open(list, urls);
+		plat_log("main: directory: %s for the running game", browsing ? "opened" : "COULD NOT BE OPENED");
+	}
+	const int in_someones = joined && in_lobby && !lobby_listening;
+	if (hosting && !declined && !asking && !in_someones && now >= retry_ms) {
+		char suggestion[DIRECTORY_LABEL_BYTES];
+		lobby_default_label(suggestion, sizeof suggestion);
+		if (ask_text("Silta360", "Name your lobby to open it to players over the internet. "
+			"Back keeps this game on your own network.", suggestion)) {
+			retry_ms = now + RETRY_MS; // Another dialog is up: asked again in a moment.
+		} else {
+			asking = NAME;
+			asked_title = title;
+		}
+	}
+	if ((fresh || ask_again) && !hosting && !asking && !lobby_code[0] && (!joined || lobby_listening) &&
+		now >= quiet_until_ms && browsing) {
+		if (!ask_again) {
+			lobby_count = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
+			page = 0;
+		}
+		ask_again = 0;
+		if (lobby_count == 1) {
+			lobby_enter(title, lobbies[0].code, lobbies[0].label, 0);
+			if (joined)
+				notify("joined the lobby hosted for this game, search again");
+		} else if (lobby_count > 1) {
+			static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
+			const char *buttons[ASK_BUTTONS];
+			const int paged = lobby_count > ASK_BUTTONS, each = paged ? PAGE : lobby_count;
+			int buttons_made = 0;
+			if (page * PAGE >= lobby_count)
+				page = 0;
+			for (int i = page * PAGE; i < lobby_count && buttons_made < each; i++) {
+				// "NAME CODE (N)", the name cut so that the code always shows.
+				char label[19];
+				strncpy(label, lobbies[i].label, sizeof label - 1);
+				label[sizeof label - 1] = 0;
+				buffer caption = { captions[buttons_made], 0, sizeof captions[0] - 1, 0 };
+				put(&caption, label);
+				put(&caption, label[0] ? " " : "");
+				put(&caption, lobbies[i].code);
+				put(&caption, " (");
+				put_number(&caption, lobbies[i].players);
+				put(&caption, ")");
+				captions[buttons_made][caption.length] = 0;
+				shown[buttons_made] = i;
+				buttons[buttons_made] = captions[buttons_made];
+				buttons_made++;
+			}
+			if (paged) {
+				shown[buttons_made] = -1;
+				buttons[buttons_made++] = "More lobbies";
+			}
+			if (ask_choice("Silta360", "Players are hosting several lobbies of this game. Which one do you want to "
+				"search? The number is how many players are in it.", buttons, buttons_made)) {
+				// The system is still closing a dialog, or shows one of its own: asked again in a moment.
+				quiet_until_ms = now + RETRY_MS;
+				ask_again = 1;
+				asked_title = title;
+			} else {
+				asking = LOBBY;
+				asked_title = title;
+			}
+		}
+	}
+	lobby_hold = asking != NOTHING || now < quiet_until_ms || (hosting && !lobby_own && !in_someones);
 }
 
 // A visit to a game's lobby is for that game: it is left when the game, once started, ends. The game is the one
@@ -864,6 +1080,9 @@ static void state_publish(void)
 	next.host_watch = (uint32_t)host_watching();
 	next.hosting = (uint32_t)host_hosting();
 	next.lobby_number = in_lobby ? lobby_number : 0;
+	strcpy(next.lobby_code, lobby_code);
+	strcpy(next.lobby_label, lobby_label);
+	next.lobby_own = (uint32_t)lobby_own;
 	next.notifications = notifications;
 	if (browsing) {
 		static directory_game games[SILTA_GAMES];
@@ -879,6 +1098,8 @@ static void state_publish(void)
 			next.game[i].lobby = games[i].lobby;
 			next.game_counted[i] = (uint32_t)games[i].counted;
 			strncpy(next.game[i].name, games[i].name, sizeof next.game[i].name - 1);
+			strcpy(next.game_code[i], games[i].code);
+			strcpy(next.game_label[i], games[i].label);
 		}
 	}
 	if (joined && !lobby_listening) {
@@ -899,6 +1120,20 @@ static void state_publish(void)
 	state_sequence++;
 }
 
+#ifdef SILTA_DEV_PORT
+static int ask_testing;
+
+static void ask_test_tick(void)
+{
+	char text[80] = "";
+	const int answer = ask_testing ? ask_poll(text, sizeof text) : ASK_PENDING;
+	if (answer == ASK_PENDING)
+		return;
+	ask_testing = 0;
+	plat_log("main: test dialog answered: %d \"%s\"", answer, text);
+}
+#endif
+
 // One command, from an app or from the development port. 0 for the one that unloads the plugin.
 static int execute(const char *command)
 {
@@ -906,6 +1141,10 @@ static int execute(const char *command)
 		plat_log("main: command %s", command[0] == 'j' ? "j" : command);
 	if (command[0] == 'q') {
 		// Unloading with a system function still pointing here would crash the console at its next call.
+		if (ask_waiting()) {
+			plat_log("main: staying: a question of the plugin's is on screen");
+			return 1;
+		}
 		if (host_watch_stop()) {
 			plat_log("main: staying: other software has changed the watched system calls since");
 			return 1;
@@ -921,6 +1160,27 @@ static int execute(const char *command)
 		title_name(running_title(), name, sizeof name);
 		plat_log("main: title %08X is named \"%s\"", (unsigned)running_title(), name);
 	}
+#ifdef SILTA_DEV_PORT
+	if (command[0] == 'M') { // Development: a system message box from the plugin, over whatever runs.
+		static const char *const BUTTONS[] = { "Lobby 1 (5 players)", "Lobby 2 (2 players)", "More" };
+		plat_log("main: test box: %d", ask_choice("Silta360", "Which lobby do you want to search?", BUTTONS, 3));
+		ask_testing = 1;
+	}
+	if (command[0] == 'X') { // Development: the running game counts as this title, in hex; 0 for its own.
+		dev_title = 0;
+		for (const char *at = command + 2; command[1] && *at; at++)
+			dev_title = dev_title << 4 | (uint32_t)(*at <= '9' ? *at - '0' : (*at & 0xDF) - 'A' + 10);
+		plat_log("main: test title %08X", (unsigned)dev_title);
+	}
+	if (command[0] == 'H') // Development: the game hosts (1), does not (0), or as the plugin sees it (-).
+		dev_hosting = command[1] && command[2] == '1' ? 1 : command[1] && command[2] == '0' ? 0 : -1;
+	if (command[0] == 'S') // Development: as if the game had sent a System Link search.
+		bridge.link_seen++;
+	if (command[0] == 'K') { // Development: the system keyboard from the plugin.
+		plat_log("main: test keyboard: %d", ask_text("Silta360", "Name your lobby", "My lobby"));
+		ask_testing = 1;
+	}
+#endif
 	if (command[0] == 'd') {
 		plat_xenon_log_file(0);
 		ice_set_debug(1);
@@ -1088,11 +1348,15 @@ static void control_run(void *context)
 		if (running)
 			visit_tick();
 		if (running && started) {
+			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();
 		}
 		if (running)
 			notify_players();
+#ifdef SILTA_DEV_PORT
+		ask_test_tick();
+#endif
 		state_publish();
 	}
 	callbacks(0);

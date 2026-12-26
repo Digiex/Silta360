@@ -33,6 +33,9 @@ public sealed class SiltaState
     public bool HasGames; // false with a plugin older than the directory
     public bool Browsing;
     public List<SiltaGame> Games = new();
+    // The host's own lobby the plugin is in: its code, the name its host typed, whether the game here opened it.
+    public string LobbyCode = "", LobbyLabel = "";
+    public bool LobbyOwn;
 }
 
 // A title from the public directory of hosted games. The name is text a stranger published.
@@ -45,9 +48,12 @@ public sealed class SiltaGame
     public int LobbyNumber = 1;
     public bool Counted; // Players was counted in the lobby by this console, not taken from the hosts
     public string Name = "";
+    // One host's own lobby: the code its host tells friends, and the name the host typed (a stranger's text).
+    // Both empty for a row of the game's shared lobbies.
+    public string Code = "", Label = "";
 
-    // The name of the title's public lobby that has a host in it: joining it is joining a room of that name.
-    public string Lobby => $"Silta360 lobby {TitleId:X8}" + (LobbyNumber > 1 ? " " + LobbyNumber : "");
+    // The name of the lobby as a room: joining it is joining a room of that name.
+    public string Lobby => $"Silta360 lobby {TitleId:X8}" + (Code.Length > 0 ? " " + Code : LobbyNumber > 1 ? " " + LobbyNumber : "");
 }
 
 // Another member of the room.
@@ -73,7 +79,9 @@ public static class Silta
     const int NotifyEnd = PeersEnd + 4;
     const int GameSlots = 8, GameBytes = 60, GameNameBytes = 40;
     const int GamesEnd = NotifyEnd + 8 + GameSlots * GameBytes;
-    const int StateBytes = GamesEnd + GameSlots * 4;
+    const int CountedEnd = GamesEnd + GameSlots * 4;
+    const int CodeBytes = 8, LabelBytes = 32;
+    const int StateBytes = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -175,8 +183,17 @@ public static class Silta
                     AgeSeconds = Word(raw, at / 4 + 3),
                     LobbyNumber = (int)Math.Clamp(Word(raw, at / 4 + 4), 1u, 8u),
                     Name = Text(raw, at + 20, GameNameBytes),
-                    Counted = Word(raw, 0) >= StateBytes && Word(raw, GamesEnd / 4 + i) != 0,
+                    Counted = Word(raw, 0) >= CountedEnd && Word(raw, GamesEnd / 4 + i) != 0,
+                    Code = Word(raw, 0) >= StateBytes ? Text(raw, CountedEnd + i * CodeBytes, CodeBytes) : "",
+                    Label = Word(raw, 0) >= StateBytes ? Text(raw, CountedEnd + GameSlots * CodeBytes + i * LabelBytes, LabelBytes) : "",
                 });
+            if (Word(raw, 0) >= StateBytes)
+            {
+                int own = CountedEnd + GameSlots * (CodeBytes + LabelBytes);
+                state.LobbyCode = Text(raw, own, CodeBytes);
+                state.LobbyLabel = Text(raw, own + CodeBytes, LabelBytes);
+                state.LobbyOwn = Word(raw, (own + CodeBytes + LabelBytes) / 4) != 0;
+            }
         }
         if (Word(raw, 0) >= NotifyEnd)
         {

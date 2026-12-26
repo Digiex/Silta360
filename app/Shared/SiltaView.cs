@@ -119,6 +119,9 @@ public sealed class SiltaView : UserControl
             rows.Add(new Row { Title = "New private room", Detail = "makes a name to share with friends", Run = NewRoom });
             if (state.Room.Length > 0)
                 rows.Add(new Row { Title = "Leave the room", Detail = "", Run = () => { Silta.Leave(); return Task.CompletedTask; } });
+            if (state.LobbyCode.Length > 0)
+                rows.Add(new Row { Title = state.LobbyOwn ? "Your lobby" : "Lobby", Detail = (Clean(state.LobbyLabel) + " " + state.LobbyCode).Trim()
+                    + (state.LobbyOwn ? ", tell friends the code" : ""), Run = () => Task.CompletedTask });
             rows.Add(new Row { Title = "Automatic lobbies", Detail = state.Automatic ? "on" : "off", Run = () => ToggleAutomatic(state.Automatic) });
             if (state.HasNotifications)
                 rows.Add(new Row { Title = "Notifications", Detail = state.Notifications ? "on" : "off", Run = () => { Silta.SetNotifications(!state.Notifications); return Task.CompletedTask; } });
@@ -152,9 +155,11 @@ public sealed class SiltaView : UserControl
     int browseTick;
 
     // A stranger published the name: what is shown is short and on one line.
+    static string Clean(string text) => new string(text.Where(c => !char.IsControl(c)).ToArray()).Trim();
+
     static string GameName(SiltaGame game)
     {
-        string name = new string(game.Name.Where(c => !char.IsControl(c)).ToArray()).Trim();
+        string name = Clean(game.Name);
         return name.Length > 0 ? name : $"Game {game.TitleId:X8}";
     }
 
@@ -162,6 +167,9 @@ public sealed class SiltaView : UserControl
     {
         // Counted in the lobby by this console, or the hosts' own word where it is not counted.
         string players = game.Players == 1 ? "1 player" : $"{game.Players} players";
+        // One host's own lobby: its name and the code friends are told.
+        if (game.Hosting && game.Code.Length > 0)
+            return $"{(Clean(game.Label) + " " + game.Code).Trim()}, {players}" + (game.Counted ? " in the lobby" : "");
         if (game.Hosting)
             return game.Counted ? $"hosted now, {players} in the lobby" : $"hosted now, {players}";
         if (game.Counted && game.Players > 0)
@@ -173,7 +181,7 @@ public sealed class SiltaView : UserControl
 
     async Task JoinLobby(SiltaGame game)
     {
-        int? answer = await Guide.ShowMessageBoxAsync(GameName(game), "Join this game's public lobby? Then start the game "
+        int? answer = await Guide.ShowMessageBoxAsync(GameName(game), (game.Code.Length > 0 ? $"Join lobby {game.Code}?" : "Join this game's public lobby?") + " Then start the game "
             + "and look for System Link games in it. You leave the lobby when the game ends or the console restarts. "
             + "Everyone in the lobby can see your public IP address.", new[] { "Join", "Cancel" });
         if (answer == 0)

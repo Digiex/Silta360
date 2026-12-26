@@ -72,6 +72,32 @@ the code-writing comes from the base console modification, so the watch installs
 present, and it works on a console that blocks Xbox LIVE (the room transport reaches the relays and STUN, which are
 not LIVE servers).
 
+**A host's own lobby.** One shared lobby per game would put every host of that game in the same room, where a
+searching game takes whichever answers first. So where the plugin can tell a host apart, a game that starts
+hosting gets a lobby of its own:
+
+- The plugin asks the player, with the system's on-screen keyboard over the game, to name the lobby. The
+  suggestion is "GAMERTAG's lobby". With a name, the plugin makes a five-letter code, joins the room
+  `Silta360 lobby XXXXXXXX CODE` and lists it in the directory with the name. The code is what the player tells
+  friends; the whole room name is what a xenia-edge player sets as the room.
+- Cancelled (B), the game is not shared at all: no room, no directory entry, and the shared lobby is not joined
+  for it either. System Link on the player's own network works as it always does. The question comes again the
+  next time the game starts hosting.
+- The host stays in its lobby for as long as it hosts, and leaves two minutes after it stops.
+- A game that searches is put in the lobby its title has when there is one, without a question. With several,
+  the plugin shows a system message box over the game with the lobbies, the fullest first, each as "NAME CODE
+  (players)". A message box takes three buttons, so more than three lobbies are shown two at a time with "More
+  lobbies". B joins nothing for a minute. After the choice the player searches again in the game: the game went
+  on searching behind the box and found nothing.
+- With no lobby listed for the title, the game's shared lobby is used as described above. That is also what a
+  console that cannot tell hosts apart hosts in.
+- The codes use letters only, and none that reads as a digit, so a code is never mistaken for the number of a
+  shared lobby (`Silta360 lobby XXXXXXXX 2`).
+- The dialogs are the system's own (`src/ask.c`). The system shows one at a time; when it refuses, the plugin
+  asks again five seconds later. The plugin does not unload while a question of its is on screen.
+- While a game runs with automatic lobbies on, the plugin reads the directory all along, so that the list is
+  there when the game searches.
+
 Things to know:
 
 - The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
@@ -122,7 +148,8 @@ nothing about rooms changes.
 - **The entry** is a Nostr event of kind 31360, an addressable kind: a relay keeps the latest per publisher and
   title. Its text is a sentence for people ("Hosting NAME on Xbox 360 System Link, 2 players. Join with Silta360:
   lobby XXXXXXXX."), and its tags are for programs: `d` the title id as eight hex digits, `title` the game's name,
-  `lobby` the lobby's number, `players` how many are in it counting the host, `status` `hosting` or `ended`,
+  `lobby` the lobby's number, `code` and `name` the code and the typed name of a host's own lobby (left out for
+  a shared lobby), `players` how many are in it counting the host, `status` `hosting` or `ended`,
   `expiration` three days on, and `alt` the sentence again for clients that do not know the kind.
 - **When:** as hosting starts, every two minutes while it goes on, sooner when the number of players changes, and
   once more with `ended` when it stops. An entry that says `hosting` and is older than five and a half minutes
@@ -131,7 +158,8 @@ nothing about rooms changes.
   its title id alone.
 - **Reading:** on the request `b` the plugin asks the relays for the entries of the last three days and keeps
   them for a minute and a half; the page asks again while it is shown, so nothing stays connected under a game.
-  Titles are listed with those hosted now first, then by when they were last hosted. The players of a title are
+  Each host's own lobby that is there now is a row of its own, with its code and name; a title's shared lobbies
+  and its past are one row. Rows are listed with those hosted now first, then by when they were last hosted. The players of a title are
   the largest count any of its present hosts gives for each lobby, added up: the hosts' own word.
 - **Counting:** for the first three titles of the list the reader does not take the hosts' word. It asks the
   relays for the announcements of each title's hosted lobby and counts who announced themselves in the last 75
@@ -145,13 +173,16 @@ nothing about rooms changes.
   player says so. A relay ends the connection of a client that sends text that is not UTF-8, so names are cleaned
   before publishing too.
 
-`silta.exe --games` lists the directory from a PC and `silta.exe --host TITLE NAME` publishes an entry, for tests.
+`silta.exe --games` lists the directory from a PC, `silta.exe --lobbies TITLE` lists the hosts' own lobbies of one
+title, and `silta.exe --host TITLE NAME [PLAYERS] [LOBBY|CODE] [ended|hosting] [LOBBY NAME]` publishes an entry,
+for tests.
 
 ## Notifications
 
 The plugin tells the player what it did with the system's own pop-up notifications, so it is seen inside a game:
 when it joins a game's lobby (or another lobby because the first is full), when it leaves a lobby nobody plays
-in, when it joins a named room, and when a player connects or leaves. Listening in a lobby says nothing.
+in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when a host keeps
+its game on its own network, and when a player connects or leaves. Listening in a lobby says nothing.
 `notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
 over a title that is presenting frames, and apart from the picture a screenshot takes.
 
@@ -164,7 +195,8 @@ own address, a version, and two functions (`src/control.h`). An app finds the pl
 - `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`, `v ROOM`, `b`) for the plugin's
   own thread, which takes them one at a time. A second request before the first was taken is answered "busy".
 - `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
-  frame counters, its clock, the kept room's name, the relays in use, up to eight titles from the directory of hosted games, and up to eight of the room's other members
+  frame counters, its clock, the kept room's name, the relays in use, up to eight rows from the directory of hosted games with the codes and names of hosts' own lobbies, the code
+  of the lobby the plugin is in, and up to eight of the room's other members
   with how each is connected (on this network, or across the internet). The plugin republishes about five times
   a second. An app built against an older or newer structure gets the fields both know.
 - `silta_slot_state` and `silta_slot_set` (`src/slot.h`) read and change the launcher's settings file, not the

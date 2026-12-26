@@ -103,11 +103,20 @@ static int directory_mode(int argc, char **argv)
 		const int ended = argc > 6 && !strcmp(argv[6], "ended");
 		if (nostr_keys_generate(&keys) || directory_entry(&message, &keys, plat_unix_time(),
 			(uint32_t)strtoul(argv[2], NULL, 16), name, argc > 5 ? (uint32_t)atoi(argv[5]) : 1,
-			argc > 4 ? (uint32_t)atoi(argv[4]) : 1, !ended))
+			argc > 5 ? argv[5] : "", argc > 7 ? argv[7] : "", argc > 4 ? (uint32_t)atoi(argv[4]) : 1, !ended))
 			return 1;
 		directory_publish(d, message.text, message.length);
 		printf("published to %d relays: %.*s\n", directory_relays_up(d), (int)message.length, message.text);
 		Sleep(2500);
+	} else if (!strcmp(argv[1], "--lobbies")) {
+		if (argc < 3)
+			return 2;
+		Sleep((argc > 3 ? atoi(argv[3]) : 5) * 1000);
+		directory_lobby lobbies[12];
+		const int count = directory_lobbies(d, plat_unix_time(), (uint32_t)strtoul(argv[2], NULL, 16), lobbies, 12);
+		printf("%d lobbies\n", count);
+		for (int i = 0; i < count; i++)
+			printf("%s  %-31s  %u players\n", lobbies[i].code, lobbies[i].label, (unsigned)lobbies[i].players);
 	} else {
 		directory_lists_tests = argc > 3 && !strcmp(argv[3], "tests");
 		// The list is asked for all along, as an app does: that is what has the first titles' lobbies counted.
@@ -121,9 +130,10 @@ static int directory_mode(int argc, char **argv)
 		}
 		printf("%d relays, %d titles\n", directory_relays_up(d), count);
 		for (int i = 0; i < count; i++)
-			printf("%08X  %-38s  %s, %u players%s, lobby %u, %d s ago\n", (unsigned)games[i].title, games[i].name,
-				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players,
-				games[i].counted ? " counted" : "", (unsigned)games[i].lobby, (int)(now - games[i].at));
+			printf("%08X  %-38s  %s, %u players%s, lobby %u%s%s%s%s, %d s ago\n", (unsigned)games[i].title,
+				games[i].name, games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players,
+				games[i].counted ? " counted" : "", (unsigned)games[i].lobby, games[i].code[0] ? " code " : "",
+				games[i].code, games[i].label[0] ? " named " : "", games[i].label, (int)(now - games[i].at));
 	}
 	directory_close(d);
 	return 0;
@@ -132,7 +142,7 @@ static int directory_mode(int argc, char **argv)
 int main(int argc, char **argv)
 {
 	if (argc < 2) {
-		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS] [tests]\nsilta --host TITLE NAME [PLAYERS] [LOBBY] [ended]\n");
+		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS] [tests]\nsilta --host TITLE NAME [PLAYERS] [LOBBY|CODE] [ended|hosting] [LOBBY NAME]\nsilta --lobbies TITLE [SECONDS]\n");
 		return 2;
 	}
 	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;
@@ -147,7 +157,7 @@ int main(int argc, char **argv)
 	if (!roots || ws_set_roots(roots, roots_bytes + 1))
 		plat_log("main: no root certificates; relays will NOT be verified");
 	free(roots);
-	if (!strcmp(argv[1], "--games") || !strcmp(argv[1], "--host"))
+	if (!strcmp(argv[1], "--games") || !strcmp(argv[1], "--host") || !strcmp(argv[1], "--lobbies"))
 		return directory_mode(argc, argv);
 
 	helper.udp = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);

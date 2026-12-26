@@ -18,6 +18,8 @@ enum {
 	SILTA_RELAY_BYTES = 64,
 	SILTA_GAMES = 8,
 	SILTA_GAME_NAME_BYTES = 40,
+	SILTA_CODE_BYTES = 8,
+	SILTA_LABEL_BYTES = 32,
 };
 
 // One other member of the room.
@@ -69,6 +71,13 @@ typedef struct {
 	uint32_t game_count; // how many of |game| are filled in, the latest hosted first
 	silta_game_t game[SILTA_GAMES];
 	uint32_t game_counted[SILTA_GAMES]; // 1 when that game's players were counted in its lobby, not taken from hosts
+	// A row of |game| that is one host's own lobby has its code here, and the name its host typed: a stranger's
+	// text. Its room is "Silta360 lobby TITLE CODE". "" for a row of a game's shared lobbies.
+	char game_code[SILTA_GAMES][SILTA_CODE_BYTES];
+	char game_label[SILTA_GAMES][SILTA_LABEL_BYTES];
+	char lobby_code[SILTA_CODE_BYTES]; // the host's own lobby the plugin is in, "" for none
+	char lobby_label[SILTA_LABEL_BYTES];
+	uint32_t lobby_own; // 1 when that lobby was opened by the game here
 	// New fields go here.
 } silta_state_t;
 

@@ -68,6 +68,14 @@ the README's table.
   test title hosting on a console and the PC program reading, and the other way round. The players of the first three titles are
   counted in their lobbies. Not tested: a real game hosting (only its name was read), and more than a handful
   of entries.
+- [x] **A lobby of the host's own, and a choice for the searcher.** A game that starts hosting asks its player
+  to name a lobby (system keyboard over the game); named, it gets a room of its own with a code to tell friends
+  and a directory entry; cancelled, the game stays on the player's own network. A game that searches joins its
+  title's one lobby, or its player picks from a system message box. Several games of one title can so be hosted
+  at once. Tested on a retail-mode console over a real game, with hosting and searching simulated by
+  development commands and lobbies published from a PC: the dialogs, the cancel, the directory entry, a PC
+  joining by the room name, the choice with "More lobbies". Not tested: a real game's own hosting and search
+  driving it, two consoles, the page's new rows on a console, and a game that ends while a question is up.
 
 ## 5. xenia-edge compatibility, proven
 

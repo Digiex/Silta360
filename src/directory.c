@@ -45,12 +45,36 @@ static void clean(char *out, size_t size, const char *text)
 	out[length] = 0;
 }
 
-int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t title, const char *name,
-	uint32_t lobby, uint32_t players, int hosting)
+// Letters only, and none that reads as a digit: a code can be said aloud, and is never one of the numbers the
+// shared lobbies have.
+static const char CODE_LETTERS[] = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+int directory_code_valid(const char *text)
 {
-	char id[9], shown[DIRECTORY_NAME_BYTES], lobby_text[12], players_text[12], expiry[24], text[200];
+	for (int i = 0; i < DIRECTORY_CODE_CHARS; i++)
+		if (!text[i] || !strchr(CODE_LETTERS, text[i]))
+			return 0;
+	return !text[DIRECTORY_CODE_CHARS];
+}
+
+void directory_code_make(char out[DIRECTORY_CODE_BYTES])
+{
+	uint8_t random[DIRECTORY_CODE_CHARS];
+	plat_random(random, sizeof random);
+	for (int i = 0; i < DIRECTORY_CODE_CHARS; i++)
+		out[i] = CODE_LETTERS[random[i] % (sizeof CODE_LETTERS - 1)];
+	out[DIRECTORY_CODE_CHARS] = 0;
+}
+
+int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t title, const char *name,
+	uint32_t lobby, const char *code, const char *label, uint32_t players, int hosting)
+{
+	char id[9], shown[DIRECTORY_NAME_BYTES], lobby_text[12], players_text[12], expiry[24], text[260];
+	char own[DIRECTORY_LABEL_BYTES];
+	const int coded = code && directory_code_valid(code);
 	put_hex32(id, title);
 	clean(shown, sizeof shown, name ? name : "");
+	clean(own, sizeof own, coded && label ? label : "");
 	buffer number = { lobby_text, 0, sizeof lobby_text, 0 };
 	put_number(&number, lobby);
 	lobby_text[number.length] = 0;
@@ -74,7 +98,15 @@ int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t t
 		put(&sentence, players == 1 ? " player" : " players");
 		put(&sentence, ". Join with Silta360: lobby ");
 		put(&sentence, id);
-		if (lobby > 1) {
+		if (coded) {
+			put(&sentence, " ");
+			put(&sentence, code);
+			if (own[0]) {
+				put(&sentence, " (");
+				put(&sentence, own);
+				put(&sentence, ")");
+			}
+		} else if (lobby > 1) {
 			put(&sentence, " ");
 			put(&sentence, lobby_text);
 		}
@@ -82,7 +114,7 @@ int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t t
 	put(&sentence, ".");
 	text[sentence.length] = 0;
 
-	const nostr_tag tags[] = {
+	nostr_tag tags[9] = {
 		{ "d", id },
 		{ "title", shown },
 		{ "lobby", lobby_text },
@@ -91,7 +123,12 @@ int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t t
 		{ "expiration", expiry },
 		{ "alt", text },
 	};
-	return nostr_event_tags(out, keys, now, DIRECTORY_KIND, tags, (int)(sizeof tags / sizeof tags[0]), text);
+	int count = 7;
+	if (coded) {
+		tags[count++] = (nostr_tag){ "code", code };
+		tags[count++] = (nostr_tag){ "name", own };
+	}
+	return nostr_event_tags(out, keys, now, DIRECTORY_KIND, tags, count, text);
 }
 
 // --- Reading ---
@@ -107,12 +144,15 @@ typedef struct {
 	int hosting;
 	int64_t at;
 	char name[DIRECTORY_NAME_BYTES];
+	char code[DIRECTORY_CODE_BYTES];
+	char label[DIRECTORY_LABEL_BYTES];
 } record;
 
 // A lobby whose announcements are being read, to count who is in it.
 enum { WATCH_MEMBERS = 24, WATCH_SETTLE_MS = 6000, WATCH_ASK_MS = 45000, WATCH_SEEN_MS = 75000 };
 typedef struct {
 	uint32_t title, lobby; // title 0: unused
+	char code[DIRECTORY_CODE_BYTES];
 	room_reader reader;
 	uint64_t since_ms;
 	struct {
@@ -129,12 +169,16 @@ struct directory {
 	uint64_t asked_ms;
 };
 
-void directory_lobby_name(uint32_t title, uint32_t lobby, char *out)
+void directory_lobby_name(uint32_t title, uint32_t lobby, const char *code, char *out)
 {
 	static const char PREFIX[] = "Silta360 lobby ";
 	memcpy(out, PREFIX, sizeof PREFIX - 1);
 	put_hex32(out + sizeof PREFIX - 1, title);
-	if (lobby > 1 && lobby <= 9) {
+	if (code && directory_code_valid(code)) {
+		char *end = out + strlen(out);
+		*end++ = ' ';
+		strcpy(end, code);
+	} else if (lobby > 1 && lobby <= 9) {
 		char *end = out + strlen(out);
 		end[0] = ' ';
 		end[1] = (char)('0' + lobby);
@@ -190,10 +234,11 @@ static void watch_update(directory *d, const directory_game *games, int count)
 	plat_lock(d->mutex);
 	for (int w = 0; w < DIRECTORY_COUNTED; w++) {
 		const uint32_t title = w < count ? games[w].title : 0, lobby = w < count ? games[w].lobby : 0;
+		const char *const code = w < count ? games[w].code : "";
 		// A title that moved in the list keeps what was heard in its lobby.
 		int from = -1;
 		for (int o = 0; o < DIRECTORY_COUNTED && from < 0; o++)
-			if (title && d->watch[o].title == title && d->watch[o].lobby == lobby)
+			if (title && d->watch[o].title == title && d->watch[o].lobby == lobby && !strcmp(d->watch[o].code, code))
 				from = o;
 		if (from == w)
 			continue;
@@ -207,8 +252,9 @@ static void watch_update(directory *d, const directory_game *games, int count)
 		memset(&d->watch[w], 0, sizeof d->watch[w]);
 		if (title) {
 			char name[40];
-			directory_lobby_name(title, lobby, name);
+			directory_lobby_name(title, lobby, code, name);
 			room_reader_make(&d->watch[w].reader, (const uint8_t *)name, strlen(name));
+			strcpy(d->watch[w].code, code);
 			d->watch[w].title = title;
 			d->watch[w].lobby = lobby;
 			d->watch[w].since_ms = now ? now : 1;
@@ -240,12 +286,12 @@ static void watch_update(directory *d, const directory_game *games, int count)
 
 // How many announced themselves in a watched lobby lately; -1 when the lobby is not watched, or not for long
 // enough to have heard everyone.
-static int watch_count(directory *d, uint32_t title, uint32_t lobby)
+static int watch_count(directory *d, uint32_t title, uint32_t lobby, const char *code)
 {
 	const uint64_t now = plat_ms();
 	for (int w = 0; w < DIRECTORY_COUNTED; w++) {
 		const watch *at = &d->watch[w];
-		if (at->title != title || at->lobby != lobby)
+		if (at->title != title || at->lobby != lobby || strcmp(at->code, code))
 			continue;
 		if (now - at->since_ms < WATCH_SETTLE_MS)
 			return -1;
@@ -330,6 +376,10 @@ static void event(void *context, json event)
 			next.lobby = parse_count(value);
 		else if (!strcmp(name, "players"))
 			next.players = parse_count(value);
+		else if (!strcmp(name, "code") && directory_code_valid(value))
+			strcpy(next.code, value);
+		else if (!strcmp(name, "name"))
+			clean(next.label, sizeof next.label, value);
 		else if (!strcmp(name, "status"))
 			next.hosting = !strcmp(value, "hosting");
 	}
@@ -337,6 +387,8 @@ static void event(void *context, json event)
 		return;
 	if (next.players > 64)
 		next.players = 64;
+	if (!next.code[0])
+		next.label[0] = 0;
 	plat_lock(d->mutex);
 	int slot = -1, oldest = 0;
 	for (int i = 0; i < d->count; i++) {
@@ -379,6 +431,45 @@ void directory_publish(directory *d, const char *message, size_t length)
 	relays_publish(d->relays, message, length);
 }
 
+// A host's own lobby has a row of its own while it is there; after that its record is part of its title's past.
+static const char *row_code(const record *r, int64_t now)
+{
+	return r->hosting && now - r->at <= DIRECTORY_FRESH_SECONDS ? r->code : "";
+}
+
+int directory_lobbies(directory *d, int64_t now, uint32_t title, directory_lobby *out, int max)
+{
+	int count = 0;
+	plat_lock(d->mutex);
+	for (int i = 0; i < d->count; i++) {
+		const record *r = &d->record[i];
+		const char *const code = row_code(r, now);
+		if (r->title != title || !code[0])
+			continue;
+		int at = -1;
+		for (int l = 0; l < count && at < 0; l++)
+			if (!strcmp(out[l].code, code))
+				at = l;
+		if (at < 0 && count < max)
+			at = count++;
+		else if (at < 0 || out[at].at >= r->at)
+			continue;
+		strcpy(out[at].code, code);
+		strcpy(out[at].label, r->label);
+		out[at].players = r->players;
+		out[at].at = r->at;
+	}
+	plat_unlock(d->mutex);
+	for (int i = 1; i < count; i++)
+		for (int j = i; j > 0 && (out[j].players > out[j - 1].players ||
+			(out[j].players == out[j - 1].players && strcmp(out[j].code, out[j - 1].code) < 0)); j--) {
+			const directory_lobby swap = out[j];
+			out[j] = out[j - 1];
+			out[j - 1] = swap;
+		}
+	return count;
+}
+
 int directory_games(directory *d, int64_t now, directory_game *out, int max)
 {
 	int count = 0;
@@ -388,8 +479,9 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 		int at = -1;
 		if (r->title >> 24 == DIRECTORY_TEST_TITLES && !directory_lists_tests)
 			continue;
+		const char *const code = row_code(r, now);
 		for (int g = 0; g < count && at < 0; g++)
-			if (out[g].title == r->title)
+			if (out[g].title == r->title && !strcmp(out[g].code, code))
 				at = g;
 		if (at < 0) {
 			if (count == max) { // Full: this title replaces the one hosted longest ago, if it is later.
@@ -399,7 +491,8 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 						last = g;
 				int64_t latest = 0;
 				for (int j = 0; j < d->count; j++)
-					if (d->record[j].title == r->title && d->record[j].at > latest)
+					if (d->record[j].title == r->title && !strcmp(row_code(&d->record[j], now), code) &&
+						d->record[j].at > latest)
 						latest = d->record[j].at;
 				if (latest <= out[last].at)
 					continue;
@@ -409,12 +502,20 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 			}
 			memset(&out[at], 0, sizeof out[at]);
 			out[at].title = r->title;
+			strcpy(out[at].code, code);
+			if (code[0])
+				strcpy(out[at].label, r->label);
 			// All of this title's records: the latest names it, and the hosts there now are counted, each
 			// lobby once by its largest claim.
 			uint32_t lobby_players[9] = { 0 }, lobby_hosts[9] = { 0 };
 			for (int j = 0; j < d->count; j++) {
 				const record *o = &d->record[j];
 				if (o->title != r->title)
+					continue;
+				// The game's name from any of its records; the rest from this row's own.
+				if (!out[at].name[0] && o->name[0])
+					strcpy(out[at].name, o->name);
+				if (strcmp(row_code(o, now), code))
 					continue;
 				if (o->at > out[at].at) {
 					out[at].at = o->at;
@@ -439,7 +540,7 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 			}
 			// Counted, where this reader listens to the lobby: what the hosts say of themselves is then not used,
 			// except that each host is there, announcing itself or not.
-			const int heard = watch_count(d, out[at].title, out[at].lobby);
+			const int heard = watch_count(d, out[at].title, out[at].lobby, out[at].code);
 			if (heard >= 0) {
 				const uint32_t hosts = lobby_hosts[out[at].lobby];
 				out[at].players = (uint32_t)heard > hosts ? (uint32_t)heard : hosts;
