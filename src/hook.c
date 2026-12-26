@@ -82,8 +82,6 @@ static int reloc_words(uint32_t word)
 	return 1; // copied as it is
 }
 
-enum { PCR_CURRENT_THREAD = 0x100, HARDWARE_THREADS = 6 };
-
 // Write instructions over code and flush them into the instruction stream. A modified console's image pages read
 // as execute-only through MmQueryAddressProtect even where a store to them lands, and it refuses to add a write
 // bit (MmSetAddressProtect is a no-op, NtProtectVirtualMemory returns STATUS_INVALID_PARAMETER). So the write is
@@ -102,21 +100,6 @@ static int write_code(uint32_t address, const uint32_t *words, int count)
 		code[i] = words[i];
 	for (int i = 0; i < count; i++)
 		__asm__ volatile("dcbst 0,%0; sync; icbi 0,%0; sync; isync" : : "r"(address + 4u * (uint32_t)i) : "memory");
-	// Each hardware thread fetches instructions for itself, and one that still held the words from before went on
-	// running them: after a removal that was a jump to where the plugin had been. So the same is done once on every
-	// hardware thread, by moving this thread to each in turn.
-	uint32_t region;
-	__asm__ volatile("mr %0, 13" : "=r"(region));
-	void *const self = (void *)(uintptr_t)*(volatile uint32_t *)(uintptr_t)(region + PCR_CURRENT_THREAD);
-	uint32_t original = 0, ignored;
-	for (uint32_t thread = 0; thread < HARDWARE_THREADS; thread++) {
-		if (!NT_SUCCESS(KeSetAffinityThread(self, 1u << thread, thread ? &ignored : &original)))
-			continue;
-		for (int i = 0; i < count; i++)
-			__asm__ volatile("icbi 0,%0; sync; isync" : : "r"(address + 4u * (uint32_t)i) : "memory");
-	}
-	if (original)
-		(void)KeSetAffinityThread(self, original, &ignored);
 	MmSetAddressProtect((void *)(uintptr_t)first, bytes, before ? before : PAGE_EXECUTE_READ);
 	for (int i = 0; i < count; i++) {
 		if (code[i] != words[i])
