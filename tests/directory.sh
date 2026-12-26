@@ -5,7 +5,7 @@
 # internet, and the entry stays on them for three days:
 #   bash tests/directory.sh
 S=$(cd "$(dirname "$0")/.." && pwd)
-TITLE=$(printf 'F%07X' $((RANDOM * 32768 + RANDOM)))
+TITLE=$(printf 'F%07X' $(((RANDOM * 32768 + RANDOM) % 268435456)))
 "$S/out/silta.exe" --host "$TITLE" "Silta360 test™ $TITLE" 2 > /dev/null 2>&1 || { echo "FAIL: nothing was published"; exit 1; }
 sleep 2
 LIST=$("$S/out/silta.exe" --games 6 2> /dev/null)
