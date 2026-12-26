@@ -844,12 +844,20 @@ static void named_tick(void)
 	const int fresh = count != seen;
 	seen = count;
 
+	// A question outlives its game only as far as the system lets it: asked over a title that has ended, it is
+	// given up, or nothing could ever be asked again.
+	static uint32_t title_before;
+	if (title != title_before && ask_waiting()) {
+		plat_log("main: the title changed with a question up: given up");
+		ask_abandon();
+	}
+	title_before = title;
 	char typed[80] = "";
 	const int answer = asking ? ask_poll(typed, sizeof typed) : ASK_PENDING;
 	if (asking && answer != ASK_PENDING) {
 		const int was = asking, still = active && title == asked_title;
 		asking = NOTHING;
-		if (was == NAME && answer == ASK_CANCELLED) {
+		if (was == NAME && answer == ASK_CANCELLED && still) {
 			declined = 1;
 			plat_log("main: the host named no lobby: the game stays on its own network");
 			notify("this game stays on your own network");
@@ -907,7 +915,14 @@ static void named_tick(void)
 		browsing = directory_open(list, urls);
 		plat_log("main: directory: %s for the running game", browsing ? "opened" : "COULD NOT BE OPENED");
 	}
-	const int in_someones = joined && in_lobby && !lobby_listening;
+	int in_someones = joined && in_lobby && !lobby_listening;
+	// A game that searched, found nothing and now hosts is still in the lobby its search took it to. Its session
+	// is not shared before its player has said so: it leaves, and is asked.
+	if (hosting && !lobby_own && in_someones) {
+		plat_log("main: the game hosts now: leaving the lobby its search joined");
+		leave();
+		in_someones = 0;
+	}
 	if (hosting && !declined && !asking && !in_someones && now >= retry_ms) {
 		char suggestion[DIRECTORY_LABEL_BYTES];
 		lobby_default_label(suggestion, sizeof suggestion);

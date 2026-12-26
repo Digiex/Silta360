@@ -75,7 +75,9 @@ the README's table.
   at once. Tested on a retail-mode console over a real game, with hosting and searching simulated by
   development commands and lobbies published from a PC: the dialogs, the cancel, the directory entry, a PC
   joining by the room name, the choice with "More lobbies". Not tested: a real game's own hosting and search
-  driving it, two consoles, the page's new rows on a console, and a game that ends while a question is up.
+  driving it, two consoles, and the page's new rows on a console. The test title's real session key did bring
+  up the naming question, a search followed by hosting leaves the joined lobby and asks, and a title change
+  with a question up is survived.
 
 ## 5. xenia-edge compatibility, proven
 

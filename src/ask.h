@@ -23,3 +23,6 @@ int ask_text(const char *title, const char *description, const char *initial);
 int ask_poll(char *text, uint32_t text_bytes);
 // Whether a question is on screen.
 int ask_waiting(void);
+// Gives up on the question that waits: the title it was asked over has ended, and the system may have taken the
+// dialog down without ever answering. The next ask_poll says cancelled.
+void ask_abandon(void);

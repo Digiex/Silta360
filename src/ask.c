@@ -10,7 +10,7 @@ enum { STILL_UP = 997, TYPED_CHARS = 64 };
 
 static XAM_OVERLAPPED overlapped;
 static uint32_t pressed;
-static int waiting, typing;
+static int waiting, typing, abandoned;
 // The system reads these while the dialog is up: they must outlive the call.
 static uint16_t wide_title[ASK_TITLE_CHARS + 1], wide_text[ASK_TEXT_CHARS + 1], wide_initial[TYPED_CHARS + 1];
 static uint16_t wide_buttons[ASK_BUTTONS][ASK_BUTTON_CHARS + 1], typed[TYPED_CHARS + 1];
@@ -86,8 +86,18 @@ int ask_waiting(void)
 	return waiting;
 }
 
+void ask_abandon(void)
+{
+	abandoned = waiting;
+}
+
 int ask_poll(char *text, uint32_t text_bytes)
 {
+	if (waiting && abandoned) {
+		// What the system still holds of the question is static memory: it may write there late, harmlessly.
+		waiting = abandoned = 0;
+		return ASK_CANCELLED;
+	}
 	if (!waiting || overlapped.result == STILL_UP)
 		return ASK_PENDING;
 	waiting = 0;

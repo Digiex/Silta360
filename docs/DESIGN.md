@@ -83,6 +83,8 @@ hosting gets a lobby of its own:
 - Cancelled (B), the game is not shared at all: no room, no directory entry, and the shared lobby is not joined
   for it either. System Link on the player's own network works as it always does. The question comes again the
   next time the game starts hosting.
+- A game that searched first and then hosts is taken out of the lobby its search joined, and its player is
+  asked: a session is never shared before that.
 - The host stays in its lobby for as long as it hosts, and leaves two minutes after it stops.
 - A game that searches is put in the lobby its title has when there is one, without a question. With several,
   the plugin shows a system message box over the game with the lobbies, the fullest first, each as "NAME CODE
@@ -94,7 +96,9 @@ hosting gets a lobby of its own:
 - The codes use letters only, and none that reads as a digit, so a code is never mistaken for the number of a
   shared lobby (`Silta360 lobby XXXXXXXX 2`).
 - The dialogs are the system's own (`src/ask.c`). The system shows one at a time; when it refuses, the plugin
-  asks again five seconds later. The plugin does not unload while a question of its is on screen.
+  asks again five seconds later. The plugin does not unload while a question of its is on screen. When a title
+  ends with a question up, the system takes the dialog down without answering it, so the plugin gives the
+  question up as cancelled.
 - While a game runs with automatic lobbies on, the plugin reads the directory all along, so that the list is
   there when the game searches.
 
@@ -143,8 +147,9 @@ entries with one request. This is this project's own addition; xenia-edge neithe
 nothing about rooms changes.
 
 - **Who publishes:** only a console with automatic lobbies on, no named room, and a game that the plugin knows
-  to be hosting. A room with a name of the players' own is never published. Entries carry no player name and no
-  address; the publisher is a key made when the plugin loads and used for nothing else.
+  to be hosting. A room with a name of the players' own is never published. Entries carry no
+  address; the publisher is a key made when the plugin loads and used for nothing else. The only text of the
+  player's in an entry is the lobby name they typed or accepted, and the suggestion has their gamertag in it.
 - **The entry** is a Nostr event of kind 31360, an addressable kind: a relay keeps the latest per publisher and
   title. Its text is a sentence for people ("Hosting NAME on Xbox 360 System Link, 2 players. Join with Silta360:
   lobby XXXXXXXX."), and its tags are for programs: `d` the title id as eight hex digits, `title` the game's name,
@@ -157,7 +162,8 @@ nothing about rooms changes.
 - **The name** is read from the running game's own description of itself; a game without one is published by
   its title id alone.
 - **Reading:** on the request `b` the plugin asks the relays for the entries of the last three days and keeps
-  them for a minute and a half; the page asks again while it is shown, so nothing stays connected under a game.
+  them for a minute and a half; the page asks again while it is shown. With automatic lobbies on, the plugin also reads them for as long as a
+  game runs (see "A host's own lobby"), which is one more set of relay connections under the game.
   Each host's own lobby that is there now is a row of its own, with its code and name; a title's shared lobbies
   and its past are one row. Rows are listed with those hosted now first, then by when they were last hosted. The players of a title are
   the largest count any of its present hosts gives for each lobby, added up: the hosts' own word.
