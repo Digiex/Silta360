@@ -26,8 +26,9 @@ public sealed class SiltaView : UserControl
     const string NoticeTitle = "Public lobbies are automatic";
     const string Notice = "Host or look for players in a System Link game, and Silta360 does the rest. You only join "
         + "private rooms yourself. You can turn this off here.\n\n"
-        + "Your gamertag is sent to everyone in the lobby. They can also see your public IP address, as in any "
-        + "peer-to-peer game.\n\n";
+        + "Your gamertag is sent to the players you connect to. Your public IP address can be seen by anyone who "
+        + "joins or watches a public lobby of the game, not only by those players. In a private room, only people "
+        + "who know the room's name can see it.\n\n";
     const string NoticeListed = "You're asked each time you host. Name the lobby, and its name, the game and the number "
         + "of players are public. Say no, and nothing is.";
     const string NoticeUnwatched = "On this console hosting can't be told apart, so it also joins when anyone else looks "
@@ -196,7 +197,7 @@ public sealed class SiltaView : UserControl
     {
         int? answer = await Guide.ShowMessageBoxAsync(GameName(game), (game.Code.Length > 0 ? $"Join lobby {game.Code}?" : "Join this game's public lobby?") + " Then start the game "
             + "and look for System Link games in it. You leave the lobby when the game ends or the console restarts. "
-            + "Everyone in the lobby can see your public IP address and is sent your gamertag.", new[] { "Join", "Cancel" });
+            + "Anyone who joins or watches this lobby can see your public IP address, and its players are sent your gamertag.", new[] { "Join", "Cancel" });
         if (answer == 0)
             message = Silta.Visit(game.Lobby) ? "" : "The plugin did not take the request.";
     }

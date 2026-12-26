@@ -1012,12 +1012,12 @@ static int notice_tick(void)
 	if (ask_waiting() || plat_ms() < retry_ms)
 		return 1;
 	if (ask_choice("Silta360", watching
-		? "Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects "
-		  "you over the internet. Players in your lobby are sent your gamertag and can see your public IP "
-		  "address. You are asked before a game you host is listed."
-		: "Public lobbies are automatic: when you or anyone else looks for players of the game you are "
-		  "running, Silta360 connects you over the internet. Players in the lobby are sent your gamertag and "
-		  "can see your public IP address.", BUTTONS, 2)) {
+		? "Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects you. "
+		  "Anyone who joins or watches the game's lobby can see your public IP address; players are sent your gamertag. "
+		  "Hosts are asked before a game is listed."
+		: "Public lobbies are automatic: when you or anyone else looks for players of the game you are running, "
+		  "Silta360 connects you over the internet. Anyone who joins or watches the game's lobby can see your public "
+		  "IP address; players are sent your gamertag.", BUTTONS, 2)) {
 		retry_ms = plat_ms() + RETRY_MS;
 		return 1;
 	}

@@ -134,7 +134,11 @@ Things to know:
 - The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
   meet a console's lobby only by setting that same room name.
 - Members of a room connect to each other directly and so see each other's IP addresses, and are sent each
-  other's gamertags (which the games show them anyway). The app's notices and the host's naming question say so;
+  other's gamertags (which the games show them anyway). The addresses travel in the sealed offers and answers,
+  and a public lobby's key follows from its predictable name: anyone who watches the relays for that lobby can
+  read the addresses of members that connect there, without joining. Only a room with a name others cannot
+  guess keeps them to its members. Sealing each message to its one recipient would end compatibility with
+  xenia-edge. The app's notices and the host's naming question say so;
   a searcher who joins a lobby automatically is asked nothing, having been told by the notice.
   With automatic lobbies
   on, that happens whenever this console hosts or searches for players of the game it is running. On a console
