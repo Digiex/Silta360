@@ -127,8 +127,19 @@ hosting gets a lobby of its own:
   (players)". A message box takes three buttons, so more than three lobbies are shown two at a time with "More
   lobbies". B joins nothing for a minute. After the choice the player searches again in the game: the game went
   on searching behind the box and found nothing.
+  A console that searched earlier and waits in the shared lobby with nobody connected is moved the same way at
+  its game's next search, once a host has opened a lobby.
 - With no lobby listed for the title, the game's shared lobby is used as described above. That is also what a
-  console that cannot tell hosts apart hosts in.
+  console that cannot tell hosts apart hosts in. When nobody has announced themselves in the shared lobby
+  either, the player is told so in a message box ("Nobody is hosting this game over Silta360 right now…"), once
+  each time the game is started: some games search for as long as their list is open, and a box at every search
+  would be in the way. It waits until the list has been read for eight seconds.
+- A private room is easily forgotten: set some day, it keeps the console out of every public lobby. So when a
+  game searches from a private room that nobody else is in, and public lobbies of the game are listed, the
+  plugin shows them in a message box with "Stay in ROOM" as the first button. Staying, or B, asks nothing more
+  for ten minutes. Choosing a lobby forgets the private room and joins the lobby. With more than two lobbies
+  they are shown one at a time, with "More lobbies". This needs automatic lobbies on, and is not done for a
+  room joined as a visit from an app.
 - The codes use letters only, and none that reads as a digit, so a code is never mistaken for the number of a
   shared lobby (`Silta360 lobby XXXXXXXX 2`).
 - The dialogs are the system's own (`src/ask.c`). The system shows one at a time; when it refuses, the plugin
@@ -278,6 +289,12 @@ the part it would share.
 - **First connection can drop.** On a mobile-network path the first connection of a session dropped twice while
   idle and was re-established automatically. Not seen on a LAN.
 - **Scale.** Games have been played by two. Three members have been connected in one room, without a game.
+- **A changed build after an unload.** Unloading the plugin after it had automatic lobbies on, and then loading
+  a different build of it without restarting the console, restarted the console about a dozen seconds later in
+  three of five tries. The same file loaded again never did (some twenty tries), nor did a different build when
+  automatic lobbies had been off (eight). So something still runs or returns at the old addresses, and it is not
+  the watched session calls or the frame callbacks: counted in a build that gave them up and stayed loaded,
+  none arrived. Until it is found, an update of the plugin needs a restart of the console.
 - **Loading.** Loading from a launcher plugin slot and on software-only exploits is not tested
   ([LOADING.md](LOADING.md)).
 - **Trust.** A relay whose certificate chains to a root outside the built-in ten needs `roots.pem` (above).

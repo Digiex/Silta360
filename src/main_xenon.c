@@ -621,6 +621,19 @@ static void settings_save(void)
 		plat_log("main: settings not written to %s", settings_path);
 }
 
+// Once while the plugin is loaded: the system's session calls are watched, to tell a game that hosts from one that
+// searches.
+static void watch_start(void)
+{
+	static int tried;
+	if (tried)
+		return;
+	tried = 1;
+	const int failed = host_watch_start();
+	plat_log("main: telling hosts apart: %s", !failed ? "yes" : failed == 1 ? "no, the system calls cannot be watched"
+		: "no, the system's code cannot be written");
+}
+
 // A room's name is its secret: everyone who gives the same name is in the same room.
 static void join_room(const char *name, uint32_t lobby, int listen)
 {
@@ -730,7 +743,7 @@ static void lobby_tick(void)
 	static uint64_t relays_since_ms;
 	static uint32_t seen, sent_at_join, title_before;
 	static uint64_t seen_ms, deaf_until_ms;
-	static int watch_tried, hosting_before;
+	static int hosting_before;
 	static host_counts calls_before;
 	// While the notice is owed, the game is watched on this console only, to know when to show it: nothing is
 	// listened to or joined.
@@ -746,12 +759,7 @@ static void lobby_tick(void)
 			return;
 	}
 	callbacks(1); // To see the game's first System Link frame.
-	if (!watch_tried) {
-		watch_tried = 1;
-		const int failed = host_watch_start();
-		plat_log("main: telling hosts apart: %s", !failed ? "yes" : failed == 1 ? "no, the system calls cannot be watched"
-			: "no, the system's code cannot be written");
-	}
+	watch_start();
 	const uint64_t now = plat_ms();
 	const uint32_t count = bridge.link_seen, title = running_title();
 	if (title != title_before) {
@@ -1078,8 +1086,11 @@ static int notice_tick(void)
 
 static void named_tick(void)
 {
-	enum { NOTHING, NAME, LOBBY };
-	enum { RETRY_MS = 5000, QUIET_MS = 60000, BROWSE_MS = 90000, LOBBIES = 12, PAGE = 2 };
+	enum { NOTHING, NAME, LOBBY, PRIVATE, NOBODY };
+	enum { LIST_SETTLE_MS = 8000 };
+	static uint32_t nobody_told_title; // the game the player was told of that nobody hosts it, once each time it starts
+	static uint64_t list_since_ms;     // since when the list is being read
+	enum { RETRY_MS = 5000, QUIET_MS = 60000, PRIVATE_QUIET_MS = 600000, BROWSE_MS = 90000, LOBBIES = 12, PAGE = 2, STAY = -2 };
 	static int asking, declined, page, shown[ASK_BUTTONS], lobby_count;
 	static int ask_again; // The chooser is owed: its next page was asked for, or the system was showing something else.
 	static uint32_t seen, asked_title;
@@ -1089,6 +1100,8 @@ static void named_tick(void)
 	const uint32_t title = running_title(), count = bridge.link_seen;
 	const int active = automatic_on() && !room_name[0] && title;
 	const int hosting = active && host_watching() && host_hosting();
+	// In a private room of the player's own choosing, with a game running: see below.
+	const int private = automatic_on() && room_name[0] && !room_visit && joined && !in_lobby && title;
 	const int fresh = count != seen;
 	seen = count;
 	if (notice_tick())
@@ -1101,6 +1114,12 @@ static void named_tick(void)
 		plat_log("main: the title changed with a question up: given up");
 		ask_abandon();
 	}
+	if (title != title_before)
+		nobody_told_title = 0;
+	if (!browsing)
+		list_since_ms = 0;
+	else if (!list_since_ms)
+		list_since_ms = now;
 	title_before = title;
 	char typed[80] = "";
 	const int answer = asking ? ask_poll(typed, sizeof typed) : ASK_PENDING;
@@ -1128,6 +1147,31 @@ static void named_tick(void)
 				text[line.length] = 0;
 				notify(text);
 			}
+		} else if (was == NOBODY) {
+			plat_log("main: told that nobody hosts this game");
+		} else if (was == PRIVATE) {
+			const int valid = private && title == asked_title && answer >= 0 && answer < ASK_BUTTONS;
+			if (valid && shown[answer] == -1) {
+				page++;
+				ask_again = 1;
+			} else if (valid && shown[answer] >= 0) {
+				const directory_lobby *const chosen = &lobbies[shown[answer]];
+				static char text[100];
+				buffer line = { text, 0, sizeof text - 1, 0 };
+				plat_log("main: a public lobby chosen over the private room: the room is forgotten");
+				room_name[0] = 0;
+				settings_save();
+				lobby_enter(title, chosen->code, chosen->label, 0);
+				put(&line, "left the private room, joined lobby ");
+				put(&line, chosen->code);
+				put(&line, ", search again");
+				text[line.length] = 0;
+				if (joined)
+					notify(text);
+			} else {
+				quiet_until_ms = now + PRIVATE_QUIET_MS;
+				plat_log("main: the player stays in the private room");
+			}
 		} else if (was == LOBBY && answer == ASK_CANCELLED) {
 			quiet_until_ms = now + QUIET_MS;
 			plat_log("main: no lobby chosen");
@@ -1151,8 +1195,83 @@ static void named_tick(void)
 	}
 	if (!hosting)
 		declined = 0; // Asked once each time the game starts hosting.
-	if (!active || title != asked_title)
+	if ((!active && !private) || title != asked_title)
 		ask_again = 0;
+	// A private room is easily forgotten: the player set it some day, and now looks for players in a game and
+	// finds nobody, because everyone is in the public lobbies. So a search from a private room with nobody else in
+	// it is offered the public lobbies being hosted, with staying in the room as the first choice.
+	if (private) {
+		watch_start();
+		browse_until_ms = now + BROWSE_MS;
+		if (!browsing) {
+			int urls = 0;
+			const char *const *const list = relays_in_use(&urls);
+			browsing = directory_open(list, urls);
+			plat_log("main: directory: %s for the running game", browsing ? "opened" : "COULD NOT BE OPENED");
+		}
+		if ((fresh || ask_again) && !asking && !(host_watching() && host_hosting()) && now >= quiet_until_ms && browsing &&
+			!room_connected(joined)) {
+			if (!ask_again) {
+				lobby_count = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
+				page = 0;
+			}
+			ask_again = 0;
+			if (lobby_count > 0) {
+				static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
+				static char question[256];
+				const char *buttons[ASK_BUTTONS];
+				// The room, then two lobbies, or one and "More lobbies" when there are more than two.
+				const int paged = lobby_count > ASK_BUTTONS - 1, each = paged ? 1 : lobby_count;
+				int buttons_made = 0;
+				if (page >= lobby_count)
+					page = 0;
+				char room[15];
+				strncpy(room, room_name, sizeof room - 1);
+				room[sizeof room - 1] = 0;
+				buffer stay = { captions[0], 0, sizeof captions[0] - 1, 0 };
+				put(&stay, "Stay in ");
+				put(&stay, room);
+				captions[0][stay.length] = 0;
+				shown[0] = STAY;
+				buttons[buttons_made++] = captions[0];
+				for (int i = paged ? page : 0; i < lobby_count && buttons_made < 1 + each; i++) {
+					char label[19];
+					strncpy(label, lobbies[i].label, sizeof label - 1);
+					label[sizeof label - 1] = 0;
+					buffer caption = { captions[buttons_made], 0, sizeof captions[0] - 1, 0 };
+					put(&caption, label);
+					put(&caption, label[0] ? " " : "");
+					put(&caption, lobbies[i].code);
+					put(&caption, " (");
+					put_number(&caption, lobbies[i].players);
+					put(&caption, ")");
+					captions[buttons_made][caption.length] = 0;
+					shown[buttons_made] = i;
+					buttons[buttons_made] = captions[buttons_made];
+					buttons_made++;
+				}
+				if (paged) {
+					shown[buttons_made] = -1;
+					buttons[buttons_made++] = "More lobbies";
+				}
+				buffer text = { question, 0, sizeof question - 1, 0 };
+				put(&text, "You are in the private room \"");
+				put(&text, room_name);
+				put(&text, "\" and nobody else is in it. Players are hosting public lobbies of this game: stay in "
+					"your room, or search one of them? The number is how many players are in it.");
+				question[text.length] = 0;
+				if (ask_choice("Silta360", question, buttons, buttons_made)) {
+					quiet_until_ms = now + RETRY_MS;
+					ask_again = 1;
+				} else {
+					asking = PRIVATE;
+				}
+				asked_title = title;
+			}
+		}
+		lobby_hold = asking != NOTHING;
+		return;
+	}
 	if (!active) {
 		lobby_hold = asking != NOTHING;
 		return;
@@ -1195,13 +1314,30 @@ static void named_tick(void)
 		leave();
 		notify(closed);
 	}
-	if ((fresh || ask_again) && !hosting && !asking && !lobby_code[0] && (!joined || lobby_listening) &&
+	// Also from the shared lobby while nobody else is connected there: a game that goes on searching stays in it,
+	// and would otherwise never get to a lobby that a host opened in the meantime.
+	const int alone_in_shared = joined && in_lobby && !lobby_listening && !lobby_code[0] && !room_connected(joined);
+	if ((fresh || ask_again) && !hosting && !asking && !lobby_code[0] && (!joined || lobby_listening || alone_in_shared) &&
 		now >= quiet_until_ms && browsing) {
 		if (!ask_again) {
 			lobby_count = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
 			page = 0;
 		}
 		ask_again = 0;
+		// Nobody hosts: said once each time the game is started, and only when it is known. The list has had time
+		// to come in, and nobody is in the game's shared lobby either, where hosts that are not listed would be
+		// (xenia, and consoles that cannot tell a host from a search).
+		if (lobby_count == 0 && nobody_told_title != title && now - list_since_ms >= LIST_SETTLE_MS && joined &&
+			lobby_listening && room_relays_up(joined) && !room_members_seen(joined)) {
+			static const char *const OK[] = { "OK" };
+			if (!ask_choice("Silta360", "Nobody is hosting this game over Silta360 right now. Host a game yourself and "
+				"name its lobby, and other players can find it. Until then you wait in the game's shared lobby, "
+				"and see a game as soon as someone hosts one there.", OK, 1)) {
+				asking = NOBODY;
+				asked_title = title;
+				nobody_told_title = title;
+			}
+		}
 		if (lobby_count == 1) {
 			lobby_enter(title, lobbies[0].code, lobbies[0].label, 0);
 			if (joined)
