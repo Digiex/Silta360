@@ -33,8 +33,16 @@ room *room_join(const room_config *config);
 int room_send(room *r, uint64_t peer, const uint8_t *data, size_t bytes); // 0 when handed to a connected peer.
 void room_send_all(room *r, const uint8_t *data, size_t bytes);
 int room_connected(room *r); // How many peers.
+// The peers being connected to and connected: up to |max| into |out|; how many there are.
+typedef struct {
+	uint64_t id;
+	int connected;
+	char path[24]; // Once connected: the kinds of the two addresses in use, like "host srflx".
+} room_peer;
+int room_peers(room *r, room_peer *out, int max);
 int room_relays_up(room *r);
 int room_heard(room *r);     // While listening: whether another member announced itself since the last call.
+int room_members_seen(room *r); // While listening: how many members announced themselves in the last minute.
 void room_activate(room *r); // Ends listening: announces and connects as a member.
 void room_leave(room *r);    // Says bye, stops everything, frees the room.
 #endif

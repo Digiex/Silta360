@@ -11,11 +11,13 @@ S=$(cd "$(dirname "$0")" && pwd); O=${BUILD:-$HOME/build/silta-xenon}
 X=${XSDK:-$HOME/xsdk-adk}; T=${XSDK_GCC:-$HOME/xsdk-gcc/bin/powerpc-xsdk-elf-}
 M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:?path to libjuice}
 # A build with any development option goes to out/dev, so that out/ only ever holds what can be given to others.
-D=$S/out; [ -n "$DEV_PORT$LOG_ADDRESS$LOG_FILE" ] && D=$S/out/dev
+D=$S/out; [ -n "$DEV_PORT$LOG_ADDRESS$LOG_FILE$LOBBY_MEMBERS" ] && D=$S/out/dev
 rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $D
 printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" -DLINK_XENON > $O/cfg.rsp
 [ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
 [ -n "$DEV_PORT" ] && echo "-DSILTA_DEV_PORT=$DEV_PORT" >> $O/cfg.rsp
+# For testing overflow lobbies with few members.
+[ -n "$LOBBY_MEMBERS" ] && echo "-DSILTA_LOBBY_MEMBERS=$LOBBY_MEMBERS" >> $O/cfg.rsp
 # The path as it is on the console, with single backslashes: escaped here once for the response file and once for C.
 [ -n "$LOG_FILE" ] && printf '%s\n' "-DLOG_FILE=\\\"$(printf '%s' "$LOG_FILE" | sed 's/\\/\\\\\\\\/g')\\\"" >> $O/cfg.rsp
 CC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -Os -g -msoft-float -mno-altivec -fno-tree-loop-distribute-patterns -ffunction-sections -fdata-sections"
@@ -44,23 +46,25 @@ for f in $OWN; do
 	$CC -Wall -Wextra @$O/cfg.rsp -DSECP256K1_STATIC -I$X/include -I$M/include -I$K/include -DJUICE_STATIC \
 		-include $S/shim/juice_port.h -I$J/include -I$S/shim -c $S/src/$f.c -o $O/own/$f.o
 done
-${T}gcc -static -nostdlib -T $X/src/xsdk_plugin.ld -Wl,--defsym=xsdk_plugin_base=$BASE -Wl,--gc-sections \
+${T}gcc -static -nostdlib -T $X/src/xsdk_plugin.ld -Wl,--defsym=xsdk_plugin_base=$BASE -Wl,-e,silta_entry -Wl,--gc-sections \
 	-Wl,-Map,$O/silta360.map -o $O/silta360.elf $O/own/*.o $JUICE $O/mbed/*.o $X/build/libxsdk_plugin.a -lgcc
 cd $X
 ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
 TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -fno-tree-loop-distribute-patterns -Wall -Wextra -Iinclude -I$S/src"
-for f in loader linktest load load_dll control_client; do $TC -c $S/src/$f.c -o $O/$f.o; done
+for f in loader linktest dialogtest load load_dll control_client slot; do $TC -c $S/src/$f.c -o $O/$f.o; done
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/linktest.elf $O/linktest.o $O/control_client.o $O/load.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/linktest.elf $O/linktest.xex
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/dialogtest.elf $O/dialogtest.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+python3 tools/elf2xex.py $O/dialogtest.elf $O/dialogtest.xex
 # siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
 mkdir -p $O/dll
 ${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
-	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o build/libxsdk.a -lgcc
+	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o $O/slot.o build/libxsdk.a -lgcc
 python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
-cp $O/silta360.xex $D/silta360.xex; cp $O/loader.xex $D/default.xex; cp $O/linktest.xex $D/linktest.xex; cp $O/dll/siltaload.dll $D/siltaload.dll
+cp $O/silta360.xex $D/silta360.xex; cp $O/loader.xex $D/default.xex; cp $O/linktest.xex $D/linktest.xex; cp $O/dialogtest.xex $D/dialogtest.xex; cp $O/dll/siltaload.dll $D/siltaload.dll
 if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $D/siltaload.relocs; fi
 ls -la $D/*.xex $D/siltaload.*

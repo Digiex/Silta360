@@ -32,6 +32,16 @@ int ws_set_roots(const char *pem, size_t bytes)
 	return roots_loaded ? 0 : -1;
 }
 
+int ws_add_roots(const char *pem, size_t bytes)
+{
+	if (!roots_loaded)
+		return ws_set_roots(pem, bytes);
+	const int skipped = mbedtls_x509_crt_parse(&roots, (const uint8_t *)pem, bytes);
+	if (skipped)
+		plat_log("ws: more roots: parse result %d", skipped);
+	return skipped ? -1 : 0;
+}
+
 static int random_bytes(void *context, unsigned char *out, size_t bytes)
 {
 	(void)context;

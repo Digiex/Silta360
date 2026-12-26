@@ -4,6 +4,7 @@
 // writes them to that file:
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
+//   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
 #include <string.h>
@@ -58,7 +59,34 @@ typedef struct {
 	uint8_t zero[8];
 } ADDRESS;
 
-static const char *const relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
+static const char *const default_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
+// The player's own relays, from the settings; none: the built-in ones.
+static char own_relay[SILTA_RELAYS][SILTA_RELAY_BYTES];
+static const char *own_relays[SILTA_RELAYS];
+static int own_relay_count;
+
+static const char *const *relays_in_use(int *count)
+{
+	if (own_relay_count) {
+		*count = own_relay_count;
+		return own_relays;
+	}
+	*count = (int)(sizeof default_relays / sizeof default_relays[0]);
+	return default_relays;
+}
+
+static int relay_add(const char *url)
+{
+	if (own_relay_count >= SILTA_RELAYS || strncmp(url, "wss://", 6) || !url[6] || strlen(url) >= SILTA_RELAY_BYTES)
+		return -1;
+	for (int i = 0; i < own_relay_count; i++)
+		if (!strcmp(own_relay[i], url))
+			return 0;
+	strcpy(own_relay[own_relay_count], url);
+	own_relays[own_relay_count] = own_relay[own_relay_count];
+	own_relay_count++;
+	return 0;
+}
 
 // The frame bridge. The transmit callback runs inside the network stack, so it only copies; a thread sends.
 static struct {
@@ -252,9 +280,29 @@ static void report(room *joined)
 		(unsigned)plat_xenon_threads(), (unsigned)juice_shim_threads(), (unsigned)plat_unix_time());
 }
 
-// --- Settings: silta360.ini beside the plugin, "room=NAME" for the room to be in. ---
+// --- More root certificates: roots.pem beside the plugin, for relays the built-in roots don't cover. ---
 
 static char settings_path[280];
+
+static void roots_load(void)
+{
+	static const char FILE_NAME[] = "roots.pem", SETTINGS_NAME[] = "silta360.ini";
+	static char path[280], pem[24 * 1024];
+	const size_t length = strlen(settings_path);
+	const size_t folder = length >= sizeof SETTINGS_NAME - 1 ? length - (sizeof SETTINGS_NAME - 1) : 0;
+	if (!folder || folder + sizeof FILE_NAME > sizeof path)
+		return;
+	memcpy(path, settings_path, folder);
+	memcpy(path + folder, FILE_NAME, sizeof FILE_NAME);
+	const int32_t bytes = plat_xenon_read_file(path, pem, sizeof pem);
+	if (bytes <= 0)
+		return;
+	plat_log("main: roots.pem, %d bytes: %s", (int)bytes, ws_add_roots(pem, (size_t)bytes + 1) ? "NOT ALL PARSED" : "added");
+}
+
+// --- Settings: silta360.ini beside the plugin: "room=NAME" for the room to be in, "auto=1" for automatic lobbies,
+// and a "relay=wss://..." line for each relay to use in place of the built-in ones. ---
+
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
 static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
 static room *joined;
@@ -281,7 +329,7 @@ static void settings_locate(HANDLE module)
 
 static void settings_load(void)
 {
-	static char text[512];
+	static char text[1024];
 	if (!settings_path[0] || plat_xenon_read_file(settings_path, text, sizeof text) < 0)
 		return;
 	for (char *line = text; line && *line;) {
@@ -294,18 +342,25 @@ static void settings_load(void)
 			strcpy(room_name, line + 5);
 		if (!strncmp(line, "auto=", 5))
 			automatic = line[5] == '1';
+		if (!strncmp(line, "relay=", 6))
+			(void)relay_add(line + 6);
 		line = last ? end + 1 : NULL;
 	}
 }
 
 static void settings_save(void)
 {
-	static char text[SILTA_ROOM_NAME_BYTES + 32];
+	static char text[SILTA_ROOM_NAME_BYTES + 32 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
 	strcpy(text + 5, room_name);
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
+	for (int i = 0; i < own_relay_count; i++) {
+		strcpy(text + strlen(text), "relay=");
+		strcpy(text + strlen(text), own_relay[i]);
+		strcpy(text + strlen(text), "\r\n");
+	}
 	if (plat_xenon_write_file(settings_path, text, (uint32_t)strlen(text)))
 		plat_log("main: settings not written to %s", settings_path);
 }
@@ -318,8 +373,7 @@ static void join_room(const char *name, uint32_t lobby, int listen)
 	room_config config = { 0 };
 	config.secret = (const uint8_t *)name;
 	config.secret_bytes = strlen(name);
-	config.relays = relays;
-	config.relay_count = 3;
+	config.relays = relays_in_use(&config.relay_count);
 	config.stun_host = "stun.cloudflare.com";
 	config.stun_port = 3478;
 	config.frame = on_frame;
@@ -374,14 +428,29 @@ static uint32_t running_title(void)
 
 // The lobby's name is public by design: anyone, on any software that speaks the room protocol, who names the same
 // room is in it.
-static void lobby_name(uint32_t title, char *out)
+// A game's first lobby has no number; the ones used when it is full are numbered from 2.
+static void lobby_name(uint32_t title, uint32_t number, char *out)
 {
 	static const char PREFIX[] = "Silta360 lobby ", HEX[] = "0123456789ABCDEF";
+	char *at = out + sizeof PREFIX - 1;
 	memcpy(out, PREFIX, sizeof PREFIX - 1);
 	for (int i = 0; i < 8; i++)
-		out[sizeof PREFIX - 1 + i] = HEX[title >> (28 - 4 * i) & 15];
-	out[sizeof PREFIX - 1 + 8] = 0;
+		*at++ = HEX[title >> (28 - 4 * i) & 15];
+	if (number > 1) {
+		*at++ = ' ';
+		if (number >= 10)
+			*at++ = (char)('0' + number / 10 % 10);
+		*at++ = (char)('0' + number % 10);
+	}
+	*at = 0;
 }
+
+// How many members a lobby takes before newcomers go to the game's next one. Every member connects to every
+// other and sends each its broadcasts, so this bounds the traffic as well.
+#ifndef SILTA_LOBBY_MEMBERS
+#define SILTA_LOBBY_MEMBERS 12
+#endif
+static uint32_t lobby_number = 1;
 
 // With automatic lobbies on and no room chosen, the plugin listens in the running game's lobby without joining:
 // it connects to the relays but says nothing. It joins when the console sends System Link traffic (a search), or
@@ -389,9 +458,13 @@ static void lobby_name(uint32_t title, char *out)
 // until a search reaches it. It goes back to listening after two minutes without traffic of its own.
 // Where the plugin cannot tell that a game hosts (host.h), it joins for anyone who announces; a console that
 // joined so and never sent anything was not hosting, and then ignores others for a while.
+// Listening also tells how many members the lobby has. A console about to join a full one listens in the game's
+// next lobby instead, and so on; it starts again from the first when it goes back to listening.
 static void lobby_tick(void)
 {
-	enum { IDLE_MS = 120000, DEAF_MS = 600000 };
+	enum { IDLE_MS = 120000, DEAF_MS = 600000, SETTLE_MS = 4000, LOBBIES = 8 };
+	static int want, want_fresh;
+	static uint64_t relays_since_ms;
 	static uint32_t seen, sent_at_join, title_before;
 	static uint64_t seen_ms, deaf_until_ms;
 	static int watch_tried, hosting_before;
@@ -401,6 +474,8 @@ static void lobby_tick(void)
 			leave();
 		if (!joined)
 			callbacks(0);
+		want = 0;
+		lobby_number = 1;
 		return;
 	}
 	callbacks(1); // To see the game's first System Link frame.
@@ -433,11 +508,14 @@ static void lobby_tick(void)
 	if (joined && in_lobby && title != lobby_title) {
 		plat_log("main: lobby of %08X: the game ended", (unsigned)lobby_title);
 		leave();
+		want = 0;
+		lobby_number = 1;
 	}
 	if (!joined && title) {
-		char name[32];
-		lobby_name(title, name);
+		char name[40];
+		lobby_name(title, lobby_number, name);
 		lobby_title = title;
+		relays_since_ms = 0;
 		join_room(name, 1, 1);
 		return;
 	}
@@ -445,12 +523,31 @@ static void lobby_tick(void)
 		return;
 	if (lobby_listening) {
 		const int heard = room_heard(joined) && (host_watching() ? hosting : now >= deaf_until_ms);
-		if (fresh || heard) {
-			plat_log("main: lobby of %08X: joining, %s", (unsigned)title, fresh ? "the game uses System Link"
+		if ((fresh || heard) && !want) {
+			want = 1;
+			want_fresh = fresh;
+		}
+		// The count of members is good once the relays have had a moment to hand over what they hold.
+		if (!room_relays_up(joined))
+			relays_since_ms = 0;
+		else if (!relays_since_ms)
+			relays_since_ms = now;
+		if (want && relays_since_ms && now - relays_since_ms >= SETTLE_MS) {
+			const int members = room_members_seen(joined);
+			if (members >= SILTA_LOBBY_MEMBERS && lobby_number < LOBBIES) {
+				plat_log("main: lobby %u of %08X is full (%d members); trying the next", (unsigned)lobby_number,
+					(unsigned)title, members);
+				leave();
+				lobby_number++;
+				return;
+			}
+			plat_log("main: lobby %u of %08X: joining, %s", (unsigned)lobby_number, (unsigned)title,
+				want_fresh ? "the game uses System Link"
 				: hosting ? "the game hosts and someone is looking for players" : "someone is looking for players");
 			lobby_listening = 0;
-			sent_at_join = fresh ? count - 1 : count;
+			sent_at_join = want_fresh ? count - 1 : count;
 			seen_ms = now;
+			want = 0;
 			room_activate(joined);
 		}
 	} else if (now - seen_ms > IDLE_MS) {
@@ -460,6 +557,7 @@ static void lobby_tick(void)
 		if (sent_nothing)
 			deaf_until_ms = now + DEAF_MS;
 		leave();
+		lobby_number = 1;
 	}
 }
 
@@ -478,7 +576,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -490,17 +588,26 @@ static int32_t control_request(const char *command)
 
 static int32_t control_state(silta_state_t *out, uint32_t bytes)
 {
-	if (!out || bytes < sizeof *out)
+	static silta_state_t copy; // too large for the caller's stack to be asked for it
+	static volatile uint32_t copying;
+	if (!out || bytes < 4)
 		return SILTA_REQUEST_BAD;
+	if (!__sync_bool_compare_and_swap(&copying, 0, 1))
+		return SILTA_REQUEST_BUSY;
 	for (;;) {
 		const uint32_t before = state_sequence;
 		if (!(before & 1)) {
-			*out = state_now;
+			copy = state_now;
 			__sync_synchronize();
 			if (state_sequence == before)
-				return 0;
+				break;
 		}
 	}
+	// As much as the caller has room for: its build may know fewer fields, or more.
+	memset(out, 0, bytes);
+	memcpy(out, &copy, bytes < sizeof copy ? bytes : sizeof copy);
+	__sync_lock_release(&copying);
+	return 0;
 }
 
 silta_control_table silta_control = { SILTA_CONTROL_MAGIC, 0, SILTA_CONTROL_VERSION, control_request,
@@ -508,11 +615,16 @@ silta_control_table silta_control = { SILTA_CONTROL_MAGIC, 0, SILTA_CONTROL_VERS
 
 static void state_publish(void)
 {
-	silta_state_t next = { 0 };
+	static silta_state_t next;
+	memset(&next, 0, sizeof next);
 	next.bytes = sizeof next;
 	next.in_room = joined != NULL && !lobby_listening;
 	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : 0;
-	next.relays = sizeof relays / sizeof relays[0];
+	int relay_count = 0;
+	const char *const *const relay_names = relays_in_use(&relay_count);
+	next.relays = (uint32_t)relay_count;
+	for (int i = 0; i < relay_count && i < SILTA_RELAYS; i++)
+		strcpy(next.relay[i], relay_names[i]);
 	next.peers = joined ? (uint32_t)room_connected(joined) : 0;
 	next.frames_out = bridge.out;
 	next.frames_in = bridge.in;
@@ -525,6 +637,18 @@ static void state_publish(void)
 	strcpy(next.room, room_name);
 	next.host_watch = (uint32_t)host_watching();
 	next.hosting = (uint32_t)host_hosting();
+	next.lobby_number = in_lobby ? lobby_number : 0;
+	if (joined && !lobby_listening) {
+		static room_peer peers[SILTA_PEERS];
+		const int count = room_peers(joined, peers, SILTA_PEERS);
+		next.peer_count = (uint32_t)count;
+		for (int i = 0; i < count && i < SILTA_PEERS; i++) {
+			next.peer[i].id_high = (uint32_t)(peers[i].id >> 32);
+			next.peer[i].id_low = (uint32_t)peers[i].id;
+			next.peer[i].connected = (uint32_t)peers[i].connected;
+			strncpy(next.peer[i].path, peers[i].path, sizeof next.peer[i].path - 1);
+		}
+	}
 	state_sequence++;
 	__sync_synchronize();
 	state_now = next;
@@ -553,8 +677,10 @@ static int execute(const char *command)
 	}
 	if (command[0] == 't') {
 		const uint64_t start = plat_ms();
-		ws *socket = ws_open(relays[0], 15000);
-		plat_log("main: %s: %s after %u ms", relays[0], socket ? ws_suite(socket) : "FAILED",
+		int count = 0;
+		const char *const first = relays_in_use(&count)[0];
+		ws *socket = ws_open(first, 15000);
+		plat_log("main: %s: %s after %u ms", first, socket ? ws_suite(socket) : "FAILED",
 			(unsigned)(plat_ms() - start));
 		if (socket)
 			ws_close(socket);
@@ -573,6 +699,20 @@ static int execute(const char *command)
 	if (command[0] == 'a' && command[1] == ' ') {
 		automatic = command[2] == '1';
 		settings_save();
+	}
+	// Relays: "r URL" adds one, "r" alone goes back to the built-in ones. A room the plugin is in is joined anew.
+	if (command[0] == 'r') {
+		const int changed = command[1] == ' ' ? !relay_add(command + 2) : command[1] == 0;
+		if (command[1] == 0)
+			own_relay_count = 0;
+		plat_log("main: relays: %s, %d of the player's own", changed ? "changed" : "REFUSED", own_relay_count);
+		if (changed) {
+			settings_save();
+			if (joined) {
+				leave();
+				join();
+			}
+		}
 	}
 	if (command[0] == 'l') {
 		room_name[0] = 0;
@@ -621,8 +761,8 @@ static int dev_command(char *command, uint32_t bytes, uint32_t wait_ms)
 }
 #endif
 
-// The command loop, on a thread of its own: plugin_main's thread is on hardware thread 2, which gets no time while a
-// system dialog waits for the player (a title update prompt as a game starts, for one).
+// The command loop, on a thread of its own, on hardware thread 4: hardware thread 2 gets no time while a system
+// dialog waits for the player (a title update prompt as a game starts, for one).
 static void control_run(void *context)
 {
 	enum { TICK_MS = 200, CLOCK_SOON_MS = 3000, CLOCK_LATER_MS = 20000, CLOCK_SOON_TRIES = 20, JOIN_WITHOUT_CLOCK_TRIES = 3 };
@@ -679,7 +819,10 @@ static void control_run(void *context)
 	control_done = 1;
 }
 
-void plugin_main(HANDLE module)
+static volatile int main_running, main_own_thread;
+static HANDLE main_module;
+
+static void silta_main(HANDLE module)
 {
 	settings_locate(module);
 	silta_control.self = (uint32_t)(uintptr_t)&silta_control;
@@ -697,6 +840,7 @@ void plugin_main(HANDLE module)
 		XboxKrnlVersion->build, XboxKrnlVersion->qfe, (unsigned)plat_unix_time());
 	const int roots = ws_set_roots(link_roots, sizeof link_roots);
 	plat_log("main: built-in roots: %s", roots ? "NONE PARSED" : "parsed");
+	roots_load();
 	bridge.mutex = plat_mutex_new();
 	report(NULL);
 
@@ -721,4 +865,54 @@ void plugin_main(HANDLE module)
 	// A thread still inside the image would crash the console once it is unloaded, so then it stays.
 	while (left)
 		plat_sleep(60000);
+}
+
+static uint32_t main_thread(void *context)
+{
+	(void)context;
+	silta_main(main_module);
+	main_running = 0;
+	return 0;
+}
+
+// The image's entry point, in place of xsdk's, which it calls first. xsdk starts plugin_main on hardware thread 2,
+// and that one gets no time while a system dialog waits for the player: a plugin loaded then would start only
+// once the dialog was closed. So the work is started here on a thread of hardware thread 4, and plugin_main only
+// waits for it, since its return unloads the image.
+uint32_t xsdk_plugin_entry(HANDLE module, uint32_t reason, void *reserved);
+
+static volatile int main_fallback;
+
+uint32_t silta_entry(HANDLE module, uint32_t reason, void *reserved)
+{
+	enum { ATTACH = 1, STACK_BYTES = 64 * 1024, SYSTEM_THREAD = 2, HARDWARE_THREAD = 4 };
+	if (reason != ATTACH)
+		return xsdk_plugin_entry(module, reason, reserved);
+	main_module = module;
+	main_running = main_own_thread = 1;
+	// xsdk's part first: it sets up what its log needs.
+	const uint32_t result = xsdk_plugin_entry(module, reason, reserved);
+	HANDLE thread = 0;
+	uint32_t id = 0;
+	if (result && NT_SUCCESS(ExCreateThread(&thread, STACK_BYTES, &id, NULL, (void *)main_thread, NULL,
+			SYSTEM_THREAD | 1u << (24 + HARDWARE_THREAD))))
+		(void)NtClose(thread);
+	else
+		main_fallback = 1; // Then plugin_main does the work, as before.
+	return result;
+}
+
+void plugin_main(HANDLE module)
+{
+	const int64_t interval = -10000ll * 200;
+	while (main_running) {
+		if (main_fallback) {
+			silta_main(module);
+			return;
+		}
+		(void)KeDelayExecutionThread(0, 0, &interval);
+	}
+	// The other thread is past its last line of ours; a moment for it to be out of the image altogether.
+	for (int i = 0; i < 5; i++)
+		(void)KeDelayExecutionThread(0, 0, &interval);
 }

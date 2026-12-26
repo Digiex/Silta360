@@ -8,6 +8,8 @@ typedef struct ws ws;
 
 // Roots for every connection: PEM text ending in a zero byte, |bytes| counting that zero. 0 when at least one parsed.
 int ws_set_roots(const char *pem, size_t bytes);
+// More roots, after ws_set_roots, in the same form. 0 when all of them parsed.
+int ws_add_roots(const char *pem, size_t bytes);
 
 // |url| is wss://host[:port][/path]. NULL when it can't connect; the reason is logged.
 ws *ws_open(const char *url, uint32_t timeout_ms);

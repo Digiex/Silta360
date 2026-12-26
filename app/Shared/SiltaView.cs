@@ -2,6 +2,7 @@
 // rows that change it.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Adk360.Controls;
 using Adk360.Platform;
@@ -63,7 +64,7 @@ public sealed class SiltaView : UserControl
             Children = { heading, status, list },
         };
         timer.Tick += (_, _) => Refresh();
-        AttachedToVisualTree += (_, _) => { Refresh(); timer.Start(); FocusHelper.Focus(list); };
+        AttachedToVisualTree += (_, _) => { ReadSlot(); Refresh(); timer.Start(); FocusHelper.Focus(list); };
         DetachedFromVisualTree += (_, _) => timer.Stop();
     }
 
@@ -73,6 +74,33 @@ public sealed class SiltaView : UserControl
         if (!Silta.IsLoaded)
             message = Silta.Load(pluginPath) ?? "";
         Refresh();
+    }
+
+    // Read when the page opens and after a change: it reads a file.
+    int slot = -1;
+
+    void ReadSlot()
+    {
+        try { slot = Silta.SlotState(pluginPath); }
+        catch (Exception) { slot = -1; }
+    }
+
+    const string SlotNotice = "Silta360 will be loaded by the console's launcher every time the console starts, from "
+        + "the place it is in now, so do not move or delete this app afterwards without turning this off first. A "
+        + "plugin loaded this early can, if something is wrong with it, keep the console from starting; the launcher's "
+        + "settings file as it is now is kept beside it as launch.ini.before-silta360. Without this, Silta360 starts "
+        + "when you open this app. Turn it on?";
+
+    async Task ToggleSlot(bool on)
+    {
+        if (!on)
+        {
+            int? answer = await Guide.ShowMessageBoxAsync("Start with the console", SlotNotice, new[] { "Turn on", "Cancel" });
+            if (answer != 0)
+                return;
+        }
+        message = Silta.SetSlot(!on, pluginPath) ?? "";
+        ReadSlot();
     }
 
     void Refresh()
@@ -91,6 +119,14 @@ public sealed class SiltaView : UserControl
             if (state.Room.Length > 0)
                 rows.Add(new Row { Title = "Leave the room", Detail = "", Run = () => { Silta.Leave(); return Task.CompletedTask; } });
             rows.Add(new Row { Title = "Automatic lobbies", Detail = state.Automatic ? "on" : "off", Run = () => ToggleAutomatic(state.Automatic) });
+            if (slot == Silta.SlotOn || slot == Silta.SlotOff)
+                rows.Add(new Row { Title = "Start with the console", Detail = slot == Silta.SlotOn ? "on" : "off", Run = () => ToggleSlot(slot == Silta.SlotOn) });
+            bool builtIn = state.RelayList.Count == 0 || state.RelayList[0] == BuiltInFirst;
+            rows.Add(new Row { Title = "Add a relay", Detail = builtIn ? "the built-in relays are in use" : string.Join(", ", state.RelayList.Select(Host)), Run = AddRelay });
+            if (!builtIn)
+                rows.Add(new Row { Title = "Use the built-in relays", Detail = "", Run = () => { Silta.BuiltInRelays(); return Task.CompletedTask; } });
+            foreach (SiltaPeer peer in state.PeerList)
+                rows.Add(new Row { Title = "Player " + peer.Id.Substring(0, 4), Detail = peer.How, Run = () => Task.CompletedTask });
         }
         // The list is redrawn only when what it shows changed, so the selection stays put.
         string key = "";
@@ -108,7 +144,7 @@ public sealed class SiltaView : UserControl
         if (!state.Loaded)
             return "Silta360 is not running on this console.";
         string where = !state.InRoom ? (!state.Automatic ? "Not in a room." : state.Hosting ? "A game here hosts; waiting for someone to look for players." : "Waiting for a game to use System Link.")
-            : state.InLobby ? $"In the automatic lobby of game {state.TitleId:X8}." : $"In the room \"{state.Room}\".";
+            : state.InLobby ? $"In the automatic lobby{(state.LobbyNumber > 1 ? " " + state.LobbyNumber : "")} of game {state.TitleId:X8}." : $"In the room \"{state.Room}\".";
         string net = state.InRoom ? $" Relays {state.RelaysUp} of {state.Relays}, players connected: {state.Peers}." : "";
         string frames = state.FramesOut + state.FramesIn > 0 ? $" Frames sent {state.FramesOut}, received {state.FramesIn}." : "";
         string clock = state.ClockFromNetwork ? "" : " The time could not be had from the network; the console's clock must be right.";
@@ -136,6 +172,24 @@ public sealed class SiltaView : UserControl
             return;
         name = name.Trim();
         message = name.Length == 0 ? "" : Silta.Join(name) ? "" : "The plugin did not take the request.";
+    }
+
+    // The first of the plugin's built-in relays: a list that starts with it is the built-in one.
+    const string BuiltInFirst = "wss://nos.lol";
+
+    static string Host(string url) => url.StartsWith("wss://") ? url.Substring(6) : url;
+
+    async Task AddRelay()
+    {
+        string url = await Guide.ShowKeyboardAsync("Silta360", "A relay's address, like wss://relay.example. Everyone in a room must use at least one relay the others use too.",
+            "wss://", Silta.RelayMax);
+        if (url == null)
+            return;
+        url = url.Trim();
+        if (url.Length <= 6)
+            return;
+        message = !url.StartsWith("wss://") ? "A relay's address starts with wss://."
+            : Silta.AddRelay(url) ? "" : "The plugin did not take the request.";
     }
 
     Task NewRoom()

@@ -1,5 +1,6 @@
 // The plugin as an app sees it: loading it, its state, and requests to it, through siltaload.dll.
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -23,13 +24,32 @@ public sealed class SiltaState
     public string Room = "";
     public bool HostWatch;
     public bool Hosting;
+    public int LobbyNumber;
+    public int PeerCount;
+    public List<SiltaPeer> PeerList = new();
+    public List<string> RelayList = new();
+}
+
+// Another member of the room.
+public sealed class SiltaPeer
+{
+    public string Id = "";
+    public bool Connected;
+    public string Path = "";
+
+    // The path in words a player can use: whether the other one is on this network or reached over the internet.
+    public string How => !Connected ? "connecting"
+        : Path == "host to host" ? "on this network"
+        : Path.Contains("relay") ? "through a relay server"
+        : Path.Length > 0 ? "over the internet, directly" : "connected";
 }
 
 public static class Silta
 {
     public const string PluginFile = "silta360.xex";
     public const int RoomNameMax = 79;
-    const int StateBytes = 13 * 4 + 80 + 2 * 4;
+    const int PeerSlots = 8, PeerBytes = 32, RelaySlots = 4, RelayBytes = 64;
+    const int StateBytes = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -47,6 +67,28 @@ public static class Silta
     static extern int silta_state(byte[] state, uint bytes);
     [DllImport(Native, EntryPoint = "#5", CharSet = CharSet.Ansi)]
     static extern int silta_load_near(string relative);
+    [DllImport(Native, EntryPoint = "#6", CharSet = CharSet.Ansi)]
+    static extern int silta_slot_state(string relative);
+    [DllImport(Native, EntryPoint = "#7", CharSet = CharSet.Ansi)]
+    static extern int silta_slot_set(string relative, int on);
+
+    // Starting with the console, on consoles whose launcher has plugin slots (src/slot.h).
+    public const int SlotNoFile = 0, SlotOff = 1, SlotOn = 2;
+    public static int SlotState(string relative = PluginFile) => silta_slot_state(relative);
+    // Null when done, else why not.
+    public static string SetSlot(bool on, string relative = PluginFile)
+    {
+        int status = silta_slot_set(relative, on ? 1 : 0);
+        return status switch
+        {
+            SlotOn or SlotOff => null,
+            SlotNoFile => "This console's launcher has no settings file.",
+            -20 => "Every plugin slot of the launcher is taken.",
+            -22 => "The launcher cannot load plugins from the drive this app is on.",
+            -23 => "The launcher's settings file is too large.",
+            _ => "The launcher's settings file could not be written.",
+        };
+    }
 
     public static bool IsLoaded => silta_is_loaded(PluginFile) != 0;
 
@@ -95,7 +137,34 @@ public static class Silta
             state.HostWatch = Word(raw, (RoomAt + RoomBytes) / 4) != 0;
             state.Hosting = Word(raw, (RoomAt + RoomBytes) / 4 + 1) != 0;
         }
+        if (Word(raw, 0) >= StateBytes)
+        {
+            int at = RoomAt + RoomBytes + 8;
+            state.LobbyNumber = (int)Word(raw, at / 4);
+            state.PeerCount = (int)Word(raw, at / 4 + 1);
+            at += 8;
+            for (int i = 0; i < PeerSlots && i < state.PeerCount; i++, at += PeerBytes)
+                state.PeerList.Add(new SiltaPeer
+                {
+                    Id = $"{Word(raw, at / 4):X8}{Word(raw, at / 4 + 1):X8}",
+                    Connected = Word(raw, at / 4 + 2) != 0,
+                    Path = Text(raw, at + 12, PeerBytes - 12),
+                });
+            at = RoomAt + RoomBytes + 16 + PeerSlots * PeerBytes;
+            for (int i = 0; i < RelaySlots; i++, at += RelayBytes)
+            {
+                string relay = Text(raw, at, RelayBytes);
+                if (relay.Length > 0)
+                    state.RelayList.Add(relay);
+            }
+        }
         return state;
+    }
+
+    static string Text(byte[] raw, int at, int bytes)
+    {
+        int end = Array.IndexOf<byte>(raw, 0, at, bytes);
+        return Encoding.UTF8.GetString(raw, at, (end < 0 ? at + bytes : end) - at);
     }
 
     // The console's byte order, whatever the runtime's.
@@ -106,6 +175,10 @@ public static class Silta
     public static bool Join(string room) => Request("j " + room);
     public static bool Leave() => Request("l");
     public static bool SetAutomatic(bool on) => Request(on ? "a 1" : "a 0");
+    // Relays to use in place of the built-in ones: up to four, each "wss://host".
+    public const int RelayMax = 63;
+    public static bool AddRelay(string url) => Request("r " + url);
+    public static bool BuiltInRelays() => Request("r");
 
     static bool Request(string command)
     {

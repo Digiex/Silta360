@@ -13,6 +13,8 @@ enum {
 	TICK_MS = 250,
 	HELLO_MS = 30000,
 	HELLO_REPLY_GAP_MS = 2000,
+	SEEN_MS = 75000, // Members announce themselves every HELLO_MS; two missed and one is taken to be gone.
+	SEEN = 32,
 	CONNECT_TIMEOUT_MS = 30000,
 	QUEUE = 32,
 	SIGNAL_LIMIT = 6 * 1024, // A signal's JSON; a description is at most about 4 KB.
@@ -32,6 +34,7 @@ typedef struct {
 	agent *context;
 	int offering, connected, described;
 	uint64_t started_ms;
+	char path[24];
 } peer;
 
 // What an ICE connection's handlers get, which outlives the peer entry it was made for.
@@ -63,6 +66,9 @@ struct room {
 	uint64_t next_hello_ms, last_hello_reply_ms;
 	volatile int stopping, running, listening, heard;
 	uint64_t heard_from;
+	struct {
+		uint64_t id, ms;
+	} seen[SEEN]; // Who announced themselves while this side listened; ms 0 for a free entry.
 };
 
 static void id_text(char out[17], uint64_t id)
@@ -220,7 +226,7 @@ static void start(room *r, uint64_t id, int offering, const char *offer)
 			if (!r->peers[i].connection && !r->peers[i].context)
 				entry = &r->peers[i];
 		if (entry)
-			*entry = (peer){ id, NULL, context, offering, 0, !offering, plat_ms() };
+			*entry = (peer){ id, NULL, context, offering, 0, !offering, plat_ms(), { 0 } };
 		plat_unlock(r->mutex);
 		if (!entry) {
 			plat_free(context);
@@ -293,6 +299,27 @@ static void answer(room *r, uint64_t from, const char *description)
 		drop(r, from, "sent an answer that doesn't parse");
 }
 
+// On the room's thread; room_members_seen reads without the lock, and a count that is off by one for a moment
+// does no harm.
+static void note_seen(room *r, uint64_t id, int present)
+{
+	const uint64_t now = plat_ms();
+	int at = -1;
+	for (int i = 0; i < SEEN; i++) {
+		if (r->seen[i].ms && r->seen[i].id == id)
+			at = i;
+		else if (at < 0 && (!r->seen[i].ms || now - r->seen[i].ms > SEEN_MS))
+			at = i;
+	}
+	for (int i = 0; i < SEEN; i++)
+		if (r->seen[i].ms && r->seen[i].id == id && i != at)
+			r->seen[i].ms = 0;
+	if (at < 0)
+		return;
+	r->seen[at].id = id;
+	r->seen[at].ms = present ? (now ? now : 1) : 0;
+}
+
 static void received(room *r, const char *event_text)
 {
 	json event, created, content, member;
@@ -327,13 +354,16 @@ static void received(room *r, const char *event_text)
 		if (r->listening) {
 			// Someone who has left since is nobody to join for.
 			if (!strcmp(type, "hello")) {
+				note_seen(r, from, 1);
 				r->heard_from = from;
 				r->heard = 1;
 				char name[17];
 				id_text(name, from);
 				plat_log("room: heard %s", name);
-			} else if (!strcmp(type, "bye") && from == r->heard_from) {
-				r->heard = 0;
+			} else if (!strcmp(type, "bye")) {
+				note_seen(r, from, 0);
+				if (from == r->heard_from)
+					r->heard = 0;
 			}
 		} else if (to_us && (!has_description || json_string(member, description, SIGNAL_LIMIT) >= 0)) {
 			if (!strcmp(type, "hello"))
@@ -374,6 +404,13 @@ static void run_task(room *r, task t)
 		char name[17], path[48];
 		id_text(name, t.peer);
 		ice_path(connection, path, sizeof path);
+		plat_lock(r->mutex);
+		entry = find(r, t.peer);
+		if (entry && entry->context->session == t.session) {
+			strncpy(entry->path, path, sizeof entry->path - 1);
+			entry->path[sizeof entry->path - 1] = 0;
+		}
+		plat_unlock(r->mutex);
 		plat_log("room: connected to peer %s, %s", name, path);
 		if (r->config.connected)
 			r->config.connected(r->config.context, t.peer, path);
@@ -485,6 +522,33 @@ int room_connected(room *r)
 	for (int i = 0; i < ROOM_PEERS; i++)
 		count += r->peers[i].connection && r->peers[i].connected;
 	plat_unlock(r->mutex);
+	return count;
+}
+
+int room_peers(room *r, room_peer *out, int max)
+{
+	int count = 0;
+	plat_lock(r->mutex);
+	for (int i = 0; i < ROOM_PEERS; i++) {
+		if (!r->peers[i].connection)
+			continue;
+		if (count < max) {
+			out[count].id = r->peers[i].id;
+			out[count].connected = r->peers[i].connected;
+			memcpy(out[count].path, r->peers[i].path, sizeof out[count].path);
+		}
+		count++;
+	}
+	plat_unlock(r->mutex);
+	return count;
+}
+
+int room_members_seen(room *r)
+{
+	const uint64_t now = plat_ms();
+	int count = 0;
+	for (int i = 0; i < SEEN; i++)
+		count += r->seen[i].ms && now - r->seen[i].ms <= SEEN_MS;
 	return count;
 }
 

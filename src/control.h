@@ -13,11 +13,23 @@ enum {
 	SILTA_NOT_LOADED = -10, // no plugin, or one without a table of this version
 	SILTA_REQUEST_BUSY = -11, // the request before this one hasn't been taken yet; try again shortly
 	SILTA_REQUEST_BAD = -12,
+	SILTA_PEERS = 8,
+	SILTA_RELAYS = 4,
+	SILTA_RELAY_BYTES = 64,
 };
+
+// One other member of the room.
+typedef struct {
+	uint32_t id_high, id_low; // its id in the room, which changes whenever it joins
+	uint32_t connected; // 1 connected, 0 still connecting
+	char path[20]; // once connected, how: the kinds of the two addresses, "host to host" on one network,
+	               // "srflx to srflx" across the internet
+} silta_peer_t;
 
 // What the plugin is doing, as of at most a quarter of a second ago. 32-bit fields, most significant byte first.
 // A plugin and an app's siltaload.dll can be of different builds: new fields go at the end, and a change to the
-// ones here needs a new SILTA_CONTROL_VERSION.
+// ones here needs a new SILTA_CONTROL_VERSION. An app that knows fewer fields gets the ones it has room for; one
+// that knows more finds from |bytes| which the plugin filled in, the rest being zero.
 typedef struct {
 	uint32_t bytes; // of this structure as the plugin knows it
 	uint32_t in_room; // 1 while the plugin is in a room
@@ -35,11 +47,16 @@ typedef struct {
 	char room[SILTA_ROOM_NAME_BYTES]; // the kept room's name, "" for none
 	uint32_t host_watch; // 1 when the plugin can tell that a game here hosts
 	uint32_t hosting; // 1 while a game here hosts a System Link session
+	uint32_t lobby_number; // which of the game's lobbies, from 1; above 1 when the ones before were full
+	uint32_t peer_count; // members being connected to or connected; the first SILTA_PEERS of them follow
+	silta_peer_t peer[SILTA_PEERS];
+	char relay[SILTA_RELAYS][SILTA_RELAY_BYTES]; // the relays in use, "" for none
 	// New fields go here.
 } silta_state_t;
 
 // Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "l" leaves and
-// forgets it, "a 1" and "a 0" turn automatic lobbies on and off.
+// forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "r URL" adds a relay to use in place of the
+// built-in ones (up to four, kept), "r" goes back to the built-in ones.
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {
 	char magic[16];
