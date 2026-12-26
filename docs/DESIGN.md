@@ -88,7 +88,9 @@ hosting gets a lobby of its own:
   next time the game starts hosting.
 - A game that searched first and then hosts is taken out of the lobby its search joined, and its player is
   asked: a session is never shared before that.
-- The host stays in its lobby for as long as it hosts, and leaves two minutes after it stops.
+- The host stays in its lobby for as long as it hosts, and leaves two minutes after it stops. Hosting again within
+  that time keeps the lobby and its code, without a new question. Searching within that time closes the lobby
+  at once: the player wants someone else's game.
 - A game that searches is put in the lobby its title has when there is one, without a question. With several,
   the plugin shows a system message box over the game with the lobbies, the fullest first, each as "NAME CODE
   (players)". A message box takes three buttons, so more than three lobbies are shown two at a time with "More
@@ -190,7 +192,8 @@ for tests.
 
 The plugin tells the player what it did with the system's own pop-up notifications, so it is seen inside a game:
 when it joins a game's lobby (or another lobby because the first is full), when it leaves a lobby nobody plays
-in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when a host keeps
+in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when hosting in it
+ends, starts again or the lobby closes, when a host keeps
 its game on its own network, and when a player connects or leaves. Listening in a lobby says nothing.
 `notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
 over a title that is presenting frames, and apart from the picture a screenshot takes. It also shows one only

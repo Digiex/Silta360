@@ -672,8 +672,15 @@ static void lobby_tick(void)
 		plat_log("main: lobby of %08X: idle%s", (unsigned)lobby_title, sent_nothing ? ", and this console sent nothing" : "");
 		if (sent_nothing)
 			deaf_until_ms = now + DEAF_MS;
+		static char closed[48];
+		const int own = lobby_own;
+		if (own) {
+			strcpy(closed, "lobby ");
+			strcpy(closed + strlen(closed), lobby_code);
+			strcpy(closed + strlen(closed), " is closed");
+		}
 		leave();
-		notify("left the lobby, nobody is playing");
+		notify(own ? closed : "left the lobby, nobody is playing");
 		lobby_number = 1;
 	}
 }
@@ -797,6 +804,22 @@ static void directory_tick(void)
 	plat_log("main: directory: %s %08X \"%s\", lobby %u, %u players%s", hosting ? "hosting" : "stopped hosting",
 		(unsigned)(hosting ? title : published_title), name, (unsigned)(hosting ? lobby_number : published_lobby),
 		(unsigned)players, joined || browsing ? "" : " (no relay connection: not sent)");
+	// A host hears when its own lobby stops being hosted, and when the same lobby is hosted again before it closed.
+	static char ended_code[SILTA_CODE_BYTES];
+	static char said[72];
+	if (!hosting && published && published_code[0]) {
+		strcpy(ended_code, published_code);
+		strcpy(said, "lobby ");
+		strcpy(said + strlen(said), published_code);
+		strcpy(said + strlen(said), ": hosting ended, host again soon to keep it");
+		notify(said);
+	} else if (hosting && lobby_code[0] && !strcmp(ended_code, lobby_code)) {
+		ended_code[0] = 0;
+		strcpy(said, "lobby ");
+		strcpy(said + strlen(said), lobby_code);
+		strcpy(said + strlen(said), " is open again");
+		notify(said);
+	}
 	published = hosting;
 	published_at = now;
 	published_players = players;
@@ -949,6 +972,17 @@ static void named_tick(void)
 			asking = NAME;
 			asked_title = title;
 		}
+	}
+	// A host that stopped hosting and now searches wants someone else's game: its own lobby, which would stay a
+	// while longer for a host that hosts again, is closed at once, and the search is served like any other.
+	if (fresh && !hosting && lobby_own && !asking) {
+		static char closed[48];
+		strcpy(closed, "lobby ");
+		strcpy(closed + strlen(closed), lobby_code);
+		strcpy(closed + strlen(closed), " is closed");
+		plat_log("main: the game searches now: closing its own lobby %s", lobby_code);
+		leave();
+		notify(closed);
 	}
 	if ((fresh || ask_again) && !hosting && !asking && !lobby_code[0] && (!joined || lobby_listening) &&
 		now >= quiet_until_ms && browsing) {
