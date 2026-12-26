@@ -42,10 +42,11 @@ public sealed class SiltaGame
     public int Players;
     public bool Hosting;
     public uint AgeSeconds;
+    public int LobbyNumber = 1;
     public string Name = "";
 
-    // The name of the title's first public lobby: joining it is joining a room of that name.
-    public string Lobby => $"Silta360 lobby {TitleId:X8}";
+    // The name of the title's public lobby that has a host in it: joining it is joining a room of that name.
+    public string Lobby => $"Silta360 lobby {TitleId:X8}" + (LobbyNumber > 1 ? " " + LobbyNumber : "");
 }
 
 // Another member of the room.
@@ -69,7 +70,7 @@ public static class Silta
     const int PeerSlots = 8, PeerBytes = 32, RelaySlots = 4, RelayBytes = 64;
     const int PeersEnd = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
     const int NotifyEnd = PeersEnd + 4;
-    const int GameSlots = 8, GameBytes = 56, GameNameBytes = 40;
+    const int GameSlots = 8, GameBytes = 60, GameNameBytes = 40;
     const int StateBytes = NotifyEnd + 8 + GameSlots * GameBytes;
     const int LoadedAlready = 1;
 
@@ -170,7 +171,8 @@ public static class Silta
                     Players = (int)Word(raw, at / 4 + 1),
                     Hosting = Word(raw, at / 4 + 2) != 0,
                     AgeSeconds = Word(raw, at / 4 + 3),
-                    Name = Text(raw, at + 16, GameNameBytes),
+                    LobbyNumber = (int)Math.Clamp(Word(raw, at / 4 + 4), 1u, 8u),
+                    Name = Text(raw, at + 20, GameNameBytes),
                 });
         }
         if (Word(raw, 0) >= NotifyEnd)
@@ -222,6 +224,8 @@ public static class Silta
     public static bool SetNotifications(bool on) => Request(on ? "n 1" : "n 0");
     // Has the plugin read the public directory of hosted games for the next minute and a half.
     public static bool Browse() => Request("b");
+    // Joins a room for one game: not kept over a restart, and a game's lobby is left when that game ends.
+    public static bool Visit(string room) => Request("v " + room);
     public static bool BuiltInRelays() => Request("r");
 
     static bool Request(string command)

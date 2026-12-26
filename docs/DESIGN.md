@@ -132,7 +132,10 @@ nothing about rooms changes.
 - **Reading:** on the request `b` the plugin asks the relays for the entries of the last three days and keeps
   them for a minute and a half; the page asks again while it is shown, so nothing stays connected under a game.
   Titles are listed with those hosted now first, then by when they were last hosted. The players of a title are
-  the largest count any of its present hosts gives for each lobby, added up.
+  the largest count any of its present hosts gives for each lobby, added up: the hosts' own word, not a count
+  taken in the lobby. Titles F0000000 to F0FFFFFF are kept for tests and not listed.
+- **Joining from the list** is a visit (`v ROOM`) to the title's first lobby with a host in it: the room is not
+  kept over a restart, and the plugin leaves it when that game, once started, ends.
 - **Trust:** anyone can publish an entry. The plugin takes every field as a claim, bounds it, strips what is not
   text from names, and does nothing because of an entry; the page only shows them and joins a lobby when the
   player says so. A relay ends the connection of a client that sends text that is not UTF-8, so names are cleaned
@@ -154,7 +157,7 @@ Nothing of it crosses the network. The plugin holds one control table in its ima
 own address, a version, and two functions (`src/control.h`). An app finds the plugin's module by name
 (`silta360.xex`), searches the image for the table and calls through it. `siltaload.dll` does this for apps:
 
-- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`, `b`) for the plugin's
+- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`, `v ROOM`, `b`) for the plugin's
   own thread, which takes them one at a time. A second request before the first was taken is answered "busy".
 - `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
   frame counters, its clock, the kept room's name, the relays in use, up to eight titles from the directory of hosted games, and up to eight of the room's other members

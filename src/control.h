@@ -39,6 +39,7 @@ typedef struct {
 	uint32_t players; // in the lobbies of hosts that are there now
 	uint32_t hosting; // 1 while a host is there now
 	uint32_t age_seconds; // since it was last hosted
+	uint32_t lobby; // which of its lobbies to join: the first with a host in it now
 	char name[SILTA_GAME_NAME_BYTES]; // UTF-8, "" when its hosts gave none
 } silta_game_t;
 
@@ -70,7 +71,8 @@ typedef struct {
 	// New fields go here.
 } silta_state_t;
 
-// Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "l" leaves and
+// Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "v ROOM"
+// joins it for a visit (not kept over a restart, and a game's lobby is left when that game ends), "l" leaves and
 // forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "r URL" adds a relay to use in place of the
 // built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
 // notifications on and off, "b" reads the public directory of hosted games for the next 90 seconds (ask again

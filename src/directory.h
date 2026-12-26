@@ -15,6 +15,7 @@ enum {
 	DIRECTORY_REFRESH_SECONDS = 120, // A host publishes its entry again this often.
 	DIRECTORY_FRESH_SECONDS = 330,   // An entry older than this is no longer a host waiting, only history.
 	DIRECTORY_KEPT_SECONDS = 3 * 24 * 3600,
+	DIRECTORY_TEST_TITLES = 0xF0, // Titles F0000000 to F0FFFFFF are for tests: not listed unless asked for.
 };
 
 // The relay message publishing an entry, into |out|; 0 when it fit. |name| may be empty. |players| counts the host.
@@ -25,6 +26,7 @@ typedef struct {
 	uint32_t title;
 	uint32_t players;                // In the lobbies of hosts that are there now; 0 when none is.
 	int hosting;                     // A host is there now.
+	uint32_t lobby;                  // The first of its lobbies with a host in it now; 1 when none has.
 	int64_t at;                      // When the title was last hosted, in Unix time.
 	char name[DIRECTORY_NAME_BYTES]; // As its latest host gave it: text of a stranger's.
 } directory_game;
@@ -36,4 +38,5 @@ void directory_publish(directory *d, const char *message, size_t length);
 // The titles, those hosted now first and then the latest hosted: up to |max| into |out|; how many were written.
 int directory_games(directory *d, int64_t now, directory_game *out, int max);
 void directory_close(directory *d);
+extern int directory_lists_tests; // Set to list the titles kept for tests too.
 #endif

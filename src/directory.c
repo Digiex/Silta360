@@ -97,6 +97,8 @@ int directory_entry(buffer *out, const nostr_keys *keys, int64_t now, uint32_t t
 
 enum { RECORDS = 64 };
 
+int directory_lists_tests;
+
 // One host's latest entry for one title.
 typedef struct {
 	char publisher[17]; // The start of its key: enough to tell hosts apart.
@@ -237,6 +239,8 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 	for (int i = 0; i < d->count; i++) {
 		const record *r = &d->record[i];
 		int at = -1;
+		if (r->title >> 24 == DIRECTORY_TEST_TITLES && !directory_lists_tests)
+			continue;
 		for (int g = 0; g < count && at < 0; g++)
 			if (out[g].title == r->title)
 				at = g;
@@ -279,8 +283,12 @@ int directory_games(directory *d, int64_t now, directory_game *out, int max)
 						lobby_players[lobby] = o->players;
 				}
 			}
-			for (int l = 1; l <= 8; l++)
+			out[at].lobby = 1;
+			for (int l = 8; l >= 1; l--) {
 				out[at].players += lobby_players[l];
+				if (lobby_players[l])
+					out[at].lobby = (uint32_t)l;
+			}
 		}
 	}
 	plat_unlock(d->mutex);

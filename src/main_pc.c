@@ -79,7 +79,7 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 
 static const char *const directory_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
 
-// silta --games [SECONDS]: the public directory of hosted games, as the relays hold it.
+// silta --games [SECONDS] [tests]: the public directory of hosted games, as the relays hold it.
 // silta --host TITLE NAME [PLAYERS] [LOBBY] [ended]: publishes an entry, for tests. TITLE is eight hex digits.
 static int directory_mode(int argc, char **argv)
 {
@@ -109,14 +109,16 @@ static int directory_mode(int argc, char **argv)
 		printf("published to %d relays: %.*s\n", directory_relays_up(d), (int)message.length, message.text);
 		Sleep(2500);
 	} else {
+		directory_lists_tests = argc > 3 && !strcmp(argv[3], "tests");
 		Sleep((argc > 2 ? atoi(argv[2]) : 5) * 1000);
 		directory_game games[16];
 		const int64_t now = plat_unix_time();
 		const int count = directory_games(d, now, games, 16);
 		printf("%d relays, %d titles\n", directory_relays_up(d), count);
 		for (int i = 0; i < count; i++)
-			printf("%08X  %-38s  %s, %u players, %d s ago\n", (unsigned)games[i].title, games[i].name,
-				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players, (int)(now - games[i].at));
+			printf("%08X  %-38s  %s, %u players, lobby %u, %d s ago\n", (unsigned)games[i].title, games[i].name,
+				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players, (unsigned)games[i].lobby,
+				(int)(now - games[i].at));
 	}
 	directory_close(d);
 	return 0;
@@ -125,7 +127,7 @@ static int directory_mode(int argc, char **argv)
 int main(int argc, char **argv)
 {
 	if (argc < 2) {
-		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS]\nsilta --host TITLE NAME [PLAYERS] [LOBBY] [ended]\n");
+		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS] [tests]\nsilta --host TITLE NAME [PLAYERS] [LOBBY] [ended]\n");
 		return 2;
 	}
 	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;

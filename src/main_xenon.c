@@ -6,6 +6,7 @@
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 //   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
 //   n 1 / n 0   pop-up notifications on / off, kept
+//   v ROOM   join a room for a visit: not kept, and a game's lobby is left when that game ends
 //   b   read the public directory of hosted games for the next 90 seconds
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
@@ -287,6 +288,8 @@ static void report(room *joined)
 // --- Notifications: the system's pop-ups, so a player in a game sees what the plugin did. ---
 
 static uint32_t notifications = 1; // on unless the player turned them off
+static int room_visit;        // the room named in room_name is for a visit: not kept
+static uint32_t visit_title; // the visited lobby's game, once it has been seen running
 static room *joined;
 static int lobby_listening_now(void);
 static uint32_t rooms_made; // counts the rooms made: a new room can have the address of the one before
@@ -420,7 +423,7 @@ static void settings_save(void)
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
-	strcpy(text + 5, room_name);
+	strcpy(text + 5, room_visit ? "" : room_name);
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
 	for (int i = 0; i < own_relay_count; i++) {
@@ -754,6 +757,36 @@ static void directory_tick(void)
 	published_lobby = lobby_number;
 }
 
+// A visit to a game's lobby is for that game: it is left when the game, once started, ends. The game is the one
+// the lobby's name gives; the app the visit was asked from is some other title.
+static void visit_tick(void)
+{
+	static const char PREFIX[] = "Silta360 lobby ";
+	if (!room_visit || strncmp(room_name, PREFIX, sizeof PREFIX - 1))
+		return;
+	uint32_t game = 0;
+	for (int i = 0; i < 8; i++) {
+		const char c = room_name[sizeof PREFIX - 1 + i];
+		const int digit = c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+		if (digit < 0)
+			return;
+		game = game << 4 | (uint32_t)digit;
+	}
+	const uint32_t title = running_title();
+	if (title == game) {
+		visit_title = game;
+		return;
+	}
+	if (visit_title != game)
+		return; // The game has not been started yet.
+	plat_log("main: the visit is over: the game ended");
+	room_visit = 0;
+	visit_title = 0;
+	room_name[0] = 0;
+	leave();
+	notify("left the lobby, the game ended");
+}
+
 static volatile int control_done;
 
 // --- Control from apps on this console (control.h). Called on the app's threads: memory of ours only. ---
@@ -769,7 +802,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'b')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'b' && command[0] != 'v')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -843,6 +876,7 @@ static void state_publish(void)
 			next.game[i].players = games[i].players;
 			next.game[i].hosting = (uint32_t)games[i].hosting;
 			next.game[i].age_seconds = now > games[i].at ? (uint32_t)(now - games[i].at) : 0;
+			next.game[i].lobby = games[i].lobby;
 			strncpy(next.game[i].name, games[i].name, sizeof next.game[i].name - 1);
 		}
 	}
@@ -903,7 +937,11 @@ static int execute(const char *command)
 	}
 	// A room set by command is kept: the plugin is in it again after the console restarts. Joining while in a
 	// room moves to the new one.
-	if (command[0] == 'j' && command[1] == ' ' && command[2] && strlen(command + 2) < sizeof room_name) {
+	// "v" is the same for a visit: the room is not kept, and visit_tick leaves it when the game ends.
+	if ((command[0] == 'j' || command[0] == 'v') && command[1] == ' ' && command[2] &&
+		strlen(command + 2) < sizeof room_name) {
+		room_visit = command[0] == 'v';
+		visit_title = 0;
 		if (joined && (in_lobby || strcmp(room_name, command + 2)))
 			leave();
 		strcpy(room_name, command + 2);
@@ -951,6 +989,7 @@ static int execute(const char *command)
 		}
 	}
 	if (command[0] == 'l') {
+		room_visit = 0;
 		room_name[0] = 0;
 		settings_save();
 		leave();
@@ -1045,6 +1084,8 @@ static void control_run(void *context)
 			request_state = 0;
 			running = execute(command);
 		}
+		if (running)
+			visit_tick();
 		if (running && started) {
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();

@@ -170,9 +170,10 @@ public sealed class SiltaView : UserControl
     async Task JoinLobby(SiltaGame game)
     {
         int? answer = await Guide.ShowMessageBoxAsync(GameName(game), "Join this game's public lobby? Then start the game "
-            + "and look for System Link games in it. Everyone in the lobby can see your public IP address.", new[] { "Join", "Cancel" });
+            + "and look for System Link games in it. You leave the lobby when the game ends or the console restarts. "
+            + "Everyone in the lobby can see your public IP address.", new[] { "Join", "Cancel" });
         if (answer == 0)
-            message = Silta.Join(game.Lobby) ? "" : "The plugin did not take the request.";
+            message = Silta.Visit(game.Lobby) ? "" : "The plugin did not take the request.";
     }
 
     static string Describe(SiltaState state)
