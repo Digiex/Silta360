@@ -30,6 +30,22 @@ public sealed class SiltaState
     public List<string> RelayList = new();
     public bool Notifications = true;
     public bool HasNotifications; // false with a plugin older than the setting
+    public bool HasGames; // false with a plugin older than the directory
+    public bool Browsing;
+    public List<SiltaGame> Games = new();
+}
+
+// A title from the public directory of hosted games. The name is text a stranger published.
+public sealed class SiltaGame
+{
+    public uint TitleId;
+    public int Players;
+    public bool Hosting;
+    public uint AgeSeconds;
+    public string Name = "";
+
+    // The name of the title's first public lobby: joining it is joining a room of that name.
+    public string Lobby => $"Silta360 lobby {TitleId:X8}";
 }
 
 // Another member of the room.
@@ -52,7 +68,9 @@ public static class Silta
     public const int RoomNameMax = 79;
     const int PeerSlots = 8, PeerBytes = 32, RelaySlots = 4, RelayBytes = 64;
     const int PeersEnd = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
-    const int StateBytes = PeersEnd + 4;
+    const int NotifyEnd = PeersEnd + 4;
+    const int GameSlots = 8, GameBytes = 56, GameNameBytes = 40;
+    const int StateBytes = NotifyEnd + 8 + GameSlots * GameBytes;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -142,6 +160,21 @@ public static class Silta
         }
         if (Word(raw, 0) >= StateBytes)
         {
+            state.HasGames = true;
+            state.Browsing = Word(raw, NotifyEnd / 4) != 0;
+            int count = (int)Math.Min(Word(raw, NotifyEnd / 4 + 1), (uint)GameSlots);
+            for (int i = 0, at = NotifyEnd + 8; i < count; i++, at += GameBytes)
+                state.Games.Add(new SiltaGame
+                {
+                    TitleId = Word(raw, at / 4),
+                    Players = (int)Word(raw, at / 4 + 1),
+                    Hosting = Word(raw, at / 4 + 2) != 0,
+                    AgeSeconds = Word(raw, at / 4 + 3),
+                    Name = Text(raw, at + 16, GameNameBytes),
+                });
+        }
+        if (Word(raw, 0) >= NotifyEnd)
+        {
             state.HasNotifications = true;
             state.Notifications = Word(raw, PeersEnd / 4) != 0;
         }
@@ -187,6 +220,8 @@ public static class Silta
     public const int RelayMax = 63;
     public static bool AddRelay(string url) => Request("r " + url);
     public static bool SetNotifications(bool on) => Request(on ? "n 1" : "n 0");
+    // Has the plugin read the public directory of hosted games for the next minute and a half.
+    public static bool Browse() => Request("b");
     public static bool BuiltInRelays() => Request("r");
 
     static bool Request(string command)

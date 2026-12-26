@@ -27,6 +27,9 @@ EXPECTED = [
     (ROOM, r'type == "answer"', "the answer signal"),
     (ROOM, r'type == "bye"', "the bye signal"),
 ]
+# This project's own kind of event (src/directory.h) must stay one xenia-edge does not use.
+OWN_KIND = "31360"
+NET = "src/xenia/net"
 
 
 def main() -> int:
@@ -46,6 +49,10 @@ def main() -> int:
         found = re.search(pattern, texts[path]) is not None
         missing += not found
         print(f"{'ok     ' if found else 'CHANGED'}  {what}: {pattern}")
+    for file in sorted((root / NET).glob("*")):
+        if file.is_file() and re.search(rf"\b{OWN_KIND}\b", file.read_text(encoding="utf-8", errors="replace")):
+            print(f"CLASH    {file.name} uses kind {OWN_KIND}, the kind of this project's directory entries")
+            missing += 1
     print("the room protocol is as this project knows it" if not missing else f"{missing} thing(s) changed upstream")
     return 1 if missing else 0
 

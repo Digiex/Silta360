@@ -26,7 +26,8 @@ public sealed class SiltaView : UserControl
         + "your public IP address, as in any peer-to-peer game. With automatic lobbies on, this console joins a game's "
         + "lobby when the game hosts or looks for System Link players. On a console where hosting cannot be detected, "
         + "it also joins when anyone else looks for players of the game you are running, even if you are playing alone. "
-        + "Turn automatic lobbies on?";
+        + "While a game here hosts in its public lobby, the game's name and the number of players are also listed "
+        + "publicly, without your name or address, so others can find the game. Turn automatic lobbies on?";
 
     readonly TextBlock heading = new() { Text = "Silta360", FontSize = 40, Foreground = Brushes.White };
     readonly TextBlock status = new() { FontSize = 22, Foreground = Brushes.Gainsboro, TextWrapping = TextWrapping.Wrap };
@@ -127,6 +128,13 @@ public sealed class SiltaView : UserControl
             rows.Add(new Row { Title = "Add a relay", Detail = builtIn ? "the built-in relays are in use" : string.Join(", ", state.RelayList.Select(Host)), Run = AddRelay });
             if (!builtIn)
                 rows.Add(new Row { Title = "Use the built-in relays", Detail = "", Run = () => { Silta.BuiltInRelays(); return Task.CompletedTask; } });
+            // The public directory: asked for again while the page is shown, so the plugin stops reading it after.
+            if (state.HasGames && browseTick++ % 30 == 0)
+                Silta.Browse();
+            foreach (SiltaGame game in state.Games)
+                rows.Add(new Row { Title = GameName(game), Detail = GameDetail(game), Run = () => JoinLobby(game) });
+            if (state.HasGames && state.Games.Count == 0)
+                rows.Add(new Row { Title = "Games being hosted", Detail = state.Browsing ? "none in the last three days" : "looking", Run = () => Task.CompletedTask });
             foreach (SiltaPeer peer in state.PeerList)
                 rows.Add(new Row { Title = "Player " + peer.Id.Substring(0, 4), Detail = peer.How, Run = () => Task.CompletedTask });
         }
@@ -139,6 +147,32 @@ public sealed class SiltaView : UserControl
         shown = key;
         int at = Math.Clamp(list.SelectedIndex, 0, rows.Count - 1);
         list.ShowItems(rows, at, 0);
+    }
+
+    int browseTick;
+
+    // A stranger published the name: what is shown is short and on one line.
+    static string GameName(SiltaGame game)
+    {
+        string name = new string(game.Name.Where(c => !char.IsControl(c)).ToArray()).Trim();
+        return name.Length > 0 ? name : $"Game {game.TitleId:X8}";
+    }
+
+    static string GameDetail(SiltaGame game)
+    {
+        if (game.Hosting)
+            return game.Players == 1 ? "hosted now, 1 player" : $"hosted now, {game.Players} players";
+        uint minutes = game.AgeSeconds / 60;
+        return minutes < 1 ? "hosted a moment ago" : minutes < 60 ? $"hosted {minutes} min ago"
+            : minutes < 48 * 60 ? $"hosted {minutes / 60} h ago" : $"hosted {minutes / (24 * 60)} days ago";
+    }
+
+    async Task JoinLobby(SiltaGame game)
+    {
+        int? answer = await Guide.ShowMessageBoxAsync(GameName(game), "Join this game's public lobby? Then start the game "
+            + "and look for System Link games in it. Everyone in the lobby can see your public IP address.", new[] { "Join", "Cancel" });
+        if (answer == 0)
+            message = Silta.Join(game.Lobby) ? "" : "The plugin did not take the request.";
     }
 
     static string Describe(SiltaState state)

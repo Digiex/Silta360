@@ -6,6 +6,7 @@
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 //   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
 //   n 1 / n 0   pop-up notifications on / off, kept
+//   b   read the public directory of hosted games for the next 90 seconds
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
 // the peers' frames are handed to the console's network stack as received.
 #include <string.h>
@@ -16,6 +17,8 @@
 #include "plat.h"
 #include "control.h"
 #include "host.h"
+#include "directory.h"
+#include "nostr.h"
 #include "room.h"
 #include "roots.h"
 #include "ws.h"
@@ -628,6 +631,129 @@ static void lobby_tick(void)
 	}
 }
 
+// --- The public directory of hosted games (directory.h). ---
+
+// The running game's name as its own files give it, for the directory entry: UTF-8, "" when it has none.
+static void title_name(uint32_t title, char *out, size_t size)
+{
+	// The game's own description of itself is a resource of its program named by the title's number: a small
+	// database, in which the table of strings for a language holds the title's name under a fixed number.
+	enum { HEADER = 24, ENTRY = 18, FREE = 8, STRINGS = 3, ENGLISH = 1, NAME = 0x8000 };
+	static const char HEX[] = "0123456789ABCDEF";
+	char section[9];
+	const uint8_t *data = NULL;
+	uint32_t bytes = 0;
+	out[0] = 0;
+	for (int i = 0; i < 8; i++)
+		section[i] = HEX[(title >> (28 - 4 * i)) & 15];
+	section[8] = 0;
+	if (!XexExecutableModuleHandle || !*XexExecutableModuleHandle ||
+		!NT_SUCCESS(XexGetModuleSection(*XexExecutableModuleHandle, section, (const void **)&data, &bytes)) || !data ||
+		bytes < HEADER || memcmp(data, "XDBF", 4))
+		return;
+#define BE32(p) ((uint32_t)(p)[0] << 24 | (uint32_t)(p)[1] << 16 | (uint32_t)(p)[2] << 8 | (p)[3])
+#define BE16(p) ((uint32_t)(p)[0] << 8 | (p)[1])
+	const uint32_t entries = BE32(data + 8), used = BE32(data + 12), frees = BE32(data + 16);
+	if (entries > 4096 || frees > 4096 || used > entries)
+		return;
+	const uint32_t base = HEADER + entries * ENTRY + frees * FREE;
+	if (base > bytes)
+		return;
+	for (uint32_t i = 0; i < used; i++) {
+		const uint8_t *entry = data + HEADER + i * ENTRY;
+		if (BE16(entry) != STRINGS || BE32(entry + 2) != 0 || BE32(entry + 6) != ENGLISH)
+			continue;
+		const uint32_t offset = BE32(entry + 10), length = BE32(entry + 14);
+		if (offset > bytes - base || length > bytes - base - offset || length < 14)
+			return;
+		const uint8_t *table = data + base + offset, *const end = table + length;
+		if (memcmp(table, "XSTR", 4))
+			return;
+		const uint32_t count = BE16(table + 12);
+		table += 14;
+		for (uint32_t s = 0; s < count && end - table >= 4; s++) {
+			const uint32_t id = BE16(table), text = BE16(table + 2);
+			table += 4;
+			if (text > (uint32_t)(end - table))
+				return;
+			if (id == NAME) {
+				const uint32_t take = text < size - 1 ? text : (uint32_t)size - 1;
+				memcpy(out, table, take);
+				out[take] = 0; // The directory code takes out what is not text.
+				return;
+			}
+			table += text;
+		}
+		return;
+	}
+#undef BE32
+#undef BE16
+}
+
+static directory *browsing;
+static uint64_t browse_until_ms;
+
+static void browse_stop(void)
+{
+	if (!browsing)
+		return;
+	directory_close(browsing);
+	browsing = NULL;
+	plat_log("main: directory: closed");
+}
+
+// While a game here hosts in its public lobby, its entry is published and kept fresh; when it stops, once more to
+// say so. A room with a name of the player's own is never published.
+static void directory_tick(void)
+{
+	static nostr_keys keys; // One publisher while the plugin is loaded, unrelated to anything else of the console's.
+	static int have_keys, published;
+	static int64_t published_at;
+	static uint32_t published_players, published_title, published_lobby;
+	static char name[DIRECTORY_NAME_BYTES];
+	static uint32_t name_title;
+	static char text[1400];
+	if (browsing && plat_ms() > browse_until_ms)
+		browse_stop();
+	const uint32_t title = running_title();
+	const int hosting = automatic && !room_name[0] && joined && in_lobby && title && title == lobby_title &&
+		host_watching() && host_hosting();
+	if (!hosting && !published)
+		return;
+	if (!have_keys && nostr_keys_generate(&keys))
+		return;
+	have_keys = 1;
+	const int64_t now = plat_unix_time();
+	const uint32_t players = hosting ? (lobby_listening ? 1 : 1 + (uint32_t)room_connected(joined)) : 0;
+	if (hosting && published && title == published_title && lobby_number == published_lobby &&
+		now - published_at < DIRECTORY_REFRESH_SECONDS && (players == published_players || now - published_at < 20))
+		return;
+	if (hosting && name_title != title) {
+		name_title = title;
+		title_name(title, name, sizeof name);
+	}
+	buffer message = { text, 0, sizeof text, 0 };
+	if (directory_entry(&message, &keys, now, hosting ? title : published_title, name,
+		hosting ? lobby_number : published_lobby, players, hosting)) {
+		plat_log("main: directory: the entry could not be made");
+		published = 0;
+		return;
+	}
+	// Through whichever relay connections there are; without any, the entry ages out by itself.
+	if (joined)
+		room_publish(joined, message.text, message.length);
+	else if (browsing)
+		directory_publish(browsing, message.text, message.length);
+	plat_log("main: directory: %s %08X \"%s\", lobby %u, %u players%s", hosting ? "hosting" : "stopped hosting",
+		(unsigned)(hosting ? title : published_title), name, (unsigned)(hosting ? lobby_number : published_lobby),
+		(unsigned)players, joined || browsing ? "" : " (no relay connection: not sent)");
+	published = hosting;
+	published_at = now;
+	published_players = players;
+	published_title = title;
+	published_lobby = lobby_number;
+}
+
 static volatile int control_done;
 
 // --- Control from apps on this console (control.h). Called on the app's threads: memory of ours only. ---
@@ -643,7 +769,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'b')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -706,6 +832,20 @@ static void state_publish(void)
 	next.hosting = (uint32_t)host_hosting();
 	next.lobby_number = in_lobby ? lobby_number : 0;
 	next.notifications = notifications;
+	if (browsing) {
+		static directory_game games[SILTA_GAMES];
+		const int64_t now = plat_unix_time();
+		const int count = directory_games(browsing, now, games, SILTA_GAMES);
+		next.browsing = 1;
+		next.game_count = (uint32_t)count;
+		for (int i = 0; i < count; i++) {
+			next.game[i].title_id = games[i].title;
+			next.game[i].players = games[i].players;
+			next.game[i].hosting = (uint32_t)games[i].hosting;
+			next.game[i].age_seconds = now > games[i].at ? (uint32_t)(now - games[i].at) : 0;
+			strncpy(next.game[i].name, games[i].name, sizeof next.game[i].name - 1);
+		}
+	}
 	if (joined && !lobby_listening) {
 		static room_peer peers[SILTA_PEERS];
 		const int count = room_peers(joined, peers, SILTA_PEERS);
@@ -727,18 +867,25 @@ static void state_publish(void)
 // One command, from an app or from the development port. 0 for the one that unloads the plugin.
 static int execute(const char *command)
 {
-	plat_log("main: command %s", command[0] == 'j' ? "j" : command);
+	if (command[0] != 'b')
+		plat_log("main: command %s", command[0] == 'j' ? "j" : command);
 	if (command[0] == 'q') {
 		// Unloading with a system function still pointing here would crash the console at its next call.
 		if (host_watch_stop()) {
 			plat_log("main: staying: other software has changed the watched system calls since");
 			return 1;
 		}
+		browse_stop();
 		leave();
 		return 0;
 	}
 	if (command[0] == 's')
 		report(joined);
+	if (command[0] == 'T') { // Development: the running game's name as the directory would give it.
+		char name[DIRECTORY_NAME_BYTES];
+		title_name(running_title(), name, sizeof name);
+		plat_log("main: title %08X is named \"%s\"", (unsigned)running_title(), name);
+	}
 	if (command[0] == 'd') {
 		plat_xenon_log_file(0);
 		ice_set_debug(1);
@@ -769,6 +916,16 @@ static int execute(const char *command)
 			notify(text);
 		}
 	}
+	if (command[0] == 'b') {
+		enum { BROWSE_MS = 90000 };
+		browse_until_ms = plat_ms() + BROWSE_MS;
+		if (!browsing) {
+			int count = 0;
+			const char *const *const urls = relays_in_use(&count);
+			browsing = directory_open(urls, count);
+			plat_log("main: directory: %s", browsing ? "opened" : "COULD NOT BE OPENED");
+		}
+	}
 	if (command[0] == 'n' && command[1] == ' ') {
 		notifications = command[2] == '1';
 		settings_save();
@@ -785,6 +942,7 @@ static int execute(const char *command)
 			own_relay_count = 0;
 		plat_log("main: relays: %s, %d of the player's own", changed ? "changed" : "REFUSED", own_relay_count);
 		if (changed) {
+			browse_stop(); // Its connections are to the relays as they were.
 			settings_save();
 			if (joined) {
 				leave();
@@ -887,8 +1045,10 @@ static void control_run(void *context)
 			request_state = 0;
 			running = execute(command);
 		}
-		if (running && started)
+		if (running && started) {
+			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();
+		}
 		if (running)
 			notify_players();
 		state_publish();

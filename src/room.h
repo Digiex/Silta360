@@ -44,5 +44,7 @@ int room_relays_up(room *r);
 int room_heard(room *r);     // While listening: whether another member announced itself since the last call.
 int room_members_seen(room *r); // While listening: how many members announced themselves in the last minute.
 void room_activate(room *r); // Ends listening: announces and connects as a member.
+// A relay message of the caller's own through the room's relay connections; it says nothing about the room.
+void room_publish(room *r, const char *message, size_t length);
 void room_leave(room *r);    // Says bye, stops everything, frees the room.
 #endif

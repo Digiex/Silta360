@@ -78,6 +78,7 @@ not use.
 ```sh
 python tests/check_upstream.py PATH_TO_XENIA_EDGE   # the room protocol's constants, as xenia-edge's source has them
 bash tests/loopback.sh                              # three members of out/silta.exe in a made-up room; needs the internet
+bash tests/directory.sh                             # an entry in the directory of hosted games, published and read back
 gcc -Itests/fake -Isrc tests/slot_test.c src/slot.c -o slot_test && ./slot_test   # the launcher-slot code
 ```
 

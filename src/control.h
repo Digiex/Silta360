@@ -16,6 +16,8 @@ enum {
 	SILTA_PEERS = 8,
 	SILTA_RELAYS = 4,
 	SILTA_RELAY_BYTES = 64,
+	SILTA_GAMES = 8,
+	SILTA_GAME_NAME_BYTES = 40,
 };
 
 // One other member of the room.
@@ -30,6 +32,16 @@ typedef struct {
 // A plugin and an app's siltaload.dll can be of different builds: new fields go at the end, and a change to the
 // ones here needs a new SILTA_CONTROL_VERSION. An app that knows fewer fields gets the ones it has room for; one
 // that knows more finds from |bytes| which the plugin filled in, the rest being zero.
+// A title from the public directory of hosted games. The name is a stranger's text: show it, do nothing else
+// with it.
+typedef struct {
+	uint32_t title_id;
+	uint32_t players; // in the lobbies of hosts that are there now
+	uint32_t hosting; // 1 while a host is there now
+	uint32_t age_seconds; // since it was last hosted
+	char name[SILTA_GAME_NAME_BYTES]; // UTF-8, "" when its hosts gave none
+} silta_game_t;
+
 typedef struct {
 	uint32_t bytes; // of this structure as the plugin knows it
 	uint32_t in_room; // 1 while the plugin is in a room
@@ -52,13 +64,17 @@ typedef struct {
 	silta_peer_t peer[SILTA_PEERS];
 	char relay[SILTA_RELAYS][SILTA_RELAY_BYTES]; // the relays in use, "" for none
 	uint32_t notifications; // 1 when the plugin shows the system's pop-up notifications
+	uint32_t browsing; // 1 while the plugin reads the public directory of hosted games
+	uint32_t game_count; // how many of |game| are filled in, the latest hosted first
+	silta_game_t game[SILTA_GAMES];
 	// New fields go here.
 } silta_state_t;
 
 // Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "l" leaves and
 // forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "r URL" adds a relay to use in place of the
 // built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
-// notifications on and off.
+// notifications on and off, "b" reads the public directory of hosted games for the next 90 seconds (ask again
+// to go on).
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {
 	char magic[16];

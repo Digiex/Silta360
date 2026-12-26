@@ -25,6 +25,12 @@ int nostr_seal(buffer *out, const uint8_t key[32], const uint8_t *plain, size_t 
 int nostr_open(uint8_t *out, size_t size, const uint8_t key[32], const char *sealed, size_t sealed_length,
 	const char *context);
 
+// A signed event with these tags as the relay message ["EVENT",{...}] into |out|. 0 when it fit.
+typedef struct {
+	const char *name, *value;
+} nostr_tag;
+int nostr_event_tags(buffer *out, const nostr_keys *keys, int64_t created_at, uint32_t kind, const nostr_tag *tags,
+	int tag_count, const char *content);
 // A signed event with one tag as the relay message ["EVENT",{...}] into |out|. 0 when it fit.
 int nostr_event_message(buffer *out, const nostr_keys *keys, int64_t created_at, uint32_t kind, const char *tag_name,
 	const char *tag_value, const char *content);

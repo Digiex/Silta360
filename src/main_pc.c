@@ -6,7 +6,10 @@
 #include <string.h>
 
 #include <winsock2.h>
+#include <windows.h>
+#include <shellapi.h>
 
+#include "directory.h"
 #include "plat.h"
 #include "room.h"
 #include "ws.h"
@@ -74,10 +77,55 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 	LeaveCriticalSection(&helper.section);
 }
 
+static const char *const directory_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
+
+// silta --games [SECONDS]: the public directory of hosted games, as the relays hold it.
+// silta --host TITLE NAME [PLAYERS] [LOBBY] [ended]: publishes an entry, for tests. TITLE is eight hex digits.
+static int directory_mode(int argc, char **argv)
+{
+	directory *d = directory_open(directory_relays, 3);
+	if (!d)
+		return 1;
+	for (int waited = 0; waited < 100 && directory_relays_up(d) < 3; waited++)
+		Sleep(100);
+	if (!strcmp(argv[1], "--host")) {
+		if (argc < 4)
+			return 2;
+		// The name as UTF-8, whatever the console's code page: from the command line as Windows holds it.
+		static char name[200];
+		int wide_count = 0;
+		wchar_t **const wide = CommandLineToArgvW(GetCommandLineW(), &wide_count);
+		if (!wide || wide_count < 4 || !WideCharToMultiByte(CP_UTF8, 0, wide[3], -1, name, sizeof name, NULL, NULL))
+			return 2;
+		static char text[1500];
+		buffer message = { text, 0, sizeof text, 0 };
+		nostr_keys keys;
+		const int ended = argc > 6 && !strcmp(argv[6], "ended");
+		if (nostr_keys_generate(&keys) || directory_entry(&message, &keys, plat_unix_time(),
+			(uint32_t)strtoul(argv[2], NULL, 16), name, argc > 5 ? (uint32_t)atoi(argv[5]) : 1,
+			argc > 4 ? (uint32_t)atoi(argv[4]) : 1, !ended))
+			return 1;
+		directory_publish(d, message.text, message.length);
+		printf("published to %d relays: %.*s\n", directory_relays_up(d), (int)message.length, message.text);
+		Sleep(2500);
+	} else {
+		Sleep((argc > 2 ? atoi(argv[2]) : 5) * 1000);
+		directory_game games[16];
+		const int64_t now = plat_unix_time();
+		const int count = directory_games(d, now, games, 16);
+		printf("%d relays, %d titles\n", directory_relays_up(d), count);
+		for (int i = 0; i < count; i++)
+			printf("%08X  %-38s  %s, %u players, %d s ago\n", (unsigned)games[i].title, games[i].name,
+				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players, (int)(now - games[i].at));
+	}
+	directory_close(d);
+	return 0;
+}
+
 int main(int argc, char **argv)
 {
 	if (argc < 2) {
-		printf("silta ROOM [ADDRESS] [SECONDS]\n");
+		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS]\nsilta --host TITLE NAME [PLAYERS] [LOBBY] [ended]\n");
 		return 2;
 	}
 	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;
@@ -92,6 +140,8 @@ int main(int argc, char **argv)
 	if (!roots || ws_set_roots(roots, roots_bytes + 1))
 		plat_log("main: no root certificates; relays will NOT be verified");
 	free(roots);
+	if (!strcmp(argv[1], "--games") || !strcmp(argv[1], "--host"))
+		return directory_mode(argc, argv);
 
 	helper.udp = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
 	if (console) {

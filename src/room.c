@@ -587,3 +587,8 @@ void room_leave(room *r)
 		plat_free(r->queue[i].text);
 	plat_free(r);
 }
+
+void room_publish(room *r, const char *message, size_t length)
+{
+	relays_publish(r->relays, message, length);
+}

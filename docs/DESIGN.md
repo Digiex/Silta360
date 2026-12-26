@@ -109,6 +109,37 @@ room has to share at least one relay.
 Relays are checked against ten built-in root certificates. A relay that chains to another root needs that root,
 as PEM, in `roots.pem` beside the plugin (up to 24 KB), which is read when the plugin starts.
 
+## The directory of hosted games
+
+Lobbies cannot be found from the relays without knowing the game, and a host that waits says nothing in its
+lobby. So a console that hosts in a game's public lobby also publishes one entry about it, and anyone can read all
+entries with one request. This is this project's own addition; xenia-edge neither publishes nor reads it, and
+nothing about rooms changes.
+
+- **Who publishes:** only a console with automatic lobbies on, no named room, and a game that the plugin knows
+  to be hosting. A room with a name of the players' own is never published. Entries carry no player name and no
+  address; the publisher is a key made when the plugin loads and used for nothing else.
+- **The entry** is a Nostr event of kind 31360, an addressable kind: a relay keeps the latest per publisher and
+  title. Its text is a sentence for people ("Hosting NAME on Xbox 360 System Link, 2 players. Join with Silta360:
+  lobby XXXXXXXX."), and its tags are for programs: `d` the title id as eight hex digits, `title` the game's name,
+  `lobby` the lobby's number, `players` how many are in it counting the host, `status` `hosting` or `ended`,
+  `expiration` three days on, and `alt` the sentence again for clients that do not know the kind.
+- **When:** as hosting starts, every two minutes while it goes on, sooner when the number of players changes, and
+  once more with `ended` when it stops. An entry that says `hosting` and is older than five and a half minutes
+  counts as history: its host went away without saying so.
+- **The name** is read from the running game's own description of itself; a game without one is published by
+  its title id alone.
+- **Reading:** on the request `b` the plugin asks the relays for the entries of the last three days and keeps
+  them for a minute and a half; the page asks again while it is shown, so nothing stays connected under a game.
+  Titles are listed with those hosted now first, then by when they were last hosted. The players of a title are
+  the largest count any of its present hosts gives for each lobby, added up.
+- **Trust:** anyone can publish an entry. The plugin takes every field as a claim, bounds it, strips what is not
+  text from names, and does nothing because of an entry; the page only shows them and joins a lobby when the
+  player says so. A relay ends the connection of a client that sends text that is not UTF-8, so names are cleaned
+  before publishing too.
+
+`silta.exe --games` lists the directory from a PC and `silta.exe --host TITLE NAME` publishes an entry, for tests.
+
 ## Notifications
 
 The plugin tells the player what it did with the system's own pop-up notifications, so it is seen inside a game:
@@ -123,10 +154,10 @@ Nothing of it crosses the network. The plugin holds one control table in its ima
 own address, a version, and two functions (`src/control.h`). An app finds the plugin's module by name
 (`silta360.xex`), searches the image for the table and calls through it. `siltaload.dll` does this for apps:
 
-- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`) for the plugin's
+- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`, `n 1`, `n 0`, `b`) for the plugin's
   own thread, which takes them one at a time. A second request before the first was taken is answered "busy".
 - `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
-  frame counters, its clock, the kept room's name, the relays in use, and up to eight of the room's other members
+  frame counters, its clock, the kept room's name, the relays in use, up to eight titles from the directory of hosted games, and up to eight of the room's other members
   with how each is connected (on this network, or across the internet). The plugin republishes about five times
   a second. An app built against an older or newer structure gets the fields both know.
 - `silta_slot_state` and `silta_slot_set` (`src/slot.h`) read and change the launcher's settings file, not the

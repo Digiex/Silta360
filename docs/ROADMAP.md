@@ -63,6 +63,10 @@ the README's table.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.
 - [x] A named room overrides the automatic one.
+- [x] **A public directory of hosted games.** A host in a public lobby publishes a readable entry (title, name,
+  lobby, players); the page lists the titles, those hosted now first, and joins a title's lobby. Tested with the
+  test title hosting on a console and the PC program reading, and the other way round. Not tested: a real game
+  hosting (only its name was read), and more than a handful of entries.
 
 ## 5. xenia-edge compatibility, proven
 

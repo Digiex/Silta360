@@ -49,6 +49,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working, from a native title and from the .NET app |
 | Loading from a launcher's plugin slot | Working, and the page can set the slot; see [docs/LOADING.md](docs/LOADING.md) |
 | Lobbies that fill up, own relays, more root certificates, per-player state | Working in tests |
+| Public directory of hosted games, listed in the page | Working with a test title; no real game has hosted yet |
 | Pop-up notifications for lobbies, rooms and players | Sent on the console; not yet seen on a screen |
 | Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |
@@ -60,6 +61,7 @@ Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
 | Path | What |
 |---|---|
 | `src/room.c`, `relay.c`, `ws.c`, `nostr.c`, `util.c` | The room protocol, portable |
+| `src/directory.c` | The public directory of hosted games, portable |
 | `src/ice_juice.c`, `ice_none.c` | Direct connections (libjuice), or a stub |
 | `src/main_xenon.c`, `plat_xenon.c`, `juice_shim.c`, `libc_min.c` | The console plugin |
 | `src/load.c`, `control_client.c`, `slot.c`, `load_dll.c` | For apps: loading the plugin, talking to it and setting a launcher slot, and the DLL that gives these to .NET apps |
