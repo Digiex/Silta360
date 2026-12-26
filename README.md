@@ -50,7 +50,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Loading from a launcher's plugin slot | Working, and the page can set the slot; see [docs/LOADING.md](docs/LOADING.md) |
 | Lobbies that fill up, own relays, more root certificates, per-player state | Working in tests |
 | Public directory of hosted games, listed in the page | Working with a test title; no real game has hosted yet |
-| A named lobby of the host's own with a code to share, and a choice of lobbies for the searcher | Dialogs and logic working over a real game on a retail-mode console, with hosting and searching simulated; not yet driven by a real game's own session |
+| A named lobby of the host's own with a code to share, and a choice of lobbies for the searcher | Dialogs and logic working over a real game on a retail-mode console, with hosting and searching simulated; with a real game xenia-edge joined the console's match through such a lobby, but the plugin does not yet notice by itself that a real game hosts |
 | Pop-up notifications for lobbies, rooms and players | Sent on the console; not yet seen on a screen |
 | Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |

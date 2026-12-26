@@ -78,6 +78,12 @@ the README's table.
   driving it, two consoles, and the page's new rows on a console. The test title's real session key did bring
   up the naming question, a search followed by hosting leaves the joined lobby and asks, and a title change
   with a question up is survived.
+- [ ] **A real game is not yet seen as hosting.** With a real game in its hosted System Link lobby the plugin
+  saw the session key made but never registered, so `host_hosting()` stayed 0 and the naming question did not
+  come by itself: that game registers its key some other way than the watched call. Told by hand that the game
+  hosts, the rest worked with the real game: the question over the game's lobby screen, the lobby opened, and
+  xenia-edge, given the room name, joined the console's match (its player appeared in the console's lobby).
+  Host detection needs to cover how such games register.
 
 ## 5. xenia-edge compatibility, proven
 
