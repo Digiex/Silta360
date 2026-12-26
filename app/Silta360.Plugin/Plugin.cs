@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Silverdash360.Lists;
 using Silverdash360.Model;
 using Silverdash360.Plugins;
+using Silverdash360.Services;
 
 [assembly: SilverdashPlugin("silta360", typeof(Silta360.Plugin), PluginHost.ApiVersion)]
 
@@ -19,7 +20,8 @@ public sealed class Plugin : IPlugin
         string problem = null;
         try { problem = Silta.IsLoaded ? null : Silta.Load(PluginPath); }
         catch (Exception e) { problem = e.Message; }
-        host.AddPage("main", args => PluginPageContent.Of(new SiltaView(PluginPath)));
+        host.AddPage("main", args => PluginPageContent.Of(new SiltaView(PluginPath, (titleId, done) =>
+            host.Picture("cover:" + titleId.ToString("X8"), () => MarketplaceArt.Image(titleId, MarketplaceArt.BoxArt), done))));
         host.AddTitles(new Titles(host));
         host.AddMainSetting(() => new MenuEntry
         {

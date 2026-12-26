@@ -1,0 +1,263 @@
+<!-- The configuration page, the same in the standalone app and in a dashboard plugin: a bridge at night with a pylon
+     for each player, and under it the games being hosted, the settings, or the notice shown once. The picture is drawn
+     by Bridge.cs; what is shown when is decided in SiltaView.axaml.cs. Styles and brushes are all in this file, as the
+     plugin has no App.axaml of its own. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="clr-namespace:Adk360.Controls;assembly=Adk360.Controls"
+             xmlns:local="clr-namespace:Silta360"
+             x:Class="Silta360.SiltaView"
+             Focusable="True" Background="#030503" Foreground="#F2F7F0" FontSize="20">
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="Light" Color="#A8F02A" />
+    <SolidColorBrush x:Key="Ink" Color="#081004" />
+    <SolidColorBrush x:Key="Sub" Color="#D5E0D3" />
+    <LinearGradientBrush x:Key="Selected" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#EB2F6A0C" />
+      <GradientStop Offset="1" Color="#F50B1A05" />
+    </LinearGradientBrush>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- Lines are set closer than some fonts' own height (the dashboard has another font than the app): their tails
+         aren't cut. -->
+    <Style Selector="TextBlock"><Setter Property="ClipToBounds" Value="False" /></Style>
+    <Style Selector="TextBlock.sub">
+      <Setter Property="Foreground" Value="{StaticResource Sub}" />
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="LineHeight" Value="29" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- A pylon's light flickers on; the one of a player being connected breathes. -->
+    <Style Selector="local|PylonLight">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="local|PylonLight.lit">
+      <Setter Property="IsVisible" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:0.5">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+          <KeyFrame Cue="45%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="60%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="local|PylonLight.waiting">
+      <Setter Property="IsVisible" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:1.8" IterationCount="INFINITE">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.25" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="Border.caption">
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
+      <Setter Property="BorderBrush" Value="{StaticResource Light}" />
+      <Setter Property="Padding" Value="9,0,0,0" />
+    </Style>
+    <Style Selector="Border.caption.waiting">
+      <Setter Property="BorderBrush" Value="#5C675D" />
+      <Setter Property="Opacity" Value="0.8" />
+    </Style>
+    <Style Selector="ItemsControl#Pylons > ContentPresenter" x:DataType="local:PylonItem">
+      <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+
+    <!-- Slanted buttons. -->
+    <Style Selector="local|ActionButton">
+      <Setter Property="Height" Value="42" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Name="Plate" Background="#1C241D" BorderBrush="#5C6A5E" BorderThickness="5,1.5,1.5,1.5" RenderTransform="skewX(-14deg)" />
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Margin="20,0"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="local|ActionButton:focus">
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="local|ActionButton:focus /template/ Border#Plate">
+      <Setter Property="Background" Value="{StaticResource Light}" />
+      <Setter Property="BorderBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="3" />
+    </Style>
+
+    <!-- A game: its cover with the text beside it, or a ship with the text under it. -->
+    <Style Selector="Panel.game Canvas.frame"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="Panel.game.on Canvas.frame"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="Panel.game Panel.cover"><Setter Property="Opacity" Value="0.55" /></Style>
+    <Style Selector="Panel.game Panel.cover.live"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="Panel.game.on Panel.cover"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="Border.line"><Setter Property="Background" Value="#5C675D" /></Style>
+    <Style Selector="Border.line.live"><Setter Property="Background" Value="{StaticResource Light}" /></Style>
+    <Style Selector="StackPanel.words"><Setter Property="Margin" Value="2,90,0,0" /></Style>
+    <Style Selector="StackPanel.words.beside"><Setter Property="Margin" Value="124,-4,0,0" /></Style>
+    <Style Selector="StackPanel.words TextBlock">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="LineHeight" Value="23" />
+    </Style>
+    <Style Selector="StackPanel.words.beside TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+    <Style Selector="TextBlock.detail"><Setter Property="Foreground" Value="#B4C0B3" /></Style>
+    <Style Selector="TextBlock.detail.live"><Setter Property="Foreground" Value="#BDF564" /></Style>
+    <Style Selector="Panel.game.on TextBlock.detail"><Setter Property="Foreground" Value="#E4FFB0" /></Style>
+
+    <Style Selector="Border.setting">
+      <Setter Property="Background" Value="#E60A0F0B" />
+      <Setter Property="BorderBrush" Value="#7C897E" />
+      <Setter Property="BorderThickness" Value="5,1.5,1.5,1.5" />
+      <Setter Property="Padding" Value="13,0,15,0" />
+    </Style>
+    <Style Selector="Border.setting.on">
+      <Setter Property="Background" Value="{StaticResource Light}" />
+      <Setter Property="BorderBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="3" />
+      <Setter Property="Padding" Value="15,0,13,0" />
+    </Style>
+    <Style Selector="Border.setting.on TextBlock"><Setter Property="Foreground" Value="{StaticResource Ink}" /></Style>
+  </UserControl.Styles>
+
+  <Canvas Width="1280" Height="720" ClipToBounds="True">
+    <local:BridgeScene x:Name="Scene" Width="1280" Height="720">
+      <local:BridgeScene.CacheMode><BitmapCache /></local:BridgeScene.CacheMode>
+    </local:BridgeScene>
+    <local:DeckLight x:Name="Deck" Width="1280" Height="720" />
+    <Border x:Name="Spark" Width="34" Height="5" Background="#F6FFE2" Opacity="0" />
+    <ItemsControl x:Name="Pylons" Width="1280" Height="720" ClipToBounds="False">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="local:PylonItem">
+          <Canvas>
+            <local:PylonLight X="{Binding X}" Full="{Binding Lit}" Canvas.Left="{Binding X}" Width="1" Height="720"
+                              Classes.lit="{Binding Lit}" Classes.waiting="{Binding Waiting}" />
+            <Border Classes="caption" Classes.waiting="{Binding Waiting}" Canvas.Left="{Binding CaptionLeft}" Canvas.Top="{Binding CaptionTop}"
+                    MaxWidth="{Binding CaptionWidth}" IsVisible="{Binding Name, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <StackPanel>
+                <adk:TextLabel Text="{Binding Name}" FontSize="22" FontWeight="Bold" LineHeight="25" />
+                <TextBlock Text="{Binding How}" LineHeight="23" Padding="0,0,0,3" TextWrapping="Wrap"
+                           IsVisible="{Binding How, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </Border>
+          </Canvas>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- What is going on. A title too long for the line is drawn smaller, never cut. -->
+    <TextBlock x:Name="Lead" Classes="sub" Canvas.Left="72" Canvas.Top="34" />
+    <Viewbox x:Name="TitleBox" Canvas.Left="72" Canvas.Top="32" Height="50" MaxWidth="960" StretchDirection="DownOnly" Stretch="Uniform">
+      <TextBlock x:Name="Title" FontWeight="Bold" FontSize="42" Foreground="White" />
+    </Viewbox>
+    <TextBlock x:Name="Sub" Classes="sub" Canvas.Left="72" Canvas.Top="84" Width="960" MaxLines="2" TextTrimming="CharacterEllipsis" />
+    <local:RelayBars x:Name="Bars" Canvas.Left="1088" Canvas.Top="52" Width="120" Height="28" />
+    <TextBlock x:Name="Relays" Canvas.Left="958" Canvas.Top="86" Width="250" TextAlignment="Right" Foreground="{StaticResource Sub}" />
+
+    <!-- The games being hosted, or that none are. -->
+    <Canvas x:Name="BridgePanel">
+      <adk:TileGrid x:Name="Games" Canvas.Left="78" Canvas.Top="440" Width="1170" TileWidth="262" TileHeight="163" Spacing="24" Lines="1"
+                    Direction="Horizontal" PadOutside="14" ShowsSelectionUnfocused="False"
+                    adk:ButtonLegend.AButtonText="Join the lobby">
+        <adk:TileGrid.TileTemplate>
+          <local:XamlTile>
+            <DataTemplate x:DataType="local:GameItem">
+              <Panel Classes="game" ClipToBounds="False">
+                <Canvas Classes="frame" ClipToBounds="False">
+                  <Polygon Points="-10,-4 4,-10 272,-10 272,163 258,175 -10,175" Fill="{StaticResource Selected}" Stroke="{StaticResource Light}" StrokeThickness="2.5" />
+                  <Polygon Points="-12,-6 5,-12 60,-12 60,-8 6,-8 -8,-2 -8,30 -12,30" Fill="White" />
+                  <Polygon Points="274,165 259,177 204,177 204,173 257,173 270,163 270,131 274,131" Fill="White" />
+                </Canvas>
+                <local:Ship Kind="{Binding Ship}" Live="{Binding Live}" Width="256" Height="90" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            IsVisible="{Binding !HasCover}" />
+                <Panel Classes="cover" Classes.live="{Binding Live}" Width="110" Height="159" HorizontalAlignment="Left" VerticalAlignment="Top" IsVisible="{Binding HasCover}">
+                  <Image Source="{Binding Cover}" Width="110" Height="151" Stretch="Fill" VerticalAlignment="Top" />
+                  <Border Classes="line" Classes.live="{Binding Live}" Height="4" VerticalAlignment="Bottom" />
+                </Panel>
+                <StackPanel Classes="words" Classes.beside="{Binding HasCover}">
+                  <TextBlock Text="{Binding Name}" FontSize="22" LineHeight="25" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" MaxLines="{Binding NameLines}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Label}" Foreground="{StaticResource Sub}" MaxLines="2" TextTrimming="CharacterEllipsis"
+                             IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <WrapPanel>
+                    <TextBlock Text="{Binding Code}" FontWeight="Bold" Foreground="White" LetterSpacing="1.5" Margin="0,0,12,0"
+                               IsVisible="{Binding Code, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{Binding Detail}" Classes="detail" Classes.live="{Binding Live}" />
+                  </WrapPanel>
+                </StackPanel>
+              </Panel>
+            </DataTemplate>
+          </local:XamlTile>
+        </adk:TileGrid.TileTemplate>
+      </adk:TileGrid>
+      <Canvas x:Name="NoGames">
+        <local:Ship Ghost="True" Canvas.Left="122" Canvas.Top="486" Width="256" Height="90" />
+        <TextBlock x:Name="NoGamesTitle" Canvas.Left="430" Canvas.Top="474" FontSize="28" FontWeight="Bold" />
+        <TextBlock x:Name="NoGamesText" Classes="sub" Canvas.Left="430" Canvas.Top="512" Width="740" />
+      </Canvas>
+      <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
+        <local:ActionButton x:Name="EnterButton" Content="Enter a room name" adk:ButtonLegend.AButtonText="Type a name" />
+        <local:ActionButton x:Name="NewButton" Content="New private room" adk:ButtonLegend.AButtonText="Make a room" />
+        <local:ActionButton x:Name="LeaveButton" Content="Leave" adk:ButtonLegend.AButtonText="Leave" />
+        <local:ActionButton x:Name="UnreachableButton" adk:ButtonLegend.AButtonText="Why?" />
+        <local:ActionButton x:Name="SettingsButton" Content="Settings" adk:ButtonLegend.AButtonText="Open settings" />
+      </StackPanel>
+    </Canvas>
+
+    <adk:TileGrid x:Name="Settings" Canvas.Left="72" Canvas.Top="440" Width="1136" Height="194" TileWidth="561" TileHeight="58" Spacing="10" Lines="2"
+                  Direction="Vertical" adk:ButtonLegend.AButtonText="Change" adk:ButtonLegend.BButtonText="Back to the bridge">
+      <adk:TileGrid.TileTemplate>
+        <local:XamlTile>
+          <DataTemplate x:DataType="local:SettingItem">
+            <Border Classes="setting">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}" FontSize="22" LineHeight="25" FontWeight="Bold" />
+                  <adk:TextLabel Text="{Binding Detail}" LineHeight="23" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </local:XamlTile>
+      </adk:TileGrid.TileTemplate>
+    </adk:TileGrid>
+
+    <!-- Told once, before automatic lobbies do anything; not asked. -->
+    <Canvas x:Name="NoticePanel">
+      <Border Canvas.Left="78" Canvas.Top="444" Width="590" BorderBrush="{StaticResource Light}" BorderThickness="4,0,0,0" Padding="18,0,0,0">
+        <StackPanel>
+          <TextBlock Text="What other players see" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
+          <TextBlock x:Name="NoticeSeen" Foreground="{StaticResource Sub}" LineHeight="26" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+      <Border Canvas.Left="700" Canvas.Top="444" Width="508" BorderBrush="{StaticResource Light}" BorderThickness="4,0,0,0" Padding="18,0,0,0">
+        <StackPanel>
+          <TextBlock x:Name="NoticeListedTitle" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
+          <TextBlock x:Name="NoticeListed" Foreground="{StaticResource Sub}" LineHeight="26" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+      <StackPanel Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
+        <local:ActionButton x:Name="GotItButton" Content="Got it" adk:ButtonLegend.AButtonText="Got it" />
+        <local:ActionButton x:Name="NoticeSettingsButton" Content="Settings" adk:ButtonLegend.AButtonText="Open settings" />
+      </StackPanel>
+    </Canvas>
+
+    <Canvas x:Name="OffPanel">
+      <local:ActionButton x:Name="StartButton" Content="Start Silta360" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32"
+                          adk:ButtonLegend.AButtonText="Start Silta360" />
+      <TextBlock x:Name="OffText" Classes="sub" Canvas.Left="172" Canvas.Top="568" Width="936" TextAlignment="Center" MaxLines="2" TextTrimming="CharacterEllipsis" />
+    </Canvas>
+
+    <local:BridgeRib x:Name="LeftRib" Width="60" Height="720" />
+    <local:BridgeRib x:Name="RightRib" Width="60" Height="720" Canvas.Left="1220" RenderTransform="scaleX(-1)" />
+
+    <Panel Canvas.Left="708" Canvas.Top="636" Width="500" Height="42">
+      <adk:ButtonLegend x:Name="Legend" FollowsFocus="True" GlyphSize="28" FontSize="22" Foreground="#F2F7F0" HorizontalAlignment="Right" VerticalAlignment="Center" />
+    </Panel>
+  </Canvas>
+</UserControl>

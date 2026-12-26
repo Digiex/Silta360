@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <AvaloniaXaml Include="..\Shared\*.axaml" Link="Shared\%(Filename)%(Extension)" />
   </ItemGroup>
   <Import Project="$(Silverdash360Dir)plugins\Plugin.targets" />
   <!-- The native parts go in the plugin's own folder: the DLL is named by that path in Shared\Silta.cs. It is not

@@ -10,10 +10,17 @@
     <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
     <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
     <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The certificate authorities covers are fetched with (Mozilla's, PEM), packaged as ssl\cert.pem, where the
+         runtime's OpenSSL looks: by default those of a Silverdash360 checkout beside this repository. Without the
+         file the app is built all the same, and shows its ships in place of covers. -->
+    <SiltaCertificates Condition="'$(SiltaCertificates)' == ''">$(MSBuildThisFileDirectory)..\..\..\Silverdash360\src\Silverdash360\ssl\cert.pem</SiltaCertificates>
     <SiltaOut>$(MSBuildThisFileDirectory)..\..\out\</SiltaOut>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <AvaloniaXaml Include="..\Shared\*.axaml" Link="Shared\%(Filename)%(Extension)" />
+    <None Include="$(SiltaCertificates)" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" Visible="false" Condition="Exists('$(SiltaCertificates)')" />
     <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
