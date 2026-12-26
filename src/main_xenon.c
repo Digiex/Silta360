@@ -304,10 +304,20 @@ static room *joined;
 static int lobby_listening_now(void);
 static uint32_t rooms_made; // counts the rooms made: a new room can have the address of the one before
 
+// The system's function and what it is given. The system shows a notification only when a thread of the running
+// title's process asks: asked from the plugin's own (system) thread it takes the call and shows nothing.
+typedef void (*notify_call)(uint32_t type, uint32_t user, uint32_t priority, const uint16_t *text, void *context);
+static notify_call notify_system;
+
+static void notify_thread(void *text)
+{
+	enum { TYPE_STAR = 14, ANY_USER = 0xFF, PRIORITY_HIGH = 2 };
+	notify_system(TYPE_STAR, ANY_USER, PRIORITY_HIGH, text, NULL);
+}
+
 static void notify(const char *text)
 {
-	enum { ORDINAL_NOTIFY = 0x290, TYPE_STAR = 14, ANY_USER = 0xFF, PRIORITY_HIGH = 2, TEXTS = 4, CHARS = 120 };
-	static void (*call)(uint32_t type, uint32_t user, uint64_t priority, const uint16_t *text, void *context);
+	enum { ORDINAL_NOTIFY = 0x290, TEXTS = 4, CHARS = 120, STACK_BYTES = 16 * 1024, TITLE_THREAD = 0 };
 	// The system may read the text after the call returns: each of the last few has its own memory.
 	static uint16_t wide[TEXTS][CHARS];
 	static uint32_t next;
@@ -317,9 +327,10 @@ static void notify(const char *text)
 		return;
 	HANDLE xam = 0;
 	void *address = NULL;
-	if (!call && XexGetModuleHandle("xam.xex", &xam) == 0 && NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_NOTIFY, &address)))
-		call = address;
-	if (!call) {
+	if (!notify_system && XexGetModuleHandle("xam.xex", &xam) == 0 &&
+		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_NOTIFY, &address)))
+		notify_system = (notify_call)address;
+	if (!notify_system) {
 		plat_log("main: notification: the system's function was NOT FOUND");
 		return;
 	}
@@ -330,8 +341,13 @@ static void notify(const char *text)
 	for (uint32_t i = 0; text[i] && at < CHARS - 1; i++)
 		out[at++] = (uint8_t)text[i];
 	out[at] = 0;
-	call(TYPE_STAR, ANY_USER, PRIORITY_HIGH, out, NULL);
-	plat_log("main: notification: handed to the system");
+	// A short thread of the title's process makes the call and ends.
+	HANDLE thread = 0;
+	uint32_t id = 0;
+	const NTSTATUS status = ExCreateThread(&thread, STACK_BYTES, &id, NULL, (void *)notify_thread, out, TITLE_THREAD);
+	if (NT_SUCCESS(status))
+		(void)NtClose(thread);
+	plat_log("main: notification: %s (0x%08X)", NT_SUCCESS(status) ? "handed to the system" : "NO THREAD", (unsigned)status);
 }
 
 // A player came or went: said once per change, from the plugin's own thread.
