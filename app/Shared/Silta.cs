@@ -43,6 +43,7 @@ public sealed class SiltaGame
     public bool Hosting;
     public uint AgeSeconds;
     public int LobbyNumber = 1;
+    public bool Counted; // Players was counted in the lobby by this console, not taken from the hosts
     public string Name = "";
 
     // The name of the title's public lobby that has a host in it: joining it is joining a room of that name.
@@ -71,7 +72,8 @@ public static class Silta
     const int PeersEnd = 13 * 4 + 80 + 4 * 4 + PeerSlots * PeerBytes + RelaySlots * RelayBytes;
     const int NotifyEnd = PeersEnd + 4;
     const int GameSlots = 8, GameBytes = 60, GameNameBytes = 40;
-    const int StateBytes = NotifyEnd + 8 + GameSlots * GameBytes;
+    const int GamesEnd = NotifyEnd + 8 + GameSlots * GameBytes;
+    const int StateBytes = GamesEnd + GameSlots * 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -159,7 +161,7 @@ public static class Silta
             state.HostWatch = Word(raw, (RoomAt + RoomBytes) / 4) != 0;
             state.Hosting = Word(raw, (RoomAt + RoomBytes) / 4 + 1) != 0;
         }
-        if (Word(raw, 0) >= StateBytes)
+        if (Word(raw, 0) >= GamesEnd)
         {
             state.HasGames = true;
             state.Browsing = Word(raw, NotifyEnd / 4) != 0;
@@ -173,6 +175,7 @@ public static class Silta
                     AgeSeconds = Word(raw, at / 4 + 3),
                     LobbyNumber = (int)Math.Clamp(Word(raw, at / 4 + 4), 1u, 8u),
                     Name = Text(raw, at + 20, GameNameBytes),
+                    Counted = Word(raw, 0) >= StateBytes && Word(raw, GamesEnd / 4 + i) != 0,
                 });
         }
         if (Word(raw, 0) >= NotifyEnd)

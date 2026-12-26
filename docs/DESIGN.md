@@ -132,8 +132,12 @@ nothing about rooms changes.
 - **Reading:** on the request `b` the plugin asks the relays for the entries of the last three days and keeps
   them for a minute and a half; the page asks again while it is shown, so nothing stays connected under a game.
   Titles are listed with those hosted now first, then by when they were last hosted. The players of a title are
-  the largest count any of its present hosts gives for each lobby, added up: the hosts' own word, not a count
-  taken in the lobby. Titles F0000000 to F0FFFFFF are kept for tests and not listed.
+  the largest count any of its present hosts gives for each lobby, added up: the hosts' own word.
+- **Counting:** for the first three titles of the list the reader does not take the hosts' word. It asks the
+  relays for the announcements of each title's hosted lobby and counts who announced themselves in the last 75
+  seconds, as a console listening in a lobby does; nothing is sent there. A host that waits does not announce
+  itself, so a lobby counts at least as many as it has hosts now. xenia-edge players in the lobby are counted
+  like anyone else. An entry that claims players who are not there shows as its host alone. Titles F0000000 to F0FFFFFF are kept for tests and not listed.
 - **Joining from the list** is a visit (`v ROOM`) to the title's first lobby with a host in it: the room is not
   kept over a restart, and the plugin leaves it when that game, once started, ends.
 - **Trust:** anyone can publish an entry. The plugin takes every field as a claim, bounds it, strips what is not

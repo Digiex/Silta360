@@ -877,6 +877,7 @@ static void state_publish(void)
 			next.game[i].hosting = (uint32_t)games[i].hosting;
 			next.game[i].age_seconds = now > games[i].at ? (uint32_t)(now - games[i].at) : 0;
 			next.game[i].lobby = games[i].lobby;
+			next.game_counted[i] = (uint32_t)games[i].counted;
 			strncpy(next.game[i].name, games[i].name, sizeof next.game[i].name - 1);
 		}
 	}

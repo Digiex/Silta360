@@ -15,6 +15,7 @@ enum {
 	DIRECTORY_REFRESH_SECONDS = 120, // A host publishes its entry again this often.
 	DIRECTORY_FRESH_SECONDS = 330,   // An entry older than this is no longer a host waiting, only history.
 	DIRECTORY_KEPT_SECONDS = 3 * 24 * 3600,
+	DIRECTORY_COUNTED = 3,           // The first titles of the list have the players in their lobbies counted.
 	DIRECTORY_TEST_TITLES = 0xF0, // Titles F0000000 to F0FFFFFF are for tests: not listed unless asked for.
 };
 
@@ -27,6 +28,7 @@ typedef struct {
 	uint32_t players;                // In the lobbies of hosts that are there now; 0 when none is.
 	int hosting;                     // A host is there now.
 	uint32_t lobby;                  // The first of its lobbies with a host in it now; 1 when none has.
+	int counted;                     // |players| was counted in that lobby by this reader, not taken from the hosts.
 	int64_t at;                      // When the title was last hosted, in Unix time.
 	char name[DIRECTORY_NAME_BYTES]; // As its latest host gave it: text of a stranger's.
 } directory_game;
@@ -36,7 +38,11 @@ directory *directory_open(const char *const *relays, int count);
 int directory_relays_up(directory *d);
 void directory_publish(directory *d, const char *message, size_t length);
 // The titles, those hosted now first and then the latest hosted: up to |max| into |out|; how many were written.
+// For the first DIRECTORY_COUNTED of them the players are counted: the reader listens to the lobby's announcements
+// (nothing is sent there). A host that waits does not announce itself, so each lobby counts at least its hosts.
 int directory_games(directory *d, int64_t now, directory_game *out, int max);
+// The name of a title's public lobby, as a room: |out| has room for 40 characters.
+void directory_lobby_name(uint32_t title, uint32_t lobby, char *out);
 void directory_close(directory *d);
 extern int directory_lists_tests; // Set to list the titles kept for tests too.
 #endif

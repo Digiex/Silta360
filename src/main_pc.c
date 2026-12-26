@@ -110,15 +110,20 @@ static int directory_mode(int argc, char **argv)
 		Sleep(2500);
 	} else {
 		directory_lists_tests = argc > 3 && !strcmp(argv[3], "tests");
-		Sleep((argc > 2 ? atoi(argv[2]) : 5) * 1000);
+		// The list is asked for all along, as an app does: that is what has the first titles' lobbies counted.
 		directory_game games[16];
-		const int64_t now = plat_unix_time();
-		const int count = directory_games(d, now, games, 16);
+		int64_t now = plat_unix_time();
+		int count = 0;
+		for (int waited = 0; waited < (argc > 2 ? atoi(argv[2]) : 5) * 2; waited++) {
+			now = plat_unix_time();
+			count = directory_games(d, now, games, 16);
+			Sleep(500);
+		}
 		printf("%d relays, %d titles\n", directory_relays_up(d), count);
 		for (int i = 0; i < count; i++)
-			printf("%08X  %-38s  %s, %u players, lobby %u, %d s ago\n", (unsigned)games[i].title, games[i].name,
-				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players, (unsigned)games[i].lobby,
-				(int)(now - games[i].at));
+			printf("%08X  %-38s  %s, %u players%s, lobby %u, %d s ago\n", (unsigned)games[i].title, games[i].name,
+				games[i].hosting ? "hosting now" : "not hosted now", (unsigned)games[i].players,
+				games[i].counted ? " counted" : "", (unsigned)games[i].lobby, (int)(now - games[i].at));
 	}
 	directory_close(d);
 	return 0;

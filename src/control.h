@@ -68,6 +68,7 @@ typedef struct {
 	uint32_t browsing; // 1 while the plugin reads the public directory of hosted games
 	uint32_t game_count; // how many of |game| are filled in, the latest hosted first
 	silta_game_t game[SILTA_GAMES];
+	uint32_t game_counted[SILTA_GAMES]; // 1 when that game's players were counted in its lobby, not taken from hosts
 	// New fields go here.
 } silta_state_t;
 

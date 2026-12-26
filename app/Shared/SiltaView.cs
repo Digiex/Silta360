@@ -160,8 +160,12 @@ public sealed class SiltaView : UserControl
 
     static string GameDetail(SiltaGame game)
     {
+        // Counted in the lobby by this console, or the hosts' own word where it is not counted.
+        string players = game.Players == 1 ? "1 player" : $"{game.Players} players";
         if (game.Hosting)
-            return game.Players == 1 ? "hosted now, 1 player" : $"hosted now, {game.Players} players";
+            return game.Counted ? $"hosted now, {players} in the lobby" : $"hosted now, {players}";
+        if (game.Counted && game.Players > 0)
+            return $"{players} in the lobby";
         uint minutes = game.AgeSeconds / 60;
         return minutes < 1 ? "hosted a moment ago" : minutes < 60 ? $"hosted {minutes} min ago"
             : minutes < 48 * 60 ? $"hosted {minutes / 60} h ago" : $"hosted {minutes / (24 * 60)} days ago";

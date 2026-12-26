@@ -592,3 +592,28 @@ void room_publish(room *r, const char *message, size_t length)
 {
 	relays_publish(r->relays, message, length);
 }
+
+void room_reader_make(room_reader *out, const uint8_t *secret, size_t secret_bytes)
+{
+	uint8_t tag[32];
+	nostr_derive(tag, secret, secret_bytes, "xenia room tag");
+	hex_encode(out->tag, tag, sizeof tag);
+	nostr_derive(out->key, secret, secret_bytes, "xenia room key");
+}
+
+int room_reader_announcement(const room_reader *reader, const char *content, size_t content_length,
+	int64_t created_at, uint64_t *from)
+{
+	enum { PLAIN = 200 }; // An announcement is short; an offer or an answer is not, and does not open into this.
+	const int64_t now = plat_unix_time();
+	char plain[PLAIN], type[12], from_text[20];
+	json signal, member;
+	if (created_at < now - FRESH_SECONDS || created_at > now + FRESH_SECONDS)
+		return -1;
+	const int bytes = nostr_open((uint8_t *)plain, sizeof plain, reader->key, content, content_length, kind_text);
+	if (bytes <= 0 || json_parse(&signal, plain, (size_t)bytes) || json_member(signal, "t", &member) ||
+		json_string(member, type, sizeof type) <= 0 || json_member(signal, "from", &member) ||
+		json_string(member, from_text, sizeof from_text) <= 0 || id_parse(from_text, from))
+		return -1;
+	return !strcmp(type, "hello") ? 1 : !strcmp(type, "bye") ? 0 : -1;
+}

@@ -47,4 +47,17 @@ void room_activate(room *r); // Ends listening: announces and connects as a memb
 // A relay message of the caller's own through the room's relay connections; it says nothing about the room.
 void room_publish(room *r, const char *message, size_t length);
 void room_leave(room *r);    // Says bye, stops everything, frees the room.
+
+// Reading a room's announcements without being in it, from relay connections of the caller's own: for counting
+// who is there. Nothing is sent, so the room's members cannot tell.
+enum { ROOM_SIGNAL_KIND = 23360, ROOM_FRESH_SECONDS = 60, ROOM_ANNOUNCE_SECONDS = 30 };
+typedef struct {
+	char tag[65];    // The value of the events' "x" tag.
+	uint8_t key[32];
+} room_reader;
+void room_reader_make(room_reader *out, const uint8_t *secret, size_t secret_bytes);
+// What a relay's event of this room says: 1 a member announced itself, 0 a member said bye, -1 anything else
+// (also an event that is not this room's or is too old). The member's id into |from|.
+int room_reader_announcement(const room_reader *reader, const char *content, size_t content_length,
+	int64_t created_at, uint64_t *from);
 #endif

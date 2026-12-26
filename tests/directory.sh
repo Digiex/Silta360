@@ -17,4 +17,13 @@ LIST=$("$S/out/silta.exe" --games 6 tests 2> /dev/null)
 echo "$LIST" | grep "^$TITLE"
 if echo "$LIST" | grep "^$TITLE" | grep -q "test™ $TITLE .*hosting now, 2 players"; then :; else echo "FAIL: the entry is not as published"; exit 1; fi
 FIRST=$(echo "$LIST" | grep -n "^$TITLE" | cut -d: -f1); SECOND=$(echo "$LIST" | grep -n "^$LATER" | cut -d: -f1)
-if [ -n "$SECOND" ] && [ "$FIRST" -lt "$SECOND" ]; then echo "PASS"; else echo "FAIL: the order"; exit 1; fi
+if [ -n "$SECOND" ] && [ "$FIRST" -lt "$SECOND" ]; then :; else echo "FAIL: the order"; exit 1; fi
+# The players of the first titles are counted in their lobbies: an entry that claims five, with two members there.
+COUNTED=$(printf 'F0%06X' $(((RANDOM * 32768 + RANDOM) % 16777216)))
+"$S/out/silta.exe" --host "$COUNTED" "Silta360 test $COUNTED" 5 > /dev/null 2>&1
+for n in 1 2; do "$S/out/silta.exe" "Silta360 lobby $COUNTED" - 40 > /dev/null 2>&1 & done
+sleep 8
+LIST=$("$S/out/silta.exe" --games 20 tests 2> /dev/null)
+wait
+echo "$LIST" | grep "^$COUNTED"
+if echo "$LIST" | grep "^$COUNTED" | grep -q "hosting now, 2 players counted"; then echo "PASS"; else echo "FAIL: the count"; exit 1; fi
