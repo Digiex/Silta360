@@ -30,9 +30,9 @@ enum {
 };
 
 // Zeroes would do, but tools that list a module's code take them for bad instructions: these are no-ops.
-__asm__(".section .text\n.balign 4\n.globl silta_hook_bridges\nsilta_hook_bridges:\n.fill 152, 4, 0x60000000\n.previous\n");
+__asm__(".section .text\n.balign 4\n.globl silta_hook_bridges\nsilta_hook_bridges:\n.fill 228, 4, 0x60000000\n.previous\n");
 
-_Static_assert(HOOK_BRIDGES * HOOK_BRIDGE_WORDS == 152, "the .fill above");
+_Static_assert(HOOK_BRIDGES * HOOK_BRIDGE_WORDS == 228, "the .fill above");
 
 // The jump written over the function's first instructions. It clobbers r11, which is why it may only go where the
 // function has not yet set r11 up: at the very entry.

@@ -28,5 +28,5 @@ int hook_install(hook *h, uint32_t target, void *handler, uint32_t *bridge);
 int hook_remove(hook *h);
 
 // Executable memory for bridges: count of HOOK_BRIDGE_WORDS each.
-enum { HOOK_BRIDGES = 4 };
+enum { HOOK_BRIDGES = 6 };
 extern uint32_t silta_hook_bridges[HOOK_BRIDGES * HOOK_BRIDGE_WORDS];
