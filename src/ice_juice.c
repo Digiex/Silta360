@@ -25,6 +25,56 @@ static void state_changed(juice_agent_t *agent, juice_state_t state, void *user)
 		connection->handlers.state(connection->context, 0);
 }
 
+#ifdef _WIN32
+// For tests of a connection that cannot be made: with SILTA_TEST_UNREACHABLE set, every candidate's address, this
+// member's own and the other's, becomes one that leads nowhere (192.0.2.1, kept for documentation), so neither side
+// ever hears the other. Otherwise the description as it is. (A changed one is never freed: tests only.)
+static const char *reachable(const char *description)
+{
+	static const char NOWHERE[] = "192.0.2.1";
+	enum { size = JUICE_MAX_SDP_STRING_LEN };
+	if (!getenv("SILTA_TEST_UNREACHABLE"))
+		return description;
+	char *const changed = malloc(size);
+	if (!changed)
+		return description;
+	size_t out = 0;
+	for (const char *line = description; *line;) {
+		const char *end = line;
+		while (*end && *end != '\n')
+			end++;
+		const char *from = line, *address = NULL, *after = NULL;
+		if (!strncmp(line, "a=candidate:", 12)) {
+			int spaces = 0;
+			for (const char *at = line; at < end; at++)
+				if (*at == ' ' && ++spaces == 4)
+					address = at + 1;
+				else if (*at == ' ' && spaces == 5 && !after)
+					after = at;
+		}
+		if (address && after) {
+			if (out + (size_t)(address - line) + sizeof NOWHERE >= size)
+				break;
+			memcpy(changed + out, line, (size_t)(address - line));
+			out += (size_t)(address - line);
+			memcpy(changed + out, NOWHERE, sizeof NOWHERE - 1);
+			out += sizeof NOWHERE - 1;
+			from = after;
+		}
+		const size_t rest = (size_t)(end - from) + (*end ? 1 : 0);
+		if (out + rest >= size)
+			break;
+		memcpy(changed + out, from, rest);
+		out += rest;
+		line = *end ? end + 1 : end;
+	}
+	changed[out] = 0;
+	return changed;
+}
+#else
+#define reachable(description) (description)
+#endif
+
 static void gathering_done(juice_agent_t *agent, void *user)
 {
 	ice *connection = user;
@@ -32,7 +82,7 @@ static void gathering_done(juice_agent_t *agent, void *user)
 	if (juice_get_local_description(agent, description, sizeof description) < 0)
 		connection->handlers.state(connection->context, 0);
 	else
-		connection->handlers.gathered(connection->context, description);
+		connection->handlers.gathered(connection->context, reachable(description));
 }
 
 static void received(juice_agent_t *agent, const char *data, size_t size, void *user)
@@ -97,7 +147,7 @@ ice *ice_start(uint16_t port, const char *stun_host, uint16_t stun_port, const c
 	config.user_ptr = connection;
 	connection->agent = juice_create(&config);
 	if (connection->agent && remote &&
-		(juice_set_remote_description(connection->agent, remote) < 0 ||
+		(juice_set_remote_description(connection->agent, reachable(remote)) < 0 ||
 			juice_set_remote_gathering_done(connection->agent) < 0)) {
 		juice_destroy(connection->agent);
 		connection->agent = NULL;
@@ -115,7 +165,7 @@ ice *ice_start(uint16_t port, const char *stun_host, uint16_t stun_port, const c
 
 int ice_answer(ice *connection, const char *remote)
 {
-	if (juice_set_remote_description(connection->agent, remote) < 0)
+	if (juice_set_remote_description(connection->agent, reachable(remote)) < 0)
 		return -1;
 	juice_set_remote_gathering_done(connection->agent);
 	return 0;

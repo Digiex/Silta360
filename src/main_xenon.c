@@ -436,6 +436,25 @@ static void notify_players(void)
 		}
 }
 
+// A member a connection could not be made with: said once for each, as long as it stays unreachable.
+static void notify_unreachable(void)
+{
+	static uint64_t said[SILTA_PEERS];
+	uint64_t now[SILTA_PEERS];
+	int count = joined && !lobby_listening_now() ? room_unreachable(joined, now, SILTA_PEERS) : 0;
+	if (count > SILTA_PEERS)
+		count = SILTA_PEERS;
+	for (int i = 0; i < count; i++) {
+		int known = 0;
+		for (int k = 0; k < SILTA_PEERS; k++)
+			known |= said[k] == now[i];
+		if (!known)
+			notify(in_lobby_now() ? "couldn't connect to a player in the lobby" : "couldn't connect to a player in the room");
+	}
+	memset(said, 0, sizeof said);
+	memcpy(said, now, (size_t)count * sizeof now[0]);
+}
+
 // The room tells the connected players this console's gamertag; looked up again every few seconds, since the
 // player can sign out or in as someone else.
 static void name_tick(void)
@@ -1302,6 +1321,10 @@ static void state_publish(void)
 	next.unix_time = (uint32_t)plat_unix_time();
 	next.automatic = automatic;
 	next.notice_seen = notice_seen;
+	{
+		uint64_t ids[1];
+		next.unreachable = joined && !lobby_listening ? (uint32_t)room_unreachable(joined, ids, 0) : 0;
+	}
 	next.in_lobby = in_lobby && !lobby_listening;
 	next.title_id = running_title();
 	strcpy(next.room, room_name);
@@ -1589,6 +1612,7 @@ static void control_run(void *context)
 		if (running) {
 			name_tick();
 			notify_players();
+			notify_unreachable();
 		}
 #ifdef SILTA_DEV_PORT
 		ask_test_tick();

@@ -22,6 +22,7 @@ enum {
 	NOTE_LIMIT = 13, // One less than an Ethernet header, so no member takes a note for a frame.
 	NOTE_TEXT = NOTE_LIMIT - 3,
 	NAME_MS = 30000,
+	UNREACHABLE_MS = 90000, // An attempt is made at each hello, every 30 s: quiet for this long, it is gone.
 };
 static const char kind_text[] = "23360";
 int link_debug;
@@ -67,6 +68,9 @@ struct room {
 	uint64_t self;
 	char name[ROOM_NAME_BYTES];
 	int name_change;
+	struct {
+		uint64_t id, failed_ms;
+	} unreachable[ROOM_PEERS];
 	uint16_t port;
 	plat_mutex *mutex; // The peers and the queue.
 	peer peers[ROOM_PEERS];
@@ -171,6 +175,42 @@ static void publish(room *r, const char *type, int has_to, uint64_t to, const ch
 		plat_log("room: a %s signal didn't fit", type);
 	}
 	plat_free(work);
+}
+
+// A connection with |id| could not be made (|failed|), or it connected or left.
+static void reach(room *r, uint64_t id, int failed)
+{
+	plat_lock(r->mutex);
+	int at = -1;
+	for (int i = 0; i < ROOM_PEERS; i++)
+		if (r->unreachable[i].id == id)
+			at = i;
+	for (int i = 0; i < ROOM_PEERS && at < 0 && failed; i++)
+		if (!r->unreachable[i].id)
+			at = i;
+	if (at >= 0) {
+		r->unreachable[at].id = failed ? id : 0;
+		r->unreachable[at].failed_ms = plat_ms();
+	}
+	plat_unlock(r->mutex);
+}
+
+int room_unreachable(room *r, uint64_t *out, int max)
+{
+	int count = 0;
+	const uint64_t now = plat_ms();
+	plat_lock(r->mutex);
+	for (int i = 0; i < ROOM_PEERS; i++) {
+		if (r->unreachable[i].id && now - r->unreachable[i].failed_ms > UNREACHABLE_MS)
+			r->unreachable[i].id = 0;
+		if (!r->unreachable[i].id)
+			continue;
+		if (count < max)
+			out[count] = r->unreachable[i].id;
+		count++;
+	}
+	plat_unlock(r->mutex);
+	return count;
 }
 
 static void drop(room *r, uint64_t id, const char *reason)
@@ -449,8 +489,10 @@ static void received(room *r, const char *event_text)
 				offer(r, from, description);
 			else if (!strcmp(type, "answer"))
 				answer(r, from, description);
-			else if (!strcmp(type, "bye"))
+			else if (!strcmp(type, "bye")) {
+				reach(r, from, 0);
 				drop(r, from, "left");
+			}
 		}
 	}
 	plat_free(work);
@@ -476,6 +518,8 @@ static void run_task(room *r, task t)
 	if (t.type == GATHERED) {
 		publish(r, offering ? "offer" : "answer", 1, t.peer, t.text);
 	} else if (t.type == FAILED) {
+		if (!was_connected)
+			reach(r, t.peer, 1);
 		drop(r, t.peer, was_connected ? "lost the connection" : "couldn't connect");
 	} else if (t.type == CONNECTED && !was_connected) {
 		char name[17], path[48];
@@ -488,6 +532,7 @@ static void run_task(room *r, task t)
 			entry->path[sizeof entry->path - 1] = 0;
 		}
 		plat_unlock(r->mutex);
+		reach(r, t.peer, 0);
 		plat_log("room: connected to peer %s, %s", name, path);
 		if (r->config.connected)
 			r->config.connected(r->config.context, t.peer, path);
@@ -532,8 +577,10 @@ static void run(void *context)
 			}
 		}
 		plat_unlock(r->mutex);
-		for (int i = 0; i < stalled_count; i++)
+		for (int i = 0; i < stalled_count; i++) {
+			reach(r, stalled[i], 1);
 			drop(r, stalled[i], "didn't connect in time");
+		}
 		plat_sleep(TICK_MS);
 	}
 	r->running = 0;

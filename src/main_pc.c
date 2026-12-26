@@ -242,6 +242,10 @@ int main(int argc, char **argv)
 		}
 		if (plat_ms() >= next_report) {
 			next_report = plat_ms() + 10000;
+			{
+				uint64_t none[1];
+				plat_log("main: members not reached: %d", room_unreachable(helper.room, none, 0));
+			}
 			plat_log("main: relays up %d, peers %d, frames from peers %ld (%ld bytes), from console %ld (%ld bytes; "
 				"%ld to one peer, %ld to all)", room_relays_up(helper.room), room_connected(helper.room),
 				helper.from_peers, helper.from_peer_bytes, helper.to_peers, helper.to_peer_bytes, helper.directed_out,

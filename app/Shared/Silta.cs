@@ -22,6 +22,8 @@ public sealed class SiltaState
     // Whether the player closed the notice of what automatic lobbies share; until then they do nothing. True for
     // a plugin too old to have the notice.
     public bool NoticeSeen = true;
+    // Players in the room a direct connection could not be made with.
+    public int Unreachable;
     public bool InLobby;
     public uint TitleId;
     public string Room = "";
@@ -91,7 +93,8 @@ public static class Silta
     const int LobbyEnd = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
     const int PeerNameBytes = 16;
     const int NamesEnd = LobbyEnd + PeerSlots * PeerNameBytes;
-    const int StateBytes = NamesEnd + 4;
+    const int NoticeEnd = NamesEnd + 4;
+    const int StateBytes = NoticeEnd + 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -168,8 +171,10 @@ public static class Silta
         state.FramesDropped = Word(raw, 7);
         state.ClockFromNetwork = Word(raw, 8) != 0;
         state.Automatic = Word(raw, 10) != 0;
-        if (Word(raw, 0) >= StateBytes)
+        if (Word(raw, 0) >= NoticeEnd)
             state.NoticeSeen = Word(raw, NamesEnd / 4) != 0;
+        if (Word(raw, 0) >= StateBytes)
+            state.Unreachable = (int)Math.Min(Word(raw, NoticeEnd / 4), 16u);
         state.InLobby = Word(raw, 11) != 0;
         state.TitleId = Word(raw, 12);
         const int RoomAt = 13 * 4, RoomBytes = 80;

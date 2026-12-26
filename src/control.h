@@ -84,6 +84,8 @@ typedef struct {
 	// 1 once the player has closed the notice of what automatic lobbies share. Until then automatic lobbies do
 	// nothing, whatever |automatic| says.
 	uint32_t notice_seen;
+	// Members of the room a direct connection could not be made with, and that are still there.
+	uint32_t unreachable;
 	// New fields go here.
 } silta_state_t;
 

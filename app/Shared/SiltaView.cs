@@ -146,6 +146,17 @@ public sealed class SiltaView : UserControl
                 rows.Add(new Row { Title = GameName(game), Detail = GameDetail(game), Run = () => JoinLobby(game) });
             if (state.HasGames && state.Games.Count == 0)
                 rows.Add(new Row { Title = "Games being hosted", Detail = state.Browsing ? "none in the last three days" : "looking", Run = () => Task.CompletedTask });
+            if (state.Unreachable > 0)
+                rows.Add(new Row
+                {
+                    Title = state.Unreachable == 1 ? "1 player could not be reached" : $"{state.Unreachable} players could not be reached",
+                    Detail = "no direct connection; it is tried again every half minute",
+                    Run = () => Guide.ShowMessageBoxAsync("No connection", "Silta360 connects consoles to each other directly, and "
+                        + "with this player that did not work. It is usually a router or a mobile network, on one side or both, "
+                        + "that gives every connection a different outside port. It is tried again every half minute while both "
+                        + "are in the room. Other players are not affected, but a game needs every player connected to the host.",
+                        new[] { "OK" }),
+                });
             foreach (SiltaPeer peer in state.PeerList)
             {
                 // A name is what that player sent, not proof: two with the same one are told apart by their ids.
@@ -208,7 +219,7 @@ public sealed class SiltaView : UserControl
             return "Silta360 is not running on this console.";
         string where = !state.InRoom ? (!state.Automatic ? "Not in a room." : state.Hosting ? "A game here hosts; waiting for someone to look for players." : "Waiting for a game to use System Link.")
             : state.InLobby ? $"In the automatic lobby{(state.LobbyNumber > 1 ? " " + state.LobbyNumber : "")} of game {state.TitleId:X8}." : $"In the room \"{state.Room}\".";
-        string net = state.InRoom ? $" Relays {state.RelaysUp} of {state.Relays}, players connected: {state.Peers}." : "";
+        string net = state.InRoom ? $" Relays {state.RelaysUp} of {state.Relays}, players connected: {state.Peers}{(state.Unreachable > 0 ? $", not reached: {state.Unreachable}" : "")}." : "";
         string frames = state.FramesOut + state.FramesIn > 0 ? $" Frames sent {state.FramesOut}, received {state.FramesIn}." : "";
         string clock = state.ClockFromNetwork ? "" : " The time could not be had from the network; the console's clock must be right.";
         return where + net + frames + clock;

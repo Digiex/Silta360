@@ -223,7 +223,10 @@ when it joins a game's lobby (or another lobby because the first is full), when 
 in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when hosting in it
 ends, starts again or the lobby closes, when a host keeps
 its game on its own network, and when a player connects or leaves, by name ("NAME connected to the lobby", or
-"a player" for a member that sent none within a few seconds). Listening in a lobby says nothing.
+"a player" for a member that sent none within a few seconds). A member that a direct connection could not be made
+with is said once ("couldn't connect to a player in the lobby"), and counted in the app for as long as it stays
+in the room unreached; the connection is tried again at each of its announcements. This is known only when
+both sides tried: a member that never answers an offer shows the same, one that never sends its offer does not. Listening in a lobby says nothing.
 `notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
 over a title that is presenting frames, and apart from the picture a screenshot takes. It also shows one only
 when a thread of the running title's process asks: the plugin's own thread belongs to the system, so each

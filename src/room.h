@@ -41,6 +41,9 @@ typedef struct {
 	char name[ROOM_NAME_BYTES]; // What it calls itself, unproven; "" until heard, or for a member that sends none.
 } room_peer;
 int room_peers(room *r, room_peer *out, int max);
+// The members a connection could not be made with, and that still announce themselves: up to |max| ids into
+// |out|; how many there are. One leaves the list when it connects, says bye or has been quiet for a while.
+int room_unreachable(room *r, uint64_t *out, int max);
 void room_set_name(room *r, const char *name); // Told to the peers this member is connected to; "" for none.
 int room_relays_up(room *r);
 int room_heard(room *r);     // While listening: whether another member announced itself since the last call.
