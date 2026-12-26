@@ -67,7 +67,10 @@ replaced could not, which is another reason host-watching belongs to the persist
 plugin cannot place the watch, it falls back to the older behaviour: it joins for anyone who announces, and a
 console that joined and then sent nothing ignores others for ten minutes so a single-player session is not pulled
 in over and over. The watch does not touch the module's exports or callers' import stubs and leaves other
-software's hooks in place, so it coexists with a boot-time plugin such as Proto.
+software's hooks in place, so it coexists with a boot-time plugin such as Proto. It does not require one, either:
+the code-writing comes from the base console modification, so the watch installs whether or not such a plugin is
+present, and it works on a console that blocks Xbox LIVE (the room transport reaches the relays and STUN, which are
+not LIVE servers).
 
 Things to know:
 
