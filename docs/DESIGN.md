@@ -55,9 +55,12 @@ Joined, it carries the game's frames. After two minutes without System Link traf
 listens again. It leaves for good when the game ends. A named room always wins over the automatic one.
 
 **Telling a host apart.** A game that hosts a session makes and registers a session key with the system; a game
-that only searches does not. The plugin watches the three system calls that do this (`XNetCreateKey`,
-`XNetRegisterKey`, `XNetUnregisterKey`) by placing a jump at the start of each, so it knows whether the game
-running now hosts. With that, a listening console joins the lobby only when it searches itself, or when it is
+that only searches does not. The plugin watches the system calls that do this by placing a jump at the start of
+each, so it knows whether the game running now hosts: `XNetCreateKey`, `XNetRegisterKey` and
+`XNetUnregisterKey`, which a game calls itself, and the pair the system's own session functions register and
+unregister a session's key with (xam exports 0x7C and 0x7D). Most games host through the session functions and
+never call the first pair: the system makes the key for them, which the first call still shows, and registers
+it with the second pair. A joiner registers a key too, but one its console did not make. With that, a listening console joins the lobby only when it searches itself, or when it is
 hosting and someone else announces. A console that is only playing — neither hosting nor searching — stays
 listening and is never pulled in, so its address is not shared while it plays alone.
 
@@ -190,7 +193,9 @@ when it joins a game's lobby (or another lobby because the first is full), when 
 in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when a host keeps
 its game on its own network, and when a player connects or leaves. Listening in a lobby says nothing.
 `notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
-over a title that is presenting frames, and apart from the picture a screenshot takes.
+over a title that is presenting frames, and apart from the picture a screenshot takes. It also shows one only
+when a thread of the running title's process asks: the plugin's own thread belongs to the system, so each
+notification is asked for by a short thread the plugin starts in the title's process.
 
 ## The control channel
 
