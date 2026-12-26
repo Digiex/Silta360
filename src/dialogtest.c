@@ -1,6 +1,6 @@
 // Development test title: puts a system message box on screen, loads the plugin from beside itself while the box
 // waits, and logs how long the plugin takes to answer. A plugin whose start waits for the dialog answers only
-// after the box is closed. The box stays up for the test's 20 seconds unless someone closes it.
+// after the box is closed. Close the box after the 20 seconds of the test; the title waits for that.
 #include <stdint.h>
 #include <unistd.h>
 
@@ -34,6 +34,9 @@ int main(void)
 	}
 	if (answered < 0)
 		xsdk_log_write("dialogtest: the plugin did NOT answer in 20 s");
-	xsdk_log_write("dialogtest: done");
+	// A title that ends with its message box still up leaves the console on the start-up logo: wait for it.
+	for (int second = 0; overlapped.result == 997 && second < 120; second++)
+		sleep(1);
+	xsdk_log_write("dialogtest: done, the box %s", overlapped.result == 997 ? "is STILL UP" : "was closed");
 	return 0;
 }

@@ -73,6 +73,19 @@ be given to others; the app and the Silverdash plugin take their console parts f
 The script checks that the plugin contains no floating-point or vector instructions, which a system plugin must
 not use.
 
+## Tests
+
+```sh
+python tests/check_upstream.py PATH_TO_XENIA_EDGE   # the room protocol's constants, as xenia-edge's source has them
+bash tests/loopback.sh                              # three members of out/silta.exe in a made-up room; needs the internet
+gcc -Itests/fake -Isrc tests/slot_test.c src/slot.c -o slot_test && ./slot_test   # the launcher-slot code
+```
+
+On the console, `out/linktest.xex` (above) exercises lobbies, and `out/dialogtest.xex` loads the plugin from
+beside itself while a system message box is up and logs how long the plugin took to answer. A plugin built with
+`LOBBY_MEMBERS=1` takes one member per lobby, for testing what happens when a lobby is full; like the other
+development options it goes to `out/dev/`.
+
 ## The app
 
 `app/Silta360.App` is the configuration app for the console, built on the Xbox 360 ADK. It needs the .NET 10 SDK

@@ -39,7 +39,7 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Direct connections through NAT (libjuice) | Working |
 | Console plugin carrying System Link frames | Working in tests on a retail-mode console |
 | Room kept across titles and restarts, time from the network | Working |
-| Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race |
+| Console ↔ xenia-edge in one room, one LAN | Raced a full game lobby and race; three members (console, xenia-edge, PC program) connected to each other |
 | Console ↔ xenia-edge across two networks | Worked through the PC program in this repo in front of xenia; xenia's own room code on that path is not tested yet |
 | PC development program (`silta.exe`) | Working |
 | Automatic per-game lobbies (off by default) | Working with a test title: joins on its own search, and (when the game hosts) when another member announces. Hosting is detected by watching the session-key calls. No real game tried yet |
@@ -47,7 +47,8 @@ Details are in [docs/DESIGN.md](docs/DESIGN.md).
 | Silverdash plugin with the same page | Working on a retail-mode console |
 | Control channel for apps on the console | Working |
 | Loading the plugin from an app (`silta_load`, `siltaload.dll`) | Working, from a native title and from the .NET app |
-| Loading from a launcher's plugin slot | Working; see [docs/LOADING.md](docs/LOADING.md) |
+| Loading from a launcher's plugin slot | Working, and the page can set the slot; see [docs/LOADING.md](docs/LOADING.md) |
+| Lobbies that fill up, own relays, more root certificates, per-player state | Working in tests |
 | Consoles started by a software-only exploit | Not tested |
 | Live-style session matchmaking | Research only |
 
@@ -60,8 +61,9 @@ Known problems are listed in [docs/DESIGN.md](docs/DESIGN.md#known-problems).
 | `src/room.c`, `relay.c`, `ws.c`, `nostr.c`, `util.c` | The room protocol, portable |
 | `src/ice_juice.c`, `ice_none.c` | Direct connections (libjuice), or a stub |
 | `src/main_xenon.c`, `plat_xenon.c`, `juice_shim.c`, `libc_min.c` | The console plugin |
-| `src/load.c`, `control_client.c`, `load_dll.c` | For apps: loading the plugin and talking to it, and the DLL that gives both to .NET apps |
-| `src/loader.c`, `linktest.c` | Development titles: a loader, and a sender of System Link broadcasts |
+| `src/load.c`, `control_client.c`, `slot.c`, `load_dll.c` | For apps: loading the plugin, talking to it and setting a launcher slot, and the DLL that gives these to .NET apps |
+| `src/loader.c`, `linktest.c`, `dialogtest.c` | Development titles: a loader, a sender of System Link broadcasts, and a load under a system dialog |
+| `tests/`, `tools/` | Tests for the PC, and the generator of the built-in root list |
 | `app/Shared`, `app/Silta360.App`, `app/Silta360.Plugin` | The configuration page and logic in C#, the standalone app, and the Silverdash plugin |
 | `src/main_pc.c`, `plat_win.c` | The PC development program |
 | `cfg/`, `shim/` | Build configuration for Mbed TLS and libjuice on the console |

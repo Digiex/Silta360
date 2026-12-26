@@ -87,7 +87,10 @@ Things to know:
   time. With automatic lobbies off they are held only while in a room.
 - The frames that start the lobby are sent before the room is joined; games repeat their searches, so the next
   ones get through.
-- There is no member cap or overflow lobby yet.
+- A lobby takes twelve members. Listening tells the plugin how many have announced themselves in the last
+  minute; a console about to join a full lobby listens in the game's next one instead (`Silta360 lobby XXXXXXXX 2`,
+  then `3`, up to `8`) and joins the first that has room. It starts from the first lobby again each time it goes
+  back to listening. Members that only listen are not counted, since nobody can see them.
 
 ## Configuration (planned)
 
@@ -97,8 +100,13 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 - a **standalone .NET app** for consoles running another dashboard.
 
 Both talk to the console plugin over a local control channel (below). The
-plugin keeps its settings itself, in `silta360.ini` beside it (`room=NAME`), and joins that room when it loads, so
-a room survives a title change and a restart.
+plugin keeps its settings itself, in `silta360.ini` beside it, and joins the kept room when it loads, so a room
+survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` or `auto=0` for automatic lobbies,
+and a `relay=wss://...` line for each relay to use in place of the built-in three (up to four). Everyone in a
+room has to share at least one relay.
+
+Relays are checked against ten built-in root certificates. A relay that chains to another root needs that root,
+as PEM, in `roots.pem` beside the plugin (up to 24 KB), which is read when the plugin starts.
 
 ## The control channel
 
@@ -106,10 +114,14 @@ Nothing of it crosses the network. The plugin holds one control table in its ima
 own address, a version, and two functions (`src/control.h`). An app finds the plugin's module by name
 (`silta360.xex`), searches the image for the table and calls through it. `siltaload.dll` does this for apps:
 
-- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`) for the plugin's own thread, which takes
-  them one at a time. A second request before the first was taken is answered "busy".
+- `silta_request(command)` leaves a one-line command (`j ROOM`, `l`, `a 1`, `a 0`, `r URL`, `r`) for the plugin's
+  own thread, which takes them one at a time. A second request before the first was taken is answered "busy".
 - `silta_state(out, bytes)` copies what the plugin last published about itself: in a room or not, relays up,
-  peers, frame counters, its clock, the kept room's name. The plugin republishes about five times a second.
+  frame counters, its clock, the kept room's name, the relays in use, and up to eight of the room's other members
+  with how each is connected (on this network, or across the internet). The plugin republishes about five times
+  a second. An app built against an older or newer structure gets the fields both know.
+- `silta_slot_state` and `silta_slot_set` (`src/slot.h`) read and change the launcher's settings file, not the
+  plugin: see [LOADING.md](LOADING.md).
 
 The functions run on the app's thread and touch only memory of the plugin's; they make no network or room calls.
 A system plugin built with xsdk has no export table, which is why the table is found by search.
@@ -129,15 +141,12 @@ the part it would share.
 
 ## Known problems
 
-- **Starting under a dialog.** While a system dialog waits for the player, hardware thread 2 gets no time. The
-  plugin keeps its own work off that thread, but its first thread starts there, so a plugin loaded while a dialog
-  is up starts only when the dialog closes.
 - **First connection can drop.** On a mobile-network path the first connection of a session dropped twice while
   idle and was re-established automatically. Not seen on a LAN.
-- **Scale.** Only two-player rooms have been tested.
+- **Scale.** Games have been played by two. Three members have been connected in one room, without a game.
 - **Loading.** Loading from a launcher plugin slot and on software-only exploits is not tested
   ([LOADING.md](LOADING.md)).
-- **Trust.** The built-in root certificates cover only the three default relays.
+- **Trust.** A relay whose certificate chains to a root outside the built-in ten needs `roots.pem` (above).
 - **Clock.** Members whose clocks differ by more than 60 s ignore each other. The plugin takes the time from an
   SNTP server (`time.cloudflare.com`); where that is blocked, the console's own clock has to be right.
 - **Ping limit.** Games refuse System Link hosts that answer too slowly unless the console's launcher removes

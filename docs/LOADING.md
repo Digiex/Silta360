@@ -36,6 +36,12 @@ On a console whose launcher loads plugins as the console starts, give one of the
 the plugin's path, such as `plugin3 = Hdd:\Apps\Silta360\silta360.xex`. The plugin then starts with the console,
 waits for the network and joins its kept room.
 
+The configuration page does this for you: **Start with the console** puts the plugin, from where the app or
+dashboard plugin has it, in the first free slot, and takes it out again. It changes that one line of the first
+`launch.ini` it finds on the first USB drive or the hard drive, and keeps the file as it was beside it as
+`launch.ini.before-silta360` the first time. The row is not shown where there is no such file. Do not move or
+delete the app while the slot points into it; turn the row off first.
+
 **A plugin that misbehaves this early can stop the console from starting.** That happened once in testing, with
 an early build, and the cause was not found; later builds started every time. Before using a slot:
 

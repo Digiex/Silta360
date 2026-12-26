@@ -768,6 +768,8 @@ static void control_run(void *context)
 	enum { TICK_MS = 200, CLOCK_SOON_MS = 3000, CLOCK_LATER_MS = 20000, CLOCK_SOON_TRIES = 20, JOIN_WITHOUT_CLOCK_TRIES = 3 };
 	(void)context;
 	settings_load();
+	plat_xenon_log_socket();
+	roots_load(); // Before the first connection to a relay.
 	plat_log("main: settings %s, room %s", settings_path[0] ? settings_path : "nowhere", room_name[0] ? "set" : "none");
 	uint64_t clock_try_ms = 0;
 	uint32_t clock_tries = 0;
@@ -840,7 +842,6 @@ static void silta_main(HANDLE module)
 		XboxKrnlVersion->build, XboxKrnlVersion->qfe, (unsigned)plat_unix_time());
 	const int roots = ws_set_roots(link_roots, sizeof link_roots);
 	plat_log("main: built-in roots: %s", roots ? "NONE PARSED" : "parsed");
-	roots_load();
 	bridge.mutex = plat_mutex_new();
 	report(NULL);
 

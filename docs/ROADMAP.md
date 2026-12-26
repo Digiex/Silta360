@@ -11,8 +11,9 @@ the README's table.
 - [x] **Stalls around title changes.** Cause found: while a system dialog waits for the player, hardware thread 2
   gets no time, and the plugin's command loop ran there. It now runs on a thread of its own. Tested with a dialog
   on screen.
-- [ ] **Starting while a dialog is up.** The plugin's first thread is still on hardware thread 2 (xsdk starts it
-  there), so a plugin loaded while a dialog waits starts only once the dialog is closed.
+- [x] **Starting while a dialog is up.** The plugin has its own entry point, which starts the work on a thread
+  that a waiting dialog does not hold up. Tested with the `dialogtest` title: the plugin answered 0.4 s after
+  being loaded with a system message box on screen.
 - [x] **Load from a launcher's plugin slot** (`launch.ini`). The plugin keeps trying until the network is up, takes
   the time and joins its kept room with no app involved. The first build tried this way hung the console's start
   once; the cause was not found, and later builds started every time (see [LOADING.md](LOADING.md)). Its clock and timers run on the processor's time base, because the
@@ -22,15 +23,16 @@ the README's table.
   beside the plugin and joined when the plugin loads.
 - [x] **Clock.** The plugin asks an SNTP server for the time when it starts and keeps the difference to itself;
   the console's clock is not changed.
-- [ ] **Certificates.** Roots for more relays than the three defaults.
+- [x] **Certificates.** Ten built-in roots (`tools/make_roots.py`), and more from a `roots.pem` beside the
+  plugin. The file was read on the console; no relay that needs one of the added roots has been tried.
 
 ## 2. Settings and a control channel
 
-- [ ] Settings file on the console: room (done), relays, automatic lobbies on or off.
+- [x] Settings file on the console: room, relays, automatic lobbies on or off.
 - [x] A local control channel for apps on the same console (join, leave, state), see
   [DESIGN.md](DESIGN.md). The UDP commands are now a development build option.
 - [x] State a UI can show: relays up, peers, counters, clock.
-- [ ] Per-peer state: who is connected and over what kind of path.
+- [x] Per-peer state: who is connected and over what kind of path. Shown in the page.
 
 ## 3. Configuration UI
 
@@ -40,7 +42,8 @@ the README's table.
   console: state, new room, leave, automatic lobbies with their notice, the room-name keyboard opening.
 - [x] A Silverdash plugin made from the same code (`app/Silta360.Plugin`): an entry in Apps and in Settings, and
   it starts Silta360 when the dashboard starts. Tested on a retail-mode console.
-- [ ] Install step: the app puts the plugin in place, and adds a plugin slot where the console has them.
+- [x] Install step: the page's "Start with the console" puts the plugin, from where the app has it, in a free
+  plugin slot of the launcher, and takes it out again. Tested on a retail-mode console, with cold boots.
 
 ## 4. Automatic per-game lobbies
 
@@ -53,16 +56,19 @@ the README's table.
   `XNetUnregisterKey` (a jump at each function's start, in `src/hook.c` / `src/host_xenon.c`), so a listening
   console joins for another member only when the game here is hosting, and a console playing alone is never
   pulled in. Tested on a retail-mode console; coexists with Proto. Needs the plugin to persist (the slot).
-- [ ] Member cap and overflow lobbies.
+- [x] Member cap and overflow lobbies: twelve members, then the game's next lobby. Tested with a build that takes
+  one member per lobby.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.
-- [ ] A named room overrides the automatic one. Built, not tested on the console.
+- [x] A named room overrides the automatic one.
 
 ## 5. xenia-edge compatibility, proven
 
 - [ ] xenia-edge's own room code across two networks against a console.
-- [ ] More than two players, consoles and emulators mixed.
-- [ ] A compatibility test to rerun when the room protocol changes.
+- [ ] More than two players, consoles and emulators mixed. A console, xenia-edge and the PC program were in one
+  room, all connected to each other, on one network; no game was played among three.
+- [x] Tests to rerun when the room protocol changes: `tests/check_upstream.py` looks for the protocol's constants
+  in a xenia-edge checkout, `tests/loopback.sh` connects three members of this project's own code.
 
 ## 6. Release
 
