@@ -1,7 +1,7 @@
 # Third-party software
 
-Silta360 itself is under [LICENSE.md](LICENSE.md). This repository holds none of the software below; a build
-links it in, and a release must carry each licence text.
+Silta360 itself is under [LICENSE.md](LICENSE.md). Except for the website's font (see the end), this repository holds
+none of the software below; a build links it in, and a release must carry each licence text.
 
 | Software | Where it ends up | License |
 |---|---|---|
@@ -18,3 +18,6 @@ links it in, and a release must carry each licence text.
 
 Silta360 implements the room protocol of [xenia-edge](https://github.com/has207/xenia-edge) independently; it
 contains no xenia code.
+
+The website's `site/fonts` holds a part of [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic), under the
+[SIL Open Font License 1.1](site/fonts/OFL.txt).
