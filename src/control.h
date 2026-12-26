@@ -86,6 +86,8 @@ typedef struct {
 	uint32_t notice_seen;
 	// Members of the room a direct connection could not be made with, and that are still there.
 	uint32_t unreachable;
+	// This build's version, and the newer release's when the check at start found one ("" when not).
+	char version[16], update[16];
 	// New fields go here.
 } silta_state_t;
 

@@ -124,15 +124,16 @@ static int send_frame(ws *socket, uint8_t opcode, const uint8_t *payload, size_t
 	return result;
 }
 
-ws *ws_open(const char *url, uint32_t timeout_ms)
+// A TLS connection to the host of |url|, which starts with |scheme|; the host and path into |host| and |path|.
+static ws *tls_open(const char *url, const char *scheme, char *host, char *path, uint32_t timeout_ms)
 {
-	char host[HOST_LIMIT], path[PATH_LIMIT] = "/";
 	uint16_t port = 443;
-	if (strncmp(url, "wss://", 6))
+	strcpy(path, "/");
+	if (strncmp(url, scheme, strlen(scheme)))
 		return NULL;
-	const char *at = url + 6;
+	const char *at = url + strlen(scheme);
 	size_t host_length = strcspn(at, ":/");
-	if (!host_length || host_length >= sizeof host)
+	if (!host_length || host_length >= HOST_LIMIT)
 		return NULL;
 	memcpy(host, at, host_length);
 	host[host_length] = 0;
@@ -143,7 +144,7 @@ ws *ws_open(const char *url, uint32_t timeout_ms)
 			value = value * 10 + (uint32_t)(*at - '0');
 		port = (uint16_t)value;
 	}
-	if (*at == '/' && strlen(at) < sizeof path)
+	if (*at == '/' && strlen(at) < PATH_LIMIT)
 		strcpy(path, at);
 
 	ws *socket = plat_alloc(sizeof *socket);
@@ -185,7 +186,67 @@ ws *ws_open(const char *url, uint32_t timeout_ms)
 	}
 	if (!roots_loaded)
 		plat_log("ws: %s: certificate NOT checked (no roots loaded)", host);
+	return socket;
+}
 
+// The header lines of a reply, up to the empty line, into |reply| with a zero after them. 0 when they came whole.
+static int receive_headers(ws *socket, char *reply, size_t size, uint32_t timeout_ms)
+{
+	size_t have = 0;
+	while (have < 4 || memcmp(reply + have - 4, "\r\n\r\n", 4)) {
+		if (have + 1 >= size || receive_all(socket, (uint8_t *)reply + have, 1, timeout_ms) != 1) {
+			reply[have] = 0;
+			return -1;
+		}
+		have++;
+	}
+	reply[have] = 0;
+	return 0;
+}
+
+int ws_http_redirect(const char *url, char *location, size_t size, uint32_t timeout_ms)
+{
+	char host[HOST_LIMIT], path[PATH_LIMIT], request[512];
+	static const char HEADER[] = "\r\nlocation:";
+	ws *socket = tls_open(url, "https://", host, path, timeout_ms);
+	if (!socket)
+		return -1;
+	// Its own memory: the reply's headers are several kilobytes, too much for a small stack.
+	enum { REPLY = 8192 };
+	char *reply = plat_alloc(REPLY);
+	const int request_length = plat_format(request, sizeof request,
+		"HEAD %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: link-room\r\nConnection: close\r\n\r\n", path, host);
+	int found = -1;
+	if (reply && request_length > 0 && !send_all(socket, (const uint8_t *)request, (size_t)request_length) &&
+		!receive_headers(socket, reply, REPLY, timeout_ms) && !strncmp(reply, "HTTP/1.1 30", 11)) {
+		for (char *at = reply; *at && found; at++) {
+			size_t same = 0;
+			while (same < sizeof HEADER - 1 && (at[same] | (at[same] >= 'A' && at[same] <= 'Z' ? 0x20 : 0)) == HEADER[same])
+				same++;
+			if (same < sizeof HEADER - 1)
+				continue;
+			const char *value = at + same;
+			while (*value == ' ')
+				value++;
+			const size_t length = strcspn(value, "\r\n");
+			if (length < size) {
+				memcpy(location, value, length);
+				location[length] = 0;
+				found = 0;
+			}
+		}
+	}
+	plat_free(reply);
+	ws_close(socket);
+	return found;
+}
+
+ws *ws_open(const char *url, uint32_t timeout_ms)
+{
+	char host[HOST_LIMIT], path[PATH_LIMIT];
+	ws *socket = tls_open(url, "wss://", host, path, timeout_ms);
+	if (!socket)
+		return NULL;
 	// The upgrade. The accept value is not checked: TLS already says who answers.
 	uint8_t nonce[16];
 	char key[32], request[512];
@@ -197,17 +258,10 @@ ws *ws_open(const char *url, uint32_t timeout_ms)
 		"GET %s HTTP/1.1\r\nHost: %s\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: %s\r\n"
 		"Sec-WebSocket-Version: 13\r\nUser-Agent: link-room\r\n\r\n", path, host, key);
 	char reply[1024];
-	size_t have = 0;
-	int upgraded = request_length > 0 && !send_all(socket, (const uint8_t *)request, (size_t)request_length);
-	while (upgraded && (have < 4 || memcmp(reply + have - 4, "\r\n\r\n", 4))) {
-		if (have + 1 >= sizeof reply || receive_all(socket, (uint8_t *)reply + have, 1, timeout_ms) != 1)
-			upgraded = 0;
-		else
-			have++;
-	}
-	reply[have] = 0;
+	const int upgraded = request_length > 0 && !send_all(socket, (const uint8_t *)request, (size_t)request_length) &&
+		!receive_headers(socket, reply, sizeof reply, timeout_ms);
 	if (!upgraded || strncmp(reply, "HTTP/1.1 101", 12)) {
-		reply[have < 60 ? have : 60] = 0;
+		reply[60] = 0;
 		plat_log("ws: %s: no upgrade: %s", host, reply);
 		ws_close(socket);
 		return NULL;

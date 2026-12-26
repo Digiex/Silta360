@@ -20,4 +20,7 @@ int ws_ping(ws *socket);
 int ws_receive(ws *socket, char *out, size_t size, uint32_t wait_ms);
 void ws_close(ws *socket);
 const char *ws_suite(ws *socket);
+// Asks https://host/path for its headers only. Where the reply redirects to, with a zero after it, into |location|;
+// 0 when it was a redirect and its target fit.
+int ws_http_redirect(const char *url, char *location, size_t size, uint32_t timeout_ms);
 #endif

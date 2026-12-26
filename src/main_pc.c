@@ -12,6 +12,7 @@
 #include "directory.h"
 #include "plat.h"
 #include "room.h"
+#include "update.h"
 #include "ws.h"
 
 void plat_win_start(const char *log_path);
@@ -142,10 +143,11 @@ static int directory_mode(int argc, char **argv)
 int main(int argc, char **argv)
 {
 	if (argc < 2) {
-		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS] [tests]\nsilta --host TITLE NAME [PLAYERS] [LOBBY|CODE] [ended|hosting] [LOBBY NAME]\nsilta --lobbies TITLE [SECONDS]\n");
+		printf("silta ROOM [ADDRESS] [SECONDS]\nsilta --games [SECONDS] [tests]\nsilta --host TITLE NAME [PLAYERS] [LOBBY|CODE] [ended|hosting] [LOBBY NAME]\nsilta --lobbies TITLE [SECONDS]\nsilta --update [OWN VERSION]\n");
 		return 2;
 	}
 	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;
+	const int update_mode = !strcmp(argv[1], "--update");
 	const int seconds = argc > 3 ? atoi(argv[3]) : 0;
 	plat_win_start(getenv("SILTA_LOG"));
 	extern int link_debug;
@@ -157,6 +159,15 @@ int main(int argc, char **argv)
 	if (!roots || ws_set_roots(roots, roots_bytes + 1))
 		plat_log("main: no root certificates; relays will NOT be verified");
 	free(roots);
+	if (update_mode) {
+		// SILTA_UPDATE_LOCATION=TEXT: compare with that in place of asking the page.
+		char latest[16] = "";
+		const char *const own = argc > 2 ? argv[2] : SILTA_VERSION;
+		const int newer = getenv("SILTA_UPDATE_LOCATION") ? update_newer(getenv("SILTA_UPDATE_LOCATION"), own, latest)
+			: update_check(getenv("SILTA_UPDATE_URL") ? getenv("SILTA_UPDATE_URL") : SILTA_UPDATE_URL, own, latest);
+		printf("%s: %s %s\n", own, newer < 0 ? "the page could not be asked" : newer ? "newer release" : "nothing newer", latest);
+		return newer < 0;
+	}
 	if (!strcmp(argv[1], "--games") || !strcmp(argv[1], "--host") || !strcmp(argv[1], "--lobbies"))
 		return directory_mode(argc, argv);
 

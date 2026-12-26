@@ -68,6 +68,8 @@ the README's table.
   who connected or left, the app lists players by name, and the notices say the gamertag is sent. Seen on a
   console: both pop-ups for a named PC member, "a player" for xenia-edge, which still joined the console's game.
   Not tried: two consoles, a sign-out while connected, the app's list on a console.
+- [x] A check for a newer release when the plugin starts, with a notification. Tried on the console against the
+  real page (nothing newer, there is no release yet) and with a made-up newer tag. Not yet: showing it in the app.
 - [x] A connection that cannot be made is said: a pop-up once per player, and a row and a count in the app.
   Tried between PC programs, one of them made unreachable (`SILTA_TEST_UNREACHABLE`); not yet on a console.
 - [x] A named room overrides the automatic one.

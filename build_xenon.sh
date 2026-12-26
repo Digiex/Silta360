@@ -41,7 +41,7 @@ if [ $ICE = juice ]; then
 	done
 	JUICE="$O/juice/*.o"
 fi
-OWN="util nostr ws relay room directory ice_$ICE plat_xenon libc_min juice_shim main_xenon ask hook host_xenon link_calloc secp_calls"
+OWN="util nostr ws relay room directory update ice_$ICE plat_xenon libc_min juice_shim main_xenon ask hook host_xenon link_calloc secp_calls"
 for f in $OWN; do
 	$CC -Wall -Wextra @$O/cfg.rsp -DSECP256K1_STATIC -I$X/include -I$M/include -I$K/include -DJUICE_STATIC \
 		-include $S/shim/juice_port.h -I$J/include -I$S/shim -c $S/src/$f.c -o $O/own/$f.o

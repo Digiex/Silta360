@@ -18,7 +18,7 @@ build mbed "$CFG -I$M/include -w" $M/library/*.c
 build juice "-DJUICE_STATIC -I$J/include -I$J/include/juice -w" $J/src/*.c
 build own "-DSECP256K1_STATIC -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_SCHNORRSIG=1 -I$K/include -I$K -w" \
 	$K/src/secp256k1.c $K/src/precomputed_ecmult.c $K/src/precomputed_ecmult_gen.c
-OWN="util nostr ws relay room directory ice_juice plat_win main_pc link_calloc"
+OWN="util nostr ws relay room directory update ice_juice plat_win main_pc link_calloc"
 for f in $OWN; do
 	$CC -O2 -g -std=gnu17 -Wall -Wextra $CFG -DJUICE_STATIC -DSECP256K1_STATIC -I$M/include -I$K/include -I$J/include \
 		-c $S/src/$f.c -o $O/own/$f.o

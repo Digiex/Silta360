@@ -18,6 +18,15 @@
 - **Connections.** One ICE agent per peer (libjuice), all on one UDP port. Every datagram is one whole Ethernet
   frame. Broadcast frames go to every peer; other frames go to the peer that last sent from that MAC address.
 
+## Updates
+
+When the plugin starts it asks GitHub once for the page of the newest release (`.../releases/latest`, headers
+only) and reads the tag from where that redirects to. A tag `v` plus up to four numbers that is higher than the
+build's own (`SILTA_VERSION` in `src/update.h`) brings the notification "Silta360: Update available, please
+install the update."; anything else, or no answer, brings nothing. The versions are also in the state apps read.
+The request tells GitHub the console's IP address and nothing else. A release is tagged with the version in
+`src/update.h` and a `v` before it.
+
 ## Room protocol
 
 This is the test-room protocol of xenia-edge, implemented independently so that both can share a room.

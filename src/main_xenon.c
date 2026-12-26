@@ -22,6 +22,7 @@
 #include "directory.h"
 #include "nostr.h"
 #include "room.h"
+#include "update.h"
 #include "roots.h"
 #include "ws.h"
 
@@ -453,6 +454,35 @@ static void notify_unreachable(void)
 	}
 	memset(said, 0, sizeof said);
 	memcpy(said, now, (size_t)count * sizeof now[0]);
+}
+
+// Once, when the plugin starts: whether a newer release exists. The page is asked on a thread of its own, and the
+// player is told by the main one, over the dashboard or whatever runs by then.
+static volatile int update_state; // 0 not asked, 1 asking, 2 newer found, 3 said or nothing to say
+static char update_latest[16];
+
+static void update_run(void *context)
+{
+	(void)context;
+	char latest[16] = "";
+	const int newer = update_check(SILTA_UPDATE_URL, SILTA_VERSION, latest);
+	plat_log("main: update check: %s %s", newer < 0 ? "the page could not be asked" : newer ? "newer release" : "nothing newer", latest);
+	if (newer > 0)
+		memcpy(update_latest, latest, sizeof update_latest);
+	__sync_synchronize();
+	update_state = newer > 0 ? 2 : 3;
+}
+
+static void update_tick(void)
+{
+	if (update_state == 0) {
+		update_state = 1;
+		if (plat_thread(update_run, NULL))
+			update_state = 3;
+	} else if (update_state == 2) {
+		update_state = 3;
+		notify("Update available, please install the update.");
+	}
 }
 
 // The room tells the connected players this console's gamertag; looked up again every few seconds, since the
@@ -1321,6 +1351,8 @@ static void state_publish(void)
 	next.unix_time = (uint32_t)plat_unix_time();
 	next.automatic = automatic;
 	next.notice_seen = notice_seen;
+	strcpy(next.version, SILTA_VERSION);
+	memcpy(next.update, update_latest, sizeof next.update);
 	{
 		uint64_t ids[1];
 		next.unreachable = joined && !lobby_listening ? (uint32_t)room_unreachable(joined, ids, 0) : 0;
@@ -1407,6 +1439,14 @@ static int execute(const char *command)
 	}
 	if (command[0] == 's')
 		report(joined);
+#ifdef SILTA_DEV_PORT
+	if (command[0] == 'U' && command[1] == ' ') { // Development: as if the release page had redirected to this.
+		const int newer = update_newer(command + 2, SILTA_VERSION, update_latest);
+		plat_log("main: update check (development): %s", newer ? "newer release" : "nothing newer");
+		if (newer)
+			update_state = 2;
+	}
+#endif
 	if (command[0] == 'T') { // Development: the running game's name as the directory would give it.
 		char name[DIRECTORY_NAME_BYTES];
 		title_name(running_title(), name, sizeof name);
@@ -1604,6 +1644,8 @@ static void control_run(void *context)
 		}
 		if (running)
 			visit_tick();
+		if (running && started)
+			update_tick();
 		if (running && started) {
 			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
