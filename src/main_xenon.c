@@ -315,14 +315,21 @@ static void notify_thread(void *text)
 	notify_system(TYPE_STAR, ANY_USER, PRIORITY_HIGH, text, NULL);
 }
 
+static void notify_logged(const char *text, const char *logged);
 static void notify(const char *text)
+{
+	notify_logged(text, text);
+}
+
+// |logged| is what the log gets in place of the text: another player's name is shown, never logged.
+static void notify_logged(const char *text, const char *logged)
 {
 	enum { ORDINAL_NOTIFY = 0x290, TEXTS = 4, CHARS = 120, STACK_BYTES = 16 * 1024, TITLE_THREAD = 0 };
 	// The system may read the text after the call returns: each of the last few has its own memory.
 	static uint16_t wide[TEXTS][CHARS];
 	static uint32_t next;
 	static const char PREFIX[] = "Silta360: ";
-	plat_log("main: notification%s: %s", notifications ? "" : " (off)", text);
+	plat_log("main: notification%s: %s", notifications ? "" : " (off)", logged);
 	if (!notifications)
 		return;
 	HANDLE xam = 0;
@@ -350,23 +357,103 @@ static void notify(const char *text)
 	plat_log("main: notification: %s (0x%08X)", NT_SUCCESS(status) ? "handed to the system" : "NO THREAD", (unsigned)status);
 }
 
-// A player came or went: said once per change, from the plugin's own thread.
+// The gamertag of the first signed-in player, "" for none. At most 15 letters.
+static void gamertag(char name[20])
+{
+	name[0] = 0;
+	for (uint32_t user = 0; user < 4 && !name[0]; user++)
+		if (XamUserGetSigninState(user) && XamUserGetName(user, name, 16))
+			name[0] = 0;
+	name[15] = 0;
+}
+
+static uint32_t in_lobby_now(void);
+
+// "NAME connected to the lobby", with "a player" for a member that told no name.
+static void say_player(const char *name, int came)
+{
+	char text[80], logged[80];
+	const char *const what = came ? (in_lobby_now() ? " connected to the lobby" : " connected")
+		: (in_lobby_now() ? " disconnected from the lobby" : " disconnected");
+	strcpy(text, name[0] ? name : "a player");
+	strcpy(text + strlen(text), what);
+	strcpy(logged, name[0] ? "(a name)" : "a player");
+	strcpy(logged + strlen(logged), what);
+	notify_logged(text, logged);
+}
+
+// A player came or went: said once each, from the plugin's own thread. A member's name comes a moment after its
+// connection, and never from one that sends none, so the arrival waits a little for it.
 static void notify_players(void)
 {
-	static int before;
+	enum { HOLD_MS = 4000 };
+	static struct {
+		uint64_t id, since_ms;
+		char name[ROOM_NAME_BYTES];
+		int said, here;
+	} known[SILTA_PEERS];
+	static room_peer peers[SILTA_PEERS];
 	static uint32_t before_room;
-	if (rooms_made != before_room) { // another room: the players of the one before did not leave the player
+	if (rooms_made != before_room || !joined) { // another room: the players of the one before did not leave the player
 		before_room = rooms_made;
-		before = 0;
+		memset(known, 0, sizeof known);
 	}
-	if (!joined)
-		before = 0;
-	const int now = joined && !lobby_listening_now() ? room_connected(joined) : 0;
-	if (now > before)
-		notify(now == 1 ? "a player connected" : "another player connected");
-	else if (now < before)
-		notify(now ? "a player left" : "the other player left");
-	before = now;
+	int count = joined && !lobby_listening_now() ? room_peers(joined, peers, SILTA_PEERS) : 0;
+	if (count > SILTA_PEERS)
+		count = SILTA_PEERS;
+	const uint64_t now = plat_ms();
+	for (int k = 0; k < SILTA_PEERS; k++)
+		known[k].here = 0;
+	for (int i = 0; i < count; i++) {
+		if (!peers[i].connected || !peers[i].id)
+			continue;
+		int at = -1;
+		for (int k = 0; k < SILTA_PEERS; k++)
+			if (known[k].id == peers[i].id)
+				at = k;
+		for (int k = 0; k < SILTA_PEERS && at < 0; k++)
+			if (!known[k].id) {
+				at = k;
+				memset(&known[k], 0, sizeof known[k]);
+				known[k].id = peers[i].id;
+				known[k].since_ms = now;
+			}
+		if (at < 0)
+			continue;
+		known[at].here = 1;
+		if (peers[i].name[0])
+			memcpy(known[at].name, peers[i].name, sizeof known[at].name);
+		if (!known[at].said && (known[at].name[0] || now - known[at].since_ms >= HOLD_MS)) {
+			known[at].said = 1;
+			say_player(known[at].name, 1);
+		}
+	}
+	for (int k = 0; k < SILTA_PEERS; k++)
+		if (known[k].id && !known[k].here) {
+			if (known[k].said)
+				say_player(known[k].name, 0);
+			known[k].id = 0;
+		}
+}
+
+// The room tells the connected players this console's gamertag; looked up again every few seconds, since the
+// player can sign out or in as someone else.
+static void name_tick(void)
+{
+	static uint64_t next_ms;
+	static room *told;
+	const uint64_t now = plat_ms();
+	if (!joined) {
+		told = NULL;
+		return;
+	}
+	if (joined == told && now < next_ms)
+		return;
+	told = joined;
+	next_ms = now + 3000;
+	char name[20];
+	gamertag(name);
+	room_set_name(joined, name);
 }
 
 // --- More root certificates: roots.pem beside the plugin, for relays the built-in roots don't cover. ---
@@ -403,6 +490,11 @@ static int lobby_own;
 // has no lobby of its own.
 static int lobby_hold;
 static uint32_t lobby_listening; // in the lobby's room without the others knowing, waiting for a reason to join
+
+static uint32_t in_lobby_now(void)
+{
+	return in_lobby;
+}
 
 static int lobby_listening_now(void)
 {
@@ -856,11 +948,8 @@ static void lobby_enter(uint32_t title, const char *code, const char *label, int
 // "NAME's lobby" for the first signed-in player.
 static void lobby_default_label(char *out, size_t size)
 {
-	char name[20] = "";
-	for (uint32_t user = 0; user < 4 && !name[0]; user++)
-		if (XamUserGetSigninState(user) && XamUserGetName(user, name, 16))
-			name[0] = 0;
-	name[15] = 0;
+	char name[20];
+	gamertag(name);
 	buffer text = { out, 0, size - 1, 0 };
 	put(&text, name[0] ? name : "My");
 	put(&text, name[0] ? "'s lobby" : " lobby");
@@ -965,8 +1054,8 @@ static void named_tick(void)
 	if (hosting && !declined && !asking && !in_someones && now >= retry_ms) {
 		char suggestion[DIRECTORY_LABEL_BYTES];
 		lobby_default_label(suggestion, sizeof suggestion);
-		if (ask_text("Silta360", "Name your lobby to open it to players over the internet. "
-			"Back keeps this game on your own network.", suggestion)) {
+		if (ask_text("Silta360", "Name your lobby to open it to players over the internet. The name is public, "
+			"and players who join are sent your gamertag. Back keeps this game on your own network.", suggestion)) {
 			retry_ms = now + RETRY_MS; // Another dialog is up: asked again in a moment.
 		} else {
 			asking = NAME;
@@ -1176,6 +1265,7 @@ static void state_publish(void)
 			next.peer[i].id_low = (uint32_t)peers[i].id;
 			next.peer[i].connected = (uint32_t)peers[i].connected;
 			strncpy(next.peer[i].path, peers[i].path, sizeof next.peer[i].path - 1);
+			strncpy(next.peer_name[i], peers[i].name, sizeof next.peer_name[i] - 1);
 		}
 	}
 	state_sequence++;
@@ -1417,8 +1507,10 @@ static void control_run(void *context)
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();
 		}
-		if (running)
+		if (running) {
+			name_tick();
 			notify_players();
+		}
 #ifdef SILTA_DEV_PORT
 		ask_test_tick();
 #endif

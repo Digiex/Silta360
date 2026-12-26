@@ -78,6 +78,9 @@ typedef struct {
 	char lobby_code[SILTA_CODE_BYTES]; // the host's own lobby the plugin is in, "" for none
 	char lobby_label[SILTA_LABEL_BYTES];
 	uint32_t lobby_own; // 1 when that lobby was opened by the game here
+	// What each of |peer| calls itself: its gamertag as it sent it, unproven, a stranger's text. "" when it sent
+	// none (not heard yet, or a member that sends none).
+	char peer_name[SILTA_PEERS][16];
 	// New fields go here.
 } silta_state_t;
 

@@ -23,11 +23,13 @@ public sealed class SiltaView : UserControl
     }
 
     const string IpNotice = "In a room, the consoles connect to each other directly, so everyone in the room can see "
-        + "your public IP address, as in any peer-to-peer game. With automatic lobbies on, this console joins a game's "
+        + "your public IP address, as in any peer-to-peer game, and is sent the gamertag of the profile signed in "
+        + "here, which the games show them anyway. With automatic lobbies on, this console joins a game's "
         + "lobby when the game hosts or looks for System Link players. On a console where hosting cannot be detected, "
         + "it also joins when anyone else looks for players of the game you are running, even if you are playing alone. "
-        + "While a game here hosts in its public lobby, the game's name and the number of players are also listed "
-        + "publicly, without your name or address, so others can find the game. Turn automatic lobbies on?";
+        + "While a game here hosts, the game's name, the number of players and the lobby name you give are listed "
+        + "publicly, without your address, so others can find the game. The suggested lobby name has your gamertag "
+        + "in it; type another to keep it out. Turn automatic lobbies on?";
 
     readonly TextBlock heading = new() { Text = "Silta360", FontSize = 40, Foreground = Brushes.White };
     readonly TextBlock status = new() { FontSize = 22, Foreground = Brushes.Gainsboro, TextWrapping = TextWrapping.Wrap };
@@ -139,7 +141,13 @@ public sealed class SiltaView : UserControl
             if (state.HasGames && state.Games.Count == 0)
                 rows.Add(new Row { Title = "Games being hosted", Detail = state.Browsing ? "none in the last three days" : "looking", Run = () => Task.CompletedTask });
             foreach (SiltaPeer peer in state.PeerList)
-                rows.Add(new Row { Title = "Player " + peer.Id.Substring(0, 4), Detail = peer.How, Run = () => Task.CompletedTask });
+            {
+                // A name is what that player sent, not proof: two with the same one are told apart by their ids.
+                string id = peer.Id.Substring(0, 4);
+                bool shared = peer.Name.Length > 0 && state.PeerList.Count(other => other.Name == peer.Name) > 1;
+                string title = peer.Name.Length == 0 ? "Player " + id : shared ? $"{peer.Name} ({id})" : peer.Name;
+                rows.Add(new Row { Title = title, Detail = peer.How, Run = () => Task.CompletedTask });
+            }
         }
         // The list is redrawn only when what it shows changed, so the selection stays put.
         string key = "";
@@ -183,7 +191,7 @@ public sealed class SiltaView : UserControl
     {
         int? answer = await Guide.ShowMessageBoxAsync(GameName(game), (game.Code.Length > 0 ? $"Join lobby {game.Code}?" : "Join this game's public lobby?") + " Then start the game "
             + "and look for System Link games in it. You leave the lobby when the game ends or the console restarts. "
-            + "Everyone in the lobby can see your public IP address.", new[] { "Join", "Cancel" });
+            + "Everyone in the lobby can see your public IP address and is sent your gamertag.", new[] { "Join", "Cancel" });
         if (answer == 0)
             message = Silta.Visit(game.Lobby) ? "" : "The plugin did not take the request.";
     }

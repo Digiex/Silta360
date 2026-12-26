@@ -62,12 +62,14 @@ public sealed class SiltaPeer
     public string Id = "";
     public bool Connected;
     public string Path = "";
+    // The gamertag it sent, "" for none. A stranger's text and no proof of who it is: shown, nothing else.
+    public string Name = "";
 
-    // The path in words a player can use: whether the other one is on this network or reached over the internet.
+    // The path in words a player can use. Only two addresses of the consoles' own networks are known to be on one
+    // network; any other pair is a direct connection that can be across the internet or not.
     public string How => !Connected ? "connecting"
         : Path == "host to host" ? "on this network"
-        : Path.Contains("relay") ? "through a relay server"
-        : Path.Length > 0 ? "over the internet, directly" : "connected";
+        : "connected directly";
 }
 
 public static class Silta
@@ -81,7 +83,11 @@ public static class Silta
     const int GamesEnd = NotifyEnd + 8 + GameSlots * GameBytes;
     const int CountedEnd = GamesEnd + GameSlots * 4;
     const int CodeBytes = 8, LabelBytes = 32;
-    const int StateBytes = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
+    // Where each plugin generation's fields end: one that has lobby codes fills at least LobbyEnd, one that has the
+    // players' names all of StateBytes.
+    const int LobbyEnd = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
+    const int PeerNameBytes = 16;
+    const int StateBytes = LobbyEnd + PeerSlots * PeerNameBytes;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -184,10 +190,10 @@ public static class Silta
                     LobbyNumber = (int)Math.Clamp(Word(raw, at / 4 + 4), 1u, 8u),
                     Name = Text(raw, at + 20, GameNameBytes),
                     Counted = Word(raw, 0) >= CountedEnd && Word(raw, GamesEnd / 4 + i) != 0,
-                    Code = Word(raw, 0) >= StateBytes ? Text(raw, CountedEnd + i * CodeBytes, CodeBytes) : "",
-                    Label = Word(raw, 0) >= StateBytes ? Text(raw, CountedEnd + GameSlots * CodeBytes + i * LabelBytes, LabelBytes) : "",
+                    Code = Word(raw, 0) >= LobbyEnd ? Text(raw, CountedEnd + i * CodeBytes, CodeBytes) : "",
+                    Label = Word(raw, 0) >= LobbyEnd ? Text(raw, CountedEnd + GameSlots * CodeBytes + i * LabelBytes, LabelBytes) : "",
                 });
-            if (Word(raw, 0) >= StateBytes)
+            if (Word(raw, 0) >= LobbyEnd)
             {
                 int own = CountedEnd + GameSlots * (CodeBytes + LabelBytes);
                 state.LobbyCode = Text(raw, own, CodeBytes);
@@ -212,6 +218,7 @@ public static class Silta
                     Id = $"{Word(raw, at / 4):X8}{Word(raw, at / 4 + 1):X8}",
                     Connected = Word(raw, at / 4 + 2) != 0,
                     Path = Text(raw, at + 12, PeerBytes - 12),
+                    Name = Word(raw, 0) >= StateBytes ? Printable(Text(raw, LobbyEnd + i * PeerNameBytes, PeerNameBytes)) : "",
                 });
             at = RoomAt + RoomBytes + 16 + PeerSlots * PeerBytes;
             for (int i = 0; i < RelaySlots; i++, at += RelayBytes)
@@ -228,6 +235,16 @@ public static class Silta
     {
         int end = Array.IndexOf<byte>(raw, 0, at, bytes);
         return Encoding.UTF8.GetString(raw, at, (end < 0 ? at + bytes : end) - at);
+    }
+
+    // A stranger's text for showing: printable ASCII only.
+    static string Printable(string text)
+    {
+        var kept = new StringBuilder();
+        foreach (char c in text)
+            if (c >= 0x20 && c < 0x7F)
+                kept.Append(c);
+        return kept.ToString();
     }
 
     // The console's byte order, whatever the runtime's.

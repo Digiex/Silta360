@@ -195,6 +195,10 @@ int main(int argc, char **argv)
 	helper.room = room_join(&config);
 	if (!helper.room)
 		return 1;
+	if (getenv("SILTA_NAME"))
+		room_set_name(helper.room, getenv("SILTA_NAME"));
+	const char *renamed = getenv("SILTA_RENAME");
+	const uint64_t rename_at = plat_ms() + 30000;
 
 	const uint64_t end = seconds ? plat_ms() + (uint64_t)seconds * 1000 : UINT64_MAX;
 	uint64_t next_report = plat_ms() + 10000, next_keepalive = 0;
@@ -231,6 +235,10 @@ int main(int argc, char **argv)
 		if (console && plat_ms() >= next_keepalive) {
 			next_keepalive = plat_ms() + 2000;
 			sendto(helper.udp, "k", 1, 0, (const struct sockaddr *)&helper.console, sizeof helper.console);
+		}
+		if (renamed && plat_ms() >= rename_at) {
+			room_set_name(helper.room, renamed);
+			renamed = NULL;
 		}
 		if (plat_ms() >= next_report) {
 			next_report = plat_ms() + 10000;

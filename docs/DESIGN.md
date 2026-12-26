@@ -36,6 +36,23 @@ This is the test-room protocol of xenia-edge, implemented independently so that 
 
 Relays only ever see the tag and sealed signalling. Game traffic never passes through them.
 
+**Names (this project's own addition).** Once two members are connected, each tells the other what its player is
+called: on a console, the gamertag of the first signed-in profile. It goes over the same direct link as the game's
+frames, in messages of at most 13 bytes: `S`, `n`, one byte holding a count that goes up when the name changes
+(bits 7-4, from 1 to 15), the number of the last part (bits 3-2) and of this part (bits 1-0), then up to 10 bytes of
+the name. A gamertag is one or two messages; no text means no name any more. They are sent on connecting, three
+more times a second apart, then every 30 s, and from the start again after a change.
+
+- An Ethernet frame is never under 14 bytes, and every member, xenia-edge included, drops anything shorter before
+  looking at it, so a member that knows nothing of names is not disturbed. Tried: an older build of this
+  project's PC program, and xenia-edge in a game's lobby with a console that sends them.
+- Names go only to connected members, never through the relays: a public lobby's key follows from its
+  predictable name, so anything in the signalling could be collected by someone who never joins.
+- A name is not proof of who it is, as anyone can send any. The room id stays the identity; two members with
+  one name are shown as "Name (09BD)". It is a stranger's text: printable ASCII, at most 15 letters, shown and
+  nothing else, and never logged.
+- The link is not encrypted, so someone on the network path can read the name, as they can see the addresses.
+
 ## Lobbies
 
 A **named room** is one the player chose; everyone who gives the same name is in it. The plugin keeps it across
@@ -111,7 +128,10 @@ Things to know:
 
 - The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
   meet a console's lobby only by setting that same room name.
-- Members of a room connect to each other directly and so see each other's IP addresses. With automatic lobbies
+- Members of a room connect to each other directly and so see each other's IP addresses, and are sent each
+  other's gamertags (which the games show them anyway). The app's notices and the host's naming question say so;
+  a searcher who joins a lobby automatically is asked nothing, having agreed when turning automatic lobbies on.
+  With automatic lobbies
   on, that happens whenever this console hosts or searches for players of the game it is running. On a console
   where hosting cannot be told apart (above), it can also happen for up to two minutes whenever someone else
   searches for the game, even if this console is playing alone. The configuration UI says so before the player
@@ -194,7 +214,8 @@ The plugin tells the player what it did with the system's own pop-up notificatio
 when it joins a game's lobby (or another lobby because the first is full), when it leaves a lobby nobody plays
 in, when it joins a named room, when a host's own lobby opens (with its code) or is joined, when hosting in it
 ends, starts again or the lobby closes, when a host keeps
-its game on its own network, and when a player connects or leaves. Listening in a lobby says nothing.
+its game on its own network, and when a player connects or leaves, by name ("NAME connected to the lobby", or
+"a player" for a member that sent none within a few seconds). Listening in a lobby says nothing.
 `notify=0` in the settings file, or the page's Notifications row, turns them off. The system draws them only
 over a title that is presenting frames, and apart from the picture a screenshot takes. It also shows one only
 when a thread of the running title's process asks: the plugin's own thread belongs to the system, so each

@@ -19,6 +19,9 @@ enum {
 	QUEUE = 32,
 	SIGNAL_LIMIT = 6 * 1024, // A signal's JSON; a description is at most about 4 KB.
 	PORT_ATTEMPTS = 5,
+	NOTE_LIMIT = 13, // One less than an Ethernet header, so no member takes a note for a frame.
+	NOTE_TEXT = NOTE_LIMIT - 3,
+	NAME_MS = 30000,
 };
 static const char kind_text[] = "23360";
 int link_debug;
@@ -35,6 +38,11 @@ typedef struct {
 	int offering, connected, described;
 	uint64_t started_ms;
 	char path[24];
+	uint64_t next_name_ms;
+	int names_sent;
+	char name[ROOM_NAME_BYTES];
+	uint8_t name_part[4 * NOTE_TEXT], name_length[4];
+	int name_change, name_have;
 } peer;
 
 // What an ICE connection's handlers get, which outlives the peer entry it was made for.
@@ -57,6 +65,8 @@ struct room {
 	char tag[65];
 	uint8_t key[32];
 	uint64_t self;
+	char name[ROOM_NAME_BYTES];
+	int name_change;
 	uint16_t port;
 	plat_mutex *mutex; // The peers and the queue.
 	peer peers[ROOM_PEERS];
@@ -204,9 +214,76 @@ static void on_state(void *context, int connected)
 	post(a->room, connected ? CONNECTED : FAILED, a->peer, a->session, NULL, 0);
 }
 
+// A note: 'S', 'n', then the change count (4 bits), the last part's number (2) and this one's (2), then text.
+static void note(agent *a, const uint8_t *data, size_t bytes)
+{
+	if (bytes < 3 || data[0] != 'S' || data[1] != 'n')
+		return;
+	const int change = data[2] >> 4, last = data[2] >> 2 & 3, part = data[2] & 3;
+	const size_t length = bytes - 3;
+	if (part > last || (part < last && length != NOTE_TEXT))
+		return;
+	plat_lock(a->room->mutex);
+	peer *entry = find(a->room, a->peer);
+	if (entry && entry->context == a) {
+		if (entry->name_change != change || !entry->name_have) {
+			entry->name_change = change;
+			entry->name_have = 0;
+		}
+		entry->name_have |= 1 << part;
+		memcpy(entry->name_part + part * NOTE_TEXT, data + 3, length);
+		entry->name_length[part] = (uint8_t)length;
+		if (entry->name_have == (2 << last) - 1) {
+			// A stranger's text: printable ASCII only. Never logged, as addresses are not.
+			char name[ROOM_NAME_BYTES];
+			int out = 0;
+			const int total = last * NOTE_TEXT + entry->name_length[last];
+			for (int i = 0; i < total && out < ROOM_NAME_BYTES - 1; i++)
+				if (entry->name_part[i] >= 0x20 && entry->name_part[i] < 0x7F)
+					name[out++] = (char)entry->name_part[i];
+			name[out] = 0;
+			entry->name_have = 0;
+			if (strcmp(name, entry->name)) {
+				strcpy(entry->name, name);
+				plat_log("room: a peer told its name (%d letters)", out);
+			}
+		}
+	}
+	plat_unlock(a->room->mutex);
+}
+
+// With the mutex held.
+static void tell_name(room *r, peer *to)
+{
+	const int length = (int)strlen(r->name), last = length ? (length - 1) / NOTE_TEXT : 0;
+	for (int part = 0; part <= last; part++) {
+		uint8_t data[NOTE_LIMIT] = { 'S', 'n', (uint8_t)(r->name_change << 4 | last << 2 | part) };
+		const int bytes = part < last ? NOTE_TEXT : length - part * NOTE_TEXT;
+		memcpy(data + 3, r->name + part * NOTE_TEXT, (size_t)bytes);
+		ice_send(to->connection, data, 3 + (size_t)bytes);
+	}
+}
+
+void room_set_name(room *r, const char *name)
+{
+	plat_lock(r->mutex);
+	if (strncmp(r->name, name, ROOM_NAME_BYTES - 1)) {
+		strncpy(r->name, name, ROOM_NAME_BYTES - 1);
+		r->name[ROOM_NAME_BYTES - 1] = 0;
+		r->name_change = r->name_change % 15 + 1; // 1 to 15: 0 means no name was ever set, and nothing is sent
+		for (int i = 0; i < ROOM_PEERS; i++)
+			r->peers[i].next_name_ms = r->peers[i].names_sent = 0;
+	}
+	plat_unlock(r->mutex);
+}
+
 static void on_data(void *context, const uint8_t *data, size_t bytes)
 {
 	agent *a = context;
+	if (bytes < 14) {
+		note(a, data, bytes);
+		return;
+	}
 	a->room->config.frame(a->room->config.context, a->peer, data, bytes);
 }
 
@@ -226,7 +303,7 @@ static void start(room *r, uint64_t id, int offering, const char *offer)
 			if (!r->peers[i].connection && !r->peers[i].context)
 				entry = &r->peers[i];
 		if (entry)
-			*entry = (peer){ id, NULL, context, offering, 0, !offering, plat_ms(), { 0 } };
+			*entry = (peer){ .id = id, .context = context, .offering = offering, .described = !offering, .started_ms = plat_ms() };
 		plat_unlock(r->mutex);
 		if (!entry) {
 			plat_free(context);
@@ -446,6 +523,14 @@ static void run(void *context)
 		for (int i = 0; i < ROOM_PEERS; i++)
 			if (r->peers[i].connection && !r->peers[i].connected && now - r->peers[i].started_ms > CONNECT_TIMEOUT_MS)
 				stalled[stalled_count++] = r->peers[i].id;
+		for (int i = 0; i < ROOM_PEERS; i++) {
+			peer *p = &r->peers[i];
+			if (p->connection && p->connected && r->name_change && now >= p->next_name_ms) {
+				tell_name(r, p);
+				p->next_name_ms = now + (p->names_sent < 3 ? 1000 : NAME_MS);
+				p->names_sent++;
+			}
+		}
 		plat_unlock(r->mutex);
 		for (int i = 0; i < stalled_count; i++)
 			drop(r, stalled[i], "didn't connect in time");
@@ -536,6 +621,7 @@ int room_peers(room *r, room_peer *out, int max)
 			out[count].id = r->peers[i].id;
 			out[count].connected = r->peers[i].connected;
 			memcpy(out[count].path, r->peers[i].path, sizeof out[count].path);
+			memcpy(out[count].name, r->peers[i].name, sizeof out[count].name);
 		}
 		count++;
 	}

@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum { ROOM_PEERS = 16 };
+enum { ROOM_PEERS = 16, ROOM_NAME_BYTES = 16 };
 
 typedef struct room room;
 typedef struct {
@@ -38,8 +38,10 @@ typedef struct {
 	uint64_t id;
 	int connected;
 	char path[24]; // Once connected: the kinds of the two addresses in use, like "host srflx".
+	char name[ROOM_NAME_BYTES]; // What it calls itself, unproven; "" until heard, or for a member that sends none.
 } room_peer;
 int room_peers(room *r, room_peer *out, int max);
+void room_set_name(room *r, const char *name); // Told to the peers this member is connected to; "" for none.
 int room_relays_up(room *r);
 int room_heard(room *r);     // While listening: whether another member announced itself since the last call.
 int room_members_seen(room *r); // While listening: how many members announced themselves in the last minute.

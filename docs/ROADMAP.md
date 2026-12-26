@@ -63,6 +63,10 @@ the README's table.
   one member per lobby.
 - [x] Off by default (`a 1` turns it on).
 - [x] The notice in the configuration UI that members see each other's IP address.
+- [x] Gamertags: connected members tell each other their names (DESIGN.md, "Names"). The pop-ups name the player
+  who connected or left, the app lists players by name, and the notices say the gamertag is sent. Seen on a
+  console: both pop-ups for a named PC member, "a player" for xenia-edge, which still joined the console's game.
+  Not tried: two consoles, a sign-out while connected, the app's list on a console.
 - [x] A named room overrides the automatic one.
 - [x] **A public directory of hosted games.** A host in a public lobby publishes a readable entry (title, name,
   lobby, players); the page lists the titles, those hosted now first, and joins a title's lobby. Tested with the
@@ -86,7 +90,9 @@ the README's table.
   network and leaving the game's lobby was seen as the end of hosting; in the seventh a lobby was named and
   opened. With one of them xenia-edge, given the room name, joined the console's match. In one of them a host then stopped and searched: it heard that hosting
   ended, its own lobby closed at the search, and the search joined the game's shared lobby without being taken
-  for a host. Not tested: a search in the other games, the choice between several lobbies with a real search,
+  for a host. With a second of them the console and xenia-edge played
+  a match both ways round: xenia-edge joining the console's named lobby, and the console's search joining the
+  game's shared lobby where xenia-edge hosted. Not tested: a search in the other games, the choice between several lobbies with a real search,
   and two consoles.
 - [x] **The plugin loads clear of the system's modules.** At its first address it covered the place the storage
   device picker loads at, and a game that asked where to save got an error box. See BUILDING.md.
