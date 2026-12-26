@@ -39,7 +39,7 @@ if [ $ICE = juice ]; then
 	done
 	JUICE="$O/juice/*.o"
 fi
-OWN="util nostr ws relay room ice_$ICE plat_xenon libc_min juice_shim main_xenon link_calloc secp_calls"
+OWN="util nostr ws relay room ice_$ICE plat_xenon libc_min juice_shim main_xenon hook host_xenon link_calloc secp_calls"
 for f in $OWN; do
 	$CC -Wall -Wextra @$O/cfg.rsp -DSECP256K1_STATIC -I$X/include -I$M/include -I$K/include -DJUICE_STATIC \
 		-include $S/shim/juice_port.h -I$J/include -I$S/shim -c $S/src/$f.c -o $O/own/$f.o
@@ -54,7 +54,7 @@ TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -fno-tree-loop-distribute-patt
 for f in loader linktest load load_dll control_client; do $TC -c $S/src/$f.c -o $O/$f.o; done
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
-${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/linktest.elf $O/linktest.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/linktest.elf $O/linktest.o $O/control_client.o $O/load.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/linktest.elf $O/linktest.xex
 # siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
 mkdir -p $O/dll

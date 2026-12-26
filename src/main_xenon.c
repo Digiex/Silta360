@@ -13,6 +13,7 @@
 
 #include "plat.h"
 #include "control.h"
+#include "host.h"
 #include "room.h"
 #include "roots.h"
 #include "ws.h"
@@ -384,14 +385,17 @@ static void lobby_name(uint32_t title, char *out)
 
 // With automatic lobbies on and no room chosen, the plugin listens in the running game's lobby without joining:
 // it connects to the relays but says nothing. It joins when the console sends System Link traffic (a search), or
-// when someone else announces themselves there, because a console that hosts sends nothing until a search
-// reaches it. It goes back to listening after two minutes without traffic of its own. A console that joined for
-// someone else and never sent anything was not hosting: it then ignores others for a while.
+// when the game here hosts and someone else announces themselves, because a console that hosts sends nothing
+// until a search reaches it. It goes back to listening after two minutes without traffic of its own.
+// Where the plugin cannot tell that a game hosts (host.h), it joins for anyone who announces; a console that
+// joined so and never sent anything was not hosting, and then ignores others for a while.
 static void lobby_tick(void)
 {
 	enum { IDLE_MS = 120000, DEAF_MS = 600000 };
-	static uint32_t seen, sent_at_join;
+	static uint32_t seen, sent_at_join, title_before;
 	static uint64_t seen_ms, deaf_until_ms;
+	static int watch_tried, hosting_before;
+	static host_counts calls_before;
 	if (!automatic || room_name[0]) {
 		if (in_lobby)
 			leave();
@@ -400,8 +404,27 @@ static void lobby_tick(void)
 		return;
 	}
 	callbacks(1); // To see the game's first System Link frame.
+	if (!watch_tried) {
+		watch_tried = 1;
+		const int failed = host_watch_start();
+		plat_log("main: telling hosts apart: %s", !failed ? "yes" : failed == 1 ? "no, the system calls cannot be watched"
+			: "no, the system's code cannot be written");
+	}
 	const uint64_t now = plat_ms();
 	const uint32_t count = bridge.link_seen, title = running_title();
+	if (title != title_before) {
+		title_before = title;
+		host_forget();
+	}
+	const int hosting = host_hosting();
+	const host_counts calls = host_seen();
+	if (hosting != hosting_before || calls.made != calls_before.made || calls.registered != calls_before.registered ||
+		calls.unregistered != calls_before.unregistered) {
+		plat_log("main: session keys: made %u, registered %u, unregistered %u; %s", (unsigned)calls.made,
+			(unsigned)calls.registered, (unsigned)calls.unregistered, hosting ? "hosting" : "not hosting");
+		hosting_before = hosting;
+		calls_before = calls;
+	}
 	const int fresh = count != seen;
 	if (fresh) {
 		seen = count;
@@ -421,10 +444,10 @@ static void lobby_tick(void)
 	if (!joined || !in_lobby)
 		return;
 	if (lobby_listening) {
-		const int heard = room_heard(joined) && now >= deaf_until_ms;
+		const int heard = room_heard(joined) && (host_watching() ? hosting : now >= deaf_until_ms);
 		if (fresh || heard) {
-			plat_log("main: lobby of %08X: joining, %s", (unsigned)title,
-				fresh ? "the game uses System Link" : "someone is looking for players");
+			plat_log("main: lobby of %08X: joining, %s", (unsigned)title, fresh ? "the game uses System Link"
+				: hosting ? "the game hosts and someone is looking for players" : "someone is looking for players");
 			lobby_listening = 0;
 			sent_at_join = fresh ? count - 1 : count;
 			seen_ms = now;
@@ -500,6 +523,8 @@ static void state_publish(void)
 	next.in_lobby = in_lobby && !lobby_listening;
 	next.title_id = running_title();
 	strcpy(next.room, room_name);
+	next.host_watch = (uint32_t)host_watching();
+	next.hosting = (uint32_t)host_hosting();
 	state_sequence++;
 	__sync_synchronize();
 	state_now = next;
@@ -512,6 +537,11 @@ static int execute(const char *command)
 {
 	plat_log("main: command %s", command[0] == 'j' ? "j" : command);
 	if (command[0] == 'q') {
+		// Unloading with a system function still pointing here would crash the console at its next call.
+		if (host_watch_stop()) {
+			plat_log("main: staying: other software has changed the watched system calls since");
+			return 1;
+		}
 		leave();
 		return 0;
 	}
@@ -674,7 +704,12 @@ void plugin_main(HANDLE module)
 		control_done = 1;
 	while (!control_done)
 		plat_sleep(200);
-	// Returning unloads the image: every thread of ours must be out of it first.
+	// Returning unloads the image. Any system function still pointing into it (host.h) must be let go first, or a
+	// later call would jump into freed memory. This is the clean path; a title that is force-replaced while the
+	// plugin is loaded into it, rather than loaded to persist, is why host-watching is for the persistent slot.
+	if (host_watch_stop())
+		plat_log("main: leaving with watched system calls still hooked: other software changed them");
+	// Every thread of ours must be out of the image too.
 	for (uint32_t waited = 0; (plat_xenon_threads() || juice_shim_threads()) && waited < 100; waited++)
 		plat_sleep(100);
 	report(NULL);

@@ -47,21 +47,36 @@ and at first only **listens** there: it connects to the relays and reads the roo
 nothing, so nobody can tell it is there or learn its address. It **joins** when either happens:
 
 - the console sends System Link traffic, which is a game searching for sessions, or
-- someone else announces themselves in the lobby. A game that hosts a session sends nothing until a search
-  reaches it, so this is what brings a host in.
+- the game running here is hosting a session and someone else announces themselves in the lobby. A host sends
+  nothing until a search reaches it, so without this it would never meet the searchers; the plugin knows the
+  game hosts by watching the system calls a host makes (see "Telling a host apart" below).
 
 Joined, it carries the game's frames. After two minutes without System Link traffic of its own it leaves and
-listens again. A console that joined because of someone else and then sent nothing was not hosting; it ignores
-other people's announcements for ten minutes, so a single-player session is not pulled into the lobby over and
-over. It leaves for good when the game ends. A named room always wins over the automatic one.
+listens again. It leaves for good when the game ends. A named room always wins over the automatic one.
+
+**Telling a host apart.** A game that hosts a session makes and registers a session key with the system; a game
+that only searches does not. The plugin watches the three system calls that do this (`XNetCreateKey`,
+`XNetRegisterKey`, `XNetUnregisterKey`) by placing a jump at the start of each, so it knows whether the game
+running now hosts. With that, a listening console joins the lobby only when it searches itself, or when it is
+hosting and someone else announces. A console that is only playing — neither hosting nor searching — stays
+listening and is never pulled in, so its address is not shared while it plays alone.
+
+Watching those calls means writing into the system's own code in memory, which needs a modified console and the
+plugin to stay loaded (it undoes the change when it unloads cleanly; a plugin loaded into one title and then
+replaced could not, which is another reason host-watching belongs to the persistent slot deployment). Where the
+plugin cannot place the watch, it falls back to the older behaviour: it joins for anyone who announces, and a
+console that joined and then sent nothing ignores others for ten minutes so a single-player session is not pulled
+in over and over. The watch does not touch the module's exports or callers' import stubs and leaves other
+software's hooks in place, so it coexists with a boot-time plugin such as Proto.
 
 Things to know:
 
 - The lobby name is this project's own convention. xenia-edge has no default System Link room, so its users
   meet a console's lobby only by setting that same room name.
-- Members of a room connect to each other directly and so see each other's IP addresses. With automatic
-  lobbies on, that can happen whenever a game runs and someone else looks for players of it, for up to two
-  minutes at a time, even if this console is playing alone. The configuration UI says so before the player
+- Members of a room connect to each other directly and so see each other's IP addresses. With automatic lobbies
+  on, that happens whenever this console hosts or searches for players of the game it is running. On a console
+  where hosting cannot be told apart (above), it can also happen for up to two minutes whenever someone else
+  searches for the game, even if this console is playing alone. The configuration UI says so before the player
   turns automatic lobbies on.
 - While listening, the relays see this console's address and which lobby it reads, as they do for any member.
 - To see a game's first frame the plugin holds the network stack's frame callbacks for as long as automatic

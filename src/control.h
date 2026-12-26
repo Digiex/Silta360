@@ -33,6 +33,8 @@ typedef struct {
 	uint32_t in_lobby; // 1 while the room it is in is a game's automatic lobby
 	uint32_t title_id; // the running game, 0 for none
 	char room[SILTA_ROOM_NAME_BYTES]; // the kept room's name, "" for none
+	uint32_t host_watch; // 1 when the plugin can tell that a game here hosts
+	uint32_t hosting; // 1 while a game here hosts a System Link session
 	// New fields go here.
 } silta_state_t;
 

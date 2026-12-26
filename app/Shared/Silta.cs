@@ -21,13 +21,15 @@ public sealed class SiltaState
     public bool InLobby;
     public uint TitleId;
     public string Room = "";
+    public bool HostWatch;
+    public bool Hosting;
 }
 
 public static class Silta
 {
     public const string PluginFile = "silta360.xex";
     public const int RoomNameMax = 79;
-    const int StateBytes = 13 * 4 + 80;
+    const int StateBytes = 13 * 4 + 80 + 2 * 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -84,8 +86,15 @@ public static class Silta
         state.Automatic = Word(raw, 10) != 0;
         state.InLobby = Word(raw, 11) != 0;
         state.TitleId = Word(raw, 12);
-        int length = Array.IndexOf<byte>(raw, 0, 13 * 4);
-        state.Room = Encoding.UTF8.GetString(raw, 13 * 4, (length < 0 ? raw.Length : length) - 13 * 4);
+        const int RoomAt = 13 * 4, RoomBytes = 80;
+        int length = Array.IndexOf<byte>(raw, 0, RoomAt, RoomBytes);
+        state.Room = Encoding.UTF8.GetString(raw, RoomAt, (length < 0 ? RoomAt + RoomBytes : length) - RoomAt);
+        // Fields a plugin older than this page does not have read as zero.
+        if (Word(raw, 0) >= RoomAt + RoomBytes + 8)
+        {
+            state.HostWatch = Word(raw, (RoomAt + RoomBytes) / 4) != 0;
+            state.Hosting = Word(raw, (RoomAt + RoomBytes) / 4 + 1) != 0;
+        }
         return state;
     }
 
