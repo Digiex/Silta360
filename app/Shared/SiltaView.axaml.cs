@@ -38,6 +38,8 @@ public sealed partial class SiltaView : UserControl
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
     // The dashboard's covers, or x360db's.
     readonly Action<uint, Action<IImage>> covers;
+    readonly Launcher launcher;
+    readonly Rooms rooms;
     readonly List<GameItem> games = new();
     List<PylonItem> pylons = new();
     CancellationTokenSource sparking;
@@ -57,10 +59,13 @@ public sealed partial class SiltaView : UserControl
     public SiltaView() : this(Silta.PluginFile) { }
 
     // pluginPath: the console plugin's file, from the folder of the running app or dashboard.
-    public SiltaView(string pluginPath, Action<uint, Action<IImage>> covers = null) : this(new SiltaSource(pluginPath), covers) { }
+    public SiltaView(string pluginPath, Action<uint, Action<IImage>> covers = null, Launcher launcher = null, Rooms rooms = null)
+        : this(new SiltaSource(pluginPath), covers, launcher, rooms) { }
 
-    public SiltaView(SiltaSource silta, Action<uint, Action<IImage>> covers = null)
+    public SiltaView(SiltaSource silta, Action<uint, Action<IImage>> covers = null, Launcher launcher = null, Rooms rooms = null)
     {
+        this.launcher = launcher ?? new Launcher();
+        this.rooms = rooms ?? new Rooms();
         this.silta = silta;
         this.covers = covers ?? Covers.Get;
         InitializeComponent();
@@ -73,7 +78,8 @@ public sealed partial class SiltaView : UserControl
         On(StartButton, () => { message = silta.Load() ?? ""; return Task.CompletedTask; });
         On(GotItButton, () => CloseNotice(false));
         On(NoticeSettingsButton, () => CloseNotice(true));
-        Games.ItemInvoked += (_, e) => _ = Invoke(() => JoinLobby(((GameItem)e.Item).Game));
+        Games.ItemInvoked += (_, e) => _ = Invoke(() => Choose((GameItem)e.Item));
+        Games.SelectionChanged += (_, _) => ShowAction();
         Settings.ItemInvoked += (_, e) => _ = Invoke(((SettingItem)e.Item).Run);
         Games.EdgeReached += (_, e) =>
         {
@@ -398,12 +404,27 @@ public sealed partial class SiltaView : UserControl
     void ShowGames(SiltaState state)
     {
         var now = new List<GameItem>();
-        foreach (SiltaGame game in state.Games)
+        // Games hosted now, the private rooms this console was last in, games hosted before.
+        foreach (SiltaGame game in state.Games.Where(game => game.Hosting))
+            Add(game);
+        if (state.Room.Length > 0 && LobbyOf(state) == null)
+            rooms.Add(state.Room);
+        foreach (string room in rooms.Names)
+        {
+            string key = "room " + room;
+            GameItem item = games.Find(had => had.Key == key) ?? new GameItem(key, 0) { Room = room, Name = room };
+            item.Live = room == state.Room;
+            item.Detail = item.Live ? "private room, you\u2019re in it" : "private room";
+            now.Add(item);
+        }
+        foreach (SiltaGame game in state.Games.Where(game => !game.Hosting))
+            Add(game);
+        void Add(SiltaGame game)
         {
             // The item stays with its lobby, so that the row and its covers aren't made again when a time changes.
             GameItem item = games.Find(had => had.Key == game.Lobby) ?? NewItem(game);
             if (now.Contains(item))
-                continue;
+                return;
             item.Game = game;
             item.Name = GameName(game);
             item.Label = game.Hosting ? Clean(game.Label) : "";
@@ -419,12 +440,17 @@ public sealed partial class SiltaView : UserControl
             games.AddRange(now);
             Games.ShowItems(now.Cast<object>().ToList(), Math.Max(0, now.IndexOf(selected as GameItem)), place);
         }
+        ShowAction();
         Games.IsVisible = games.Count > 0;
         NoGames.IsVisible = games.Count == 0 && state.HasGames;
         NoGamesTitle.Text = state.Browsing ? "Open water" : "Scanning the water";
         NoGamesText.Text = state.Browsing ? "No games hosted in the last three days. Host one, name your lobby, and it shows up here for everyone."
             : "Looking for games being hosted.";
     }
+
+    // What A does with the selected one.
+    void ShowAction() => ButtonLegend.SetAButtonText(Games,
+        Games.SelectedItem is GameItem { Room: not null } room ? room.Live ? "Leave" : "Join" : "Start the game");
 
     GameItem NewItem(SiltaGame game)
     {
@@ -590,13 +616,71 @@ public sealed partial class SiltaView : UserControl
         + "are in the room. Other players are not affected, but a game needs every player connected to the host.",
         new[] { "OK" });
 
-    async Task JoinLobby(SiltaGame game)
+    Task Choose(GameItem item)
     {
-        int? answer = await Guide.ShowMessageBoxAsync(GameName(game), (game.Code.Length > 0 ? $"Join lobby {game.Code}?" : "Join this game's public lobby?") + " Then start the game "
-            + "and look for System Link games in it. You leave the lobby when the game ends or the console restarts. "
-            + "Anyone who joins or watches this lobby can see your public IP address, and its players are sent your gamertag.", new[] { "Join", "Cancel" });
-        if (answer == 0)
-            Take(silta.Visit(game.Lobby));
+        if (item.Room == null)
+            return StartGame(item.Game);
+        Take(item.Live ? silta.Leave() : silta.Join(item.Room));
+        return Task.CompletedTask;
+    }
+
+    const string SeesAddress = " Anyone who joins or watches the lobby can see your public IP address, and its players are sent your gamertag.";
+
+    // Automatic lobbies are joined as the game looks for System Link games, so it only has to be started. One is joined
+    // before that where that would not happen, or could end in another: it is one host's own, or automatic lobbies are
+    // off, or the console is in another room.
+    async Task StartGame(SiltaGame game)
+    {
+        string name = GameName(game);
+        SiltaState state = silta.State();
+        bool there = state.Room == game.Lobby, elsewhere = state.Room.Length > 0 && !there;
+        bool join = !there && (elsewhere || !state.Automatic || (game.Hosting && game.Code.Length > 0));
+        if (elsewhere && LobbyOf(state) == null)
+        {
+            int? answer = await Guide.ShowMessageBoxAsync(name, "You\u2019re in a private room. Stay in it and play with your friends there, or go to "
+                + "the game\u2019s public lobby?" + SeesAddress, new[] { "Stay in my room", "Public lobby", "Cancel" });
+            if (answer is not (0 or 1))
+                return;
+            join = answer == 1;
+        }
+        else if (join && !state.Automatic)
+        {
+            int? answer = await Guide.ShowMessageBoxAsync(name, "Automatic lobbies are off. Join this public lobby for as long as the game runs?"
+                + SeesAddress, new[] { "Join and start", "Only start", "Cancel" });
+            if (answer is not (0 or 1))
+                return;
+            join = answer == 0;
+        }
+        message = $"Starting {name}\u2026";
+        Refresh();
+        Func<string> start = await launcher.Find(game.TitleId);
+        if (start == null)
+        {
+            int? answer = await Guide.ShowMessageBoxAsync(name, "The game wasn\u2019t found on this console. If you have it somewhere else, or on a disc, "
+                + "start it from the Xbox dashboard. Then look for System Link games in it.", new[] { "Xbox dashboard", "Cancel" });
+            if (answer != 0)
+            {
+                message = "";
+                return;
+            }
+            start = launcher.Dashboard;
+        }
+        if (join)
+        {
+            if (!silta.Visit(game.Lobby))
+            {
+                message = NotTaken;
+                return;
+            }
+            // The plugin takes the request in its own time; the title that asked shouldn't end during it.
+            for (int waited = 0; waited < 3000 && silta.State().Room != game.Lobby; waited += 100)
+                await Task.Delay(100);
+        }
+        // The message is on screen before the app stands still and ends.
+        await Task.Delay(300);
+        // The player may have left the page meanwhile.
+        if (TopLevel.GetTopLevel(this) != null)
+            message = start() ?? "";
     }
 
     async Task EnterRoom()

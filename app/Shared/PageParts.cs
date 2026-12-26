@@ -82,7 +82,7 @@ public sealed class PylonItem : Shown
     public bool Waiting { get => waiting; set => Set(ref waiting, value); }
 }
 
-// A game in the row of covers.
+// A game in the row of covers, or a private room this console was in.
 public sealed class GameItem : Shown
 {
     SiltaGame game;
@@ -94,6 +94,8 @@ public sealed class GameItem : Shown
 
     public string Key { get; }
     public uint TitleId { get; }
+    // The room's name; null for a game.
+    public string Room { get; init; }
     public int Ship => (int)(TitleId % 3);
     public SiltaGame Game { get => game; set => Set(ref game, value); }
     public string Name { get => name; set => Set(ref name, value); }

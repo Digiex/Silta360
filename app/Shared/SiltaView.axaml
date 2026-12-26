@@ -162,8 +162,7 @@
     <!-- The games being hosted, or that none are. -->
     <Canvas x:Name="BridgePanel">
       <adk:TileGrid x:Name="Games" Canvas.Left="78" Canvas.Top="440" Width="1170" TileWidth="262" TileHeight="163" Spacing="24" Lines="1"
-                    Direction="Horizontal" PadOutside="14" ShowsSelectionUnfocused="False"
-                    adk:ButtonLegend.AButtonText="Join the lobby">
+                    Direction="Horizontal" PadOutside="14" ShowsSelectionUnfocused="False">
         <adk:TileGrid.TileTemplate>
           <local:XamlTile>
             <DataTemplate x:DataType="local:GameItem">

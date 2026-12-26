@@ -61,16 +61,22 @@ public static class Previews
         return state;
     }
 
-    static Control View(SiltaState state) => new SiltaView(new Sample(state));
+    static Control View(SiltaState state, params string[] rooms)
+    {
+        var kept = new Rooms();
+        foreach (string room in rooms)
+            kept.Add(room);
+        return new SiltaView(new Sample(state), rooms: kept);
+    }
 
     public static Control Lobby() => View(LobbyState());
 
     public static Control Private()
     {
         SiltaState state = State(Peer("C21E", "TinyAnvil42", "direct"));
-        state.Games = Games;
+        state.Games = Games.GetRange(2, 5);
         state.Room = "silta-k7mp-3xwd-9fhe";
-        return View(state);
+        return View(state, "friday night");
     }
 
     public static Control Empty()
