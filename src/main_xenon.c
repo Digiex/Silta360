@@ -476,11 +476,20 @@ static void roots_load(void)
 	plat_log("main: roots.pem, %d bytes: %s", (int)bytes, ws_add_roots(pem, (size_t)bytes + 1) ? "NOT ALL PARSED" : "added");
 }
 
-// --- Settings: silta360.ini beside the plugin: "room=NAME" for the room to be in, "auto=1" for automatic lobbies,
+// --- Settings: silta360.ini beside the plugin: "room=NAME" for the room to be in, "auto=0" for no automatic
+// lobbies, "notice=1" once the player closed the notice,
 // and a "relay=wss://..." line for each relay to use in place of the built-in ones. ---
 
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
-static uint32_t automatic; // join a lobby of the running game by itself; off unless the player turned it on
+static uint32_t automatic = 1; // join a lobby of the running game by itself; on unless the player turned it off
+// Whether the player has closed, once, the notice of what automatic lobbies share. Until then they do nothing:
+// no lobby is listened in or joined, nothing is listed and no gamertag is sent.
+static uint32_t notice_seen;
+
+static int automatic_on(void)
+{
+	return automatic && notice_seen;
+}
 static uint32_t in_lobby, lobby_title;
 // A host's own lobby the plugin is in (directory.h): its code, the name its host typed, whether the game here is
 // that host.
@@ -538,6 +547,8 @@ static void settings_load(void)
 			(void)relay_add(line + 6);
 		if (!strncmp(line, "notify=", 7))
 			notifications = line[7] != '0';
+		if (!strncmp(line, "notice=", 7))
+			notice_seen = line[7] == '1';
 		line = last ? end + 1 : NULL;
 	}
 }
@@ -551,6 +562,7 @@ static void settings_save(void)
 	strcpy(text + 5, room_visit ? "" : room_name);
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
+	strcpy(text + strlen(text), notice_seen ? "notice=1\r\n" : "notice=0\r\n");
 	for (int i = 0; i < own_relay_count; i++) {
 		strcpy(text + strlen(text), "relay=");
 		strcpy(text + strlen(text), own_relay[i]);
@@ -604,7 +616,7 @@ static void leave(void)
 	in_lobby = lobby_listening = 0;
 	lobby_code[0] = lobby_label[0] = 0;
 	lobby_own = 0;
-	if (!automatic)
+	if (!automatic_on())
 		callbacks(0);
 	plat_log("main: left the room");
 }
@@ -671,14 +683,18 @@ static void lobby_tick(void)
 	static uint64_t seen_ms, deaf_until_ms;
 	static int watch_tried, hosting_before;
 	static host_counts calls_before;
-	if (!automatic || room_name[0]) {
+	// While the notice is owed, the game is watched on this console only, to know when to show it: nothing is
+	// listened to or joined.
+	const int owed = automatic && !notice_seen && !room_name[0];
+	if (!automatic_on() || room_name[0]) {
 		if (in_lobby)
 			leave();
-		if (!joined)
+		if (!joined && !owed)
 			callbacks(0);
 		want = 0;
 		lobby_number = 1;
-		return;
+		if (!owed)
+			return;
 	}
 	callbacks(1); // To see the game's first System Link frame.
 	if (!watch_tried) {
@@ -693,6 +709,8 @@ static void lobby_tick(void)
 		title_before = title;
 		host_forget();
 	}
+	if (owed)
+		return;
 	const int hosting = host_hosting();
 	const host_counts calls = host_seen();
 	if (hosting != hosting_before || calls.made != calls_before.made || calls.registered != calls_before.registered ||
@@ -864,7 +882,7 @@ static void directory_tick(void)
 		browse_stop();
 	const uint32_t title = running_title();
 	// A lobby of someone else's is theirs to list, and a host without a lobby of its own keeps its game local.
-	const int hosting = automatic && !room_name[0] && joined && in_lobby && title && title == lobby_title &&
+	const int hosting = automatic_on() && !room_name[0] && joined && in_lobby && title && title == lobby_title &&
 		host_watching() && host_hosting() && !lobby_hold && (lobby_own || !lobby_code[0]);
 	if (!hosting && !published)
 		return;
@@ -956,6 +974,59 @@ static void lobby_default_label(char *out, size_t size)
 	out[text.length] = 0;
 }
 
+// The notice, shown by the plugin itself when a game first hosts or looks for players and the player has not yet
+// closed it in an app: the console's launcher can start the plugin before any app was ever opened. Nonzero while
+// it is owed or on screen, when no other question is asked.
+static int notice_tick(void)
+{
+	enum { RETRY_MS = 5000 };
+	static const char *const BUTTONS[] = { "Got it", "Turn off" };
+	static int showing;
+	static uint32_t seen, shown_title;
+	static uint64_t retry_ms;
+	const uint32_t title = running_title(), count = bridge.link_seen;
+	const int searched = count != seen;
+	seen = count;
+	if (showing) {
+		const int answer = ask_poll(NULL, 0);
+		if (answer == ASK_PENDING && title == shown_title)
+			return 1;
+		showing = 0;
+		if (answer == ASK_PENDING) { // the game ended under it: asked again with the next game
+			ask_abandon();
+			(void)ask_poll(NULL, 0);
+			return 0;
+		}
+		notice_seen = 1;
+		if (answer == 1)
+			automatic = 0;
+		settings_save();
+		plat_log("main: the notice was closed%s", automatic ? "" : ", and automatic lobbies turned off");
+		return 0;
+	}
+	if (!automatic || notice_seen || room_name[0] || !title)
+		return 0;
+	const int watching = host_watching();
+	if (!(watching && host_hosting()) && !searched)
+		return 1;
+	if (ask_waiting() || plat_ms() < retry_ms)
+		return 1;
+	if (ask_choice("Silta360", watching
+		? "Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects "
+		  "you over the internet. Players in your lobby are sent your gamertag and can see your public IP "
+		  "address. You are asked before a game you host is listed."
+		: "Public lobbies are automatic: when you or anyone else looks for players of the game you are "
+		  "running, Silta360 connects you over the internet. Players in the lobby are sent your gamertag and "
+		  "can see your public IP address.", BUTTONS, 2)) {
+		retry_ms = plat_ms() + RETRY_MS;
+		return 1;
+	}
+	showing = 1;
+	shown_title = title;
+	plat_log("main: the notice is shown");
+	return 1;
+}
+
 static void named_tick(void)
 {
 	enum { NOTHING, NAME, LOBBY };
@@ -967,10 +1038,12 @@ static void named_tick(void)
 	static directory_lobby lobbies[LOBBIES];
 	const uint64_t now = plat_ms();
 	const uint32_t title = running_title(), count = bridge.link_seen;
-	const int active = automatic && !room_name[0] && title;
+	const int active = automatic_on() && !room_name[0] && title;
 	const int hosting = active && host_watching() && host_hosting();
 	const int fresh = count != seen;
 	seen = count;
+	if (notice_tick())
+		return;
 
 	// A question outlives its game only as far as the system lets it: asked over a title that has ended, it is
 	// given up, or nothing could ever be asked again.
@@ -1172,7 +1245,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'b' && command[0] != 'v')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'i' && command[0] != 'b' && command[0] != 'v')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -1228,6 +1301,7 @@ static void state_publish(void)
 	next.clock_from_network = (uint32_t)clock_set;
 	next.unix_time = (uint32_t)plat_unix_time();
 	next.automatic = automatic;
+	next.notice_seen = notice_seen;
 	next.in_lobby = in_lobby && !lobby_listening;
 	next.title_id = running_title();
 	strcpy(next.room, room_name);
@@ -1382,6 +1456,11 @@ static int execute(const char *command)
 	}
 	if (command[0] == 'n' && command[1] == ' ') {
 		notifications = command[2] == '1';
+		settings_save();
+	}
+	// The player closed the notice in an app.
+	if (command[0] == 'i' && command[1] == ' ') {
+		notice_seen = command[2] == '1';
 		settings_save();
 	}
 	// Automatic lobbies on or off, kept.

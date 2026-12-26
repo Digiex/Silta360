@@ -58,7 +58,12 @@ more times a second apart, then every 30 s, and from the start again after a cha
 A **named room** is one the player chose; everyone who gives the same name is in it. The plugin keeps it across
 titles and restarts.
 
-**Automatic lobbies** are off unless the player turns them on. With them on and no named room, the plugin
+**Automatic lobbies** are on unless the player turns them off, but do nothing until the player has closed, once,
+a notice of what they share: no lobby is listened in or joined, nothing is listed and no gamertag is sent before
+that. The app shows the notice the first time its page is open with the plugin running. A console's launcher
+can start the plugin before any app was opened, so the plugin shows a short form of it itself, over the game,
+the first time a game hosts or looks for players. The notice tells and does not ask; its second button leads
+to turning automatic lobbies off. With them on and no named room, the plugin
 takes the room named `Silta360 lobby XXXXXXXX`, with the running game's title ID as eight hexadecimal digits,
 and at first only **listens** there: it connects to the relays and reads the room's announcements, but publishes
 nothing, so nobody can tell it is there or learn its address. It **joins** when either happens:
@@ -130,12 +135,11 @@ Things to know:
   meet a console's lobby only by setting that same room name.
 - Members of a room connect to each other directly and so see each other's IP addresses, and are sent each
   other's gamertags (which the games show them anyway). The app's notices and the host's naming question say so;
-  a searcher who joins a lobby automatically is asked nothing, having agreed when turning automatic lobbies on.
+  a searcher who joins a lobby automatically is asked nothing, having been told by the notice.
   With automatic lobbies
   on, that happens whenever this console hosts or searches for players of the game it is running. On a console
   where hosting cannot be told apart (above), it can also happen for up to two minutes whenever someone else
-  searches for the game, even if this console is playing alone. The configuration UI says so before the player
-  turns automatic lobbies on.
+  searches for the game, even if this console is playing alone. The notice says so on such a console.
 - While listening, the relays see this console's address and which lobby it reads, as they do for any member.
 - To see a game's first frame the plugin holds the network stack's frame callbacks for as long as automatic
   lobbies are on. Only one module can hold them, so another plugin that wants them cannot work at the same
@@ -156,7 +160,7 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 
 Both talk to the console plugin over a local control channel (below). The
 plugin keeps its settings itself, in `silta360.ini` beside it, and joins the kept room when it loads, so a room
-survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` or `auto=0` for automatic lobbies,
+survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` or `auto=0` for automatic lobbies, `notice=1` once the notice was closed,
 `notify=1` or `notify=0` for the pop-up notifications,
 and a `relay=wss://...` line for each relay to use in place of the built-in three (up to four). Everyone in a
 room has to share at least one relay.

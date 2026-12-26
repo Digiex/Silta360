@@ -81,12 +81,16 @@ typedef struct {
 	// What each of |peer| calls itself: its gamertag as it sent it, unproven, a stranger's text. "" when it sent
 	// none (not heard yet, or a member that sends none).
 	char peer_name[SILTA_PEERS][16];
+	// 1 once the player has closed the notice of what automatic lobbies share. Until then automatic lobbies do
+	// nothing, whatever |automatic| says.
+	uint32_t notice_seen;
 	// New fields go here.
 } silta_state_t;
 
 // Requests are these one-line commands, and no others: "j ROOM" joins and keeps the room ROOM, "v ROOM"
 // joins it for a visit (not kept over a restart, and a game's lobby is left when that game ends), "l" leaves and
-// forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "r URL" adds a relay to use in place of the
+// forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "i 1" says the player closed the notice (and "i 0" that it
+// is owed again), "r URL" adds a relay to use in place of the
 // built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
 // notifications on and off, "b" reads the public directory of hosted games for the next 90 seconds (ask again
 // to go on).

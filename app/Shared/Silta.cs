@@ -19,6 +19,9 @@ public sealed class SiltaState
     public uint FramesDropped;
     public bool ClockFromNetwork;
     public bool Automatic;
+    // Whether the player closed the notice of what automatic lobbies share; until then they do nothing. True for
+    // a plugin too old to have the notice.
+    public bool NoticeSeen = true;
     public bool InLobby;
     public uint TitleId;
     public string Room = "";
@@ -87,7 +90,8 @@ public static class Silta
     // players' names all of StateBytes.
     const int LobbyEnd = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
     const int PeerNameBytes = 16;
-    const int StateBytes = LobbyEnd + PeerSlots * PeerNameBytes;
+    const int NamesEnd = LobbyEnd + PeerSlots * PeerNameBytes;
+    const int StateBytes = NamesEnd + 4;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -164,6 +168,8 @@ public static class Silta
         state.FramesDropped = Word(raw, 7);
         state.ClockFromNetwork = Word(raw, 8) != 0;
         state.Automatic = Word(raw, 10) != 0;
+        if (Word(raw, 0) >= StateBytes)
+            state.NoticeSeen = Word(raw, NamesEnd / 4) != 0;
         state.InLobby = Word(raw, 11) != 0;
         state.TitleId = Word(raw, 12);
         const int RoomAt = 13 * 4, RoomBytes = 80;
@@ -218,7 +224,7 @@ public static class Silta
                     Id = $"{Word(raw, at / 4):X8}{Word(raw, at / 4 + 1):X8}",
                     Connected = Word(raw, at / 4 + 2) != 0,
                     Path = Text(raw, at + 12, PeerBytes - 12),
-                    Name = Word(raw, 0) >= StateBytes ? Printable(Text(raw, LobbyEnd + i * PeerNameBytes, PeerNameBytes)) : "",
+                    Name = Word(raw, 0) >= NamesEnd ? Printable(Text(raw, LobbyEnd + i * PeerNameBytes, PeerNameBytes)) : "",
                 });
             at = RoomAt + RoomBytes + 16 + PeerSlots * PeerBytes;
             for (int i = 0; i < RelaySlots; i++, at += RelayBytes)
@@ -255,6 +261,7 @@ public static class Silta
     public static bool Join(string room) => Request("j " + room);
     public static bool Leave() => Request("l");
     public static bool SetAutomatic(bool on) => Request(on ? "a 1" : "a 0");
+    public static bool CloseNotice() => Request("i 1");
     // Relays to use in place of the built-in ones: up to four, each "wss://host".
     public const int RelayMax = 63;
     public static bool AddRelay(string url) => Request("r " + url);

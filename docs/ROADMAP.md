@@ -61,7 +61,8 @@ the README's table.
   pulled in. Tested on a retail-mode console; coexists with Proto. Needs the plugin to persist (the slot).
 - [x] Member cap and overflow lobbies: twelve members, then the game's next lobby. Tested with a build that takes
   one member per lobby.
-- [x] Off by default (`a 1` turns it on).
+- [x] On by default, behind a notice shown once: nothing is shared before the player has closed it (in the app,
+  or the plugin's own over a game). `a 0` turns automatic lobbies off.
 - [x] The notice in the configuration UI that members see each other's IP address.
 - [x] Gamertags: connected members tell each other their names (DESIGN.md, "Names"). The pop-ups name the player
   who connected or left, the app lists players by name, and the notices say the gamertag is sent. Seen on a

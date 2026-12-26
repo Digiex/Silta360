@@ -22,14 +22,17 @@ public sealed class SiltaView : UserControl
         public Func<Task> Run;
     }
 
-    const string IpNotice = "In a room, the consoles connect to each other directly, so everyone in the room can see "
-        + "your public IP address, as in any peer-to-peer game, and is sent the gamertag of the profile signed in "
-        + "here, which the games show them anyway. With automatic lobbies on, this console joins a game's "
-        + "lobby when the game hosts or looks for System Link players. On a console where hosting cannot be detected, "
-        + "it also joins when anyone else looks for players of the game you are running, even if you are playing alone. "
-        + "While a game here hosts, the game's name, the number of players and the lobby name you give are listed "
-        + "publicly, without your address, so others can find the game. The suggested lobby name has your gamertag "
-        + "in it; type another to keep it out. Turn automatic lobbies on?";
+    // Told once, before automatic lobbies do anything; not asked.
+    const string NoticeTitle = "Public lobbies are automatic";
+    const string Notice = "Host or look for players in a System Link game, and Silta360 does the rest. You only join "
+        + "private rooms yourself. You can turn this off here.\n\n"
+        + "Your gamertag is sent to everyone in the lobby. They can also see your public IP address, as in any "
+        + "peer-to-peer game.\n\n";
+    const string NoticeListed = "You're asked each time you host. Name the lobby, and its name, the game and the number "
+        + "of players are public. Say no, and nothing is.";
+    const string NoticeUnwatched = "On this console hosting can't be told apart, so it also joins when anyone else looks "
+        + "for players of the game you are running, even if you are playing alone.";
+    bool noticeUp;
 
     readonly TextBlock heading = new() { Text = "Silta360", FontSize = 40, Foreground = Brushes.White };
     readonly TextBlock status = new() { FontSize = 22, Foreground = Brushes.Gainsboro, TextWrapping = TextWrapping.Wrap };
@@ -112,6 +115,8 @@ public sealed class SiltaView : UserControl
         try { state = Silta.State(); }
         catch (Exception e) { status.Text = "The plugin's library could not be used: " + e.Message; return; }
         status.Text = Describe(state) + (message.Length > 0 ? "\n" + message : "");
+        if (state.Loaded && !state.NoticeSeen && !noticeUp)
+            _ = ShowNotice(state.HostWatch);
         var rows = new List<object>();
         if (!state.Loaded)
             rows.Add(new Row { Title = "Start Silta360", Detail = "until the console restarts", Run = () => { message = Silta.Load(pluginPath) ?? ""; return Task.CompletedTask; } });
@@ -256,14 +261,24 @@ public sealed class SiltaView : UserControl
         return Task.CompletedTask;
     }
 
-    async Task ToggleAutomatic(bool on)
+    Task ToggleAutomatic(bool on)
     {
-        if (!on)
-        {
-            int? answer = await Guide.ShowMessageBoxAsync("Automatic lobbies", IpNotice, new[] { "Turn on", "Cancel" });
-            if (answer != 0)
-                return;
-        }
         Silta.SetAutomatic(!on);
+        return Task.CompletedTask;
+    }
+
+    // The first time the page is open with the plugin running: the notice, closed with either button or B. Until
+    // the plugin hears that it was closed, automatic lobbies do nothing.
+    async Task ShowNotice(bool hostWatch)
+    {
+        noticeUp = true;
+        try
+        {
+            await Guide.ShowMessageBoxAsync(NoticeTitle, Notice + (hostWatch ? NoticeListed : NoticeUnwatched), new[] { "Got it", "Settings" });
+            if (!Silta.CloseNotice())
+                message = "The plugin did not take the request.";
+        }
+        catch (Exception e) { message = e.Message; }
+        finally { noticeUp = false; }
     }
 }
