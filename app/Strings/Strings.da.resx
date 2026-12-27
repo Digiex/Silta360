@@ -284,7 +284,7 @@
     <value>Et relæs adresse begynder med wss://.</value>
   </data>
   <data name="Message.Dashboard" xml:space="preserve">
-    <value>Dashboardet kunne ikke startes.</value>
+    <value>Xbox Dashboard kunne ikke startes.</value>
   </data>
   <data name="Message.StartFailed" xml:space="preserve">
     <value>Konsollen kunne ikke starte spillet.</value>
@@ -356,7 +356,7 @@
     <value>Automatiske lobbyer er slået fra. Vil du være i denne offentlige lobby, så længe spillet kører? Alle, der går ind i eller følger lobbyen, kan se din offentlige IP-adresse, og spillerne i den får dit gamertag.</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
-    <value>Spillet blev ikke fundet på konsollen. Hvis du har det et andet sted eller på en disk, så start det fra Xbox-dashboardet. Søg derefter efter System Link-spil i det.</value>
+    <value>Spillet blev ikke fundet på konsollen. Hvis du har det et andet sted eller på en disk, så start det fra Xbox Dashboard. Søg derefter efter System Link-spil i det.</value>
   </data>
   <data name="Box.RoomName" xml:space="preserve">
     <value>Rummets navn. Alle, der indtaster det samme navn, spiller sammen.</value>
@@ -386,6 +386,6 @@
     <value>Start kun</value>
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
-    <value>Xbox-dashboard</value>
+    <value>Xbox Dashboard</value>
   </data>
 </root>

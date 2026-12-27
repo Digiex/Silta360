@@ -284,7 +284,7 @@
     <value>Het adres van een relay begint met wss://.</value>
   </data>
   <data name="Message.Dashboard" xml:space="preserve">
-    <value>Het dashboard kon niet worden gestart.</value>
+    <value>Xbox Dashboard kon niet worden gestart.</value>
   </data>
   <data name="Message.StartFailed" xml:space="preserve">
     <value>De console kon de game niet starten.</value>
@@ -356,7 +356,7 @@
     <value>Automatische lobby’s staan uit. Meedoen aan deze openbare lobby zolang de game draait? Iedereen die de lobby volgt of eraan meedoet, kan je openbare IP-adres zien, en de spelers erin krijgen je gamertag.</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
-    <value>De game is niet gevonden op deze console. Heb je hem ergens anders of op schijf, start hem dan via het Xbox-dashboard. Zoek er daarna naar System Link-games in.</value>
+    <value>De game is niet gevonden op deze console. Heb je hem ergens anders of op schijf, start hem dan via Xbox Dashboard. Zoek er daarna naar System Link-games in.</value>
   </data>
   <data name="Box.RoomName" xml:space="preserve">
     <value>De naam van de kamer. Iedereen die dezelfde naam invoert, speelt samen.</value>
@@ -386,6 +386,6 @@
     <value>Alleen starten</value>
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
-    <value>Xbox-dashboard</value>
+    <value>Xbox Dashboard</value>
   </data>
 </root>
