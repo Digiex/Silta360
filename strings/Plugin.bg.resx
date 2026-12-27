@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>български</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} влезе в лобито</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} се свърза</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} излезе от лобито</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} прекъсна връзката</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>играч</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>няма връзка с играч в лобито</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>няма връзка с играч в стаята</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Има нова версия, инсталирай я.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>влезе в лобито на тази игра</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>влезе в друго лоби на тази игра, първото е пълно</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>лоби {0} е затворено</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>излезе от лобито, никой не играе</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>лоби {0}: играта е затворена, хостни пак скоро, за да го запазиш</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>лоби {0} отново е отворено</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>тази игра остава в твоята мрежа</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>лоби {0} е отворено, кажи кода на приятели</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>излезе от частната стая и влезе в лоби {0}, потърси отново</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>влезе в лоби {0}, потърси отново</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>влезе в лобито, отворено за тази игра, потърси отново</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>излезе от лобито, играта свърши</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>в стаята {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Публичните лобита са автоматични: хостни или търси играчи в игра със System Link и Silta360 ви свързва. Всеки, който влезе в лобито или го наблюдава, вижда публичния ти IP адрес; играчите получават геймъртага ти. Хостът се пита, преди играта да се обяви.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Публичните лобита са автоматични: когато ти или друг търси играчи за пуснатата при теб игра, Silta360 ви свързва през интернет. Всеки, който влезе в лобито или го наблюдава, вижда публичния ти IP адрес; играчите получават геймъртага ти.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Разбрах</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Изключи</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Дай име на лобито, за да го отвориш за играчи през интернет. Името е публично, а играчите, които влязат, получават геймъртага ти. С „Назад“ играта остава в твоята мрежа.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Лоби на {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Моето лоби</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Остани в {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Още лобита</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Ти си в частната стая „{0}“ и в нея няма никой друг. Други играчи хостват публични лобита на тази игра: оставаш в стаята или търсиш в някое от тях? Числото показва колко играчи има в него.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>В момента никой не хоства тази игра през Silta360. Хостни я и дай име на лобито, за да те намерят другите играчи. Дотогава чакаш в общото лоби на играта и ще видиш игра веднага щом някой я хостне там.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Играчи хостват няколко лобита на тази игра. В кое искаш да търсиш? Числото показва колко играчи има в него.</value>
+  </data>
+</root>

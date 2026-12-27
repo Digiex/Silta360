@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>ελληνικά</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} συνδέθηκε στο lobby</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} συνδέθηκε</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} αποσυνδέθηκε από το lobby</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} αποσυνδέθηκε</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>ένας παίκτης</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>δεν έγινε σύνδεση με έναν παίκτη στο lobby</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>δεν έγινε σύνδεση με έναν παίκτη στο δωμάτιο</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Υπάρχει ενημέρωση, εγκατάστησέ την.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>μπήκες στο lobby αυτού του παιχνιδιού</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>μπήκες σε άλλο lobby αυτού του παιχνιδιού, το πρώτο είναι γεμάτο</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>το lobby {0} έκλεισε</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>βγήκες από το lobby, δεν παίζει κανείς</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: το host σταμάτησε, κάνε ξανά host σύντομα για να το κρατήσεις</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>το lobby {0} άνοιξε ξανά</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>αυτό το παιχνίδι μένει στο δικό σου δίκτυο</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>το lobby {0} είναι ανοιχτό, πες τον κωδικό σε φίλους</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>βγήκες από το ιδιωτικό δωμάτιο και μπήκες στο lobby {0}, ψάξε ξανά</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>μπήκες στο lobby {0}, ψάξε ξανά</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>μπήκες στο lobby που άνοιξε για αυτό το παιχνίδι, ψάξε ξανά</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>βγήκες από το lobby, το παιχνίδι τελείωσε</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>στο δωμάτιο {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Τα δημόσια lobby είναι αυτόματα: κάνε host ή ψάξε παίκτες σε παιχνίδι System Link και το Silta360 σας συνδέει. Όποιος μπει στο lobby ή το παρακολουθεί βλέπει τη δημόσια IP σου. Οι παίκτες λαμβάνουν το gamertag σου. Ο host ερωτάται πριν από τη δημοσίευση.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Τα δημόσια lobby είναι αυτόματα: όταν εσύ ή άλλος ψάχνει παίκτες για το παιχνίδι που τρέχεις, το Silta360 σας συνδέει μέσω ίντερνετ. Όποιος μπει στο lobby ή το παρακολουθεί βλέπει τη δημόσια IP σου. Οι παίκτες λαμβάνουν το gamertag σου.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Κατάλαβα</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Απενεργοποίηση</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Δώσε όνομα στο lobby σου για να ανοίξει σε παίκτες μέσω ίντερνετ. Το όνομα είναι δημόσιο και όσοι παίκτες μπουν λαμβάνουν το gamertag σου. Με το «Πίσω» το παιχνίδι μένει στο δικό σου δίκτυο.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobby: {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Το lobby μου</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Μείνε στο {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Περισσότερα lobby</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Είσαι στο ιδιωτικό δωμάτιο «{0}» και δεν είναι κανείς άλλος μέσα. Υπάρχουν ανοιχτά δημόσια lobby για αυτό το παιχνίδι: μένεις στο δωμάτιο ή ψάχνεις σε ένα από αυτά; Ο αριθμός δείχνει πόσους παίκτες έχει.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Κανείς δεν κάνει host αυτό το παιχνίδι στο Silta360 τώρα. Κάνε εσύ host και δώσε όνομα στο lobby, για να σε βρουν άλλοι. Ως τότε περιμένεις στο κοινό lobby του παιχνιδιού και βλέπεις παιχνίδι μόλις κάποιος κάνει host εκεί.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Υπάρχουν πολλά ανοιχτά lobby για αυτό το παιχνίδι. Σε ποιο θέλεις να ψάξεις; Ο αριθμός δείχνει πόσους παίκτες έχει.</value>
+  </data>
+</root>

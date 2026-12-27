@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>română</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} a intrat în lobby</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} s-a conectat</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} a ieșit din lobby</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} s-a deconectat</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>un jucător</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>conexiunea cu un jucător din lobby nu a reușit</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>conexiunea cu un jucător din cameră nu a reușit</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Actualizare disponibilă, te rugăm să o instalezi.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>ai intrat în lobby-ul acestui joc</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>ai intrat în alt lobby al acestui joc, primul e plin</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobby-ul {0} e închis</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>ai ieșit din lobby, nu joacă nimeni</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: jocul nu mai e găzduit, găzduiește din nou curând ca să-l păstrezi</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobby-ul {0} e deschis din nou</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>jocul acesta rămâne în rețeaua ta locală</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobby-ul {0} e deschis, spune-le prietenilor codul</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>ai trecut din camera privată în lobby-ul {0}, caută din nou</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>ai intrat în lobby-ul {0}, caută din nou</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>ai intrat în lobby-ul găzduit pentru acest joc, caută din nou</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>ai ieșit din lobby, jocul s-a încheiat</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>în camera {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Lobby-uri publice automate: găzduiește sau caută un joc System Link și Silta360 te conectează. Cine intră în lobby-ul jocului sau îl urmărește îți poate vedea adresa IP publică; jucătorii primesc gamertagul tău. Gazda e întrebată înainte de listare.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Lobby-urile publice sunt automate: când tu sau altcineva căutați jucători pentru jocul pornit, Silta360 vă conectează prin internet. Cine intră în lobby-ul jocului sau îl urmărește îți poate vedea adresa IP publică; jucătorii primesc gamertagul tău.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Am înțeles</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Dezactivează</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Dă un nume lobby-ului ca să-l deschizi jucătorilor de pe internet. Numele e public, iar jucătorii care intră primesc gamertagul tău. Cu B, jocul rămâne în rețeaua ta locală.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobby: {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Lobby-ul meu</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Rămâi în {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Mai multe lobby-uri</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Ești în camera privată „{0}” și nu mai e nimeni în ea. Există lobby-uri publice pentru acest joc: rămâi în cameră sau cauți într-unul dintre ele? Numărul arată câți jucători sunt.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Nimeni nu găzduiește acum acest joc prin Silta360. Găzduiește tu un joc și dă-i un nume lobby-ului, ca să-l găsească și alții. Până atunci aștepți în lobby-ul comun al jocului și vezi un joc imediat ce îl găzduiește cineva acolo.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Sunt mai multe lobby-uri deschise pentru acest joc. În care vrei să cauți? Numărul arată câți jucători sunt.</value>
+  </data>
+</root>

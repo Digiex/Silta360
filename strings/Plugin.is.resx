@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>íslenska</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} tengdist lobbíinu</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} tengdist</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} fór úr lobbíinu</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} aftengdist</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>spilari</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>ekki náðist samband við spilara í lobbíinu</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>ekki náðist samband við spilara í herberginu</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Uppfærsla í boði, settu hana upp.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>þú ert í lobbíi þessa leiks</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>þú ert í öðru lobbíi þessa leiks, það fyrsta er fullt</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobbí {0} er lokað</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>þú fórst úr lobbíinu, enginn er að spila</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobbí {0}: hýsingu lauk, hýstu fljótt aftur til að halda því</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobbí {0} er aftur opið</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>þessi leikur verður áfram á þínu eigin neti</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobbí {0} er opið, segðu vinum kóðann</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>þú fórst úr einkaherberginu í lobbí {0}, leitaðu aftur</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>þú ert í lobbíi {0}, leitaðu aftur</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>þú ert í lobbíi sem er hýst fyrir þennan leik, leitaðu aftur</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>þú fórst úr lobbíinu, leiknum lauk</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>í herberginu {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Opinber lobbí eru sjálfvirk: hýstu eða leitaðu að spilurum í System Link leik og Silta360 tengir þig. Þau sem tengjast lobbíi leiksins eða fylgjast með því geta séð opinbera IP-tölu þína; spilarar fá gamertagið þitt. Hýsendur eru spurðir fyrir skráningu.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Opinber lobbí eru sjálfvirk: þegar þú eða aðrir leita að spilurum í leiknum sem þú ert með í gangi tengir Silta360 ykkur yfir netið. Þau sem tengjast lobbíinu eða fylgjast með því geta séð opinbera IP-tölu þína; spilarar fá gamertagið þitt.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Ég skil</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Slökkva</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>Í lagi</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Gefðu lobbíinu nafn til að opna það fyrir spilurum yfir netið. Nafnið er opinbert og spilarar sem tengjast fá gamertagið þitt. Með B verður leikurinn áfram á þínu eigin neti.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0}: lobbí</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Lobbíið mitt</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Vera í {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Fleiri lobbí</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Þú ert í einkaherberginu "{0}" og enginn annar er þar. Spilarar hýsa opinber lobbí fyrir þennan leik: viltu vera áfram í herberginu eða leita í einu þeirra? Talan sýnir hve margir spilarar eru þar.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Enginn hýsir þennan leik í gegnum Silta360 núna. Hýstu leik og gefðu lobbíinu nafn, þá geta aðrir fundið hann. Þangað til bíður þú í sameiginlegu lobbíi leiksins og sérð leik um leið og einhver hýsir hann þar.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Spilarar hýsa nokkur lobbí fyrir þennan leik. Í hverju þeirra viltu leita? Talan sýnir hve margir spilarar eru þar.</value>
+  </data>
+</root>

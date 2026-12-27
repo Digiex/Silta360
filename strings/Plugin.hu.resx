@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>magyar</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} csatlakozott a lobbihoz</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} csatlakozott</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} kilépett a lobbiból</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} lecsatlakozott</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>egy játékos</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>nem sikerült kapcsolódni egy játékoshoz a lobbiban</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>nem sikerült kapcsolódni egy játékoshoz a szobában</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Frissítés érhető el, telepítsd.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>beléptél a játék lobbijába</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>beléptél a játék egy másik lobbijába, az első megtelt</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobbi bezárva: {0}</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>kiléptél a lobbiból, senki sem játszik</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobbi: {0}, a hostolás véget ért, hostolj újra hamar, hogy megmaradjon</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobbi újra nyitva: {0}</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>ez a játék a saját hálózatodon marad</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobbi nyitva: {0}, mondd el a kódot a barátaidnak</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>kiléptél a privát szobából, új lobbid: {0}, keress újra</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>beléptél, lobbi: {0}, keress újra</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>beléptél a játékhoz hostolt lobbiba, keress újra</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>kiléptél a lobbiból, a játék véget ért</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>ebben a szobában vagy: {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>A nyilvános lobbik automatikusak: hostolj vagy keress játékosokat System Linken, és a Silta360 összeköt. Aki belép a lobbiba vagy figyeli, láthatja a nyilvános IP-címed; a játékosok megkapják a gamertaged. A hostot listázás előtt megkérdezzük.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>A nyilvános lobbik automatikusak: ha te vagy más játékosokat keres a nálad futó játékhoz, a Silta360 összeköt titeket a neten. Aki belép a játék lobbijába vagy figyeli, láthatja a nyilvános IP-címed; a játékosok megkapják a gamertaged.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Értem</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Kikapcsolás</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Nevezd el a lobbidat, hogy megnyíljon a játékosoknak az interneten. A név nyilvános, és aki belép, megkapja a gamertaged. A Vissza gombbal a játék a saját hálózatodon marad.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0} lobbija</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Az én lobbim</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Maradok: {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>További lobbik</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>A privát szobádban ("{0}") rajtad kívül nincs senki. Mások nyilvános lobbikat hostolnak ehhez a játékhoz: maradsz a szobádban, vagy keresel az egyikben? A szám azt mutatja, hány játékos van benne.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Most senki sem hostolja ezt a játékot a Silta360-on. Hostolj te, és nevezd el a lobbit, így mások megtalálják. Addig a játék közös lobbijában vársz, és amint valaki hostol ott, látni fogod a játékát.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Ehhez a játékhoz több lobbit is hostolnak. Melyikben szeretnél keresni? A szám azt mutatja, hány játékos van benne.</value>
+  </data>
+</root>

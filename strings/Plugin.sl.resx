@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>slovenščina</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} je v lobiju</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} je v sobi</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} ni več v lobiju</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} ni več v sobi</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>igralec</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>povezava z enim od igralcev v lobiju ni uspela</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>povezava z enim od igralcev v sobi ni uspela</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Na voljo je posodobitev, namesti jo.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>zdaj si v lobiju te igre</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>zdaj si v drugem lobiju te igre, prvi je poln</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobi {0} je zaprt</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>nisi več v lobiju, nihče ne igra</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobi {0}: gostovanje je končano, kmalu gosti znova, da ga obdržiš</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobi {0} je spet odprt</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>ta igra ostane v tvojem omrežju</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobi {0} je odprt, povej kodo prijateljem</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>nisi več v zasebni sobi, zdaj si v lobiju {0}, išči znova</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>zdaj si v lobiju {0}, išči znova</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>zdaj si v lobiju, odprtem za to igro, išči znova</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>nisi več v lobiju, igra je končana</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>v sobi {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Javni lobiji so samodejni: gosti ali išči igralce v igri System Link in Silta360 te poveže. Kdor vstopi v lobi igre ali ga spremlja, lahko vidi tvoj javni naslov IP; igralcem se pošlje tvoj gamertag. Gostitelja vpraša pred objavo igre.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Javni lobiji so samodejni: ko ti ali kdo drug išče igralce za igro, ki jo imaš zagnano, vas Silta360 poveže prek interneta. Kdor vstopi v lobi igre ali ga spremlja, lahko vidi tvoj javni naslov IP; igralcem se pošlje tvoj gamertag.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Razumem</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Izklopi</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>V redu</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Poimenuj lobi, da ga odpreš igralcem prek interneta. Ime je javno, igralcem, ki vstopijo, pa se pošlje tvoj gamertag. Z gumbom B ta igra ostane v tvojem omrežju.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobi igralca {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Moj lobi</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Ostani v sobi {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Več lobijev</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Si v zasebni sobi "{0}" in v njej ni nikogar drugega. Igralci gostijo javne lobije te igre: ostaneš v sobi ali iščeš v katerem od njih? Številka pove, koliko igralcev je v lobiju.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Trenutno nihče ne gosti te igre prek aplikacije Silta360. Gosti jo in poimenuj lobi, pa jo bodo drugi lahko našli. Do takrat čakaš v skupnem lobiju igre in vidiš igro, takoj ko jo kdo tam gosti.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Igralci gostijo več lobijev te igre. V katerem želiš iskati? Številka pove, koliko igralcev je v lobiju.</value>
+  </data>
+</root>

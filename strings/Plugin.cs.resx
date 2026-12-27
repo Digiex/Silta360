@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>čeština</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} vstupuje do lobby</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} se připojuje</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} opouští lobby</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} se odpojuje</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>hráč</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>s jedním hráčem v lobby se nepodařilo spojit</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>s jedním hráčem v místnosti se nepodařilo spojit</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Je dostupná aktualizace, nainstaluj ji.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>připojeno do lobby této hry</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>připojeno do jiného lobby této hry, první je plné</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobby {0} je zavřené</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>lobby opuštěno, nikdo nehraje</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: hostování skončilo, brzy hostuj znovu, ať o něj nepřijdeš</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobby {0} je znovu otevřené</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>tato hra zůstává ve tvé vlastní síti</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobby {0} je otevřené, řekni kód kamarádům</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>soukromá místnost opuštěna, připojeno do lobby {0}, hledej znovu</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>připojeno do lobby {0}, hledej znovu</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>připojeno do lobby hostovaného pro tuto hru, hledej znovu</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>lobby opuštěno, hra skončila</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>v místnosti {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Veřejná lobby jsou automatická: hostuj nebo hledej hráče ve hře se System Link a Silta360 vás spojí. Kdo se připojí do lobby hry nebo ho sleduje, může vidět tvou veřejnou IP adresu; hráči dostanou tvůj gamertag. Než se hra zveřejní, hostitele se zeptáme.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Veřejná lobby jsou automatická: když ty nebo kdokoli jiný hledá hráče hry, kterou máš spuštěnou, Silta360 vás spojí přes internet. Kdo se připojí do lobby hry nebo ho sleduje, může vidět tvou veřejnou IP adresu; hráči dostanou tvůj gamertag.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Rozumím</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Vypnout</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Pojmenuj své lobby a otevře se hráčům přes internet. Název je veřejný a hráči, kteří se připojí, dostanou tvůj gamertag. Tlačítko B nechá hru jen ve tvé vlastní síti.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobby hráče {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Moje lobby</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Zůstat v {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Další lobby</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Jsi v soukromé místnosti "{0}" a nikdo další v ní není. Hráči hostují veřejná lobby této hry: zůstaneš, nebo budeš hledat v některém z nich? Číslo udává počet hráčů v lobby.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Tuto hru teď přes Silta360 nikdo nehostuje. Hostuj ji a pojmenuj její lobby, ať ji ostatní najdou. Do té doby čekáš ve společném lobby hry a hru uvidíš, jakmile ji tam někdo začne hostovat.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Hráči hostují několik lobby této hry. Ve kterém chceš hledat? Číslo udává počet hráčů v lobby.</value>
+  </data>
+</root>

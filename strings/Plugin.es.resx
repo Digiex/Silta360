@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>español</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} se conectó al lobby</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} se conectó</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} se desconectó del lobby</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} se desconectó</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>un jugador</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>no se pudo conectar con un jugador del lobby</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>no se pudo conectar con un jugador de la sala</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Hay una actualización disponible, instálala.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>entraste en el lobby de este juego</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>entraste en otro lobby de este juego, el primero está lleno</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>el lobby {0} está cerrado</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>saliste del lobby, no hay nadie jugando</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: la partida terminó, crea otra pronto para conservarlo</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>el lobby {0} vuelve a estar abierto</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>esta partida se queda en tu propia red</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>el lobby {0} está abierto, dales el código a tus amigos</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>saliste de la sala privada y entraste en el lobby {0}, busca otra vez</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>entraste en el lobby {0}, busca otra vez</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>entraste en el lobby abierto para este juego, busca otra vez</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>saliste del lobby, el juego se cerró</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>en la sala {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Los lobbies públicos son automáticos: crea o busca una partida de System Link y Silta360 te conecta. Quien entre en un lobby o lo observe puede ver tu IP pública; los jugadores reciben tu gamertag. Se pregunta al anfitrión antes de listar su partida.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Los lobbies públicos son automáticos: cuando tú u otra persona busca jugadores del juego que tienes abierto, Silta360 te conecta por internet. Quien entre en el lobby del juego o lo observe puede ver tu IP pública; los jugadores reciben tu gamertag.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Ponle nombre a tu lobby para abrirlo a jugadores por internet. El nombre es público y quienes entren recibirán tu gamertag. Atrás deja esta partida en tu propia red.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobby de {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Mi lobby</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Seguir en {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Más lobbies</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Estás en la sala privada "{0}" y no hay nadie más. Hay lobbies públicos abiertos de este juego: ¿sigues en tu sala o buscas en uno de ellos? El número indica cuántos jugadores tiene.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Nadie tiene abierta una partida de este juego en Silta360. Crea una y ponle nombre a su lobby para que otros la encuentren. Mientras tanto, esperas en el lobby compartido del juego y verás una partida en cuanto alguien la cree allí.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Hay varios lobbies abiertos de este juego. ¿En cuál quieres buscar? El número indica cuántos jugadores tiene.</value>
+  </data>
+</root>

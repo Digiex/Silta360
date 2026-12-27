@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0}がロビーに接続しました</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0}が接続しました</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0}がロビーから切断しました</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0}が切断しました</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>プレイヤー</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>ロビーのプレイヤーに接続できませんでした</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>ルームのプレイヤーに接続できませんでした</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>アップデートがあります。インストールしてください。</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>このゲームのロビーに参加しました</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>最初のロビーが満員のため、このゲームの別のロビーに参加しました</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>ロビー{0}は閉じられました</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>誰もプレイしていないため、ロビーを退出しました</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>ロビー{0}：ホストが終了しました。ロビーを残すには、早めにもう一度ホストしてください</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>ロビー{0}がまた開きました</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>このゲームは自分のネットワーク内にとどまります</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>ロビー{0}を開きました。フレンドにコードを伝えましょう</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>プライベートルームを退出し、ロビー{0}に参加しました。もう一度検索してください</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>ロビー{0}に参加しました。もう一度検索してください</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>このゲームでホスト中のロビーに参加しました。もう一度検索してください</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>ゲームが終了したため、ロビーを退出しました</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>ルーム「{0}」に参加中です</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>公開ロビーは自動です。System Linkゲームでホストするかプレイヤーを検索すると、Silta360が接続します。グローバルIPアドレスは、ゲームのロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。ホストの場合は、ゲームを一覧に載せる前に確認します。</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>公開ロビーは自動です。起動中のゲームのプレイヤーを自分やほかの誰かが検索すると、Silta360がインターネット経由で接続します。グローバルIPアドレスは、ゲームのロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>わかりました</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>ロビーに名前を付けると、インターネット上のプレイヤーに公開されます。名前は誰でも見ることができ、参加したプレイヤーにはゲーマータグが送信されます。「戻る」を押すと、このゲームは自分のネットワーク内にとどまります。</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0}のロビー</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>マイロビー</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>{0}に残る</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>ほかのロビー</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>プライベートルーム「{0}」に参加中ですが、ほかには誰もいません。このゲームの公開ロビーをホストしているプレイヤーがいます。このままルームに残りますか？それとも、いずれかのロビーを検索しますか？数字はロビーにいるプレイヤーの人数です。</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>現在、Silta360でこのゲームをホストしている人はいません。自分でゲームをホストしてロビーに名前を付けると、ほかのプレイヤーが見つけられるようになります。それまではゲームの共有ロビーで待機し、そこで誰かがホストするとすぐにゲームが表示されます。</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>このゲームでは複数のロビーがホストされています。どのロビーを検索しますか？数字はロビーにいるプレイヤーの人数です。</value>
+  </data>
+</root>

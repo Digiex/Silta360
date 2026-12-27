@@ -104,7 +104,7 @@
     <value>Olet yksityisessä huoneessa "{0}", eikä siellä ole muita. Tälle pelille on avattu julkisia auloja: pysytkö huoneessasi vai haetko jostakin niistä? Luku kertoo, montako pelaajaa aulassa on.</value>
   </data>
   <data name="Box.NobodyHosts" xml:space="preserve">
-    <value>Kukaan ei juuri nyt isännöi tätä peliä Silta360:n kautta. Isännöi peli itse ja nimeä sen aula, niin muut löytävät sen. Siihen asti odotat pelin yhteisessä aulassa ja näet pelin heti, kun joku isännöi sellaista siellä.</value>
+    <value>Kukaan ei juuri nyt isännöi tätä peliä Silta360:n kautta. Isännöi peliä itse ja nimeä aula, niin muut löytävät sen. Siihen asti odotat pelin yhteisessä aulassa ja näet pelin heti, kun joku alkaa isännöidä siellä.</value>
   </data>
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Tälle pelille on avattu useita auloja. Mistä niistä haluat hakea? Luku kertoo, montako pelaajaa aulassa on.</value>

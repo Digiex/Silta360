@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} is nu in de lobby</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} is verbonden</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} heeft de lobby verlaten</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} is niet meer verbonden</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>een speler</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>geen verbinding met een speler in de lobby</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>geen verbinding met een speler in de kamer</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Update beschikbaar, installeer de update.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>je bent nu in de lobby van deze game</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>je bent nu in een andere lobby van deze game, de eerste is vol</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobby {0} is gesloten</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>lobby verlaten, er speelt niemand</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: hosten gestopt, host snel weer om hem te houden</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobby {0} is weer open</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>deze game blijft op je eigen netwerk</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobby {0} is open, geef vrienden de code</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>privékamer verlaten, je bent nu in lobby {0}, zoek opnieuw</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>je bent nu in lobby {0}, zoek opnieuw</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>je bent nu in de lobby die voor deze game gehost wordt, zoek opnieuw</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>lobby verlaten, de game is afgelopen</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>in de kamer {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Openbare lobby's gaan vanzelf: host of zoek spelers in een System Link-game en Silta360 verbindt je. Wie de lobby volgt of eraan meedoet, kan je openbare IP-adres zien; spelers krijgen je gamertag. Hosts beslissen eerst of hun game op de lijst komt.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Openbare lobby's gaan vanzelf: zoekt iemand, jij of een ander, spelers voor de game die je draait, dan verbindt Silta360 jullie via internet. Wie de lobby volgt of eraan meedoet, kan je openbare IP-adres zien; spelers krijgen je gamertag.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Begrepen</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Uitzetten</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Geef je lobby een naam om hem via internet open te zetten. De naam is openbaar, en spelers die meedoen krijgen je gamertag. Met Terug blijft deze game op je eigen netwerk.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Lobby van {0}</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Mijn lobby</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Blijf in {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Meer lobby's</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Je bent alleen in de privékamer "{0}". Spelers hosten openbare lobby's van deze game: in je kamer blijven, of in een daarvan zoeken? Het getal is het aantal spelers in de lobby.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Niemand host deze game nu via Silta360. Host zelf en geef de lobby een naam, dan kunnen anderen hem vinden. Tot dan wacht je in de gedeelde lobby van de game, en je ziet een game zodra iemand er daar een host.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Spelers hosten meerdere lobby's van deze game. In welke wil je zoeken? Het getal is het aantal spelers in de lobby.</value>
+  </data>
+</root>

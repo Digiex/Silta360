@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} lobiye bağlandı</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} bağlandı</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} lobiden ayrıldı</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} ayrıldı</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>bir oyuncu</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>lobideki bir oyuncuya bağlanılamadı</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>odadaki bir oyuncuya bağlanılamadı</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Güncelleme var, lütfen yükle.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>bu oyunun lobisine katıldın</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>bu oyunun başka bir lobisine katıldın, ilki dolu</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>{0} lobisi kapandı</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>lobiden ayrıldın, kimse oynamıyor</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>{0} lobisi: kurulan oyun bitti, lobiyi korumak için yakında yeniden kur</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>{0} lobisi yeniden açık</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>bu oyun kendi ağında kalıyor</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>{0} lobisi açık, kodu arkadaşlarına söyle</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>özel odadan ayrıldın, {0} lobisine katıldın, yeniden ara</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>{0} lobisine katıldın, yeniden ara</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>bu oyun için kurulan lobiye katıldın, yeniden ara</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>lobiden ayrıldın, oyun kapandı</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>{0} odasındasın</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Herkese açık lobiler otomatiktir: System Link oyununda oyun kur ya da oyuncu ara, Silta360 seni bağlar. Oyunun lobisine katılan veya onu izleyen herkes genel IP adresini görebilir; oyunculara gamertag'in gönderilir. Oyun listelenmeden kurucuya sorulur.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Herkese açık lobiler otomatiktir: sen veya bir başkası açık olan oyununda oyuncu arayınca Silta360 sizi internetten bağlar. Oyunun lobisine katılan veya onu izleyen herkes genel IP adresini görebilir; oyunculara gamertag'in gönderilir.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Anladım</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Lobini internetteki oyunculara açmak için ona bir ad ver. Ad herkese açıktır ve katılan oyunculara gamertag'in gönderilir. Geri, bu oyunu kendi ağında tutar.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0} lobisi</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Benim lobim</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Odada kal: {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Diğer lobiler</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>"{0}" özel odasındasın ve odada başka kimse yok. Bu oyunun herkese açık lobileri var: odanda mı kalacaksın, yoksa birinde arama mı yapacaksın? Sayı, lobideki oyuncu sayısıdır.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Şu anda Silta360 üzerinden bu oyunu kuran kimse yok. Oyunu kendin kur ve lobisine ad ver, diğer oyuncular onu bulabilsin. O zamana kadar oyunun ortak lobisinde beklersin ve orada biri oyun kurar kurmaz görürsün.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Bu oyunun birkaç lobisi açık. Hangisinde aramak istiyorsun? Sayı, lobideki oyuncu sayısıdır.</value>
+  </data>
+</root>

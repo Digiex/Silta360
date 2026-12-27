@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>eesti</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} liitus lobiga</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} liitus</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} lahkus lobist</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} lahkus</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>mängija</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>ühe mängijaga lobis ei saadud ühendust</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>ühe mängijaga toas ei saadud ühendust</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Uuendus on saadaval, palun paigalda see.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>oled nüüd selle mängu lobis</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>oled nüüd selle mängu teises lobis, esimene on täis</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobi {0} on suletud</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>lahkusid lobist, keegi ei mängi</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobi {0}: hostimine lõppes, lobi säilitamiseks hosti varsti uuesti</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobi {0} on jälle avatud</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>see mäng jääb sinu enda võrku</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobi {0} on avatud, ütle kood sõpradele</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>lahkusid privaattoast ja oled nüüd lobis {0}, otsi uuesti</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>oled nüüd lobis {0}, otsi uuesti</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>oled nüüd selle mängu jaoks avatud lobis, otsi uuesti</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>lahkusid lobist, mäng lõppes</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>toas {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Avalikud lobid on automaatsed: hosti või otsi mängijaid System Linki mängus ja Silta360 ühendab teid. Su avalikku IP-aadressi näevad kõik, kes mängu lobiga liituvad või seda jälgivad; mängijad saavad su gamertagi. Enne mängu avaldamist küsitakse hostilt.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Avalikud lobid on automaatsed: kui sina või keegi teine otsib mängijaid sinu käimasolevasse mängu, ühendab Silta360 teid interneti kaudu. Sinu avalikku IP-aadressi näevad kõik, kes mängu lobiga liituvad või seda jälgivad; mängijad saavad su gamertagi.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Selge</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Lülita välja</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Pane oma lobile nimi, et avada see mängijatele interneti kaudu. Nimi on avalik ja liituvatele mängijatele saadetakse sinu gamertag. Tagasi jätab mängu sinu enda võrku.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Mängija {0} lobi</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Minu lobi</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Jää tuppa {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Veel lobisid</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Oled privaattoas "{0}" üksi. Sellel mängul on avalikke lobisid: kas jääd oma tuppa või otsid mõnest neist? Number näitab, mitu mängijat lobis on.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Praegu ei hosti keegi seda mängu Silta360 kaudu. Hosti ise ja pane lobile nimi, siis leiavad teised selle üles. Seni ootad mängu ühises lobis ja näed mängu kohe, kui keegi seal hostima hakkab.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Sellel mängul on mitu lobi. Millisest neist tahad otsida? Number näitab, mitu mängijat lobis on.</value>
+  </data>
+</root>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>繁體中文</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} 已連線到大廳</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} 已連線</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} 已離開大廳</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} 已離線</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>一位玩家</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>無法連線到大廳中的一位玩家</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>無法連線到房間中的一位玩家</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>有可用的更新，請安裝更新。</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>已加入這款遊戲的大廳</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>第一個大廳已滿，已加入這款遊戲的另一個大廳</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>大廳 {0} 已關閉</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>已離開大廳，目前沒有人在玩</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>大廳 {0}：主持已結束，盡快再次主持即可保留大廳</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>大廳 {0} 已重新開放</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>這場遊戲只留在你自己的網路中</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>大廳 {0} 已開放，把代碼告訴朋友吧</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>已離開私人房間並加入大廳 {0}，請再搜尋一次</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>已加入大廳 {0}，請再搜尋一次</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>已加入有人為這款遊戲主持的大廳，請再搜尋一次</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>遊戲已結束，已離開大廳</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>目前在房間 {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>公開大廳會自動運作：在 System Link 遊戲中主持或搜尋玩家，Silta360 就會幫你連線。任何加入或觀看該遊戲大廳的人都能看到你的公用 IP 位址；你的玩家代號會傳送給大廳中的玩家。列出遊戲之前，會先詢問房主。</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>公開大廳會自動運作：當你或其他人為你正在執行的遊戲搜尋玩家時，Silta360 就會透過網際網路幫你連線。任何加入或觀看該遊戲大廳的人都能看到你的公用 IP 位址；你的玩家代號會傳送給大廳中的玩家。</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>關閉自動大廳</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>為你的大廳命名，就會透過網際網路開放給其他玩家。名稱是公開的，你的玩家代號會傳送給加入的玩家。按「返回」則只在你自己的網路中進行這場遊戲。</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0} 的大廳</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>我的大廳</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>留在 {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>更多大廳</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>你在私人房間「{0}」中，房間裡沒有其他人。有玩家正在主持這款遊戲的公開大廳：要留在你的房間，還是搜尋其中一個大廳？數字是大廳中的玩家人數。</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>目前沒有人透過 Silta360 主持這款遊戲。你可以自己主持並為大廳命名，其他玩家就能找到。在那之前，你會在這款遊戲的共用大廳中等待，一有人在那裡主持，你就會看到遊戲。</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>有玩家正在主持這款遊戲的多個大廳。你想搜尋哪一個？數字是大廳中的玩家人數。</value>
+  </data>
+</root>

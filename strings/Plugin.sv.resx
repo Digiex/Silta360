@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>svenska</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} anslöt till lobbyn</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} anslöt</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} lämnade lobbyn</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} kopplades från</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>en spelare</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>det gick inte att ansluta till en spelare i lobbyn</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>det gick inte att ansluta till en spelare i rummet</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Det finns en uppdatering. Installera den.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>du är nu i spelets lobby</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>du är nu i en annan av spelets lobbyer, den första är full</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobby {0} är stängd</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>du har lämnat lobbyn, ingen spelar</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: spelet har ingen värd längre, var värd igen snart för att behålla den</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobby {0} är öppen igen</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>spelet stannar i ditt eget nätverk</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobby {0} är öppen, ge koden till dina vänner</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>du har lämnat det privata rummet och är nu i lobby {0}, sök igen</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>du är nu i lobby {0}, sök igen</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>du är nu i lobbyn som öppnats för spelet, sök igen</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>du har lämnat lobbyn, spelet är slut</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>i rummet {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Offentliga lobbyer är automatiska: var värd eller sök spelare i ett System Link-spel så ansluter Silta360 er. Alla som går in i eller följer spelets lobby kan se din offentliga IP-adress; spelarna får din gamertag. Värdar tillfrågas innan ett spel listas.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Offentliga lobbyer är automatiska: när du eller någon annan söker spelare till spelet du kör ansluter Silta360 er över internet. Alla som går in i eller följer spelets lobby kan se din offentliga IP-adress; spelarna får din gamertag.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Jag förstår</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Stäng av</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Ge din lobby ett namn för att öppna den för spelare över internet. Namnet är offentligt, och spelare som går in får din gamertag. Bakåt håller spelet i ditt eget nätverk.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0}s lobby</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Min lobby</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Stanna i {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Fler lobbyer</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Du är ensam i det privata rummet "{0}". Det finns offentliga lobbyer för det här spelet: vill du stanna i ditt rum eller söka i en av dem? Siffran är antalet spelare i lobbyn.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Ingen är värd för det här spelet via Silta360 just nu. Var värd själv och ge lobbyn ett namn, så kan andra hitta den. Tills dess väntar du i spelets gemensamma lobby och ser ett spel så fort någon är värd där.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Det finns flera lobbyer för det här spelet. Vilken vill du söka i? Siffran är antalet spelare i lobbyn.</value>
+  </data>
+</root>
