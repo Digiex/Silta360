@@ -3,6 +3,7 @@
 const assert = require('node:assert'), fs = require('node:fs');
 const { verify, entryIsSigned } = require('../schnorr.js').SiltaSign;
 const { read, List, roomName, isEntry, request, KEPT } = require('../games.js').SiltaGames;
+const { choose } = require('../language.js').SiltaLanguage;
 const NOW = 1800000000, id = n => n.toString(16).padStart(64, '0');
 const entry = (host, tags, at = NOW - 10, more = {}) => ({ id: id(1), pubkey: id(host), sig: '0'.repeat(128), kind: 31360,
 	created_at: at, content: '', tags: Object.entries({ d: '4D5307E6', title: 'Halo 3', lobby: '1', players: '2', status: 'hosting', ...tags }), ...more });
@@ -11,7 +12,25 @@ const view = (entries, now = NOW, tests) => {
 	for (const e of entries) { const r = read(e, now); if (r) list.add(r); }
 	return list.view(now, tests);
 };
+const FOLDERS = ['fi', 'nb', 'pt', 'pt-br', 'sr', 'zh-hans', 'zh-hant'];
 const checks = {
+	'the browser\'s language': () => {
+		const to = (...wanted) => choose(null, wanted, FOLDERS);
+		assert.equal(to('fi-FI', 'en'), 'fi');
+		assert.equal(to('en-US', 'fi'), null);
+		assert.equal(to('lv', 'fi'), 'fi');
+		assert.equal(to('lv'), null);
+		assert.equal(to(), null);
+		assert.deepEqual([to('pt-BR'), to('pt-PT'), to('pt')], ['pt-br', 'pt', 'pt']);
+		assert.deepEqual([to('no'), to('nn-NO'), to('nb')], ['nb', 'nb', 'nb']);
+		assert.deepEqual([to('zh'), to('zh-CN'), to('zh-TW'), to('zh-Hant-HK'), to('zh-Hans-HK')], ['zh-hans', 'zh-hans', 'zh-hant', 'zh-hant', 'zh-hans']);
+		assert.equal(to('sr-Latn-RS'), 'sr');
+	},
+	'a language picked before the browser\'s': () => {
+		assert.equal(choose('fi', ['pt'], FOLDERS), 'fi');
+		assert.equal(choose('en', ['fi'], FOLDERS), null);
+		assert.equal(choose('gone', ['fi'], FOLDERS), null);
+	},
 	'one host': () => {
 		const v = view([entry(1, { code: 'KRTWM', name: 'Friday' })]);
 		assert.deepEqual(v.live[0].lobbies, [{ code: 'KRTWM', label: 'Friday', lobby: 1, players: 2 }]);

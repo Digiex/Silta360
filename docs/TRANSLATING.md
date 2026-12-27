@@ -124,7 +124,8 @@ takes from a Silverdash360 checkout when it is built ([BUILDING.md](BUILDING.md)
 
 `site/index.html` is the English page and the model for the rest. `tools/site.py build` makes the site that is published:
 English at its root and every other language in a folder, `fi/`, with a menu of the languages and the links search
-engines read. Only the English page is in the repository; the website's workflow makes the others.
+engines read. Only the English page is in the repository; the website's workflow makes the others. The English page sends
+a visitor on to the page in their browser's language, or in the one they last picked in the menu (`site/language.js`).
 
 1. `python3 tools/site.py english > site/strings/<code>.json`
 2. Translate the texts. `language` is the language's name for itself, for the menu.
