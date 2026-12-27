@@ -29,12 +29,13 @@ the README's table.
 - [x] **Languages.** The plugin's texts come from `strings/Plugin.resx`, and a translation is a file beside the
   plugin ([TRANSLATING.md](TRANSLATING.md)). Translations are checked against the characters the console's own
   fonts have. On a console the plugin took Finnish from the console's settings by itself, and each of
-  its questions was looked at over a running game, in Finnish, Japanese, Russian, Korean, German and Greek. A
-  translated notification is still to be looked at there.
+  its questions was looked at over a running game, in Finnish, Japanese, Russian, Korean, German, Greek and
+  both kinds of Chinese, and a notification in Traditional Chinese.
   The plugin, the app and the website are in 30 languages beside English, machine translated: a native speaker has
   yet to read them. The app's settings have the language; picking one there was tried on a
   retail-mode console (Japanese, Korean, English and back to the console's own), and it is kept over a restart. The
-  settings were looked at there in every language but Chinese, in the Silverdash plugin.
+  settings were looked at there in every language: Chinese in the app with the console set to it, the others in the
+  Silverdash plugin.
 
 ## 2. Settings and a control channel
 
