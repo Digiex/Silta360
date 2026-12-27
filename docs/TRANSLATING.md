@@ -48,36 +48,38 @@ language's (`Plugin.es.resx`).
 
 ## Characters the console can draw
 
-[`strings/font.chars`](../strings/font.chars) lists them, and the checks hold every translation to it. It is made from
-the fonts' own character tables with `tools/fontmap.py FONT.ttf`; the font is the console's and is not in this repository.
+[`strings/font.chars`](../strings/font.chars) lists them, and the checks hold every translation to it. The list is
+read from the console's own font files with `tools/fontmap.py FONT [PATCH]`; the fonts are not in this repository.
+A font file keeps its character table in an ordinary compressed block, so reading it takes nothing but the file.
 
-The console draws its texts with one font for nearly every language, the one that also has Japanese and Korean;
-only a console set to Chinese uses another. The map is of that one font, so a translation is checked against what
-a console set to any language but Chinese shows. A language can have a map of its own, `font.<code>.chars`.
-
-**The map here is not yet from a console's own font file.** That is stored in a protected form that this project
-does not undo. It is from a plain copy of the same font as apps for the console carry it, which may differ from
-what a console of today has: the console has menus in Turkish, and this copy lacks three Turkish letters. What a
-console really draws wants confirming there; a development build shows any text in a message box and a
-notification for it (`G TEXT` on its command port).
-
-By this map:
+The console draws its texts with one font for nearly every language, the one that also has Japanese and Korean,
+with a small patch file laid over it; only a console set to Chinese uses another. `font.chars` is that font and its
+patch as a console with system software 2.0.17559 has them. The list was also checked on the console itself: a
+development build showed 49,560 characters in the system's message box, and which ones came out as an empty box
+agreed with the file.
 
 | | |
 |---|---|
-| Drawn | Western and Central European Latin, Greek, Cyrillic, the usual punctuation (`“ ” ‘ ’ … – — € ™`), Japanese, Korean |
-| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
-| Letters missing | Turkish `Ğ ğ İ`, Latvian and Lithuanian letters with macrons and ogoneks |
-| Not drawn at all | Arabic, Hebrew, Thai, Vietnamese |
-| Chinese | Traditional Chinese (`zh-hant`) is checked against a map of its own, `strings/font.zh-hant.chars`, of the font a console set to that language draws with; the plugin shows it only on such a console, since any other lacks the characters only that font has. Simplified Chinese (`zh-hans`) is checked against the main map: its own font is on some consoles only, and the others draw it with the main font |
+| Drawn | Western and Central European Latin, Turkish, Greek, Russian and Bulgarian Cyrillic, the usual punctuation (`“ ” „ ‘ ’ … – — € ™`), Japanese, Korean |
+| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian in Latin letters, Slovak, Slovenian, Spanish, Swedish, Turkish |
+| Letters missing | Latvian and Lithuanian letters with macrons and ogoneks; the Cyrillic letters of Ukrainian (`Ґ Є І Ї`), Belarusian, Serbian and Macedonian; Vietnamese |
+| Not drawn at all | Arabic, Hebrew, Thai |
+
+Chinese has lists of its own, since a console set to Chinese draws with a Chinese font and any other console
+lacks most of its characters: `font.zh-hant.chars` (Traditional, 5,717 Chinese characters) and
+`font.zh-hans.chars` (Simplified, 6,764). The plugin shows a Chinese translation only on a console set to that
+Chinese. The Simplified font comes with a system update onto the console's storage; a console set to Simplified
+Chinese without it draws with the main font, which has only half of those characters.
+
+A language with a list of its own, `font.<code>.chars`, is checked against that instead of the main one.
 
 ### A similar letter for a missing one
 
 [`strings/font.subst`](../strings/font.subst) names letters the fonts lack and what is shown in their place. It is
 for letters a reader would hardly tell apart: Romanian `Ș ș Ț ț` are shown with a cedilla (`Ş ş Ţ ţ`), Dutch `ĳ` as
-`ij`. The `.resx` keeps the right letter; the replacement is made when the language files are written, so a later
-map that has the letter needs only the line taken out. A replacement that changes how a word reads, such as
-Turkish `ğ` as `g`, is not in the file; that is for a speaker of the language to decide.
+`ij`, Catalan `ŀ` as `l·`. The `.resx` keeps the right letter; the replacement is made when the language files are written, so a later
+map that has the letter needs only the line taken out. A replacement that changes how a word reads is not in the
+file; that is for a speaker of the language to decide.
 
 ## The file the plugin reads
 

@@ -26,10 +26,10 @@ the README's table.
 - [x] **Certificates.** Ten built-in roots (`tools/make_roots.py`), and more from a `roots.pem` beside the
   plugin. The file was read on the console; no relay that needs one of the added roots has been tried.
 
-- [ ] **Languages.** The plugin's texts come from `strings/Plugin.resx`, and a translation is a file beside the
-  plugin ([TRANSLATING.md](TRANSLATING.md)). Done and tested on a PC: the file reader, placeholders, the choice of
-  language, the checks, and a Finnish translation. Not yet run on a console; which characters the console draws
-  (`strings/font.chars`) is from app copies of its fonts and wants confirming there.
+- [x] **Languages.** The plugin's texts come from `strings/Plugin.resx`, and a translation is a file beside the
+  plugin ([TRANSLATING.md](TRANSLATING.md)). Translations are checked against the characters the console's own
+  fonts have. On a console the plugin took Finnish from the console's settings by itself; translated texts in a
+  notification and in a question over a game are still to be looked at there.
 
 ## 2. Settings and a control channel
 

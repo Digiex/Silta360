@@ -613,8 +613,9 @@ static void language_load(void)
 		buffer name = { path, 0, sizeof path - 1, 0 };
 		if (!strcmp(candidates[i], "en"))
 			break;
-		// Only a console set to Traditional Chinese draws with the font that has all of its characters.
-		if (!strncmp(candidates[i], "zh-hant", 7) && language != 8)
+		// Only a console set to Chinese draws with the font that has all of that Chinese's characters.
+		if ((!strncmp(candidates[i], "zh-hant", 7) && language != 8)
+		 || (!strncmp(candidates[i], "zh-hans", 7) && language != 17))
 			continue;
 		memcpy(path, settings_path, folder);
 		name.length = (uint32_t)folder;
@@ -1625,6 +1626,33 @@ static int execute(const char *command)
 		const char *const OK[] = { str(STR_Button_OK) };
 		plat_log("main: test text: box %d", ask_choice("Silta360", command + 2, OK, 1));
 		notify_logged(command + 2, "(test text)");
+		ask_testing = 1;
+		return 1;
+	}
+	if (command[0] == 'Y' && command[1] == ' ') { // Development: "Y HEX COUNT", that many characters from HEX on in
+		// a message box, a bar after each, to see on a screenshot which ones the system's font draws.
+		static char sheet[ASK_TEXT_CHARS * 4];
+		const char *const OK[] = { str(STR_Button_OK) };
+		uint32_t first = 0, count = 0, length = 0;
+		const char *at = command + 2;
+		for (; *at && *at != ' '; at++)
+			first = first << 4 | (uint32_t)(*at <= '9' ? *at - '0' : (*at & 0xDF) - 'A' + 10);
+		for (; *at; at++)
+			if (*at != ' ')
+				count = count * 10 + (uint32_t)(*at - '0');
+		for (uint32_t i = 0; i < count && i < ASK_TEXT_CHARS / 2 - 1; i++) {
+			const uint32_t c = first + i;
+			if (c < 0x800) {
+				sheet[length++] = (char)(0xC0 | c >> 6);
+			} else {
+				sheet[length++] = (char)(0xE0 | c >> 12);
+				sheet[length++] = (char)(0x80 | (c >> 6 & 0x3F));
+			}
+			sheet[length++] = (char)(0x80 | (c & 0x3F));
+			sheet[length++] = '|';
+		}
+		sheet[length] = 0;
+		plat_log("main: test sheet from %u: box %d", (unsigned)first, ask_choice("Silta360", sheet, OK, 1));
 		ask_testing = 1;
 		return 1;
 	}
