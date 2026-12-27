@@ -53,7 +53,7 @@
     <value>這場遊戲只留在你自己的網路中</value>
   </data>
   <data name="Notify.LobbyOpen" xml:space="preserve">
-    <value>大廳 {0} 已開放，把代碼告訴朋友吧</value>
+    <value>大廳 {0} 已開放，把代碼告訴好友吧</value>
   </data>
   <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
     <value>已離開私人房間並加入大廳 {0}，請再搜尋一次</value>

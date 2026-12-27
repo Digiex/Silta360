@@ -71,10 +71,10 @@
     <value>na sala {0}</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
-    <value>Os lobbies públicos são automáticos: cria ou procura uma partida de System Link e o Silta360 liga-te. Quem entrar num lobby ou o observar pode ver o teu IP público; os jogadores recebem a tua gamertag. Pergunta-se ao anfitrião antes de listar a partida.</value>
+    <value>Os lobbies públicos são automáticos: cria ou procura uma partida de System Link e o Silta360 liga-te. Quem entrar num lobby ou o observar pode ver o teu IP público; os jogadores recebem o teu gamertag. Pergunta-se ao anfitrião antes de listar a partida.</value>
   </data>
   <data name="Box.Notice" xml:space="preserve">
-    <value>Os lobbies públicos são automáticos: quando tu ou outra pessoa procura jogadores do jogo que tens aberto, o Silta360 liga-vos pela Internet. Quem entrar no lobby do jogo ou o observar pode ver o teu IP público; os jogadores recebem a tua gamertag.</value>
+    <value>Os lobbies públicos são automáticos: quando tu ou outra pessoa procura jogadores do jogo que tens aberto, o Silta360 liga-vos pela Internet. Quem entrar no lobby do jogo ou o observar pode ver o teu IP público; os jogadores recebem o teu gamertag.</value>
   </data>
   <data name="Button.GotIt" xml:space="preserve">
     <value>Entendido</value>
@@ -86,7 +86,7 @@
     <value>OK</value>
   </data>
   <data name="Box.NameLobby" xml:space="preserve">
-    <value>Dá um nome ao teu lobby para o abrir a jogadores pela Internet. O nome é público e quem entrar recebe a tua gamertag. Retroceder mantém esta partida na tua própria rede.</value>
+    <value>Dá um nome ao teu lobby para o abrir a jogadores pela Internet. O nome é público e quem entrar recebe o teu gamertag. Retroceder mantém esta partida na tua própria rede.</value>
   </data>
   <data name="Text.PlayersLobby" xml:space="preserve">
     <value>Lobby de {0}</value>

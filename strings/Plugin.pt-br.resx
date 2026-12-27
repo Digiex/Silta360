@@ -50,16 +50,16 @@
     <value>você saiu do lobby, o jogo foi fechado</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
-    <value>Os lobbies públicos são automáticos: crie ou procure uma partida System Link e o Silta360 conecta você. Quem entrar em um lobby ou o observar pode ver seu IP público; os jogadores recebem sua gamertag. Pergunta-se ao anfitrião antes de listar a partida.</value>
+    <value>Os lobbies públicos são automáticos: crie ou procure uma partida System Link e o Silta360 conecta você. Quem entrar em um lobby ou o observar pode ver seu IP público; os jogadores recebem seu gamertag. Pergunta-se ao anfitrião antes de listar a partida.</value>
   </data>
   <data name="Box.Notice" xml:space="preserve">
-    <value>Os lobbies públicos são automáticos: quando você ou outra pessoa procura jogadores do jogo que está aberto, o Silta360 conecta vocês pela internet. Quem entrar no lobby do jogo ou o observar pode ver seu IP público; os jogadores recebem sua gamertag.</value>
+    <value>Os lobbies públicos são automáticos: quando você ou outra pessoa procura jogadores do jogo que está aberto, o Silta360 conecta vocês pela internet. Quem entrar no lobby do jogo ou o observar pode ver seu IP público; os jogadores recebem seu gamertag.</value>
   </data>
   <data name="Button.GotIt" xml:space="preserve">
     <value>Entendi</value>
   </data>
   <data name="Box.NameLobby" xml:space="preserve">
-    <value>Dê um nome ao seu lobby para abri-lo a jogadores pela internet. O nome é público e quem entrar recebe sua gamertag. Voltar mantém esta partida na sua própria rede.</value>
+    <value>Dê um nome ao seu lobby para abri-lo a jogadores pela internet. O nome é público e quem entrar recebe seu gamertag. Voltar mantém esta partida na sua própria rede.</value>
   </data>
   <data name="Text.MyLobby" xml:space="preserve">
     <value>Meu lobby</value>

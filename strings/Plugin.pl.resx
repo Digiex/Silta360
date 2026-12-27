@@ -86,7 +86,7 @@
     <value>OK</value>
   </data>
   <data name="Box.NameLobby" xml:space="preserve">
-    <value>Nazwij swoje lobby, aby otworzyć je dla graczy z internetu. Nazwa jest publiczna, a gracze, którzy dołączą, dostają twój tag gracza. Wstecz zostawia grę w twojej sieci.</value>
+    <value>Nazwij swoje lobby, aby otworzyć je dla graczy z internetu. Nazwa jest publiczna, a gracze, którzy dołączą, dostają twój tag gracza. Wróć zostawia grę w twojej sieci.</value>
   </data>
   <data name="Text.PlayersLobby" xml:space="preserve">
     <value>Lobby gracza {0}</value>
