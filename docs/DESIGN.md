@@ -292,9 +292,13 @@ the part it would share.
 - **A changed build after an unload.** Unloading the plugin after it had automatic lobbies on, and then loading
   a different build of it without restarting the console, restarted the console about a dozen seconds later in
   three of five tries. The same file loaded again never did (some twenty tries), nor did a different build when
-  automatic lobbies had been off (eight). So something still runs or returns at the old addresses, and it is not
-  the watched session calls or the frame callbacks: counted in a build that gave them up and stayed loaded,
-  none arrived. Until it is found, an update of the plugin needs a restart of the console.
+  automatic lobbies had been off (eight). The cause is now understood: a hardware thread still holding the old
+  jump that host-watching wrote over a system function finishes it into the old entry address after the image
+  is freed, which on a *different* build at the same base is now the wrong code. The durable fix (a persistent
+  dispatch outside the image) needs executable memory that survives an unload, and on the retail kernel the only
+  executable memory is a loaded image's code pages — so it is not built for now. **An update of the plugin
+  applies on a console restart** (the persistent slot the watch is for restarts to update anyway; restart
+  between build swaps while developing). Full analysis and the two shelved fixes: [reload-crash.md](reload-crash.md).
 - **Loading.** Loading from a launcher plugin slot and on software-only exploits is not tested
   ([LOADING.md](LOADING.md)).
 - **Trust.** A relay whose certificate chains to a root outside the built-in ten needs `roots.pem` (above).

@@ -1576,10 +1576,13 @@ static int execute(const char *command)
 			plat_log("main: staying: a question of the plugin's is on screen");
 			return 1;
 		}
+		const int was_watching = host_watching();
 		if (host_watch_stop()) {
 			plat_log("main: staying: other software has changed the watched system calls since");
 			return 1;
 		}
+		if (was_watching)
+			plat_log("main: unloaded; restart the console before loading a different build (see docs/reload-crash.md)");
 		browse_stop();
 		leave();
 		return 0;
