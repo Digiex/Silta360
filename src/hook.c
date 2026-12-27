@@ -87,6 +87,13 @@ static int reloc_words(uint32_t word)
 // bit (MmSetAddressProtect is a no-op, NtProtectVirtualMemory returns STATUS_INVALID_PARAMETER). So the write is
 // attempted and then checked by reading it back, rather than gated on the reported protection. The request to
 // make the page writable is still made first, for consoles where it is honoured. 2 when the write did not land.
+static int write_code(uint32_t address, const uint32_t *words, int count);
+
+int hook_write(uint32_t address, const uint32_t *words, int count)
+{
+	return write_code(address, words, count);
+}
+
 static int write_code(uint32_t address, const uint32_t *words, int count)
 {
 	const uint32_t first = address & ~0xFFFu, bytes = ((address + 4u * (uint32_t)count + 0xFFF) & ~0xFFFu) - first;

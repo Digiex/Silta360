@@ -27,6 +27,9 @@ int hook_install(hook *h, uint32_t target, void *handler, uint32_t *bridge);
 // left alone, and the handler and bridge must stay where they are for as long as the console runs.
 int hook_remove(hook *h);
 
+// Writes instructions over code and checks that they landed: 0, or 2 when they did not.
+int hook_write(uint32_t address, const uint32_t *words, int count);
+
 // Executable memory for bridges: count of HOOK_BRIDGE_WORDS each.
 enum { HOOK_BRIDGES = 6 };
 extern uint32_t silta_hook_bridges[HOOK_BRIDGES * HOOK_BRIDGE_WORDS];

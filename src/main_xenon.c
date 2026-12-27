@@ -22,6 +22,7 @@
 #include "directory.h"
 #include "nostr.h"
 #include "room.h"
+#include "ping.h"
 #include "update.h"
 #include "roots.h"
 #include "ws.h"
@@ -284,8 +285,18 @@ static void bridge_stop(void)
 		plat_sleep(100);
 }
 
+static int ping_state; // ping.h
+
+static void ping_report(void)
+{
+	static const char *const SAID[] = { "this kernel build is not known, left alone", "already removed by other software",
+		"removed", "unexpected code there, left alone", "could not be written" };
+	plat_log("main: ping limit: %s", SAID[ping_state]);
+}
+
 static void report(room *joined)
 {
+	ping_report();
 	uint32_t base, bytes, used, peak, failed;
 	plat_xenon_memory(&base, &bytes, &used, &peak, &failed);
 	plat_log("main: room %s, relays up %d, peers %d; frames out %u (%u to one peer), in %u, dropped %u, refused %u; "
@@ -1824,6 +1835,8 @@ static void silta_main(HANDLE module)
 	}
 	plat_log("main: started, kernel %u.%u.%u.%u, clock %u", XboxKrnlVersion->major, XboxKrnlVersion->minor,
 		XboxKrnlVersion->build, XboxKrnlVersion->qfe, (unsigned)plat_unix_time());
+	ping_state = ping_limit_remove();
+	ping_report();
 	const int roots = ws_set_roots(link_roots, sizeof link_roots);
 	plat_log("main: built-in roots: %s", roots ? "NONE PARSED" : "parsed");
 	bridge.mutex = plat_mutex_new();
@@ -1838,6 +1851,10 @@ static void silta_main(HANDLE module)
 	// plugin is loaded into it, rather than loaded to persist, is why host-watching is for the persistent slot.
 	if (host_watch_stop())
 		plat_log("main: leaving with watched system calls still hooked: other software changed them");
+	if (ping_state == PING_REMOVED && !ping_limit_restore())
+		plat_log("main: ping limit: put back");
+	else if (ping_state == PING_REMOVED)
+		plat_log("main: leaving with the ping limit still removed: it could not be put back");
 	// Every thread of ours must be out of the image too.
 	for (uint32_t waited = 0; (plat_xenon_threads() || juice_shim_threads()) && waited < 100; waited++)
 		plat_sleep(100);

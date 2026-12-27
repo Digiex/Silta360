@@ -300,5 +300,9 @@ the part it would share.
 - **Trust.** A relay whose certificate chains to a root outside the built-in ten needs `roots.pem` (above).
 - **Clock.** Members whose clocks differ by more than 60 s ignore each other. The plugin takes the time from an
   SNTP server (`time.cloudflare.com`); where that is blocked, the console's own clock has to be right.
-- **Ping limit.** Games refuse System Link hosts that answer too slowly unless the console's launcher removes
-  that limit.
+- **Ping limit.** Games refuse System Link hosts that answer too slowly. Launchers have an option that removes
+  the limit, and the plugin removes it itself where none has, on kernel 17559 only: the place is one instruction
+  inside a system module, known per kernel build, and it is written only if the build matches and the stock
+  instruction is there. On other builds the launcher's option is still needed. The plugin puts the instruction
+  back when it is unloaded, and leaves it alone when a launcher removed it. Confirmed on a console by comparing
+  memory with the launcher's own result; not yet tried with a slow host and the launcher's option off.
