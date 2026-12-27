@@ -117,9 +117,14 @@ the README's table.
 
 ## 5. xenia-edge compatibility, proven
 
-- [ ] xenia-edge's own room code across two networks against a console.
-- [ ] More than two players, consoles and emulators mixed. A console, xenia-edge and the PC program were in one
-  room, all connected to each other, on one network; no game was played among three.
+- [x] xenia-edge's own room code across two networks against a console. Tried 2026-12-27 with xenia-edge
+  20261227.2 on a Mac on a phone's hotspot and the console at home, plugin `2107c2a`, one private room: both ends
+  reported a direct connection between public addresses. xenia-edge hosted a race and the console joined, then
+  the console hosted; nothing between them but the relays' introductions. No frames dropped.
+- [x] More than two players, consoles and emulators mixed. Same day: the console hosted a race for xenia-edge on
+  the Mac (the other network) and xenia-edge on a Windows PC (the console's network), three players for over
+  three minutes, each connected to the other two. Not tried: two consoles, more than three players, a race to
+  its end, hours of play.
 - [x] Tests to rerun when the room protocol changes: `tests/check_upstream.py` looks for the protocol's constants
   in a xenia-edge checkout, `tests/loopback.sh` connects three members of this project's own code.
 
