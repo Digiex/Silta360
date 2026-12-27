@@ -137,8 +137,9 @@ the README's table.
   Tried on a console from the zips, 2026-12-27, the first run of a plugin built without the development options:
   the app started and loaded the plugin; the plugin showed its notice, asked a hosting test title for a lobby
   name, and when a game searched it joined the game's lobby and connected to a PC there; Silverdash360 ran the
-  plugin package and showed its page. Not tried from the packages: **Start with the console**, and an update
-  over an installed copy.
+  plugin package and showed its page. Not tried from the packages: **Start with the console**, a named lobby
+  seen listed, an update over an installed copy (by hand, and by the store, which may replace the folder the
+  settings are in), and the plugin package in Silverdash360 1.0.
 - [x] A user guide: [GUIDE.md](GUIDE.md), also in both packages.
 - [ ] A list of tested games.
 - [ ] The first release, and the store listing. The store lists the Silverdash plugin, for Silverdash's users;
@@ -148,8 +149,8 @@ the README's table.
 
 ## 7. Title updates
 
-Players need the same title update of a game: a game with another version usually refuses a host or does not
-show it. Nothing in Silta360 looks at the version yet, so two players in one lobby can fail to see each other
+Players may need the same title update of a game: whether a host with another version is refused or not shown
+is up to the game. Nothing in Silta360 looks at the version yet, so two players in one lobby can fail to see each other
 with no word of why.
 
 - [ ] Read the running game's version, and say so when players in a lobby have different ones.

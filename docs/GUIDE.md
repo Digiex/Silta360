@@ -12,7 +12,7 @@ It also plays with [xenia-edge](https://github.com/has207/xenia-edge), the emula
   a software-only exploit have not been tried yet.
 - The console on your home network with internet access, by cable or wifi.
 - A game with a System Link mode, and the same game for everyone you play with. Players should also have the
-  same title update of the game: games usually refuse, or do not show, a host with another version.
+  same title update of the game: a game may refuse, or not show, a host with another version.
 
 Silta360 removes the console's System Link ping limit by itself on system version 2.0.17559.0. On another
 version, turn on the ping patch of your launcher (DashLaunch: `pingpatch`) or games will not connect over the
@@ -56,7 +56,7 @@ when the console has no `launch.ini`.
 
 ### The Silverdash360 plugin: `Silta360-Silverdash-<version>.zip`
 
-For [Silverdash360](https://github.com/Digiex/Silverdash360) 1.1 or later. Where Silverdash's store lists
+For [Silverdash360](https://github.com/Digiex/Silverdash360) 1.1 or later; it has not been tried on 1.0. Where Silverdash's store lists
 Silta360, install it from there and skip these steps. By hand:
 
 1. Unzip it into a folder named `silta360` inside the `Plugins` folder beside Silverdash's `default.xex`, so that
@@ -132,7 +132,8 @@ When the plugin starts it checks this project's releases once and shows "Update 
 update." if there is a newer one. The check tells GitHub your console's IP address and nothing else.
 
 To update, copy the new package's files over the old ones, then restart the console: the new plugin runs from
-the next start, and until then the old one stays loaded. Your settings and room are kept.
+the next start, and until then the old one stays loaded. Copying over leaves `silta360.ini`, which holds your
+settings and room, as it is. Do not delete the folder first unless you want to start afresh.
 
 ## When something does not work
 
