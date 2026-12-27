@@ -49,24 +49,27 @@ language's (`Plugin.es.resx`).
 ## Characters the console can draw
 
 [`strings/font.map`](../strings/font.map) lists them, and the checks hold every translation to it. It is made from
-the fonts' own character tables with `tools/fontmap.py FONT.ttf ...`, which keeps what all the given fonts have;
-the fonts are the console's and are not in this repository.
+the fonts' own character tables with `tools/fontmap.py FONT.ttf`; the font is the console's and is not in this repository.
 
-**The map here is not yet from a console's own font files.** Those are stored in a protected form that this
-project does not undo. It is from plain copies of the same two fonts as apps for the console carry them, which may
-differ from what a console of today has: the console has menus in Turkish, and these copies lack three Turkish
-letters. What a console really draws wants confirming there; a development build shows any text in a message box
-and a notification for it (`G TEXT` on its command port).
+The console draws its texts with one font for nearly every language, the one that also has Japanese and Korean;
+only a console set to Chinese uses another. The map is of that one font, so a translation is checked against what
+a console set to any language but Chinese shows.
+
+**The map here is not yet from a console's own font file.** That is stored in a protected form that this project
+does not undo. It is from a plain copy of the same font as apps for the console carry it, which may differ from
+what a console of today has: the console has menus in Turkish, and this copy lacks three Turkish letters. What a
+console really draws wants confirming there; a development build shows any text in a message box and a
+notification for it (`G TEXT` on its command port).
 
 By this map:
 
 | | |
 |---|---|
-| Drawn | Western and Central European Latin, Greek, Cyrillic, the usual punctuation (`“ ” ‘ ’ … – — € ™`), kana, and the Chinese characters both fonts share |
-| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
+| Drawn | Western and Central European Latin, Greek, Cyrillic, the usual punctuation (`“ ” ‘ ’ … – — € ™`), Japanese, Korean |
+| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
 | Letters missing | Turkish `Ğ ğ İ`, Latvian and Lithuanian letters with macrons and ogoneks |
 | Not drawn at all | Arabic, Hebrew, Thai, Vietnamese |
-| Unsure | Japanese, Korean and Chinese: each is whole in only one of the fonts, and which font a text from the plugin gets on a console set to another language is not known |
+| Not yet | Chinese. A console set to Chinese draws with a Chinese font, and any other console lacks the characters only that font has; Chinese translations want a map of their own, used for them alone |
 
 ### A similar letter for a missing one
 
