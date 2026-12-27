@@ -72,9 +72,9 @@ public sealed class SiltaPeer
 
     // The path in words a player can use. Only two addresses of the consoles' own networks are known to be on one
     // network; any other pair is a direct connection that can be across the internet or not.
-    public string How => !Connected ? "connecting"
-        : Path == "host to host" ? "on this network"
-        : "connected directly";
+    public string How => !Connected ? Strings.Get("Player.Connecting")
+        : Path == "host to host" ? Strings.Get("Player.SameNetwork")
+        : Strings.Get("Player.Direct");
 }
 
 public static class Silta
@@ -127,11 +127,11 @@ public static class Silta
         return status switch
         {
             SlotOn or SlotOff => null,
-            SlotNoFile => "This console's launcher has no settings file.",
-            -20 => "Every plugin slot of the launcher is taken.",
-            -22 => "The launcher cannot load plugins from the drive this app is on.",
-            -23 => "The launcher's settings file is too large.",
-            _ => "The launcher's settings file could not be written.",
+            SlotNoFile => Strings.Get("Slot.NoFile"),
+            -20 => Strings.Get("Slot.Taken"),
+            -22 => Strings.Get("Slot.WrongDrive"),
+            -23 => Strings.Get("Slot.TooLarge"),
+            _ => Strings.Get("Slot.NotWritten"),
         };
     }
 
@@ -146,12 +146,12 @@ public static class Silta
             return null;
         return status switch
         {
-            -1 => "Another load is under way.",
-            -2 => "This console's system software has no loader call.",
-            -3 => "The system thread could not be started.",
-            -4 => "The load did not finish in time.",
-            -5 => "The plugin's path is too long.",
-            _ => $"The console refused the plugin (0x{status:X8}).",
+            -1 => Strings.Get("Load.Busy"),
+            -2 => Strings.Get("Load.NoLoader"),
+            -3 => Strings.Get("Load.NoThread"),
+            -4 => Strings.Get("Load.Late"),
+            -5 => Strings.Get("Load.PathTooLong"),
+            _ => Strings.Format("Load.Refused", status.ToString("X8")),
         };
     }
 

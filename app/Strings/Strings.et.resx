@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>eesti</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Sisesta toa nimi</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Kirjuta nimi</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Uus privaattuba</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Loo tuba</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Lahku</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Kättesaamata: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Miks?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Seaded</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Ava seaded</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Liitu</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Käivita mäng</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Tagasi sillale</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Käivita Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Sild on maas</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 ei tööta selles konsoolis.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>See jääb tööle, kuni konsool taaskäivitatakse. Seadetes saad valida, et see käivituks koos konsooliga.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Avalikud lobid on automaatsed</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Hosti või otsi mängijaid System Linki mängus ja Silta360 teeb ülejäänu. Ainult privaattubadega liitud ise. Selle saad seadetes välja lülitada.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Mida teised mängijad näevad</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Sinu gamertag saadetakse mängijatele, kellega sind ühendatakse. Sinu avalikku IP-aadressi näevad kõik, kes mängu avaliku lobiga liituvad või seda jälgivad, mitte ainult need mängijad. Privaattoas näevad seda ainult need, kes teavad toa nime.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Mis läheb nimekirja</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Sinult küsitakse iga kord, kui hostid. Kui paned lobile nime, on selle nimi, mäng ja mängijate arv avalikud. Kui keeldud, pole avalik midagi.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Millal see liitub</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Selles konsoolis ei saa hostimist eristada, seega liitub see ka siis, kui keegi teine otsib mängijaid sinu käimasolevasse mängu, isegi kui mängid üksi.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Selge</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Sild jääb püsti, kuni sa seadeid muudad.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Kaadreid saadetud {0}, vastu võetud {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Oled mängu {0} lobis</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Oled mängu lobis</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kood {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kood {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Sinu lobi: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Ütle kood oma sõpradele.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Käivita mäng ja otsi selles System Linki mänge.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Sillal oled seni ainult sina.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} mängija sillal.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} mängijat sillal.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Sinu privaattuba. Jaga seda nime oma sõpradega:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Sillal pole veel kedagi</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automaatsed lobid on väljas. Loo privaattuba või lülita need seadetes sisse.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Siin hostitakse mängu. Ootan, et keegi otsiks mängijaid.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Ootan, et mõni mäng kasutaks System Linki.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Kellaaega ei saadud võrgust, seega kontrolli, kas konsooli kell on õige.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0}/{1} vahendajat töötab</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Vahendajaid ei kasutata</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Sina</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>ootab</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Mängija {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>ühendan</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>selles võrgus</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>otseühendus</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>privaattuba</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>privaattuba, oled selles</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Avavesi</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Viimase kolme päeva jooksul pole mänge hostitud. Hosti mängu ja pane oma lobile nimi, siis on see siin kõigile näha.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Silman üle vee</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Otsin mänge, mida hostitakse.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Mäng {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} mängija</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} mängijat</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>lobis praegu {0} mängija</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>lobis praegu {0} mängijat</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>hostitakse, {0} mängija</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>hostitakse, {0} mängijat</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>lobis {0} mängija</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>lobis {0} mängijat</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>hostitud hetk tagasi</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>hostitud {0} min tagasi</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>hostitud {0} h tagasi</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>hostitud {0} päev tagasi</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>hostitud {0} päeva tagasi</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>sees</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>väljas</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automaatsed lobid</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Liitub lobidega, küsib enne sinu oma avamist</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Liitub lobidega sinu eest</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Teavitused</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Hüpikteated lobide, tubade ja mängijate kohta</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Käivita koos konsooliga</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Muidu käivitub see rakenduse avamisel</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Lisa vahendaja</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Sõpradega peab vähemalt üks olema ühine</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Kasuta sisseehitatud vahendajaid</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Praegu: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Plugin ei võtnud päringut vastu.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Plugina teeki ei saanud kasutada: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Käivitan: {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Vahendaja aadressi alguses on wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Dashboardi ei saanud käivitada.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konsool ei saanud mängu käivitada.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konsool ei saanud mängu käivitada ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Teine laadimine on pooleli.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Selle konsooli süsteemitarkvaras puudub laadimiskutse.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Süsteemilõime ei saanud käivitada.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Laadimine ei jõudnud õigel ajal lõpule.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Plugina asukohatee on liiga pikk.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konsool keeldus pluginast (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Selle konsooli käivitajal pole seadete faili.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Kõik käivitaja pluginakohad on hõivatud.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Käivitaja ei saa laadida pluginaid kettalt, millel see rakendus on.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Käivitaja seadete fail on liiga suur.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Käivitaja seadete faili ei saanud kirjutada.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>ei tööta</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>tuba {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automaatsed lobid</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>tuba pole</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Linki mängud interneti kaudu. Vali tuba ja jaga selle nime või lülita sisse automaatsed lobid.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Konsooli käivitaja laadib Silta360 selle praegusest asukohast igal käivitusel. Ära teisalda ega kustuta rakendust enne, kui oled selle valiku välja lülitanud. Kui nii vara laaditud pluginas on viga, ei pruugi konsool käivituda; praegused seaded jäävad alles failina launch.ini.before-silta360. Muidu käivitub Silta360 siis, kui avad rakenduse. Kas lülitada sisse?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Ühendust pole</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 ühendab konsoolid otse ja selle mängijaga see ei õnnestunud. Tavaliselt on põhjus ühe või mõlema poole ruuteris või mobiilivõrgus, mis annab igale ühendusele erineva välise pordi. Uuesti proovitakse iga poole minuti järel, kuni mõlemad on toas. Teisi mängijaid see ei mõjuta, kuid mängus peab igaühel olema ühendus hostiga.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Oled privaattoas. Kas jääd sinna sõpradega mängima või lähed mängu avalikku lobisse? Sinu avalikku IP-aadressi näevad kõik, kes lobiga liituvad või seda jälgivad, ja lobi mängijatele saadetakse sinu gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automaatsed lobid on väljas. Kas liituda selle avaliku lobiga mängu ajaks? Sinu avalikku IP-aadressi näevad kõik, kes lobiga liituvad või seda jälgivad, ja lobi mängijatele saadetakse sinu gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Mängu ei leitud sellest konsoolist. Kui see on sul mujal või plaadil, käivita see Xboxi dashboardilt. Seejärel otsi selles System Linki mänge.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Toa nimi. Kõik, kes sisestavad sama nime, mängivad koos.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Vahendaja aadress, näiteks wss://relay.example. Igaüks toas peab kasutama vähemalt üht vahendajat, mida kasutavad ka teised.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Lülita sisse</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Jää minu tuppa</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Avalik lobi</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Liitu ja käivita</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Ainult käivita</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xboxi dashboard</value>
+  </data>
+</root>

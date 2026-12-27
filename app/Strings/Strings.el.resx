@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>ελληνικά</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Όνομα δωματίου</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Γράψε όνομα</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Νέο ιδιωτικό δωμάτιο</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Φτιάξε δωμάτιο</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} χωρίς σύνδεση</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Γιατί;</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Άνοιγμα ρυθμίσεων</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Είσοδος</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Έναρξη παιχνιδιού</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Αλλαγή</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Πίσω στη γέφυρα</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Έναρξη του Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Η γέφυρα είναι κλειστή</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Το Silta360 δεν τρέχει σε αυτή την κονσόλα.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Μένει ενεργό μέχρι να γίνει επανεκκίνηση της κονσόλας. Από τις Ρυθμίσεις μπορείς να το βάλεις να ξεκινά μαζί με την κονσόλα.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Τα δημόσια lobby είναι αυτόματα</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Κάνε host ή ψάξε παίκτες σε ένα παιχνίδι System Link και το Silta360 κάνει τα υπόλοιπα. Μόνο στα ιδιωτικά δωμάτια μπαίνεις εσύ. Κλείνει από τις Ρυθμίσεις.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Τι βλέπουν οι άλλοι παίκτες</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Το gamertag σου στέλνεται στους παίκτες με τους οποίους συνδέεσαι. Τη δημόσια διεύθυνση IP σου μπορεί να τη δει όποιος μπει σε δημόσιο lobby του παιχνιδιού ή το παρακολουθεί, όχι μόνο αυτοί οι παίκτες. Σε ιδιωτικό δωμάτιο τη βλέπουν μόνο όσοι ξέρουν το όνομά του.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Τι δημοσιεύεται</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Το Silta360 σε ρωτά κάθε φορά που κάνεις host. Αν δώσεις όνομα στο lobby, το όνομά του, το παιχνίδι και ο αριθμός των παικτών είναι δημόσια. Αν αρνηθείς, δεν δημοσιεύεται τίποτα.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Πότε μπαίνει σε lobby</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Σε αυτή την κονσόλα το host δεν ξεχωρίζει από την αναζήτηση, οπότε το Silta360 μπαίνει σε lobby και όταν κάποιος άλλος ψάχνει παίκτες για το παιχνίδι που τρέχεις, ακόμα κι αν παίζεις χωρίς παρέα.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Κατάλαβα</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Η γέφυρα μένει ανοιχτή όσο αλλάζεις ρυθμίσεις.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Πλαίσια: στάλθηκαν {0}, ελήφθησαν {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Είσαι στο lobby του {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Είσαι στο lobby ενός παιχνιδιού</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, κωδικός {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>κωδικός {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Το lobby σου: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Πες τον κωδικό στους φίλους σου.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Ξεκίνα το παιχνίδι και ψάξε μέσα του για παιχνίδια System Link.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Προς το παρόν μόνο εσύ είσαι στη γέφυρα.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} παίκτης στη γέφυρα.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} παίκτες στη γέφυρα.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Το ιδιωτικό σου δωμάτιο. Πες αυτό το όνομα στους φίλους σου:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Κανείς στη γέφυρα ακόμα</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Τα αυτόματα lobby είναι ανενεργά. Φτιάξε ιδιωτικό δωμάτιο ή άνοιξέ τα από τις Ρυθμίσεις.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Ένα παιχνίδι εδώ κάνει host. Αναμονή μέχρι κάποιος να ψάξει παίκτες.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Αναμονή για παιχνίδι που χρησιμοποιεί System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Η ώρα δεν βρέθηκε από το δίκτυο, οπότε έλεγξε ότι το ρολόι της κονσόλας είναι σωστό.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>Αναμεταδότες: {0} από {1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Χωρίς αναμεταδότες</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Εσύ</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>αναμονή</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Παίκτ. {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>σύνδεση…</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>σε αυτό το δίκτυο</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>απευθείας σύνδεση</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>ιδιωτικό δωμάτιο</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>ιδιωτικό, είσαι μέσα</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Ανοιχτά νερά</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Κανένα παιχνίδι με host τις τελευταίες τρεις ημέρες. Κάνε εσύ host, δώσε όνομα στο lobby σου και θα εμφανιστεί εδώ για όλους.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Ψάχνουμε στα νερά</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Αναζήτηση για ανοιχτά παιχνίδια.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Παιχνίδι {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} παίκτης</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} παίκτες</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} παίκτης στο lobby τώρα</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} παίκτες στο lobby τώρα</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>ανοιχτό τώρα, {0} παίκτης</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>ανοιχτό τώρα, {0} παίκτες</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} παίκτης στο lobby</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} παίκτες στο lobby</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>ήταν ανοιχτό πριν από λίγο</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>ήταν ανοιχτό πριν {0} λεπ.</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>ήταν ανοιχτό πριν {0} ώρ.</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>ήταν ανοιχτό πριν {0} ημέρα</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>ήταν ανοιχτό πριν {0} ημέρες</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>ναι</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>όχι</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Αυτόματα lobby</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Μπαίνει σε lobby, ρωτά πριν ανοίξει το δικό σου</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Μπαίνει σε lobby για σένα</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Ειδοποιήσεις</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Μηνύματα για lobby, δωμάτια και παίκτες</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Έναρξη μαζί με την κονσόλα</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Αλλιώς ξεκινά όταν ανοίγεις την εφαρμογή</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Προσθήκη αναμεταδότη</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Χρειάζεται ένας κοινός με τους φίλους σου</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Ενσωματωμένοι αναμεταδότες</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Τώρα: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Το plugin δεν δέχτηκε το αίτημα.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η χρήση της βιβλιοθήκης του plugin: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Έναρξη: {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Η διεύθυνση ενός αναμεταδότη αρχίζει με wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η έναρξη του πίνακα ελέγχου Xbox.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Η κονσόλα δεν μπόρεσε να ξεκινήσει το παιχνίδι.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Η κονσόλα δεν μπόρεσε να ξεκινήσει το παιχνίδι ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Γίνεται ήδη άλλη φόρτωση.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Το λογισμικό συστήματος αυτής της κονσόλας δεν έχει κλήση φόρτωσης.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η έναρξη του νήματος συστήματος.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Η φόρτωση δεν ολοκληρώθηκε εγκαίρως.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Η διαδρομή του plugin είναι πολύ μεγάλη.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Η κονσόλα απέρριψε το plugin (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Ο launcher αυτής της κονσόλας δεν έχει αρχείο ρυθμίσεων.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Όλες οι θέσεις plugin του launcher είναι πιασμένες.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Ο launcher δεν μπορεί να φορτώσει plugin από τη μονάδα όπου βρίσκεται αυτή η εφαρμογή.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Το αρχείο ρυθμίσεων του launcher είναι πολύ μεγάλο.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγγραφή του αρχείου ρυθμίσεων του launcher.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>δεν τρέχει</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>δωμάτιο {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>αυτόματα lobby</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>κανένα δωμάτιο</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Παιχνίδια System Link μέσω ίντερνετ. Διάλεξε δωμάτιο και πες το όνομά του στους φίλους σου ή ενεργοποίησε τα αυτόματα lobby.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Ο launcher θα φορτώνει το Silta360 από τη θέση όπου είναι τώρα σε κάθε έναρξη. Μη μετακινήσεις ή διαγράψεις την εφαρμογή χωρίς να το απενεργοποιήσεις πρώτα. Αν ένα plugin που φορτώνεται τόσο νωρίς έχει πρόβλημα, η κονσόλα ίσως δεν ξεκινά· οι τωρινές ρυθμίσεις μένουν στο launch.ini.before-silta360. Αλλιώς το Silta360 ξεκινά όταν ανοίγεις την εφαρμογή. Ενεργοποίηση;</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Χωρίς σύνδεση</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Το Silta360 συνδέει τις κονσόλες απευθείας και με αυτόν τον παίκτη δεν έγινε. Συνήθως φταίει router ή δίκτυο κινητής, στη μία ή και στις δύο πλευρές, που δίνει σε κάθε σύνδεση άλλη εξωτερική θύρα. Γίνεται νέα προσπάθεια κάθε μισό λεπτό όσο είστε και οι δύο στο δωμάτιο. Οι άλλοι δεν επηρεάζονται, αλλά για να παίξετε πρέπει όλοι να συνδέονται με τον host.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Είσαι σε ιδιωτικό δωμάτιο. Μένεις να παίξεις εκεί με τους φίλους σου ή πας στο δημόσιο lobby του παιχνιδιού; Όποιος μπει στο lobby ή το παρακολουθεί μπορεί να δει τη δημόσια διεύθυνση IP σου και οι παίκτες του λαμβάνουν το gamertag σου.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Τα αυτόματα lobby είναι ανενεργά. Είσοδος σε αυτό το δημόσιο lobby για όσο τρέχει το παιχνίδι; Όποιος μπει στο lobby ή το παρακολουθεί μπορεί να δει τη δημόσια διεύθυνση IP σου και οι παίκτες του λαμβάνουν το gamertag σου.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Το παιχνίδι δεν βρέθηκε σε αυτή την κονσόλα. Αν το έχεις κάπου αλλού ή σε δίσκο, ξεκίνα το από τον πίνακα ελέγχου Xbox. Μετά ψάξε μέσα του για παιχνίδια System Link.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Το όνομα του δωματίου. Όσοι γράψουν το ίδιο όνομα παίζουν μαζί.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Διεύθυνση αναμεταδότη, όπως wss://relay.example. Όλοι σε ένα δωμάτιο πρέπει να έχουν τουλάχιστον έναν κοινό αναμεταδότη με τους άλλους.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Ενεργοποίηση</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Μείνε στο δωμάτιό μου</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Δημόσιο lobby</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Είσοδος και έναρξη</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Μόνο έναρξη</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Πίνακας ελέγχου Xbox</value>
+  </data>
+</root>

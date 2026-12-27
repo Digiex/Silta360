@@ -15,6 +15,9 @@
          runtime's OpenSSL looks: by default those of a Silverdash360 checkout beside this repository. Without the
          file the app is built all the same, and shows its ships in place of covers. -->
     <SiltaCertificates Condition="'$(SiltaCertificates)' == ''">$(MSBuildThisFileDirectory)..\..\..\Silverdash360\src\Silverdash360\ssl\cert.pem</SiltaCertificates>
+    <!-- The Chinese, Japanese and Korean fonts, for those translations: the default font, Inter, has none of their
+         characters. Also those of a Silverdash360 checkout; without them the page is in English in those languages. -->
+    <SiltaFonts Condition="'$(SiltaFonts)' == ''">$(MSBuildThisFileDirectory)..\..\..\Silverdash360\src\Silverdash360\Assets\Fonts\</SiltaFonts>
     <SiltaOut>$(MSBuildThisFileDirectory)..\..\out\</SiltaOut>
   </PropertyGroup>
   <ItemGroup>
@@ -23,6 +26,15 @@
     <None Include="$(SiltaCertificates)" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" Visible="false" Condition="Exists('$(SiltaCertificates)')" />
     <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(SiltaFonts)Avalonia\NotoSans??-Avalonia.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(SiltaFonts)NotoSans??-OFL.txt" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
+  <Import Project="..\Shared\Texts.targets" />
+  <Target Name="PackageTexts" AfterTargets="BuildSiltaTexts" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <None Include="@(SiltaTexts)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+      <None Include="@(SiltaPluginTexts)" Link="lang\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+  </Target>
   <Import Project="$(Adk360Dir)msbuild\Adk360.targets" />
 </Project>

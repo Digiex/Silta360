@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>svenska</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Ange ett rumsnamn</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Skriv ett namn</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nytt privat rum</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Skapa ett rum</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Lämna</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} nåddes inte</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Varför?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Öppna inställningar</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Gå med</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Starta spelet</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Tillbaka till bron</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Starta Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Bron är nere</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 körs inte på den här konsolen.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Det är igång tills konsolen startas om. I Inställningar kan du välja att det ska starta med konsolen.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Offentliga lobbyer är automatiska</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Var värd eller sök efter spelare i ett System Link-spel så sköter Silta360 resten. Bara privata rum går du in i själv. Du kan stänga av det här i Inställningar.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Vad andra spelare ser</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Din gamertag skickas till spelarna du ansluts till. Din offentliga IP-adress kan ses av alla som går in i eller följer en offentlig lobby för spelet, inte bara av de spelarna. I ett privat rum kan bara de som känner till rummets namn se den.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Vad som listas</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Du får frågan varje gång du är värd. Om du ger lobbyn ett namn blir namnet, spelet och antalet spelare offentliga. Säger du nej blir inget det.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>När det går in i en lobby</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>På den här konsolen går det inte att se om du är värd, så det går även in i en lobby när någon annan söker spelare till spelet du kör, också om du spelar ensam.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Jag förstår</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Bron står kvar medan du ändrar saker.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Ramar skickade: {0}, mottagna: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Du är i lobbyn för {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Du är i ett spels lobby</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kod {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kod {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Din lobby: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Ge koden till dina vänner.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Starta spelet och sök efter System Link-spel i det.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Bara du på bron än så länge.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} spelare på bron.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} spelare på bron.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Ditt privata rum. Dela det här namnet med dina vänner:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Ingen på bron än</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automatiska lobbyer är av. Skapa ett privat rum eller slå på dem i Inställningar.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Ett spel här är värd. Väntar på att någon ska söka efter spelare.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Väntar på att ett spel ska använda System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Tiden kunde inte hämtas från nätverket, så kontrollera att konsolens klocka går rätt.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0} av {1} reläer uppe</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Reläer används inte</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>väntar</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Spelare {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>ansluter</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>i det här nätverket</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>direkt anslutning</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>privat rum</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>privat rum, du är i det</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Öppet vatten</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Ingen har varit värd för ett spel de senaste tre dagarna. Var värd för ett och ge din lobby ett namn, så dyker det upp här för alla.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Spanar ut över vattnet</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Letar efter spel som har en värd.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Spel {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} spelare</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} spelare</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} spelare i lobbyn nu</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} spelare i lobbyn nu</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>öppet nu, {0} spelare</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>öppet nu, {0} spelare</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} spelare i lobbyn</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} spelare i lobbyn</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>öppet nyss</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>öppet för {0} min sedan</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>öppet för {0} h sedan</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>öppet för {0} dag sedan</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>öppet för {0} dagar sedan</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>på</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>av</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatiska lobbyer</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Går in i lobbyer åt dig, frågar innan din öppnas</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Går in i lobbyer åt dig</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Meddelanden</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Popup-rutor om lobbyer, rum och spelare</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Starta med konsolen</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Annars startar det när du öppnar den här appen</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Lägg till ett relä</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Du och dina vänner måste ha minst ett gemensamt</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Använd de inbyggda reläerna</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Nu: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Insticksprogrammet tog inte emot begäran.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Insticksprogrammets bibliotek kunde inte användas: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Startar {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Ett reläs adress börjar med wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Xbox Dashboard kunde inte startas.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konsolen kunde inte starta spelet.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konsolen kunde inte starta spelet ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>En annan inläsning pågår.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Konsolens systemprogramvara saknar anrop för inläsning.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Systemtråden kunde inte startas.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Inläsningen blev inte klar i tid.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Sökvägen till insticksprogrammet är för lång.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konsolen nekade insticksprogrammet (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Konsolens startprogram har ingen inställningsfil.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Alla startprogrammets platser för insticksprogram är upptagna.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Startprogrammet kan inte läsa in insticksprogram från enheten som appen ligger på.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Startprogrammets inställningsfil är för stor.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Det gick inte att skriva till startprogrammets inställningsfil.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>körs inte</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>rum {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatiska lobbyer</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>inget rum</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link-spel över internet. Välj ett rum och dela namnet, eller slå på automatiska lobbyer.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Konsolens startprogram läser in Silta360 från platsen där det ligger nu vid varje start. Flytta inte och ta inte bort appen utan att stänga av det här först. Om det är fel på något som läses in så tidigt kanske konsolen inte startar; de nuvarande inställningarna sparas som launch.ini.before-silta360. Annars startar Silta360 när du öppnar appen. Vill du slå på det?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Ingen anslutning</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 ansluter konsoler direkt till varandra, och det gick inte med den här spelaren. Oftast beror det på en router eller ett mobilnät hos en eller båda som ger varje anslutning en ny extern port. Ett nytt försök görs varje halvminut medan båda är i rummet. Andra spelare påverkas inte, men i ett spel måste alla ha kontakt med värden.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Du är i ett privat rum. Vill du stanna och spela med dina vänner där eller gå till spelets offentliga lobby? Alla som går in i eller följer lobbyn kan se din offentliga IP-adress, och spelarna i den får din gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automatiska lobbyer är av. Vill du vara i den här offentliga lobbyn så länge spelet körs? Alla som går in i eller följer lobbyn kan se din offentliga IP-adress, och spelarna i den får din gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Spelet hittades inte på konsolen. Om du har det någon annanstans eller på en skiva startar du det från Xbox Dashboard. Sök sedan efter System Link-spel i det.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Rummets namn. Alla som anger samma namn spelar tillsammans.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Ett reläs adress, till exempel wss://relay.example. Alla i ett rum måste använda minst ett relä som de andra också använder.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Slå på</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Stanna i mitt rum</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Offentlig lobby</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Gå med och starta</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Bara starta</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox Dashboard</value>
+  </data>
+</root>

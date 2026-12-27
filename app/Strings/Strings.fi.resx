@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>suomi</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Anna huoneen nimi</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Kirjoita nimi</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Uusi yksityinen huone</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Tee huone</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Poistu</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} ei tavoitettu</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Miksi?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Avaa asetukset</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Liity</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Käynnistä peli</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Muuta</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Takaisin sillalle</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Käynnistä Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Silta on poikki</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 ei ole käynnissä tällä konsolilla.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Se pysyy päällä, kunnes konsoli käynnistetään uudelleen. Asetuksista voit valita, että se käynnistyy konsolin mukana.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Julkiset aulat toimivat itsestään</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Isännöi tai hae pelaajia System Link -pelissä, niin Silta360 hoitaa loput. Vain yksityisiin huoneisiin liityt itse. Voit poistaa tämän käytöstä asetuksista.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Mitä muut pelaajat näkevät</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Pelaajatunnuksesi lähetetään pelaajille, joihin sinut yhdistetään. Julkisen IP-osoitteesi voivat nähdä kaikki, jotka liittyvät pelin julkiseen aulaan tai seuraavat sitä, eivät vain nuo pelaajat. Yksityisessä huoneessa sen näkevät vain ne, jotka tietävät huoneen nimen.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Mitä listataan</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Sinulta kysytään joka kerta, kun isännöit. Jos nimeät aulan, sen nimi, peli ja pelaajien määrä ovat julkisia. Jos et, mikään ei ole.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Milloin se liittyy</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Tällä konsolilla isännöintiä ei voi tunnistaa, joten se liittyy myös silloin, kun joku muu hakee pelaajia käynnissä olevaan peliisi, vaikka pelaisit yksin.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Selvä</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Silta pysyy pystyssä, kun muutat asetuksia.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Kehyksiä lähetetty {0}, vastaanotettu {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Olet pelin {0} aulassa</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Olet pelin aulassa</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, koodi {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>koodi {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Oma aulasi: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Kerro koodi kavereillesi.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Käynnistä peli ja hae siinä System Link -pelejä.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Sillalla olet vasta sinä.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} pelaaja sillalla.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} pelaajaa sillalla.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Yksityinen huoneesi. Kerro tämä nimi kavereillesi:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Sillalla ei ole vielä ketään</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automaattiset aulat ovat pois. Tee yksityinen huone tai ota ne käyttöön asetuksista.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Tällä konsolilla isännöidään peliä. Odotetaan, että joku hakee pelaajia.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Odotetaan, että jokin peli käyttää System Linkiä.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Aikaa ei saatu verkosta, joten tarkista, että konsolin kello on oikeassa.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0}/{1} välittäjää toimii</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Välittäjät eivät käytössä</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Sinä</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>odottaa</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Pelaaja {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>yhdistetään</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>tässä verkossa</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>suora yhteys</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>yksityinen huone</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>olet tässä huoneessa</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Avovettä</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Kolmeen päivään ei ole isännöity pelejä. Isännöi peliä ja nimeä aulasi, niin se näkyy täällä kaikille.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Tähystetään vesiä</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Etsitään pelejä, joita isännöidään.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Peli {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} pelaaja</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} pelaajaa</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>aulassa nyt {0} pelaaja</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>aulassa nyt {0} pelaajaa</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>isännöidään, {0} pelaaja</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>isännöidään, {0} pelaajaa</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>aulassa {0} pelaaja</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>aulassa {0} pelaajaa</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>isännöity hetki sitten</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>isännöity {0} min sitten</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>isännöity {0} h sitten</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>isännöity {0} päivä sitten</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>isännöity {0} pv sitten</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>päällä</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>pois</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automaattiset aulat</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Liittyy auloihin, kysyy ennen kuin avaa omasi</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Liittyy auloihin puolestasi</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Ilmoitukset</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Ilmoitukset auloista, huoneista ja pelaajista</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Käynnistä konsolin mukana</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Muuten se käynnistyy, kun avaat tämän</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Lisää välittäjä</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Kavereilla on oltava ainakin yksi sama</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Käytä valmiita välittäjiä</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Nyt: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Lisäosa ei ottanut pyyntöä vastaan.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Lisäosan kirjastoa ei voitu käyttää: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Käynnistetään {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Välittäjän osoitteen alussa on wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Xbox Dashboardia ei voitu käynnistää.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konsoli ei voinut käynnistää peliä.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konsoli ei voinut käynnistää peliä ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Toinen lataus on kesken.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Tämän konsolin järjestelmäohjelmistossa ei ole latauskutsua.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Järjestelmäsäiettä ei voitu käynnistää.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Lataus ei valmistunut ajoissa.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Lisäosan polku on liian pitkä.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konsoli ei hyväksynyt lisäosaa (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Tämän konsolin käynnistimellä ei ole asetustiedostoa.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Käynnistimen kaikki lisäosapaikat ovat käytössä.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Käynnistin ei voi ladata lisäosia asemalta, jolla tämä sovellus on.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Käynnistimen asetustiedosto on liian suuri.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Käynnistimen asetustiedostoon ei voitu kirjoittaa.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>ei käynnissä</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>huone {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automaattiset aulat</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>ei huonetta</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link -pelejä internetin yli. Valitse huone ja kerro sen nimi, tai ota automaattiset aulat käyttöön.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Konsolin käynnistin lataa Silta360:n nykyisestä paikastaan joka käynnistyksessä. Älä siirrä tai poista sovellusta ennen kuin poistat tämän käytöstä. Jos näin aikaisin ladatussa lisäosassa on vikaa, konsoli ei ehkä käynnisty; nykyiset asetukset jäävät tiedostoon launch.ini.before-silta360. Ilman tätä Silta360 käynnistyy, kun avaat sovelluksen. Otetaanko käyttöön?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Ei yhteyttä</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 yhdistää konsolit suoraan toisiinsa, eikä se onnistunut tämän pelaajan kanssa. Syy on yleensä reititin tai mobiiliverkko, joka antaa joka yhteydelle eri ulkoisen portin. Yritys toistetaan puolen minuutin välein, kun molemmat ovat huoneessa. Muihin pelaajiin tämä ei vaikuta, mutta pelissä jokaisen on saatava yhteys isäntään.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Olet yksityisessä huoneessa. Pysytkö siinä pelaamassa kavereidesi kanssa vai menetkö pelin julkiseen aulaan? Aulaan liittyvät ja sitä seuraavat voivat nähdä julkisen IP-osoitteesi, ja aulan pelaajille lähetetään pelaajatunnuksesi.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automaattiset aulat eivät ole käytössä. Liitytäänkö tähän julkiseen aulaan pelin ajaksi? Aulaan liittyvät ja sitä seuraavat voivat nähdä julkisen IP-osoitteesi, ja aulan pelaajille lähetetään pelaajatunnuksesi.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Peliä ei löytynyt tältä konsolilta. Jos se on muualla tai levyllä, käynnistä se Xbox Dashboardista. Hae sitten siinä System Link -pelejä.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Huoneen nimi. Kaikki, jotka antavat saman nimen, pelaavat yhdessä.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Välittäjän osoite, esimerkiksi wss://relay.example. Huoneessa jokaisen on käytettävä ainakin yhtä samaa välittäjää kuin muut.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Ota käyttöön</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Pysy huoneessani</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Julkinen aula</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Liity ja käynnistä</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Vain käynnistä</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox Dashboard</value>
+  </data>
+</root>

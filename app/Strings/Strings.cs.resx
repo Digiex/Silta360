@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>čeština</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Zadat název místnosti</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Napsat název</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nová soukromá místnost</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Vytvořit místnost</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Odejít</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Bez spojení: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Proč?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Otevřít nastavení</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Připojit se</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Spustit hru</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Změnit</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Zpět na most</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Spustit Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Most je mimo provoz</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 na této konzoli neběží.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Po spuštění poběží až do restartu konzole. V nastavení můžeš zapnout spouštění společně s konzolí.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Veřejná lobby jsou automatická</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Hostuj nebo hledej hráče ve hře se System Link a Silta360 zařídí zbytek. Ručně se připojuješ jen do soukromých místností. Vypnout to můžeš v nastavení.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Co vidí ostatní hráči</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Tvůj gamertag se posílá hráčům, se kterými se spojíš. Tvou veřejnou IP adresu může vidět každý, kdo se připojí do veřejného lobby hry nebo ho sleduje, nejen tito hráči. V soukromé místnosti ji mohou vidět jen lidé, kteří znají název místnosti.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Co se zveřejní</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Silta360 se zeptá pokaždé, když hostuješ. Když lobby pojmenuješ, je jeho název, hra a počet hráčů veřejný. Když odmítneš, nezveřejní se nic.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Kdy se připojí</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Na této konzoli nejde hostování rozpoznat, takže se Silta360 připojí i tehdy, když hráče hry, kterou máš spuštěnou, hledá někdo jiný, a to i když hraješ jen pro sebe.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Rozumím</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Most při změnách nastavení stojí dál.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Rámce odeslané: {0}, přijaté: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Jsi v lobby hry {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Jsi v lobby hry</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kód {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kód {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Tvoje lobby: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Řekni kód kamarádům.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Spusť hru a hledej v ní hry přes System Link.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Na mostě jsi zatím jen ty.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} hráč na mostě.</value>
+  </data>
+  <data name="Lobby.Players.Few" xml:space="preserve">
+    <value>{0} hráči na mostě.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} hráčů na mostě.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Tvoje soukromá místnost. Pověz tento název kamarádům:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Na mostě zatím nikdo není</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automatická lobby jsou vypnutá. Vytvoř soukromou místnost, nebo je zapni v nastavení.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Na této konzoli se hostuje hra. Čeká se, až někdo bude hledat hráče.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Čeká se, až nějaká hra použije System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Čas se nepodařilo zjistit ze sítě, zkontroluj proto, jestli jdou hodiny konzole správně.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>běží {0} z {1} relayů</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Relaye se nepoužívají</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Ty</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>čekání</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Hráč {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>připojování</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>v této síti</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>přímé spojení</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>soukromá místnost</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>jsi v této místnosti</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Prázdná hladina</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Za poslední tři dny nikdo nehostoval žádnou hru. Hostuj nějakou, pojmenuj své lobby a objeví se tady pro všechny.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Rozhlížíme se po hladině</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Hledáme hostované hry.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Hra {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} hráč</value>
+  </data>
+  <data name="Game.Players.Few" xml:space="preserve">
+    <value>{0} hráči</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} hráčů</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>teď v lobby {0} hráč</value>
+  </data>
+  <data name="Game.InLobbyNow.Few" xml:space="preserve">
+    <value>teď v lobby {0} hráči</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>teď v lobby {0} hráčů</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>teď se hostuje, {0} hráč</value>
+  </data>
+  <data name="Game.HostedNow.Few" xml:space="preserve">
+    <value>teď se hostuje, {0} hráči</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>teď se hostuje, {0} hráčů</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>v lobby {0} hráč</value>
+  </data>
+  <data name="Game.InLobby.Few" xml:space="preserve">
+    <value>v lobby {0} hráči</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>v lobby {0} hráčů</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>hostováno před chvílí</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>hostováno před {0} min</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>hostováno před {0} h</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>hostováno před {0} dnem</value>
+  </data>
+  <data name="Game.HostedDays.Few" xml:space="preserve">
+    <value>hostováno před {0} dny</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>hostováno před {0} dny</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>zapnuto</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>vypnuto</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatická lobby</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Připojuje do lobby, před otevřením se zeptá</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Připojuje do lobby za tebe</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Oznámení</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Zprávy o lobby, místnostech a hráčích</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Spouštět s konzolí</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Jinak se spustí až s touto aplikací</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Přidat relay</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>S kamarády musíte mít aspoň jeden společný</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Použít vestavěné relaye</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Teď: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Plugin požadavek nepřijal.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Knihovnu pluginu se nepodařilo použít: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Spouští se {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Adresa relaye začíná na wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Panel Xbox se nepodařilo spustit.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konzole nemohla hru spustit.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konzole nemohla hru spustit ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Už probíhá jiné načítání.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Systémový software této konzole nemá funkci pro načítání.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Systémové vlákno se nepodařilo spustit.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Načítání neskončilo včas.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Cesta k pluginu je příliš dlouhá.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konzole plugin odmítla (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Launcher této konzole nemá soubor s nastavením.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Všechna místa pro pluginy v launcheru jsou obsazená.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Launcher neumí načítat pluginy z disku, na kterém je tato aplikace.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Soubor s nastavením launcheru je příliš velký.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Do souboru s nastavením launcheru se nepodařilo zapsat.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>neběží</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>místnost {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatická lobby</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>žádná místnost</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Hry přes System Link po internetu. Vyber místnost a pověz její název kamarádům, nebo zapni automatická lobby.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Launcher konzole bude Silta360 načítat ze současného místa při každém startu. Než aplikaci přesuneš nebo smažeš, nejdřív tohle vypni. Pokud je s takto brzy načteným pluginem něco špatně, konzole se nemusí spustit; současné nastavení launcheru zůstane v launch.ini.before-silta360. Bez toho se Silta360 spustí, až když otevřeš tuto aplikaci. Zapnout?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Bez spojení</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 spojuje konzole přímo a s tímto hráčem se to nepovedlo. Obvykle za to může router nebo mobilní síť na jedné či obou stranách, které každému spojení dávají jiný vnější port. Dokud jsou obě strany v místnosti, pokus se opakuje každou půlminutu. Ostatních hráčů se to netýká, ale hra potřebuje, aby byl každý hráč spojený s hostitelem.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Jsi v soukromé místnosti. Zůstaneš a budeš hrát s kamarády v ní, nebo půjdeš do veřejného lobby hry? Každý, kdo se do lobby připojí nebo ho sleduje, může vidět tvou veřejnou IP adresu a hráči v něm dostanou tvůj gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automatická lobby jsou vypnutá. Připojit se do tohoto veřejného lobby po dobu, co hra poběží? Každý, kdo se do lobby připojí nebo ho sleduje, může vidět tvou veřejnou IP adresu a hráči v něm dostanou tvůj gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Hra se na této konzoli nenašla. Pokud ji máš jinde nebo na disku, spusť ji z panelu Xbox. Potom v ní hledej hry přes System Link.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Název místnosti. Všichni, kdo zadají stejný název, hrají spolu.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Adresa relaye, například wss://relay.example. Každý v místnosti musí používat aspoň jeden relay, který používají i ostatní.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Zapnout</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Zůstat v mé místnosti</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Veřejné lobby</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Připojit se a spustit</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Jen spustit</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Panel Xbox</value>
+  </data>
+</root>

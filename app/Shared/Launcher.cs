@@ -11,5 +11,5 @@ public class Launcher
     public virtual Task<Func<string>> Find(uint titleId) => Task.FromResult<Func<string>>(null);
 
     // Leaves for the console's own dashboard; returns only when that failed, with why.
-    public virtual string Dashboard() => "The dashboard could not be started.";
+    public virtual string Dashboard() => Strings.Get("Message.Dashboard");
 }

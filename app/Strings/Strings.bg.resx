@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>български</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Въведи име на стая</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Напиши име</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Нова частна стая</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Създай стая</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Излез</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} без връзка</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Защо?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Отвори настройките</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Влез</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Пусни играта</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Промени</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Назад към моста</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Пусни Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Мостът е затворен</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 не работи на тази конзола.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Остава включен, докато конзолата не се рестартира. От настройките можеш да го пускаш заедно с конзолата.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Публичните лобита са автоматични</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Хостни или потърси играчи в игра със System Link, а Silta360 прави останалото. Само в частните стаи влизаш ти. Можеш да изключиш това от настройките.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Какво виждат другите играчи</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Геймъртагът ти се изпраща на играчите, с които се свързваш. Публичният ти IP адрес може да се види от всеки, който влезе в публично лоби на играта или го наблюдава, не само от тези играчи. В частна стая го виждат само хората, които знаят името ѝ.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Какво се обявява</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Silta360 те пита всеки път, когато хостваш. Ако дадеш име на лобито, името му, играта и броят на играчите са публични. Ако откажеш, нищо не е публично.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Кога влиза в лоби</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>На тази конзола хостването не се различава от търсенето, затова Silta360 влиза в лоби и когато друг търси играчи за игра, която е пусната при теб, дори да играеш без други хора.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Разбрах</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Мостът остава отворен, докато променяш настройките.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Изпратени кадри: {0}, получени: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Ти си в лобито на {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Ти си в лобито на игра</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, код {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>код {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Твоето лоби: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Кажи кода на приятелите си.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Пусни играта и потърси в нея игри през System Link.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Засега само ти си на моста.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} играч на моста.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} играчи на моста.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Твоята частна стая. Кажи името ѝ на приятелите си:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Още няма никой на моста</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Автоматичните лобита са изключени. Създай частна стая или ги включи от настройките.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Игра на тази конзола хоства. Чакаме някой да потърси играчи.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Чакаме игра да използва System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Часът не можа да се вземе от мрежата, затова провери дали часовникът на конзолата е верен.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>Релета: {0} от {1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Без релета</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Ти</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>изчакване</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Играч {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>свързване</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>в тази мрежа</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>директна връзка</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>частна стая</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>частна стая, ти си в нея</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Открити води</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Няма хоствани игри през последните три дни. Хостни игра, дай име на лобито и то ще се появи тук за всички.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Оглеждаме водата</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Търсим хоствани игри.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Игра {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} играч</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} играчи</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} играч в лобито сега</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} играчи в лобито сега</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>хоства се сега, {0} играч</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>хоства се сега, {0} играчи</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} играч в лобито</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} играчи в лобито</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>хоствана преди малко</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>хоствана преди {0} мин</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>хоствана преди {0} ч</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>хоствана преди {0} ден</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>хоствана преди {0} дни</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>вкл.</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>изкл.</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Автоматични лобита</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Влиза в лобита, пита преди да отвори твое</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Влиза в лобита вместо теб</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Известия</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Съобщения за лобита, стаи и играчи</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Пускане заедно с конзолата</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Иначе тръгва, когато отвориш това</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Добави реле</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Трябва поне едно общо с приятелите ти</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Използвай вградените релета</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Сега: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Плъгинът не прие заявката.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Библиотеката на плъгина не можа да се използва: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Пускаме {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Адресът на реле започва с wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Таблото не можа да се пусне.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Конзолата не можа да пусне играта.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Конзолата не можа да пусне играта ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>В момента тече друго зареждане.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Системният софтуер на тази конзола няма функция за зареждане.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Системната нишка не можа да се стартира.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Зареждането не завърши навреме.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Пътят до плъгина е твърде дълъг.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Конзолата отказа плъгина (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Лаунчерът на тази конзола няма файл с настройки.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Всички места за плъгини в лаунчера са заети.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Лаунчерът не може да зарежда плъгини от устройството, на което е това приложение.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Файлът с настройки на лаунчера е твърде голям.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Файлът с настройки на лаунчера не можа да се запише.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>не работи</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>стая {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>автоматични лобита</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>няма стая</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Игри със System Link през интернет. Избери стая и сподели името ѝ или включи автоматичните лобита.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Лаунчерът на конзолата ще зарежда Silta360 от сегашното му място при всяко пускане. Не мести и не трий приложението, без първо да изключиш това. Ако има проблем с толкова рано зареден плъгин, конзолата може да не тръгне; сегашните настройки на лаунчера се пазят като launch.ini.before-silta360. Без това Silta360 се пуска, когато отвориш приложението. Да се включи ли?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Няма връзка</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 свързва конзолите директно, а с този играч това не се получи. Обикновено причината е рутер или мобилна мрежа от едната или двете страни, която дава на всяка връзка различен външен порт. Докато и двамата сте в стаята, се опитва отново на всеки 30 секунди. Другите играчи не са засегнати, но за игра всеки трябва да е свързан с хоста.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Ти си в частна стая. Оставаш в нея да играеш с приятелите си или отиваш в публичното лоби на играта? Всеки, който влезе в лобито или го наблюдава, може да види публичния ти IP адрес, а играчите в него получават геймъртага ти.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Автоматичните лобита са изключени. Да влезем ли в това публично лоби, докато играта работи? Всеки, който влезе в лобито или го наблюдава, може да види публичния ти IP адрес, а играчите в него получават геймъртага ти.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Играта не е намерена на тази конзола. Ако я имаш на друго място или на диск, пусни я от таблото на Xbox. После потърси в нея игри през System Link.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Името на стаята. Всички, които въведат едно и също име, играят заедно.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Адрес на реле, например wss://relay.example. Всеки в стаята трябва да използва поне едно реле, което използват и другите.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Включи</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Остани в стаята ми</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Публично лоби</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Влез и пусни</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Само пусни</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Табло на Xbox</value>
+  </data>
+</root>

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>íslenska</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Slá inn heiti herbergis</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Slá inn heiti</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nýtt einkaherbergi</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Búa til herbergi</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Fara út</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Náðist ekki: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Hvers vegna?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Stillingar</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Opna stillingar</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Tengjast</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Ræsa leikinn</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Breyta</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Aftur á brúna</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Ræsa Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Brúin er niðri</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 er ekki í gangi á þessari leikjatölvu.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Það er í gangi þar til leikjatölvan er endurræst. Í stillingum geturðu látið það ræsast með henni.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Opinber lobbí eru sjálfvirk</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Hýstu eða leitaðu að spilurum í System Link leik og Silta360 sér um rest. Það tengist aldrei einkaherbergjum fyrir þig. Þú getur slökkt á þessu í stillingum.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Það sem aðrir spilarar sjá</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Gamertagið þitt er sent til spilaranna sem þú tengist. Allir sem tengjast opinberu lobbíi leiksins eða fylgjast með því geta séð opinbera IP-tölu þína, ekki bara þessir spilarar. Í einkaherbergi sjá hana aðeins þau sem vita hvað herbergið heitir.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Það sem er skráð á listann</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Þú færð spurningu í hvert sinn sem þú hýsir. Ef þú gefur lobbíinu nafn eru nafnið, leikurinn og fjöldi spilara opinber. Ef þú segir nei er ekkert opinbert.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Hvenær það tengist</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Á þessari leikjatölvu er ekki hægt að greina hýsingu, svo það tengist líka þegar einhver annar leitar að spilurum í leiknum sem þú ert með í gangi, jafnvel þótt þú spilir án annarra.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Ég skil</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Brúin stendur á meðan þú breytir stillingum.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Rammar sendir: {0}, mótteknir: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Þú ert í lobbíi leiksins {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Þú ert í lobbíi leiks</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kóði {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kóði {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Lobbíið þitt: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Segðu vinum þínum kóðann.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Ræstu leikinn og leitaðu svo að System Link leikjum í honum.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Enginn nema þú á brúnni enn sem komið er.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} spilari á brúnni.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} spilarar á brúnni.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Einkaherbergið þitt. Segðu vinum þínum þetta heiti:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Enginn á brúnni enn</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Slökkt er á sjálfvirkum lobbíum. Búðu til einkaherbergi eða kveiktu á þeim í stillingum.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Leikur er hýstur hér. Beðið eftir að einhver leiti að spilurum.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Beðið eftir að leikur noti System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Ekki tókst að sækja tímann af netinu. Athugaðu hvort klukka leikjatölvunnar sé rétt.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0} af {1} endurvörpum virkir</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Endurvarpar ekki í notkun</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Þú</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>í bið</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Spilari {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>tengist</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>á þessu neti</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>bein tenging</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>einkaherbergi</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>einkaherbergi, þú ert þar</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Autt vatn</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Engir leikir hafa verið hýstir síðustu þrjá daga. Hýstu leik og gefðu lobbíinu nafn, þá birtist hann hér fyrir alla.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Skimað yfir vatnið</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Leitað að leikjum sem verið er að hýsa.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Leikur {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} spilari</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} spilarar</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} spilari í lobbíinu núna</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} spilarar í lobbíinu núna</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>hýst núna, {0} spilari</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>hýst núna, {0} spilarar</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} spilari í lobbíinu</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} spilarar í lobbíinu</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>hýst rétt í þessu</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>hýst fyrir {0} mín.</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>hýst fyrir {0} klst.</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>hýst fyrir {0} degi</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>hýst fyrir {0} dögum</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>kveikt</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>slökkt</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Sjálfvirk lobbí</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Tengist lobbíum, spyr áður en það opnar þitt</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Tengist lobbíum fyrir þig</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Tilkynningar</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Tilkynnir um lobbí, herbergi og spilara</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Ræsa með leikjatölvunni</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Annars ræsist það þegar þú opnar þetta</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Bæta við endurvarpa</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Þið vinirnir þurfið minnst einn sameiginlegan</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Nota innbyggðu endurvarpana</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Núna: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Viðbótin tók ekki við beiðninni.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Ekki var hægt að nota safn viðbótarinnar: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Ræsi {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Vistfang endurvarpa byrjar á wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Ekki tókst að ræsa mælaborðið.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Leikjatölvan gat ekki ræst leikinn.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Leikjatölvan gat ekki ræst leikinn ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Önnur hleðsla er í gangi.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Kerfishugbúnaður þessarar leikjatölvu er ekki með hleðslukall.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Ekki tókst að ræsa kerfisþráðinn.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Hleðslunni lauk ekki í tæka tíð.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Slóð viðbótarinnar er of löng.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Leikjatölvan hafnaði viðbótinni (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Ræsir þessarar leikjatölvu er ekki með stillingaskrá.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Öll viðbótahólf ræsisins eru í notkun.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Ræsirinn getur ekki hlaðið viðbótum af drifinu sem þetta forrit er á.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Stillingaskrá ræsisins er of stór.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Ekki tókst að skrifa stillingaskrá ræsisins.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>ekki í gangi</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>herbergi {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>sjálfvirk lobbí</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>ekkert herbergi</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link leikir yfir netið. Veldu herbergi og deildu heiti þess, eða kveiktu á sjálfvirkum lobbíum.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Ræsir leikjatölvunnar hleður þá Silta360 þaðan sem það er núna við hverja ræsingu. Slökktu á þessu áður en þú færir eða eyðir forritinu. Ef eitthvað er að viðbót sem hleðst svona snemma gæti leikjatölvan ekki ræst sig; núverandi stillingar ræsisins eru geymdar sem launch.ini.before-silta360. Án þessa ræsist Silta360 þegar þú opnar forritið. Kveikja á þessu?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Engin tenging</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 tengir leikjatölvur beint saman og það tókst ekki við þennan spilara. Ástæðan er oftast beinir eða farsímanet sem gefur hverri tengingu nýja ytri gátt. Reynt er aftur á hálfrar mínútu fresti á meðan báðir spilarar eru í herberginu. Þetta snertir ekki aðra spilara, en í leik þurfa allir að vera í sambandi við hýsandann.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Þú ert í einkaherbergi. Viltu vera þar áfram og spila við vini þína eða fara í opinbert lobbí leiksins? Allir sem tengjast lobbíinu eða fylgjast með því geta séð opinbera IP-tölu þína og spilararnir þar fá gamertagið þitt.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Slökkt er á sjálfvirkum lobbíum. Viltu tengjast þessu opinbera lobbíi á meðan leikurinn er í gangi? Allir sem tengjast lobbíinu eða fylgjast með því geta séð opinbera IP-tölu þína og spilararnir þar fá gamertagið þitt.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Leikurinn fannst ekki á þessari leikjatölvu. Ef þú átt hann annars staðar eða á diski skaltu ræsa hann af Xbox-mælaborðinu. Leitaðu svo að System Link leikjum í honum.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Heiti herbergisins. Allir sem slá inn sama heiti spila saman.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Vistfang endurvarpa, til dæmis wss://relay.example. Allir í herbergi þurfa að nota að minnsta kosti einn endurvarpa sem hinir nota líka.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>Í lagi</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Hætta við</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Kveikja</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Vera áfram í herberginu mínu</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Opinbert lobbí</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Tengjast og ræsa</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Bara ræsa</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox-mælaborð</value>
+  </data>
+</root>

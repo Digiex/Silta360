@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>English</value>
+    <comment>The language's name for itself, as a language list shows it.</comment>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Enter a room name</value>
+    <comment>A button. The five buttons of the row share about 800 pixels, so keep them short.</comment>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Type a name</value>
+    <comment>What the A button does, at the bottom right. Short, like every .Legend text.</comment>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>New private room</value>
+    <comment>A button. The website names it too.</comment>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Make a room</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Leave</value>
+    <comment>A button and what A does: leaves the lobby or room.</comment>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} not reached</value>
+    <comment>A button. {0} is how many players no direct connection could be made with.</comment>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Why?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>A button, and the settings' heading.</comment>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Join</value>
+    <comment>What A does with a private room of the list.</comment>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Start the game</value>
+    <comment>What A does with a game of the list.</comment>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Back to the bridge</value>
+    <comment>"The bridge" is the page itself: Silta360 (silta is Finnish for bridge) shows players as pylons of a bridge.</comment>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Start Silta360</value>
+    <comment>A large button.</comment>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>The bridge is down</value>
+    <comment>A heading, while Silta360 isn't running.</comment>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 is not running on this console.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>It stays on until the console restarts. You can make it start with the console in Settings.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Public lobbies are automatic</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Host or look for players in a System Link game, and Silta360 does the rest. You only join private rooms yourself. You can turn this off in Settings.</value>
+    <comment>At most two lines of about 90 letters.</comment>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>What other players see</value>
+    <comment>A heading over Notice.Seen.</comment>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Your gamertag is sent to the players you connect to. Your public IP address can be seen by anyone who joins or watches a public lobby of the game, not only by those players. In a private room, only people who know the room's name can see it.</value>
+    <comment>At most six lines of about 58 letters.</comment>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>What gets listed</value>
+    <comment>A heading over Notice.Listed.</comment>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>You're asked each time you host. Name the lobby, and its name, the game and the number of players are public. Say no, and nothing is.</value>
+    <comment>At most six lines of about 48 letters.</comment>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>When it joins</value>
+    <comment>A heading over Notice.Joins, on consoles where hosting can't be told apart.</comment>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>On this console hosting can't be told apart, so it also joins when anyone else looks for players of the game you are running, even if you are playing alone.</value>
+    <comment>At most six lines of about 48 letters.</comment>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Got it</value>
+    <comment>A button, the same words as the plugin's Button.GotIt.</comment>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>The bridge stays up while you change things.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Frames sent {0}, received {1}.</value>
+    <comment>Network frames, for the curious.</comment>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>You’re in the {0} lobby</value>
+    <comment>A heading. {0} is the game's name.</comment>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>You’re in a game’s lobby</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, code {1}</value>
+    <comment>{0} is the lobby's name, {1} its five-letter code.</comment>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>code {0}</value>
+    <comment>A lobby with a code and no name.</comment>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Your lobby: {0}.</value>
+    <comment>{0} is Lobby.NameAndCode or Lobby.Code.</comment>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+    <comment>{0} is Lobby.NameAndCode or Lobby.Code; only the full stop is to translate.</comment>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Tell your friends the code.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Start the game, then look for System Link games in it.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Only you on the bridge so far.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} player on the bridge.</value>
+    <comment>A count, with the forms the language needs.</comment>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} players on the bridge.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Your private room. Share this name with your friends:</value>
+    <comment>The room's name follows in large letters.</comment>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Nobody on the bridge yet</value>
+    <comment>A heading.</comment>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automatic lobbies are off. Make a private room, or turn them on in Settings.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>A game here hosts. Waiting for someone to look for players.</value>
+    <comment>"Here": on this console.</comment>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Waiting for a game to use System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>The time could not be had from the network, so check that the console’s clock is right.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0} of {1} relays up</value>
+    <comment>Top right, about 25 letters. Relays are the public servers players find each other through.</comment>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Relays not in use</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>You</value>
+    <comment>The player's own pylon.</comment>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>waiting</value>
+    <comment>Under Player.You: waiting for others.</comment>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Player {0}</value>
+    <comment>{0} is four letters or digits, for a player whose gamertag isn't known.</comment>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>connecting</value>
+    <comment>Under a player's name, like the next two. Short.</comment>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>on this network</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>connected directly</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>private room</value>
+    <comment>Under a room's name in the list.</comment>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>private room, you’re in it</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Open water</value>
+    <comment>A heading when no games are listed: nothing on the water around the bridge.</comment>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>No games hosted in the last three days. Host one, name your lobby, and it shows up here for everyone.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Scanning the water</value>
+    <comment>A heading while the list is asked for.</comment>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Looking for games being hosted.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Game {0}</value>
+    <comment>{0} is the game's number.</comment>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} player</value>
+    <comment>Under a game's name, like the rest of Game. About 25 letters a line, two lines.</comment>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} players</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} player in the lobby now</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} players in the lobby now</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>hosted now, {0} player</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>hosted now, {0} players</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} player in the lobby</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} players in the lobby</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>hosted a moment ago</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>hosted {0} min ago</value>
+    <comment>min and h are abbreviations, so there are no other forms.</comment>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>hosted {0} h ago</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>hosted {0} day ago</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>hosted {0} days ago</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>on</value>
+    <comment>A setting's value.</comment>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatic lobbies</value>
+    <comment>A setting. At most about 40 letters, like the other settings' names.</comment>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Joins lobbies for you, asks before opening yours</value>
+    <comment>Under the setting. At most about 50 letters, like the other settings' second lines.</comment>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Joins lobbies for you</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Pop-ups for lobbies, rooms and players</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Start with the console</value>
+    <comment>A setting: Silta360 starts as the console starts.</comment>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Otherwise it starts when you open this</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Add a relay</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Your friends must share at least one</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Use the built-in relays</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Now: {0}</value>
+    <comment>{0} is the relays' addresses.</comment>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>The plugin did not take the request.</value>
+    <comment>Messages stand where the page says what is going on: two lines of about 90 letters.</comment>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>The plugin's library could not be used: {0}</value>
+    <comment>{0} is the system's own message.</comment>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Starting {0}…</value>
+    <comment>{0} is a game's name.</comment>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>A relay's address starts with wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>The dashboard could not be started.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>The console could not start the game.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>The console could not start the game ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Another load is under way.</value>
+    <comment>Why the plugin could not be loaded, like the rest of Load.</comment>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>This console's system software has no loader call.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>The system thread could not be started.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>The load did not finish in time.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>The plugin's path is too long.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>The console refused the plugin (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>This console's launcher has no settings file.</value>
+    <comment>Why Settings.Slot could not be changed, like the rest of Slot. The launcher is the program that starts the console's dashboard, such as DashLaunch.</comment>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Every plugin slot of the launcher is taken.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>The launcher cannot load plugins from the drive this app is on.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>The launcher's settings file is too large.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>The launcher's settings file could not be written.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>not running</value>
+    <comment>Under Silta360 in the dashboard's settings, like the rest of Summary.</comment>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>room {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatic lobbies</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>no room</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link games over the internet. Choose a room and share its name, or turn on automatic lobbies.</value>
+    <comment>Silta360's description in the dashboard.</comment>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>The console's launcher will load Silta360 from where it is now at every start. Don't move or delete this app without turning this off first. If something is wrong with a plugin loaded this early, the console may not start; the launcher's settings as they are now are kept as launch.ini.before-silta360. Without this, Silta360 starts when you open this app. Turn it on?</value>
+    <comment>A message box of the console, like the rest of Box: at most 383 characters, in the console's own font.</comment>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>No connection</value>
+    <comment>A message box's title.</comment>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 connects consoles to each other directly, and with this player that did not work. It is usually a router or a mobile network, on one side or both, that gives every connection a different outside port. It is tried again every half minute while both are in the room. Other players are not affected, but a game needs every player connected to the host.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>You’re in a private room. Stay in it and play with your friends there, or go to the game’s public lobby? Anyone who joins or watches the lobby can see your public IP address, and its players are sent your gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automatic lobbies are off. Join this public lobby for as long as the game runs? Anyone who joins or watches the lobby can see your public IP address, and its players are sent your gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>The game wasn’t found on this console. If you have it somewhere else, or on a disc, start it from the Xbox dashboard. Then look for System Link games in it.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>The room's name. Everyone who enters the same name plays together.</value>
+    <comment>The on-screen keyboard's description.</comment>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>A relay's address, like wss://relay.example. Everyone in a room must use at least one relay the others use too.</value>
+    <comment>The on-screen keyboard's description.</comment>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>A message box's button, like the rest of Button: at most 32 characters.</comment>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Stay in my room</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Public lobby</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Join and start</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Only start</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox dashboard</value>
+  </data>
+</root>

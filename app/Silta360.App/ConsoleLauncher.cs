@@ -28,13 +28,13 @@ public sealed class ConsoleLauncher : Launcher
             return () =>
             {
                 uint status = XamContentLaunchImageInternalEx(package, Executable, 0);
-                return $"The console could not start the game ({status}).";
+                return Strings.Format("Message.StartFailedCode", status);
             };
         if (folder != null)
             return () =>
             {
                 XamLoaderLaunchTitleEx(folder + "\\" + Executable, folder, null, 0);
-                return "The console could not start the game.";
+                return Strings.Get("Message.StartFailed");
             };
         return null;
     }

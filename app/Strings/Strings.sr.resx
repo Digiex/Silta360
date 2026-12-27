@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>srpski</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Unesi ime sobe</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Unesi ime</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nova privatna soba</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Napravi sobu</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Izađi</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Nedostupno: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Zašto?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Otvori podešavanja</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Uđi</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Pokreni igru</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Promeni</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Nazad na most</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Pokreni Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Most je zatvoren</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 nije pokrenut na ovoj konzoli.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Ostaje uključen dok se konzola ponovo ne pokrene. U podešavanjima možeš da izabereš da se pokreće zajedno sa konzolom.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Javni lobiji rade automatski</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Hostuj ili traži igrače u System Link igri, a Silta360 radi ostalo. Samo u privatne sobe ulaziš ručno. Ovo možeš da isključiš u podešavanjima.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Šta vide drugi igrači</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Tvoj gamertag se šalje igračima sa kojima se povežeš. Tvoju javnu IP adresu može da vidi svako ko uđe u javni lobi igre ili ga prati, a ne samo ti igrači. U privatnoj sobi mogu da je vide samo oni koji znaju ime sobe.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Šta se objavljuje</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Svaki put kad hostuješ, dobijaš pitanje. Ako lobiju daš ime, javni su to ime, igra i broj igrača. Ako odbiješ, ništa nije javno.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Kada ulazi u lobi</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Na ovoj konzoli hostovanje ne može da se prepozna, pa Silta360 ulazi u lobi i kad neko drugi traži igrače za igru koja ti je pokrenuta, čak i ako igraš solo.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Važi</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Most ostaje otvoren dok menjaš podešavanja.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Okviri: poslato {0}, primljeno {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Nalaziš se u lobiju igre {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Nalaziš se u lobiju igre</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kod {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kod {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Tvoj lobi: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Javi kod drugarima.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Pokreni igru, pa u njoj traži System Link igre.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Na mostu si za sada samo ti.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} igrač na mostu.</value>
+  </data>
+  <data name="Lobby.Players.Few" xml:space="preserve">
+    <value>{0} igrača na mostu.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} igrača na mostu.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Tvoja privatna soba. Pošalji ovo ime drugarima:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Na mostu još nema nikoga</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automatski lobiji su isključeni. Napravi privatnu sobu ili ih uključi u podešavanjima.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Igra na ovoj konzoli hostuje. Čeka se da neko potraži igrače.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Čeka se da neka igra upotrebi System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Vreme nije moglo da se preuzme sa mreže, pa proveri da li je sat konzole tačan.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>Releji: radi {0} od {1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Releji se ne koriste</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Ti</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>čeka</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Igrač {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>povezivanje</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>na ovoj mreži</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>direktna veza</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>privatna soba</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>privatna soba, u njoj si</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Pusta pučina</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>U poslednja tri dana niko nije hostovao. Hostuj igru, daj ime lobiju i svi će ga videti ovde.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Osmatramo pučinu</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Traže se igre koje neko hostuje.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Igra {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} igrač</value>
+  </data>
+  <data name="Game.Players.Few" xml:space="preserve">
+    <value>{0} igrača</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} igrača</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>sada u lobiju: {0} igrač</value>
+  </data>
+  <data name="Game.InLobbyNow.Few" xml:space="preserve">
+    <value>sada u lobiju: {0} igrača</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>sada u lobiju: {0} igrača</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>hostuje se, {0} igrač</value>
+  </data>
+  <data name="Game.HostedNow.Few" xml:space="preserve">
+    <value>hostuje se, {0} igrača</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>hostuje se, {0} igrača</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>u lobiju: {0} igrač</value>
+  </data>
+  <data name="Game.InLobby.Few" xml:space="preserve">
+    <value>u lobiju: {0} igrača</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>u lobiju: {0} igrača</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>hostovano malopre</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>hostovano pre {0} min</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>hostovano pre {0} h</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>hostovano pre {0} dan</value>
+  </data>
+  <data name="Game.HostedDays.Few" xml:space="preserve">
+    <value>hostovano pre {0} dana</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>hostovano pre {0} dana</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>da</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>ne</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatski lobiji</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Sam ulazi u lobije, pita pre otvaranja tvog</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Sam ulazi u lobije umesto tebe</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Obaveštenja</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Iskačuće poruke o lobijima, sobama i igračima</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Pokreni zajedno sa konzolom</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Inače se pokreće kad otvoriš ovu aplikaciju</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Dodaj relej</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Ti i drugari morate imati bar jedan isti</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Koristi ugrađene releje</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Sada: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Dodatak nije prihvatio zahtev.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Biblioteka dodatka ne može da se koristi: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Pokreće se {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Adresa releja počinje sa wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Dashboard nije mogao da se pokrene.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konzola nije mogla da pokrene igru.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konzola nije mogla da pokrene igru ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Drugo učitavanje je u toku.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Sistemski softver ove konzole nema poziv za učitavanje.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Sistemska nit nije mogla da se pokrene.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Učitavanje nije završeno na vreme.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Putanja dodatka je predugačka.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konzola je odbila dodatak (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Pokretač ove konzole nema fajl sa podešavanjima.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Sva mesta za dodatke u pokretaču su zauzeta.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Pokretač ne može da učita dodatke sa diska na kom je ova aplikacija.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Fajl sa podešavanjima pokretača je prevelik.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Upis u fajl sa podešavanjima pokretača nije uspeo.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>nije pokrenut</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>soba {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatski lobiji</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>bez sobe</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link igre preko interneta. Izaberi sobu i javi njeno ime ili uključi automatske lobije.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Pokretač konzole će pri svakom paljenju učitavati Silta360 sa sadašnjeg mesta. Ne premeštaj i ne briši aplikaciju dok ovo ne isključiš. Ako nešto nije u redu sa ovako rano učitanim dodatkom, konzola možda neće da se upali; sadašnja podešavanja ostaju sačuvana kao launch.ini.before-silta360. Bez ovoga se Silta360 pokreće kad otvoriš aplikaciju. Uključiti?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Nema veze</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 povezuje konzole direktno, a sa ovim igračem to nije uspelo. Uzrok je obično ruter ili mobilna mreža koja svakoj vezi daje drugi spoljni port. Pokušaj se ponavlja na svakih pola minuta dok ste oboje u sobi. Na druge igrače to ne utiče, ali u igri svaki igrač mora da bude povezan sa hostom.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>U privatnoj si sobi. Želiš li da ostaneš i igraš tu sa drugarima ili da odeš u javni lobi igre? Ko uđe u lobi ili ga prati, može da vidi tvoju javnu IP adresu, a igračima u njemu se šalje tvoj gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automatski lobiji su isključeni. Želiš li da uđeš u ovaj javni lobi dok igra radi? Ko uđe u lobi ili ga prati, može da vidi tvoju javnu IP adresu, a igračima u njemu se šalje tvoj gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Igra nije pronađena na ovoj konzoli. Ako je imaš negde drugde ili na disku, pokreni je iz Xbox dashboarda. Zatim u njoj traži System Link igre.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Ime sobe. Svi koji unesu isto ime igraju zajedno.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Adresa releja, npr. wss://relay.example. Svi u sobi moraju da koriste bar jedan relej koji koriste i ostali.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Uključi</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Ostani u mojoj sobi</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Javni lobi</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Uđi i pokreni</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Samo pokreni</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox dashboard</value>
+  </data>
+</root>

@@ -20,6 +20,7 @@ public sealed class Plugin : IPlugin
 
     public void Start(PluginHost host)
     {
+        Languages.Start(host.Folder);
         string problem = null;
         try { problem = Silta.IsLoaded ? null : Silta.Load(PluginPath); }
         catch (Exception e) { problem = e.Message; }
@@ -45,8 +46,8 @@ public sealed class Plugin : IPlugin
         try
         {
             SiltaState state = Silta.State();
-            return !state.Loaded ? "not running" : state.Room.Length > 0 ? "room " + state.Room
-                : state.Automatic ? "automatic lobbies" : "no room";
+            return !state.Loaded ? Strings.Get("Summary.NotRunning") : state.Room.Length > 0 ? Strings.Format("Summary.Room", state.Room)
+                : Strings.Get(state.Automatic ? "Summary.Automatic" : "Summary.NoRoom");
         }
         catch (Exception e) { return e.Message; }
     }
@@ -90,7 +91,7 @@ public sealed class Plugin : IPlugin
                 Name = host.Name,
                 Kind = TitleKind.App,
                 Publisher = "Digiex",
-                Description = "System Link games over the internet. Choose a room and share its name, or turn on automatic lobbies.",
+                Description = Strings.Get("Summary.Description"),
                 Start = () => host.Navigate("main", null),
             };
         }

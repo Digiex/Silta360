@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Kamernaam invoeren</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Naam typen</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nieuwe privékamer</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Kamer maken</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Verlaten</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} niet bereikt</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Waarom?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Meedoen</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Game starten</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Terug naar de brug</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Silta360 starten</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>De brug ligt eruit</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 draait niet op deze console.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Het blijft aan tot de console opnieuw start. Bij Instellingen kun je het met de console laten meestarten.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Openbare lobby’s gaan vanzelf</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Host of zoek spelers in een System Link-game, en Silta360 doet de rest. Alleen aan privékamers doe je zelf mee. Je kunt dit uitzetten bij Instellingen.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Wat andere spelers zien</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Je gamertag wordt gestuurd naar de spelers met wie je verbinding maakt. Je openbare IP-adres is te zien voor iedereen die een openbare lobby van de game volgt of eraan meedoet, niet alleen voor die spelers. In een privékamer zien alleen mensen die de naam van de kamer kennen het.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Wat er op de lijst komt</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>We vragen het elke keer dat je host. Geef je de lobby een naam, dan zijn die naam, de game en het aantal spelers openbaar. Zeg je nee, dan is niets openbaar.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Wanneer het meedoet</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Op deze console is hosten niet te herkennen. Daarom doet het ook mee als iemand anders spelers zoekt voor de game die je draait, zelfs als je alleen speelt.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Begrepen</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>De brug blijft staan terwijl je dingen wijzigt.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Frames verzonden: {0}, ontvangen: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Je bent in de lobby van {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Je bent in de lobby van een game</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, code {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>code {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Jouw lobby: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Geef je vrienden de code.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Start de game en zoek daarin naar System Link-games.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Alleen jij staat nog maar op de brug.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} speler op de brug.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} spelers op de brug.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Jouw privékamer. Deel deze naam met je vrienden:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Nog niemand op de brug</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Automatische lobby’s staan uit. Maak een privékamer of zet ze aan bij Instellingen.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Een game op deze console host. Wachten tot iemand spelers zoekt.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Wachten tot een game System Link gebruikt.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>De tijd kon niet van het netwerk worden gehaald. Kijk of de klok van de console goed staat.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0} van {1} relays online</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Relays niet in gebruik</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Jij</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>wacht</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Speler {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>verbinden</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>op dit netwerk</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>direct verbonden</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>privékamer</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>privékamer, je bent erin</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Open water</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>De laatste drie dagen zijn er geen games gehost. Host er een, geef je lobby een naam, en hij verschijnt hier voor iedereen.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Uitkijken over het water</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Zoeken naar games die gehost worden.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Game {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} speler</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} spelers</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} speler nu in de lobby</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} spelers nu in de lobby</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>nu gehost, {0} speler</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>nu gehost, {0} spelers</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} speler in de lobby</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} spelers in de lobby</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>zojuist gehost</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>{0} min geleden gehost</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>{0} uur geleden gehost</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>{0} dag geleden gehost</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>{0} dagen geleden gehost</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>aan</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>uit</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatische lobby’s</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Doet mee, vraagt voor het jouw lobby opent</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Doet voor je mee aan lobby’s</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Meldingen</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Pop-ups over lobby’s, kamers en spelers</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Met de console starten</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Anders start het als je deze app opent</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Relay toevoegen</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Je vrienden moeten er minstens één delen</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Ingebouwde relays gebruiken</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Nu: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>De plugin heeft het verzoek niet aangenomen.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>De bibliotheek van de plugin kon niet worden gebruikt: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>{0} wordt gestart…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Het adres van een relay begint met wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Het dashboard kon niet worden gestart.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>De console kon de game niet starten.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>De console kon de game niet starten ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Er wordt al geladen.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>De systeemsoftware van deze console heeft geen aanroep om te laden.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>De systeemthread kon niet worden gestart.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Het laden was niet op tijd klaar.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Het pad van de plugin is te lang.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>De console heeft de plugin geweigerd (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>De launcher van deze console heeft geen instellingenbestand.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Alle pluginplekken van de launcher zijn bezet.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>De launcher kan geen plugins laden van het station waar deze app op staat.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Het instellingenbestand van de launcher is te groot.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Het instellingenbestand van de launcher kon niet worden geschreven.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>draait niet</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>kamer {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatische lobby’s</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>geen kamer</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link-games via internet. Kies een kamer en deel de naam, of zet automatische lobby’s aan.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>De launcher van de console laadt Silta360 dan bij elke start vanaf de huidige plek. Zet dit uit voor je de app verplaatst of verwijdert. Is er iets mis met een plugin die zo vroeg laadt, dan start de console misschien niet; de huidige launcherinstellingen blijven bewaard als launch.ini.before-silta360. Zonder dit start Silta360 als je deze app opent. Aanzetten?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Geen verbinding</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 verbindt consoles direct met elkaar, en met deze speler lukte dat niet. Meestal komt het door een router of mobiel netwerk dat elke verbinding een andere buitenpoort geeft. Zolang jullie allebei in de kamer zijn, wordt het elke halve minuut opnieuw geprobeerd. Andere spelers merken niets, maar in een game moet iedereen met de host verbonden zijn.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Je bent in een privékamer. Daar blijven en met je vrienden spelen, of naar de openbare lobby van de game gaan? Iedereen die de lobby volgt of eraan meedoet, kan je openbare IP-adres zien, en de spelers erin krijgen je gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Automatische lobby’s staan uit. Meedoen aan deze openbare lobby zolang de game draait? Iedereen die de lobby volgt of eraan meedoet, kan je openbare IP-adres zien, en de spelers erin krijgen je gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>De game is niet gevonden op deze console. Heb je hem ergens anders of op schijf, start hem dan via het Xbox-dashboard. Zoek er daarna naar System Link-games in.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>De naam van de kamer. Iedereen die dezelfde naam invoert, speelt samen.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Het adres van een relay, zoals wss://relay.example. Iedereen in een kamer moet minstens één relay gebruiken die de anderen ook gebruiken.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Aanzetten</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>In mijn kamer blijven</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Openbare lobby</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Meedoen en starten</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Alleen starten</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox-dashboard</value>
+  </data>
+</root>

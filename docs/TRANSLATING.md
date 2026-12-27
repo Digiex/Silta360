@@ -1,10 +1,23 @@
 # Translating
 
+Silta360 has two sets of texts, each with English and a file per language:
+
+| | English | A translation | Checked by |
+|---|---|---|---|
+| The console plugin | [`strings/Plugin.resx`](../strings) | `strings/Plugin.<code>.resx` | `python3 tools/strings.py check` |
+| The app, also as a Silverdash360 plugin | [`app/Strings/Strings.resx`](../app/Strings) | `app/Strings/Strings.<code>.resx` | the same |
+
+They are in Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Estonian,
+Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese
+(Portugal, and Brazil where it differs), Romanian, Russian, Serbian in Latin letters, Slovak, Slovenian, Spanish,
+Swedish and Turkish. **They were made by machine translation, so they want a native speaker's eye**: corrections are very
+welcome. Use the same word for the same thing (lobby, room, host, relay) in both.
+
+## The plugin
+
 The plugin's texts for the player are the notifications, the notice, the questions over a game and their buttons:
 34 texts. English is built into the plugin. Every other language is a file beside it,
 `lang\silta360.<code>.txt`, so a translation can be added or corrected without a new plugin.
-
-The app's own pages are translated separately, in the app.
 
 ## Which language is shown
 
@@ -15,6 +28,10 @@ The app's own pages are translated separately, in the app.
    - then the menus' language with the country, such as `pt-br`;
    - then the language alone, `pt`.
 3. English, when there is no file for any of them.
+
+The app makes the same choice for its page, from the same setting and the same tables (`app/Shared/Languages.cs`).
+The console has no Bulgarian, Catalan, Croatian, Estonian, Icelandic, Romanian, Serbian or Slovenian to choose, so those
+are shown only when picked, and the app has no setting for that yet: write `lang=<code>` in `silta360.ini`.
 
 A text a file lacks is shown in English, so a translation can be done a part at a time.
 
@@ -80,6 +97,25 @@ for letters a reader would hardly tell apart: Romanian `Ș ș Ț ț` are shown w
 `ij`, Catalan `ŀ` as `l·`. The `.resx` keeps the right letter; the replacement is made when the language files are written, so a later
 map that has the letter needs only the line taken out. A replacement that changes how a word reads is not in the
 file; that is for a speaker of the language to decide.
+
+## The app
+
+`Strings.resx` is English, built into the app. A translation is made and named as the plugin's is, and the build puts it
+beside the app as `Strings.<code>.resources`. The way of it is Silverdash360's. Besides what is said above:
+
+- **Room.** The page is a television's, and does not grow. The checks count letters, a Chinese, Japanese or Korean one
+  as two. To see the page in a language, build the app and draw it on the PC with the ADK's `adk360-preview`:
+  `SILTA_LANG=de adk360-preview app/Silta360.App --view Previews.Settings` (the others are in `Previews.cs`).
+- **Characters.** The page has fonts of its own, but `Box.` and `Button.` texts, and `Settings.Slot`, are shown by the console: the
+  plugin's rules for characters hold for them, and a message box shows 383 characters. The letters of `font.subst` are replaced when
+  they are shown.
+- **Counts.** A text for a count has the forms its language needs, after CLDR: `.One` and `.Other` in most; `.One`, `.Few` and
+  `.Other` in Croatian, Czech, Romanian, Serbian and Slovak; `.One`, `.Few`, `.Many` and `.Other` in Polish and Russian; `.One`, `.Two`, `.Few`
+  and `.Other` in Slovenian; `.Other` alone in Chinese, Japanese, Korean and Turkish.
+
+A new language needs no change in the code, unless it is one the console can be set to and `Languages.cs` and `src/texts.c` do not
+know, or has other forms for counts (`Strings.cs`). The standalone app shows Chinese, Japanese and Korean with fonts it
+takes from a Silverdash360 checkout when it is built ([BUILDING.md](BUILDING.md)).
 
 ## The file the plugin reads
 

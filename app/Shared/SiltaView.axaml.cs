@@ -22,18 +22,6 @@ public sealed partial class SiltaView : UserControl
 {
     enum Screen { None, Off, Notice, Bridge, Settings }
 
-    const string NoticeTitle = "Public lobbies are automatic";
-    const string NoticeLead = "Host or look for players in a System Link game, and Silta360 does the rest. You only join "
-        + "private rooms yourself. You can turn this off in Settings.";
-    const string NoticeSees = "Your gamertag is sent to the players you connect to. Your public IP address can be seen by anyone who "
-        + "joins or watches a public lobby of the game, not only by those players. In a private room, only people "
-        + "who know the room's name can see it.";
-    const string NoticeLists = "You're asked each time you host. Name the lobby, and its name, the game and the number "
-        + "of players are public. Say no, and nothing is.";
-    const string NoticeUnwatched = "On this console hosting can't be told apart, so it also joins when anyone else looks "
-        + "for players of the game you are running, even if you are playing alone.";
-    const string NotTaken = "The plugin did not take the request.";
-
     readonly SiltaSource silta;
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
     // The dashboard's covers, or x360db's.
@@ -69,7 +57,7 @@ public sealed partial class SiltaView : UserControl
         this.silta = silta;
         this.covers = covers ?? Covers.Get;
         InitializeComponent();
-        NoticeSeen.Text = NoticeSees;
+        NoticeSeen.Text = Strings.Get("Notice.Seen");
         On(EnterButton, EnterRoom);
         On(NewButton, NewRoom);
         On(LeaveButton, () => { Take(silta.Leave()); return Task.CompletedTask; });
@@ -109,6 +97,13 @@ public sealed partial class SiltaView : UserControl
         Refresh();
     }
 
+    // For the previews.
+    internal SiltaView WithSettingsOpen()
+    {
+        settingsOpen = true;
+        return this;
+    }
+
     void On(ActionButton button, Func<Task> run) => button.Pressed += (_, _) => _ = Invoke(run);
 
     async Task Invoke(Func<Task> run)
@@ -134,7 +129,7 @@ public sealed partial class SiltaView : UserControl
     void Take(bool taken)
     {
         if (!taken)
-            message = NotTaken;
+            message = Strings.Get("Message.NotTaken");
     }
 
     // Read when the page opens and after a change: it reads a file.
@@ -154,7 +149,7 @@ public sealed partial class SiltaView : UserControl
         {
             state = new SiltaState();
             if (message.Length == 0)
-                message = "The plugin's library could not be used: " + e.Message;
+                message = Strings.Format("Message.Library", e.Message);
         }
         // Until the plugin hears that the notice was closed, automatic lobbies do nothing.
         Screen now = !state.Loaded ? Screen.Off : !state.NoticeSeen && !noticeClosed ? Screen.Notice : settingsOpen ? Screen.Settings : Screen.Bridge;
@@ -169,17 +164,17 @@ public sealed partial class SiltaView : UserControl
             ShowGames(state);
             LeaveButton.IsVisible = state.Room.Length > 0;
             UnreachableButton.IsVisible = state.Unreachable > 0;
-            UnreachableButton.Content = $"{state.Unreachable} not reached";
+            UnreachableButton.Content = Strings.Format("Bridge.NotReached", state.Unreachable);
         }
         if (now == Screen.Settings)
             ShowSettings(state);
         if (now == Screen.Notice)
         {
-            NoticeListedTitle.Text = state.HostWatch ? "What gets listed" : "When it joins";
-            NoticeListed.Text = state.HostWatch ? NoticeLists : NoticeUnwatched;
+            NoticeListedTitle.Text = Strings.Get(state.HostWatch ? "Notice.ListedTitle" : "Notice.JoinsTitle");
+            NoticeListed.Text = Strings.Get(state.HostWatch ? "Notice.Listed" : "Notice.Joins");
         }
         if (now == Screen.Off)
-            OffText.Text = message.Length > 0 ? message : "It stays on until the console restarts. You can make it start with the console in Settings.";
+            OffText.Text = message.Length > 0 ? message : Strings.Get("Off.Text");
         // The public directory: asked for again while the page is shown, so the plugin stops reading it after.
         if (state.Loaded && state.HasGames && browseTick++ % 30 == 0)
             silta.Browse();
@@ -204,45 +199,45 @@ public sealed partial class SiltaView : UserControl
         if (now == Screen.Off)
         {
             haze = Haze.Off;
-            title = "The bridge is down";
-            sub = "Silta360 is not running on this console.";
+            title = Strings.Get("Off.Title");
+            sub = Strings.Get("Off.Sub");
         }
         else if (now == Screen.Notice)
         {
             haze = Haze.Lobby;
-            title = NoticeTitle;
-            sub = NoticeLead;
+            title = Strings.Get("Notice.Title");
+            sub = Strings.Get("Notice.Lead");
         }
         else if (now == Screen.Settings)
         {
             haze = Haze.Settings;
-            title = "Settings";
-            sub = "The bridge stays up while you change things."
-                + (state.FramesOut + state.FramesIn > 0 ? $"\nFrames sent {state.FramesOut}, received {state.FramesIn}." : "");
+            title = Strings.Get("Bridge.Settings");
+            sub = Strings.Get("Settings.Sub")
+                + (state.FramesOut + state.FramesIn > 0 ? "\n" + Strings.Format("Settings.Frames", state.FramesOut, state.FramesIn) : "");
         }
         else if (LobbyOf(state) is { } lobby)
         {
             haze = Haze.Lobby;
-            title = lobby.Name.Length > 0 ? $"You\u2019re in the {lobby.Name} lobby" : "You\u2019re in a game\u2019s lobby";
-            string which = string.Join(", ", new[] { lobby.Label, lobby.Code.Length > 0 ? "code " + lobby.Code : "" }.Where(part => part.Length > 0));
-            sub = (state.LobbyOwn ? "Your lobby: " : "") + (which.Length > 0 ? which + ". " : "") + OnBridge(state)
-                + (state.LobbyOwn ? "\nTell your friends the code." : "\nStart the game, then look for System Link games in it.");
+            title = lobby.Name.Length > 0 ? Strings.Format("Lobby.Title", lobby.Name) : Strings.Get("Lobby.TitleUnnamed");
+            string which = lobby.Code.Length == 0 ? lobby.Label : lobby.Label.Length == 0 ? Strings.Format("Lobby.Code", lobby.Code)
+                : Strings.Format("Lobby.NameAndCode", lobby.Label, lobby.Code);
+            sub = Strings.Sentences(which.Length > 0 ? Strings.Format(state.LobbyOwn ? "Lobby.Own" : "Lobby.Other", which) : "", OnBridge(state))
+                + "\n" + Strings.Get(state.LobbyOwn ? "Lobby.TellFriends" : "Lobby.StartGame");
         }
         else if (state.Room.Length > 0)
         {
             haze = Haze.Private;
-            lead = "Your private room. Share this name with your friends:";
+            lead = Strings.Get("Room.Lead");
             title = state.Room;
             sub = "";
         }
         else
         {
-            title = "Nobody on the bridge yet";
-            sub = !state.Automatic ? "Automatic lobbies are off. Make a private room, or turn them on in Settings."
-                : state.Hosting ? "A game here hosts. Waiting for someone to look for players." : "Waiting for a game to use System Link.";
+            title = Strings.Get("Idle.Title");
+            sub = Strings.Get(!state.Automatic ? "Idle.Off" : state.Hosting ? "Idle.Hosting" : "Idle.Waiting");
         }
         if (now is Screen.Bridge or Screen.Settings && !state.ClockFromNetwork && haze != Haze.Private && haze != Haze.Lobby)
-            sub = sub.Split('\n')[0] + " The time could not be had from the network, so check that the console\u2019s clock is right.";
+            sub = Strings.Sentences(sub.Split('\n')[0], Strings.Get("Idle.Clock"));
         bool room = lead.Length > 0;
         if (message.Length > 0 && now != Screen.Off)
         {
@@ -267,13 +262,13 @@ public sealed partial class SiltaView : UserControl
         bool relays = state.Loaded && state.Relays > 0;
         Bars.Count = relays ? Math.Min(state.Relays, 4) : 3;
         Bars.Up = relays ? state.RelaysUp : 0;
-        Relays.Text = relays ? $"{state.RelaysUp} of {state.Relays} relays up" : "Relays not in use";
+        Relays.Text = relays ? Strings.Format("Relays.Up", state.RelaysUp, state.Relays) : Strings.Get("Relays.None");
     }
 
     static string OnBridge(SiltaState state)
     {
         int players = state.PeerList.Count(peer => peer.Connected) + 1;
-        return players == 1 ? "Only you on the bridge so far." : $"{players} players on the bridge.";
+        return players == 1 ? Strings.Get("Lobby.OnlyYou") : Strings.Count("Lobby.Players", players);
     }
 
     // The game's lobby the console is in: joined by itself, or picked from the list, which is a room with the lobby's
@@ -316,8 +311,8 @@ public sealed partial class SiltaView : UserControl
             Scene.Pylons = count;
         }
         pylons[0].Lit = state.Loaded;
-        pylons[0].Name = named ? "You" : "";
-        pylons[0].How = peers.Count > 0 || state.InRoom ? "" : "waiting";
+        pylons[0].Name = named ? Strings.Get("Player.You") : "";
+        pylons[0].How = peers.Count > 0 || state.InRoom ? "" : Strings.Get("Player.Waiting");
         double until = 0;
         for (int i = 1; i < count; i++)
         {
@@ -359,7 +354,7 @@ public sealed partial class SiltaView : UserControl
         // A name is what that player sent, not proof: two with the same one are told apart by their ids.
         string id = peer.Id.Substring(0, 4);
         bool shared = peer.Name.Length > 0 && all.Count(other => other.Name == peer.Name) > 1;
-        return peer.Name.Length == 0 ? "Player " + id : shared ? $"{peer.Name} ({id})" : peer.Name;
+        return peer.Name.Length == 0 ? Strings.Format("Player.Unnamed", id) : shared ? $"{peer.Name} ({id})" : peer.Name;
     }
 
     // A bright dash runs along the lit deck, there and back, while players are connected.
@@ -414,7 +409,7 @@ public sealed partial class SiltaView : UserControl
             string key = "room " + room;
             GameItem item = games.Find(had => had.Key == key) ?? new GameItem(key, 0) { Room = room, Name = room };
             item.Live = room == state.Room;
-            item.Detail = item.Live ? "private room, you\u2019re in it" : "private room";
+            item.Detail = Strings.Get(item.Live ? "List.PrivateRoomHere" : "List.PrivateRoom");
             now.Add(item);
         }
         foreach (SiltaGame game in state.Games.Where(game => !game.Hosting))
@@ -443,14 +438,13 @@ public sealed partial class SiltaView : UserControl
         ShowAction();
         Games.IsVisible = games.Count > 0;
         NoGames.IsVisible = games.Count == 0 && state.HasGames;
-        NoGamesTitle.Text = state.Browsing ? "Open water" : "Scanning the water";
-        NoGamesText.Text = state.Browsing ? "No games hosted in the last three days. Host one, name your lobby, and it shows up here for everyone."
-            : "Looking for games being hosted.";
+        NoGamesTitle.Text = Strings.Get(state.Browsing ? "List.EmptyTitle" : "List.LoadingTitle");
+        NoGamesText.Text = Strings.Get(state.Browsing ? "List.Empty" : "List.Loading");
     }
 
     // What A does with the selected one.
-    void ShowAction() => ButtonLegend.SetAButtonText(Games,
-        Games.SelectedItem is GameItem { Room: not null } room ? room.Live ? "Leave" : "Join" : "Start the game");
+    void ShowAction() => ButtonLegend.SetAButtonText(Games, Strings.Get(
+        Games.SelectedItem is GameItem { Room: not null } room ? room.Live ? "Bridge.Leave" : "Bridge.Join.Legend" : "Bridge.StartGame.Legend"));
 
     GameItem NewItem(SiltaGame game)
     {
@@ -465,21 +459,20 @@ public sealed partial class SiltaView : UserControl
     static string GameName(SiltaGame game)
     {
         string name = Clean(game.Name);
-        return name.Length > 0 ? name : $"Game {game.TitleId:X8}";
+        return name.Length > 0 ? name : Strings.Format("Game.Unnamed", game.TitleId.ToString("X8"));
     }
 
     static string GameDetail(SiltaGame game)
     {
         // Counted in the lobby by this console, or the hosts' own word where it is not counted.
-        string players = game.Players == 1 ? "1 player" : $"{game.Players} players";
         // One host's own lobby has its name and code above this.
         if (game.Hosting)
-            return game.Code.Length > 0 ? players : game.Counted ? $"{players} in the lobby now" : $"hosted now, {players}";
+            return Strings.Count(game.Code.Length > 0 ? "Game.Players" : game.Counted ? "Game.InLobbyNow" : "Game.HostedNow", game.Players);
         if (game.Counted && game.Players > 0)
-            return $"{players} in the lobby";
+            return Strings.Count("Game.InLobby", game.Players);
         uint minutes = game.AgeSeconds / 60;
-        return minutes < 1 ? "hosted a moment ago" : minutes < 60 ? $"hosted {minutes} min ago"
-            : minutes < 48 * 60 ? $"hosted {minutes / 60} h ago" : $"hosted {minutes / (24 * 60)} days ago";
+        return minutes < 1 ? Strings.Get("Game.HostedMoment") : minutes < 60 ? Strings.Format("Game.HostedMinutes", minutes)
+            : minutes < 48 * 60 ? Strings.Format("Game.HostedHours", minutes / 60) : Strings.Count("Game.HostedDays", minutes / (24 * 60));
     }
 
     void ShowSettings(SiltaState state)
@@ -487,18 +480,18 @@ public sealed partial class SiltaView : UserControl
         var rows = new List<object>();
         void Row(string title, string detail, string value, Func<Task> run) =>
             rows.Add(new SettingItem { Title = title, Detail = detail, Value = value, Run = run });
-        static string OnOff(bool on) => on ? "on" : "off";
-        Row("Automatic lobbies", state.HostWatch ? "Joins lobbies for you, asks before opening yours" : "Joins lobbies for you", OnOff(state.Automatic),
+        static string OnOff(bool on) => Strings.Get(on ? "Settings.On" : "Settings.Off");
+        Row(Strings.Get("Settings.Automatic"), Strings.Get(state.HostWatch ? "Settings.Automatic.Asks" : "Settings.Automatic.Joins"), OnOff(state.Automatic),
             () => { Take(silta.SetAutomatic(!state.Automatic)); return Task.CompletedTask; });
         if (state.HasNotifications)
-            Row("Notifications", "Pop-ups for lobbies, rooms and players", OnOff(state.Notifications),
+            Row(Strings.Get("Settings.Notifications"), Strings.Get("Settings.Notifications.Text"), OnOff(state.Notifications),
                 () => { Take(silta.SetNotifications(!state.Notifications)); return Task.CompletedTask; });
         if (slot == Silta.SlotOn || slot == Silta.SlotOff)
-            Row("Start with the console", "Otherwise it starts when you open this", OnOff(slot == Silta.SlotOn), () => ToggleSlot(slot == Silta.SlotOn));
+            Row(Strings.Get("Settings.Slot"), Strings.Get("Settings.Slot.Text"), OnOff(slot == Silta.SlotOn), () => ToggleSlot(slot == Silta.SlotOn));
         bool builtIn = state.RelayList.Count == 0 || state.RelayList[0] == BuiltInFirst;
-        Row("Add a relay", "Your friends must share at least one", "+", AddRelay);
+        Row(Strings.Get("Settings.AddRelay"), Strings.Get("Settings.AddRelay.Text"), "+", AddRelay);
         if (!builtIn)
-            Row("Use the built-in relays", "Now: " + string.Join(", ", state.RelayList.Select(Host)), "",
+            Row(Strings.Get("Settings.BuiltIn"), Strings.Format("Settings.BuiltIn.Text", string.Join(", ", state.RelayList.Select(Host))), "",
                 () => { Take(silta.BuiltInRelays()); return Task.CompletedTask; });
         // Made again only when what it shows changed, so the selection stays put.
         string key = string.Join("\u0002", rows.Cast<SettingItem>().Select(row => row.Title + "\u0001" + row.Detail + "\u0001" + row.Value));
@@ -592,17 +585,11 @@ public sealed partial class SiltaView : UserControl
         return Task.CompletedTask;
     }
 
-    // The console shows 383 characters of a message box's text.
-    const string SlotNotice = "The console's launcher will load Silta360 from where it is now at every start. Don't move or delete "
-        + "this app without turning this off first. If something is wrong with a plugin loaded this early, the console may "
-        + "not start; the launcher's settings as they are now are kept as launch.ini.before-silta360. Without this, Silta360 "
-        + "starts when you open this app. Turn it on?";
-
     async Task ToggleSlot(bool on)
     {
         if (!on)
         {
-            int? answer = await Guide.ShowMessageBoxAsync("Start with the console", SlotNotice, new[] { "Turn on", "Cancel" });
+            int? answer = await Ask(Strings.Get("Settings.Slot"), "Box.Slot", "Button.TurnOn", "Button.Cancel");
             if (answer != 0)
                 return;
         }
@@ -610,11 +597,11 @@ public sealed partial class SiltaView : UserControl
         ReadSlot();
     }
 
-    Task ExplainUnreachable() => Guide.ShowMessageBoxAsync("No connection", "Silta360 connects consoles to each other directly, and "
-        + "with this player that did not work. It is usually a router or a mobile network, on one side or both, "
-        + "that gives every connection a different outside port. It is tried again every half minute while both "
-        + "are in the room. Other players are not affected, but a game needs every player connected to the host.",
-        new[] { "OK" });
+    Task ExplainUnreachable() => Ask(Strings.Get("Box.UnreachableTitle"), "Box.Unreachable", "Button.OK");
+
+    // A message box of the console, which shows up to 383 characters of text (tools/strings.py checks it).
+    static Task<int?> Ask(string title, string text, params string[] buttons) => Guide.ShowMessageBoxAsync(Strings.ForConsole(title),
+        Strings.ForConsole(Strings.Get(text)), buttons.Select(button => Strings.ForConsole(Strings.Get(button))).ToArray());
 
     Task Choose(GameItem item)
     {
@@ -623,8 +610,6 @@ public sealed partial class SiltaView : UserControl
         Take(item.Live ? silta.Leave() : silta.Join(item.Room));
         return Task.CompletedTask;
     }
-
-    const string SeesAddress = " Anyone who joins or watches the lobby can see your public IP address, and its players are sent your gamertag.";
 
     // Automatic lobbies are joined as the game looks for System Link games, so it only has to be started. One is joined
     // before that where that would not happen, or could end in another: it is one host's own, or automatic lobbies are
@@ -637,27 +622,24 @@ public sealed partial class SiltaView : UserControl
         bool join = !there && (elsewhere || !state.Automatic || (game.Hosting && game.Code.Length > 0));
         if (elsewhere && LobbyOf(state) == null)
         {
-            int? answer = await Guide.ShowMessageBoxAsync(name, "You\u2019re in a private room. Stay in it and play with your friends there, or go to "
-                + "the game\u2019s public lobby?" + SeesAddress, new[] { "Stay in my room", "Public lobby", "Cancel" });
+            int? answer = await Ask(name, "Box.InRoom", "Button.StayInRoom", "Button.PublicLobby", "Button.Cancel");
             if (answer is not (0 or 1))
                 return;
             join = answer == 1;
         }
         else if (join && !state.Automatic)
         {
-            int? answer = await Guide.ShowMessageBoxAsync(name, "Automatic lobbies are off. Join this public lobby for as long as the game runs?"
-                + SeesAddress, new[] { "Join and start", "Only start", "Cancel" });
+            int? answer = await Ask(name, "Box.AutomaticOff", "Button.JoinAndStart", "Button.OnlyStart", "Button.Cancel");
             if (answer is not (0 or 1))
                 return;
             join = answer == 0;
         }
-        message = $"Starting {name}\u2026";
+        message = Strings.Format("Message.Starting", name);
         Refresh();
         Func<string> start = await launcher.Find(game.TitleId);
         if (start == null)
         {
-            int? answer = await Guide.ShowMessageBoxAsync(name, "The game wasn\u2019t found on this console. If you have it somewhere else, or on a disc, "
-                + "start it from the Xbox dashboard. Then look for System Link games in it.", new[] { "Xbox dashboard", "Cancel" });
+            int? answer = await Ask(name, "Box.NotFound", "Button.XboxDashboard", "Button.Cancel");
             if (answer != 0)
             {
                 message = "";
@@ -669,7 +651,7 @@ public sealed partial class SiltaView : UserControl
         {
             if (!silta.Visit(game.Lobby))
             {
-                message = NotTaken;
+                message = Strings.Get("Message.NotTaken");
                 return;
             }
             // The plugin takes the request in its own time; the title that asked shouldn't end during it.
@@ -685,7 +667,7 @@ public sealed partial class SiltaView : UserControl
 
     async Task EnterRoom()
     {
-        string name = await Guide.ShowKeyboardAsync("Silta360", "The room's name. Everyone who enters the same name plays together.",
+        string name = await Guide.ShowKeyboardAsync("Silta360", Strings.ForConsole(Strings.Get("Box.RoomName")),
             silta.State().Room, Silta.RoomNameMax);
         name = name?.Trim();
         if (!string.IsNullOrEmpty(name))
@@ -705,13 +687,13 @@ public sealed partial class SiltaView : UserControl
 
     async Task AddRelay()
     {
-        string url = await Guide.ShowKeyboardAsync("Silta360", "A relay's address, like wss://relay.example. Everyone in a room must use at least one relay the others use too.",
+        string url = await Guide.ShowKeyboardAsync("Silta360", Strings.ForConsole(Strings.Get("Box.RelayAddress")),
             "wss://", Silta.RelayMax);
         url = url?.Trim();
         if (url == null || url.Length <= 6)
             return;
         if (!url.StartsWith("wss://"))
-            message = "A relay's address starts with wss://.";
+            message = Strings.Get("Message.RelayAddress");
         else
             Take(silta.AddRelay(url));
     }

@@ -1,6 +1,7 @@
 // The page in each of its states, for adk360-preview, which has no console plugin to ask:
 //     adk360-preview app/Silta360.App --view Previews.Lobby
-// The players, rooms and relays are made up.
+// The players, rooms and relays are made up. SILTA_LANG=fi in the environment shows them in that language.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
@@ -61,7 +62,13 @@ public static class Previews
         return state;
     }
 
-    static Control View(SiltaState state, params string[] rooms)
+    public static void UseLanguage()
+    {
+        if (Environment.GetEnvironmentVariable("SILTA_LANG") is { Length: > 0 } language)
+            Strings.Use(language, AppContext.BaseDirectory);
+    }
+
+    static SiltaView View(SiltaState state, params string[] rooms)
     {
         var kept = new Rooms();
         foreach (string room in rooms)
@@ -102,6 +109,15 @@ public static class Previews
     }
 
     public static Control Off() => View(new SiltaState());
+
+    public static Control Settings()
+    {
+        SiltaState state = LobbyState();
+        state.RelayList.Add("wss://relay.example");
+        state.FramesOut = 1234567;
+        state.FramesIn = 7654321;
+        return View(state).WithSettingsOpen();
+    }
 
     // As full as it gets: every player, the longest names, and one that can't be reached.
     public static Control Crowded()

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>ルーム名を入力</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>名前を入力</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>新規プライベートルーム</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>ルームを作成</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>未接続 {0}人</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>理由を見る</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>参加</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>ゲームを起動</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>橋に戻る</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Silta360を起動</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>橋が架かっていません</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>この本体ではSilta360が起動していません。</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>起動すると、本体を再起動するまでオンのままです。設定で、本体と同時に起動するようにもできます。</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>公開ロビーは自動です</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>System Linkゲームでホストするかプレイヤーを検索すれば、あとはSilta360におまかせです。自分で参加するのはプライベートルームだけです。設定でオフにできます。</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>ほかのプレイヤーに見えるもの</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>ゲーマータグは、接続した相手のプレイヤーに送信されます。グローバルIPアドレスは、その相手だけでなく、ゲームの公開ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。プライベートルームでは、ルーム名を知っている人だけが見ることができます。</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>一覧に載るもの</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>ホストするたびに確認します。ロビーに名前を付けると、その名前、ゲーム、プレイヤーの人数が公開されます。付けなければ、何も公開されません。</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>ロビーに参加するとき</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>この本体ではホストかどうかを見分けられないため、起動中のゲームのプレイヤーをほかの誰かが検索したときにもロビーに参加します。一人でプレイしているときも同じです。</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>わかりました</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>設定を変更している間も、橋は架かったままです。</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>フレーム：送信{0}、受信{1}。</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>{0}のロビーに参加中</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}。</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>ゲームのロビーに参加中</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}、コード{1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>コード{0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>自分のロビー：{0}。</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>フレンドにコードを伝えましょう。</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>ゲームを起動して、System Linkゲームを検索してください。</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>橋の上にいるのは、まだあなただけです。</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>橋の上に{0}人います。</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>あなたのプライベートルームです。この名前をフレンドに伝えましょう：</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>橋の上にはまだ誰もいません</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>自動ロビーはオフです。プライベートルームを作成するか、設定でオンにしてください。</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>この本体のゲームがホスト中です。誰かが検索するのを待っています。</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>ゲームがSystem Linkを使うのを待っています。</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>ネットワークから時刻を取得できませんでした。本体の時計が正しいか確認してください。</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>リレー稼働中 {0}/{1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>リレー未使用</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>匿名 {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>接続中</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>同じネットワーク</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>直接接続</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>プライベートルーム</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>参加中のプライベートルーム</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>静かな海</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>この3日間にホストされたゲームはありません。ゲームをホストしてロビーに名前を付けると、ここに表示され、誰でも見ることができます。</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>海を見渡しています</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>ホスト中のゲームを探しています。</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>ゲーム{0}</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0}人</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>現在ロビーに{0}人</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>ホスト中、{0}人</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>ロビーに{0}人</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>少し前にホスト</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>{0}分前にホスト</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>{0}時間前にホスト</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>{0}日前にホスト</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>自動ロビー</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>ロビーに自動で参加、自分のロビーは公開前に確認</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>ロビーに自動で参加します</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>ロビー、ルーム、プレイヤーのお知らせ</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>本体と同時に起動</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>オフの場合は、このアプリを開くと起動します</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>リレーを追加</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>フレンドと共通のリレーが1つ以上必要です</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>内蔵のリレーを使う</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>現在：{0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>プラグインがリクエストを受け付けませんでした。</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>プラグインのライブラリを使用できませんでした：{0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>{0}を起動しています…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>リレーのアドレスはwss://で始まります。</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>ダッシュボードを起動できませんでした。</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>ゲームを起動できませんでした。</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>ゲームを起動できませんでした（{0}）。</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>別の読み込みが進行中です。</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>この本体のシステムソフトウェアには、読み込み用の呼び出しがありません。</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>システムスレッドを開始できませんでした。</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>読み込みが時間内に終わりませんでした。</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>プラグインのパスが長すぎます。</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>本体がプラグインを拒否しました（0x{0}）。</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>この本体のランチャーには設定ファイルがありません。</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>ランチャーのプラグインスロットに空きがありません。</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>ランチャーは、このアプリがあるドライブからプラグインを読み込めません。</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>ランチャーの設定ファイルが大きすぎます。</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>ランチャーの設定ファイルに書き込めませんでした。</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>停止中</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>ルーム{0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>自動ロビー</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>ルームなし</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Linkゲームをインターネット経由で。ルームを選んで名前を伝えるか、自動ロビーをオンにしてください。</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>本体のランチャーは、起動のたびに現在の場所からSilta360を読み込むようになります。このアプリを移動または削除する前に、必ずこの設定をオフにしてください。このように早い段階で読み込まれるプラグインに問題があると、本体が起動しなくなることがあります。ランチャーの現在の設定は、launch.ini.before-silta360として保存されます。この設定がオフの場合、Silta360はこのアプリを開くと起動します。オンにしますか？</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>接続できません</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360は本体どうしを直接接続しますが、このプレイヤーとは接続できませんでした。多くの場合、一方または両方のルーターやモバイル回線が、接続ごとに異なる外部ポートを割り当てることが原因です。両方がルームにいる間は、30秒ごとに再試行します。ほかのプレイヤーに影響はありませんが、ゲームをするには全員がホストに接続している必要があります。</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>プライベートルームに参加中です。このまま残ってフレンドとプレイしますか？それとも、ゲームの公開ロビーに移動しますか？グローバルIPアドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>自動ロビーはオフです。ゲームの起動中だけ、この公開ロビーに参加しますか？グローバルIPアドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>この本体でゲームが見つかりませんでした。別の場所やディスクにある場合は、Xboxダッシュボードから起動してください。その後、ゲーム内でSystem Linkゲームを検索してください。</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>ルームの名前です。同じ名前を入力した人どうしで一緒にプレイできます。</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>リレーのアドレスです（例：wss://relay.example）。ルームの全員が、ほかの人と共通のリレーを1つ以上使う必要があります。</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>オンにする</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>ルームに残る</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>公開ロビー</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>参加して起動</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>起動のみ</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xboxダッシュボード</value>
+  </data>
+</root>

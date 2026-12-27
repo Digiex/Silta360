@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""The plugin's texts, from strings/Plugin*.resx.
+"""The plugin's texts, from strings/Plugin*.resx, and the checks of the app's, app/Strings/Strings*.resx.
 
     strings.py header OUT.h        English and the names, for the plugin's build
     strings.py files OUTDIR        silta360.<code>.txt for every translation, for the lang folder beside the plugin
     strings.py check               only the checks
 
 Every translation is checked: its names exist in English, it keeps English's placeholders, it fits where the console
-shows it, and it uses only characters the console's own fonts have (docs/TRANSLATING.md).
+shows it, and it uses only characters the console's own fonts have (docs/TRANSLATING.md). The app's build makes its own
+files of its texts; here they are only checked, against the page's room and the names the code asks for.
 """
 import glob
 import os
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, '..', 'strings')
+APP = os.path.join(HERE, '..', 'app')
 
 # The most 16-bit units the console shows, by the kind of text, and how long each placeholder can get.
 NOTIFICATION, BOX, BUTTON = 109, 255, 32
@@ -106,6 +109,63 @@ def check(code, rows, english, drawn, subst):
     return ['%s: %s' % (code, p) for p in problems]
 
 
+# The room the app's page has, in letters of a usual width; a Chinese, Japanese or Korean character takes two. By the
+# start of the name, the first that fits. Texts of the console's own message boxes and keyboard are Box and Button.
+PAGE = [('Box.', 383), ('Button.', 32), ('Bridge.NotReached.Legend', 20), ('Bridge.', 28), ('Settings.Back', 26), ('Settings.Change', 20),
+    ('Settings.Sub', 90), ('Settings.Frames', 90), ('Settings.On', 8), ('Settings.Off', 8), ('Settings.Automatic.', 49),
+    ('Settings.Notifications.', 49), ('Settings.Slot.', 49), ('Settings.AddRelay.', 49), ('Settings.BuiltIn.', 20), ('Settings.', 37),
+    ('Notice.Lead', 180), ('Notice.SeenTitle', 40), ('Notice.Seen', 340), ('Notice.ListedTitle', 34), ('Notice.JoinsTitle', 34),
+    ('Notice.Listed', 280), ('Notice.Joins', 280), ('Notice.GotIt', 20), ('Off.Text', 175), ('Off.Start', 24), ('Relays.', 25),
+    ('Player.', 24), ('Game.', 27), ('List.PrivateRoom', 27), ('List.Empty', 250), ('Room.Lead', 90), ('Message.', 180), ('Load.', 175),
+    ('Slot.', 180), ('Idle.Clock', 105), ('Idle.', 90), ('Lobby.', 90)]
+FORMS = ('One', 'Two', 'Few', 'Many', 'Other')
+
+
+def cells(text):
+    return sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in re.sub(r'\{\d\}', '', text) if not unicodedata.combining(c))
+
+
+def model_of(name, english):
+    """English's text for a name; a count can have forms that English has not."""
+    if name not in english and name.rsplit('.', 1)[-1] in FORMS:
+        return english.get(name.rsplit('.', 1)[0] + '.Other')
+    return english.get(name)
+
+
+def check_app():
+    english = read(os.path.join(APP, 'Strings', 'Strings.resx'))
+    subst = read_subst(read_map())
+    code = ''
+    for path in glob.glob(os.path.join(APP, '*', '*.cs')) + glob.glob(os.path.join(APP, 'Shared', '*.axaml')):
+        code += open(path, encoding='utf-8').read()
+    asked = set(re.findall(r'\{local:Text ([\w.]+)\}', code)) | set(re.findall(r'"([A-Z]\w+(?:\.[A-Z]\w+)+)"', code))
+    groups = {name.split('.')[0] for name in english}
+    problems = ['app: the code asks for %s, which is not in Strings.resx' % name for name in sorted(asked)
+        if name.split('.')[0] in groups and name not in english and name + '.Other' not in english]
+    problems += ['app: nothing asks for %s' % name for name in english if name != 'Language.Name' and name not in asked
+        and not (name.rsplit('.', 1)[-1] in FORMS and name.rsplit('.', 1)[0] in asked)]
+    for path in sorted(glob.glob(os.path.join(APP, 'Strings', 'Strings*.resx'))):
+        code = os.path.basename(path)[len('Strings.'):-len('.resx')].lower() or 'en'
+        rows, drawn = read(path), read_map(code)
+        for name, text in rows.items():
+            model, say = model_of(name, english), 'app: %s: %s: ' % (code, name)
+            if model is None:
+                problems.append(say + 'no such text in English')
+                continue
+            if sorted(re.findall(r'\{\d\}', text)) != sorted(re.findall(r'\{\d\}', model)):
+                problems.append(say + 'its placeholders differ from English\'s')
+            most = next((most for start, most in PAGE if name.startswith(start)), None)
+            # The console counts characters, whatever their width.
+            size = units(text) if name.startswith(('Box.', 'Button.')) else cells(text)
+            if most and size > most:
+                problems.append(say + '%d letters, %d fit' % (size, most))
+            if name.startswith(('Box.', 'Button.')) or name == 'Settings.Slot':
+                missing = sorted(set(c for c in replaced(text, subst) if not has(drawn, c)))
+                if missing:
+                    problems.append(say + 'the console cannot draw %s' % ' '.join('%s (U+%04X)' % (c, ord(c)) for c in missing))
+    return problems
+
+
 def load():
     english = read(os.path.join(SOURCE, 'Plugin.resx'))
     translations = {}
@@ -154,6 +214,8 @@ def files(english, translations, folder, subst):
 
 def main():
     english, translations, problems, subst = load()
+    if sys.argv[1:] == ['check']:
+        problems += check_app()
     for problem in problems:
         print('strings: ' + problem, file=sys.stderr)
     if problems:

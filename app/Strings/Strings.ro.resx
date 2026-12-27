@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>română</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Introdu numele camerei</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Scrie un nume</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Cameră privată nouă</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Creează o cameră</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Ieși</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} fără conexiune</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>De ce?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Deschide setările</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Intră</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Pornește jocul</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Schimbă</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Înapoi la pod</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Pornește Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Podul e întrerupt</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 nu rulează pe această consolă.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Rămâne pornit până la repornirea consolei. Din setări îl poți face să pornească odată cu consola.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Lobby-urile publice sunt automate</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Găzduiește sau caută jucători într-un joc System Link, iar Silta360 face restul. Doar în camerele private intri pe cont propriu. Poți dezactiva asta din setări.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Ce văd ceilalți jucători</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Gamertagul tău e trimis jucătorilor cu care te conectezi. Adresa ta IP publică poate fi văzută de oricine intră într-un lobby public al jocului sau îl urmărește, nu doar de acei jucători. Într-o cameră privată o pot vedea doar cei care știu numele camerei.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Ce se listează</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Primești o întrebare de fiecare dată când găzduiești. Dacă dai un nume lobby-ului, numele lui, jocul și numărul de jucători sunt publice. Dacă refuzi, nimic nu e public.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Când intră într-un lobby</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Pe această consolă nu se poate deosebi cine găzduiește, așa că intră și când altcineva caută jucători pentru jocul pornit, chiar dacă tu joci în single-player.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Am înțeles</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Podul rămâne în picioare cât schimbi setările.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Cadre trimise {0}, primite {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Ești în lobby-ul {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Ești în lobby-ul unui joc</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, cod {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>cod {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Lobby-ul tău: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Spune-le prietenilor codul.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Pornește jocul, apoi caută în el jocuri System Link.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Deocamdată ești doar tu pe pod.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} jucător pe pod.</value>
+  </data>
+  <data name="Lobby.Players.Few" xml:space="preserve">
+    <value>{0} jucători pe pod.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} de jucători pe pod.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Camera ta privată. Spune-le prietenilor acest nume:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Încă nu e nimeni pe pod</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Lobby-urile automate sunt oprite. Creează o cameră privată sau activează-le din setări.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Aici se găzduiește un joc. Se așteaptă să caute cineva jucători.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Se așteaptă ca un joc să folosească System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Ora nu a putut fi luată din rețea, așa că verifică dacă ceasul consolei e corect.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>Relee active: {0} din {1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Releele nu sunt folosite</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Tu</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>în așteptare</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Jucător {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>se conectează</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>în această rețea</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>conexiune directă</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>cameră privată</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>cameră privată, ești în ea</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Ape liniștite</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Niciun joc găzduit în ultimele trei zile. Găzduiește unul, dă un nume lobby-ului și apare aici pentru toată lumea.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Scrutăm apele</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Se caută jocuri găzduite.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Joc {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} jucător</value>
+  </data>
+  <data name="Game.Players.Few" xml:space="preserve">
+    <value>{0} jucători</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} de jucători</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>{0} jucător acum în lobby</value>
+  </data>
+  <data name="Game.InLobbyNow.Few" xml:space="preserve">
+    <value>{0} jucători acum în lobby</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>{0} de jucători acum în lobby</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>în curs, {0} jucător</value>
+  </data>
+  <data name="Game.HostedNow.Few" xml:space="preserve">
+    <value>în curs, {0} jucători</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>în curs, {0} de jucători</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} jucător în lobby</value>
+  </data>
+  <data name="Game.InLobby.Few" xml:space="preserve">
+    <value>{0} jucători în lobby</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} de jucători în lobby</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>găzduit adineauri</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>găzduit acum {0} min</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>găzduit acum {0} h</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>găzduit acum {0} zi</value>
+  </data>
+  <data name="Game.HostedDays.Few" xml:space="preserve">
+    <value>găzduit acum {0} zile</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>găzduit acum {0} de zile</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>da</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>nu</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Lobby-uri automate</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Intră în locul tău, întreabă înainte să deschidă</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Intră în lobby-uri în locul tău</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Notificări</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Mesaje despre lobby-uri, camere și jucători</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Pornește odată cu consola</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Altfel pornește când deschizi aplicația</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Adaugă un releu</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Vă trebuie cel puțin unul comun cu prietenii</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Folosește releele incluse</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Acum: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Pluginul nu a acceptat cererea.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Biblioteca pluginului nu a putut fi folosită: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Se pornește {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Adresa unui releu începe cu wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Dashboardul nu a putut fi pornit.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Consola nu a putut porni jocul.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Consola nu a putut porni jocul ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>O altă încărcare e în curs.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Software-ul de sistem al acestei console nu are apelul de încărcare.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Firul de execuție al sistemului nu a putut fi pornit.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Încărcarea nu s-a terminat la timp.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Calea pluginului e prea lungă.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Consola a refuzat pluginul (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Launcherul acestei console nu are fișier de setări.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Toate locurile pentru pluginuri ale launcherului sunt ocupate.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Launcherul nu poate încărca pluginuri de pe unitatea pe care se află aplicația.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Fișierul de setări al launcherului e prea mare.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Fișierul de setări al launcherului nu a putut fi scris.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>nu rulează</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>camera {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>lobby-uri automate</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>nicio cameră</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Jocuri System Link prin internet. Alege o cameră și spune-i numele mai departe sau activează lobby-urile automate.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Launcherul consolei va încărca Silta360 din locul actual la fiecare pornire. Nu muta și nu șterge aplicația înainte să dezactivezi opțiunea. Dacă un plugin încărcat atât de devreme are o problemă, consola s-ar putea să nu pornească; setările actuale rămân în launch.ini.before-silta360. Fără asta, Silta360 pornește când deschizi aplicația. O activezi?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Fără conexiune</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 conectează consolele direct între ele, iar cu acest jucător nu a mers. De obicei e un router sau o rețea mobilă, la unul sau la ambii, care schimbă portul extern la fiecare conexiune. Se reîncearcă la 30 de secunde cât sunteți amândoi în cameră. Ceilalți jucători nu sunt afectați, dar în joc fiecare trebuie să fie conectat la gazdă.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Ești într-o cameră privată. Rămâi în ea să joci cu prietenii sau mergi în lobby-ul public al jocului? Oricine intră în lobby sau îl urmărește îți poate vedea adresa IP publică, iar jucătorii din el primesc gamertagul tău.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Lobby-urile automate sunt oprite. Intri în acest lobby public cât timp rulează jocul? Oricine intră în lobby sau îl urmărește îți poate vedea adresa IP publică, iar jucătorii din el primesc gamertagul tău.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Jocul nu a fost găsit pe această consolă. Dacă îl ai în altă parte sau pe disc, pornește-l din dashboardul Xbox. Apoi caută în el jocuri System Link.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Numele camerei. Toți cei care introduc același nume joacă împreună.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Adresa unui releu, de exemplu wss://relay.example. Într-o cameră, fiecare trebuie să folosească cel puțin un releu pe care îl folosesc și ceilalți.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Activează</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Rămân în camera mea</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Lobby public</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Intră și pornește</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Doar pornește</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Dashboard Xbox</value>
+  </data>
+</root>

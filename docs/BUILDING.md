@@ -105,6 +105,11 @@ and an ADK checkout (the `Adk360Dir` property, the `ADK360` environment variable
 repository), and takes `silta360.xex`, `siltaload.dll` and `siltaload.relocs` from `out/`, so build the console
 parts first, without `DEV_PORT` for anything you give to others.
 
+It also takes three things that are optional, and is built without what is missing: the plugin's translations from
+`out/lang`, and from a Silverdash360 checkout beside this repository the certificates covers are fetched with
+(`SiltaCertificates`) and the Chinese, Japanese and Korean fonts (`SiltaFonts`, the `Assets\Fonts` folder). Without
+its font the app is in English on a console set to one of those languages.
+
 ```sh
 dotnet build -c Release app/Silta360.App
 ```

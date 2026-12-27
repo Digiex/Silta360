@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>slovenščina</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Vnesi ime sobe</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Vnesi ime</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Nova zasebna soba</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Ustvari sobo</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Zapusti</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Nedosegljivi: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Zakaj?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Nastavitve</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Odpri nastavitve</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Vstopi</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Zaženi igro</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Spremeni</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Nazaj na most</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Zaženi Silta360</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>Most je zaprt</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>Silta360 na tej konzoli ni zagnan.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Vklopljen ostane do ponovnega zagona konzole. V nastavitvah lahko izbereš, da se zažene skupaj s konzolo.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>Javni lobiji so samodejni</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Gosti ali išči igralce v igri System Link, Silta360 pa poskrbi za ostalo. Ročno vstopaš samo v zasebne sobe. To lahko izklopiš v nastavitvah.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Kaj vidijo drugi igralci</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Tvoj gamertag se pošlje igralcem, s katerimi se povežeš. Tvoj javni naslov IP lahko vidi vsak, ki vstopi v javni lobi igre ali ga spremlja, ne le ti igralci. V zasebni sobi ga lahko vidijo samo tisti, ki poznajo ime sobe.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Kaj se objavi</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Vsakič, ko gostiš, te vpraša. Če lobi poimenuješ, so javni njegovo ime, igra in število igralcev. Če zavrneš, ni javno nič.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Kdaj vstopi v lobi</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Na tej konzoli gostovanja ni mogoče prepoznati, zato Silta360 vstopi v lobi tudi, ko kdo drug išče igralce za igro, ki jo imaš zagnano, tudi če igraš solo.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Razumem</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>Most ostane odprt, medtem ko spreminjaš nastavitve.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Okvirji: poslano {0}, prejeto {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Zdaj si v lobiju igre {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Zdaj si v lobiju igre</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, koda {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>koda {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Tvoj lobi: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Povej kodo prijateljem.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Zaženi igro in v njej išči igre System Link.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Na mostu si zaenkrat samo ti.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} igralec na mostu.</value>
+  </data>
+  <data name="Lobby.Players.Two" xml:space="preserve">
+    <value>{0} igralca na mostu.</value>
+  </data>
+  <data name="Lobby.Players.Few" xml:space="preserve">
+    <value>{0} igralci na mostu.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} igralcev na mostu.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Tvoja zasebna soba. Pošlji to ime prijateljem:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Na mostu še ni nikogar</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Samodejni lobiji so izklopljeni. Ustvari zasebno sobo ali jih vklopi v nastavitvah.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Na tej konzoli poteka gostovanje igre. Čakamo, da kdo poišče igralce.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Čakamo, da katera od iger uporabi System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Časa ni bilo mogoče dobiti iz omrežja, zato preveri, ali je ura konzole točna.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>Posredniki: {0} od {1}</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Posredniki niso v rabi</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Ti</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>čaka</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Igralec {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>povezovanje</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>v tem omrežju</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>neposredna povezava</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>zasebna soba</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>zasebna soba, v njej si</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Odprto morje</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>V zadnjih treh dneh ni nihče gostil. Gosti igro in poimenuj lobi, pa ga bodo tukaj videli vsi.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Oziramo se po morju</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Iščemo igre, ki jih kdo gosti.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Igra {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} igralec</value>
+  </data>
+  <data name="Game.Players.Two" xml:space="preserve">
+    <value>{0} igralca</value>
+  </data>
+  <data name="Game.Players.Few" xml:space="preserve">
+    <value>{0} igralci</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} igralcev</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>zdaj v lobiju: {0} igralec</value>
+  </data>
+  <data name="Game.InLobbyNow.Two" xml:space="preserve">
+    <value>zdaj v lobiju: {0} igralca</value>
+  </data>
+  <data name="Game.InLobbyNow.Few" xml:space="preserve">
+    <value>zdaj v lobiju: {0} igralci</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>zdaj v lobiju: {0} igralcev</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>gostovanje, {0} igralec</value>
+  </data>
+  <data name="Game.HostedNow.Two" xml:space="preserve">
+    <value>gostovanje, {0} igralca</value>
+  </data>
+  <data name="Game.HostedNow.Few" xml:space="preserve">
+    <value>gostovanje, {0} igralci</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>gostovanje, {0} igralcev</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>v lobiju: {0} igralec</value>
+  </data>
+  <data name="Game.InLobby.Two" xml:space="preserve">
+    <value>v lobiju: {0} igralca</value>
+  </data>
+  <data name="Game.InLobby.Few" xml:space="preserve">
+    <value>v lobiju: {0} igralci</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>v lobiju: {0} igralcev</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>gostovanje pravkar</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>gostovanje pred {0} min</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>gostovanje pred {0} h</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>gostovanje pred {0} dnem</value>
+  </data>
+  <data name="Game.HostedDays.Two" xml:space="preserve">
+    <value>gostovanje pred {0} dnevoma</value>
+  </data>
+  <data name="Game.HostedDays.Few" xml:space="preserve">
+    <value>gostovanje pred {0} dnevi</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>gostovanje pred {0} dnevi</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>da</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>ne</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Samodejni lobiji</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Sam vstopa v lobije, vpraša, preden odpre tvojega</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Sam vstopa v lobije namesto tebe</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Obvestila</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Pojavna obvestila o lobijih, sobah in igralcih</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Zaženi skupaj s konzolo</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Sicer se zažene, ko odpreš to aplikacijo</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Dodaj posrednika</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>S prijatelji morate imeti vsaj enega skupnega</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Uporabi vgrajene posrednike</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Zdaj: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>Vtičnik ni sprejel zahteve.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>Knjižnice vtičnika ni mogoče uporabiti: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Zaganja se {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>Naslov posrednika se začne z wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Dashboarda ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>Konzola ni mogla zagnati igre.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>Konzola ni mogla zagnati igre ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Drugo nalaganje že poteka.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>Sistemska programska oprema te konzole nima klica za nalaganje.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Sistemske niti ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>Nalaganje se ni končalo pravočasno.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>Pot do vtičnika je predolga.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>Konzola je zavrnila vtičnik (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>Zaganjalnik te konzole nima datoteke z nastavitvami.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Vsa mesta za vtičnike v zaganjalniku so zasedena.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Zaganjalnik ne more naložiti vtičnikov s pogona, na katerem je ta aplikacija.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Datoteka z nastavitvami zaganjalnika je prevelika.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>V datoteko z nastavitvami zaganjalnika ni bilo mogoče pisati.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>ni zagnan</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>soba {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>samodejni lobiji</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>brez sobe</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Igre System Link prek interneta. Izberi sobo in povej njeno ime ali vklopi samodejne lobije.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>Zaganjalnik konzole bo ob vsakem zagonu naložil Silta360 s sedanjega mesta. Ne premikaj in ne briši aplikacije, dokler tega ne izklopiš. Če je s tako zgodaj naloženim vtičnikom kaj narobe, se konzola morda ne bo zagnala; sedanje nastavitve ostanejo shranjene kot launch.ini.before-silta360. Brez tega se Silta360 zažene, ko odpreš aplikacijo. Vklopim?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Ni povezave</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>Silta360 konzole poveže neposredno, s tem igralcem pa to ni uspelo. Vzrok je običajno usmerjevalnik ali mobilno omrežje, ki vsaki povezavi da drug zunanji port. Poskus se ponovi vsake pol minute, dokler sta oba v sobi. Na druge igralce to ne vpliva, v igri pa mora biti vsak igralec povezan z gostiteljem.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Si v zasebni sobi. Želiš ostati in tam igrati s prijatelji ali iti v javni lobi igre? Kdor vstopi v lobi ali ga spremlja, lahko vidi tvoj javni naslov IP, igralcem v njem pa se pošlje tvoj gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Samodejni lobiji so izklopljeni. Želiš vstopiti v ta javni lobi, dokler igra teče? Kdor vstopi v lobi ali ga spremlja, lahko vidi tvoj javni naslov IP, igralcem v njem pa se pošlje tvoj gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>Igre ni na tej konzoli. Če jo imaš kje drugje ali na disku, jo zaženi iz Xboxovega dashboarda. Nato v njej išči igre System Link.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>Ime sobe. Vsi, ki vnesejo isto ime, igrajo skupaj.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Naslov posrednika, npr. wss://relay.example. Vsi v sobi morajo uporabljati vsaj enega posrednika, ki ga uporabljajo tudi drugi.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>V redu</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Vklopi</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Ostani v moji sobi</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Javni lobi</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Vstopi in zaženi</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Samo zaženi</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xboxov dashboard</value>
+  </data>
+</root>

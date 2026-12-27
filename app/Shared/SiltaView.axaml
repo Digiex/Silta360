@@ -155,9 +155,12 @@
     <Viewbox x:Name="TitleBox" Canvas.Left="72" Canvas.Top="32" Height="50" MaxWidth="960" StretchDirection="DownOnly" Stretch="Uniform">
       <TextBlock x:Name="Title" FontWeight="Bold" FontSize="42" Foreground="White" />
     </Viewbox>
-    <TextBlock x:Name="Sub" Classes="sub" Canvas.Left="72" Canvas.Top="84" Width="960" MaxLines="2" TextTrimming="CharacterEllipsis" />
+    <!-- The text wraps before the relays' count, which is longer in some languages than in others. -->
+    <Grid Canvas.Left="72" Canvas.Top="84" Width="1136" ColumnDefinitions="*,Auto">
+      <TextBlock x:Name="Sub" Classes="sub" MaxWidth="960" HorizontalAlignment="Left" MaxLines="2" TextTrimming="CharacterEllipsis" />
+      <TextBlock x:Name="Relays" Grid.Column="1" Margin="20,2,0,0" Foreground="{StaticResource Sub}" />
+    </Grid>
     <local:RelayBars x:Name="Bars" Canvas.Left="1088" Canvas.Top="52" Width="120" Height="28" />
-    <TextBlock x:Name="Relays" Canvas.Left="958" Canvas.Top="86" Width="250" TextAlignment="Right" Foreground="{StaticResource Sub}" />
 
     <!-- The games being hosted, or that none are. -->
     <Canvas x:Name="BridgePanel">
@@ -198,17 +201,20 @@
         <TextBlock x:Name="NoGamesTitle" Canvas.Left="430" Canvas.Top="474" FontSize="28" FontWeight="Bold" />
         <TextBlock x:Name="NoGamesText" Classes="sub" Canvas.Left="430" Canvas.Top="512" Width="740" />
       </Canvas>
-      <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
-        <local:ActionButton x:Name="EnterButton" Content="Enter a room name" adk:ButtonLegend.AButtonText="Type a name" />
-        <local:ActionButton x:Name="NewButton" Content="New private room" adk:ButtonLegend.AButtonText="Make a room" />
-        <local:ActionButton x:Name="LeaveButton" Content="Leave" adk:ButtonLegend.AButtonText="Leave" />
-        <local:ActionButton x:Name="UnreachableButton" adk:ButtonLegend.AButtonText="Why?" />
-        <local:ActionButton x:Name="SettingsButton" Content="Settings" adk:ButtonLegend.AButtonText="Open settings" />
+      <!-- Smaller in a language whose words would reach what A does, at the right. -->
+      <Viewbox Canvas.Left="78" Canvas.Top="636" MaxWidth="885" StretchDirection="DownOnly" Stretch="Uniform" ClipToBounds="False">
+      <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="14">
+        <local:ActionButton x:Name="EnterButton" Content="{local:Text Bridge.EnterRoom}" adk:ButtonLegend.AButtonText="{local:Text Bridge.EnterRoom.Legend}" />
+        <local:ActionButton x:Name="NewButton" Content="{local:Text Bridge.NewRoom}" adk:ButtonLegend.AButtonText="{local:Text Bridge.NewRoom.Legend}" />
+        <local:ActionButton x:Name="LeaveButton" Content="{local:Text Bridge.Leave}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Leave}" />
+        <local:ActionButton x:Name="UnreachableButton" adk:ButtonLegend.AButtonText="{local:Text Bridge.NotReached.Legend}" />
+        <local:ActionButton x:Name="SettingsButton" Content="{local:Text Bridge.Settings}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Settings.Legend}" />
       </StackPanel>
+      </Viewbox>
     </Canvas>
 
     <adk:TileGrid x:Name="Settings" Canvas.Left="72" Canvas.Top="440" Width="1136" Height="194" TileWidth="561" TileHeight="58" Spacing="10" Lines="2"
-                  Direction="Vertical" adk:ButtonLegend.AButtonText="Change" adk:ButtonLegend.BButtonText="Back to the bridge">
+                  Direction="Vertical" adk:ButtonLegend.AButtonText="{local:Text Settings.Change.Legend}" adk:ButtonLegend.BButtonText="{local:Text Settings.Back.Legend}">
       <adk:TileGrid.TileTemplate>
         <local:XamlTile>
           <DataTemplate x:DataType="local:SettingItem">
@@ -230,7 +236,7 @@
     <Canvas x:Name="NoticePanel">
       <Border Canvas.Left="78" Canvas.Top="444" Width="590" BorderBrush="{StaticResource Light}" BorderThickness="4,0,0,0" Padding="18,0,0,0">
         <StackPanel>
-          <TextBlock Text="What other players see" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
+          <TextBlock Text="{local:Text Notice.SeenTitle}" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
           <TextBlock x:Name="NoticeSeen" Foreground="{StaticResource Sub}" LineHeight="26" TextWrapping="Wrap" />
         </StackPanel>
       </Border>
@@ -241,14 +247,14 @@
         </StackPanel>
       </Border>
       <StackPanel Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
-        <local:ActionButton x:Name="GotItButton" Content="Got it" adk:ButtonLegend.AButtonText="Got it" />
-        <local:ActionButton x:Name="NoticeSettingsButton" Content="Settings" adk:ButtonLegend.AButtonText="Open settings" />
+        <local:ActionButton x:Name="GotItButton" Content="{local:Text Notice.GotIt}" adk:ButtonLegend.AButtonText="{local:Text Notice.GotIt}" />
+        <local:ActionButton x:Name="NoticeSettingsButton" Content="{local:Text Bridge.Settings}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Settings.Legend}" />
       </StackPanel>
     </Canvas>
 
     <Canvas x:Name="OffPanel">
-      <local:ActionButton x:Name="StartButton" Content="Start Silta360" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32"
-                          adk:ButtonLegend.AButtonText="Start Silta360" />
+      <local:ActionButton x:Name="StartButton" Content="{local:Text Off.Start}" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32"
+                          adk:ButtonLegend.AButtonText="{local:Text Off.Start}" />
       <TextBlock x:Name="OffText" Classes="sub" Canvas.Left="172" Canvas.Top="568" Width="936" TextAlignment="Center" MaxLines="2" TextTrimming="CharacterEllipsis" />
     </Canvas>
 

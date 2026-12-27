@@ -1,0 +1,16 @@
+<Project>
+  <!-- The page's texts (..\Strings, docs/TRANSLATING.md): English is built into the assembly, as Strings.cs reads it; the
+       translations are made into Strings.<code>.resources files. SiltaTexts, which both projects' packaging uses, are
+       those files, and SiltaPluginTexts the console plugin's own, which build_xenon.sh writes. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Strings\Strings.resx" LogicalName="Silta360.Strings.resources" />
+    <Translation Include="$(MSBuildThisFileDirectory)..\Strings\Strings.*.resx" />
+    <SiltaPluginTexts Include="$(SiltaOut)lang\silta360.*.txt" />
+  </ItemGroup>
+  <Target Name="BuildSiltaTexts" BeforeTargets="AssignTargetPaths" Condition="'@(Translation)' != ''">
+    <MakeDir Directories="$(IntermediateOutputPath)Strings" />
+    <GenerateResource Sources="@(Translation)" OutputResources="@(Translation->'$(IntermediateOutputPath)Strings\%(Filename).resources')" ExecuteAsTool="false">
+      <Output TaskParameter="OutputResources" ItemName="SiltaTexts" />
+    </GenerateResource>
+  </Target>
+</Project>

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>magyar</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Szobanév megadása</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Név beírása</value>
+  </data>
+  <data name="Bridge.NewRoom" xml:space="preserve">
+    <value>Új privát szoba</value>
+  </data>
+  <data name="Bridge.NewRoom.Legend" xml:space="preserve">
+    <value>Szoba létrehozása</value>
+  </data>
+  <data name="Bridge.Leave" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>Nem elérhető: {0}</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Miért?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Beállítások megnyitása</value>
+  </data>
+  <data name="Bridge.Join.Legend" xml:space="preserve">
+    <value>Belépés</value>
+  </data>
+  <data name="Bridge.StartGame.Legend" xml:space="preserve">
+    <value>Játék indítása</value>
+  </data>
+  <data name="Settings.Change.Legend" xml:space="preserve">
+    <value>Módosítás</value>
+  </data>
+  <data name="Settings.Back.Legend" xml:space="preserve">
+    <value>Vissza a hídra</value>
+  </data>
+  <data name="Off.Start" xml:space="preserve">
+    <value>Silta360 indítása</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>A híd nem áll</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>A Silta360 nem fut ezen a konzolon.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>A konzol újraindításáig bekapcsolva marad. A Beállításokban megadhatod, hogy a konzollal együtt induljon.</value>
+  </data>
+  <data name="Notice.Title" xml:space="preserve">
+    <value>A nyilvános lobbik automatikusak</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Hostolj vagy keress játékosokat egy System Link-játékban, a többit a Silta360 intézi. Csak privát szobákba lépsz be te magad. Ezt a Beállításokban kikapcsolhatod.</value>
+  </data>
+  <data name="Notice.SeenTitle" xml:space="preserve">
+    <value>Mit látnak a többiek?</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>A gamertagedet megkapják azok a játékosok, akikhez kapcsolódsz. A nyilvános IP-címedet bárki láthatja, aki belép a játék egy nyilvános lobbijába vagy figyeli azt, nem csak ezek a játékosok. Privát szobában csak azok láthatják, akik tudják a szoba nevét.</value>
+  </data>
+  <data name="Notice.ListedTitle" xml:space="preserve">
+    <value>Mi kerül a listára?</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>Minden hostoláskor megkérdezünk. Ha elnevezed a lobbit, a neve, a játék és a játékosok száma nyilvános lesz. Ha nemet mondasz, semmi sem.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Mikor lép be?</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Ezen a konzolon a hostolást nem lehet felismerni, ezért akkor is belép, ha valaki más keres játékosokat a nálad futó játékhoz, még ha egyedül játszol is.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Értem</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>A híd állva marad, amíg módosítasz.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Keretek: {0} elküldve, {1} fogadva.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Ebben a lobbiban vagy: {0}</value>
+  </data>
+  <data name="Lobby.Other" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Egy játék lobbijában vagy</value>
+  </data>
+  <data name="Lobby.NameAndCode" xml:space="preserve">
+    <value>{0}, kód: {1}</value>
+  </data>
+  <data name="Lobby.Code" xml:space="preserve">
+    <value>kód: {0}</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>A te lobbid – {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Mondd el a kódot a barátaidnak.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Indítsd el a játékot, majd keress benne System Link-játékokat.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Egyelőre csak te vagy a hídon.</value>
+  </data>
+  <data name="Lobby.Players.One" xml:space="preserve">
+    <value>{0} játékos a hídon.</value>
+  </data>
+  <data name="Lobby.Players.Other" xml:space="preserve">
+    <value>{0} játékos a hídon.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>A privát szobád. Ezt a nevet add meg a barátaidnak:</value>
+  </data>
+  <data name="Idle.Title" xml:space="preserve">
+    <value>Még senki sincs a hídon</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Az automatikus lobbik ki vannak kapcsolva. Hozz létre privát szobát, vagy kapcsold be.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Itt egy játék hostol. Várakozás, hogy valaki játékosokat keressen.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Várakozás, hogy egy játék System Linket használjon.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Az időt nem sikerült lekérni a hálózatról, ezért nézd meg, jól jár-e a konzol órája.</value>
+  </data>
+  <data name="Relays.Up" xml:space="preserve">
+    <value>{0}/{1} közvetítő elérhető</value>
+  </data>
+  <data name="Relays.None" xml:space="preserve">
+    <value>Nincs használt közvetítő</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Te</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>várakozik</value>
+  </data>
+  <data name="Player.Unnamed" xml:space="preserve">
+    <value>Ját. {0}</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>kapcsolódás</value>
+  </data>
+  <data name="Player.SameNetwork" xml:space="preserve">
+    <value>ezen a hálózaton</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>közvetlen kapcsolat</value>
+  </data>
+  <data name="List.PrivateRoom" xml:space="preserve">
+    <value>privát szoba</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>privát szoba, benne vagy</value>
+  </data>
+  <data name="List.EmptyTitle" xml:space="preserve">
+    <value>Nyílt víz</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Az elmúlt három napban senki sem hostolt. Hostolj egy játékot, nevezd el a lobbidat, és itt mindenki láthatja.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>A víz fürkészése</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Hostolt játékok keresése.</value>
+  </data>
+  <data name="Game.Unnamed" xml:space="preserve">
+    <value>Játék: {0}</value>
+  </data>
+  <data name="Game.Players.One" xml:space="preserve">
+    <value>{0} játékos</value>
+  </data>
+  <data name="Game.Players.Other" xml:space="preserve">
+    <value>{0} játékos</value>
+  </data>
+  <data name="Game.InLobbyNow.One" xml:space="preserve">
+    <value>most {0} játékos a lobbiban</value>
+  </data>
+  <data name="Game.InLobbyNow.Other" xml:space="preserve">
+    <value>most {0} játékos a lobbiban</value>
+  </data>
+  <data name="Game.HostedNow.One" xml:space="preserve">
+    <value>most hostolják, {0} játékos</value>
+  </data>
+  <data name="Game.HostedNow.Other" xml:space="preserve">
+    <value>most hostolják, {0} játékos</value>
+  </data>
+  <data name="Game.InLobby.One" xml:space="preserve">
+    <value>{0} játékos a lobbiban</value>
+  </data>
+  <data name="Game.InLobby.Other" xml:space="preserve">
+    <value>{0} játékos a lobbiban</value>
+  </data>
+  <data name="Game.HostedMoment" xml:space="preserve">
+    <value>az imént hostolták</value>
+  </data>
+  <data name="Game.HostedMinutes" xml:space="preserve">
+    <value>{0} perce hostolták</value>
+  </data>
+  <data name="Game.HostedHours" xml:space="preserve">
+    <value>{0} órája hostolták</value>
+  </data>
+  <data name="Game.HostedDays.One" xml:space="preserve">
+    <value>{0} napja hostolták</value>
+  </data>
+  <data name="Game.HostedDays.Other" xml:space="preserve">
+    <value>{0} napja hostolták</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>be</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>ki</value>
+  </data>
+  <data name="Settings.Automatic" xml:space="preserve">
+    <value>Automatikus lobbik</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Belép a lobbikba, a tiéd megnyitása előtt kérdez</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Belép helyetted a lobbikba</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Értesítések</value>
+  </data>
+  <data name="Settings.Notifications.Text" xml:space="preserve">
+    <value>Lobbikról, szobákról és játékosokról</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Indítás a konzollal együtt</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Különben akkor indul, amikor ezt megnyitod</value>
+  </data>
+  <data name="Settings.AddRelay" xml:space="preserve">
+    <value>Közvetítő hozzáadása</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Legalább egy legyen közös a barátaiddal</value>
+  </data>
+  <data name="Settings.BuiltIn" xml:space="preserve">
+    <value>Beépített közvetítők használata</value>
+  </data>
+  <data name="Settings.BuiltIn.Text" xml:space="preserve">
+    <value>Most: {0}</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>A bővítmény nem fogadta el a kérést.</value>
+  </data>
+  <data name="Message.Library" xml:space="preserve">
+    <value>A bővítmény könyvtárát nem sikerült használni: {0}</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Indítás: {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>A közvetítők címe így kezdődik: wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Az irányítópultot nem sikerült elindítani.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>A konzol nem tudta elindítani a játékot.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>A konzol nem tudta elindítani a játékot ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Már folyamatban van egy betöltés.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>A konzol rendszerszoftverében nincs betöltő hívás.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>A rendszerszálat nem sikerült elindítani.</value>
+  </data>
+  <data name="Load.Late" xml:space="preserve">
+    <value>A betöltés nem fejeződött be időben.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>A bővítmény elérési útja túl hosszú.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>A konzol elutasította a bővítményt (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>A konzol indítójának nincs beállításfájlja.</value>
+  </data>
+  <data name="Slot.Taken" xml:space="preserve">
+    <value>Az indító összes bővítményhelye foglalt.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>Az indító nem tud bővítményt betölteni arról a meghajtóról, amelyen ez az alkalmazás van.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>Az indító beállításfájlja túl nagy.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Az indító beállításfájlját nem sikerült írni.</value>
+  </data>
+  <data name="Summary.NotRunning" xml:space="preserve">
+    <value>nem fut</value>
+  </data>
+  <data name="Summary.Room" xml:space="preserve">
+    <value>szoba: {0}</value>
+  </data>
+  <data name="Summary.Automatic" xml:space="preserve">
+    <value>automatikus lobbik</value>
+  </data>
+  <data name="Summary.NoRoom" xml:space="preserve">
+    <value>nincs szoba</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>System Link-játékok az interneten át. Válassz egy szobát, és oszd meg a nevét, vagy kapcsold be az automatikus lobbikat.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>A konzol indítója minden induláskor a mostani helyéről tölti majd be a Silta360-at. Mielőtt áthelyezed vagy törlöd az alkalmazást, kapcsold ki ezt. Ha egy ilyen korán betöltött bővítmény hibás, lehet, hogy a konzol nem indul el; az indító mostani beállításai megmaradnak: launch.ini.before-silta360. Enélkül a Silta360 az alkalmazás megnyitásakor indul. Bekapcsolod?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Nincs kapcsolat</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>A Silta360 közvetlenül köti össze a konzolokat, és ezzel a játékossal ez nem sikerült. Az ok többnyire egy router vagy mobilhálózat, amely minden kapcsolatnak más külső portot ad. Amíg mindketten a szobában vagytok, félpercenként újra próbálja. A többi játékost ez nem érinti, de játék közben mindenkinek kapcsolódnia kell a hosthoz.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Privát szobában vagy. Itt maradsz a barátaiddal játszani, vagy átmész a játék nyilvános lobbijába? Aki belép a lobbiba vagy figyeli, láthatja a nyilvános IP-címedet, és a lobbi játékosai megkapják a gamertagedet.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Az automatikus lobbik ki vannak kapcsolva. Belépsz ebbe a nyilvános lobbiba, amíg a játék fut? Aki belép a lobbiba vagy figyeli, láthatja a nyilvános IP-címedet, és a lobbi játékosai megkapják a gamertagedet.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>A játék nem található ezen a konzolon. Ha máshol vagy lemezen van meg, indítsd el az Xbox irányítópultjáról. Utána keress benne System Link-játékokat.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>A szoba neve. Aki ugyanazt a nevet írja be, együtt játszik a többiekkel.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>Egy közvetítő címe, például wss://relay.example. Egy szobában mindenkinek legalább egy olyan közvetítőt kell használnia, amelyet a többiek is használnak.</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button.Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Button.TurnOn" xml:space="preserve">
+    <value>Bekapcsolás</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Maradok a szobámban</value>
+  </data>
+  <data name="Button.PublicLobby" xml:space="preserve">
+    <value>Nyilvános lobbi</value>
+  </data>
+  <data name="Button.JoinAndStart" xml:space="preserve">
+    <value>Belépés és indítás</value>
+  </data>
+  <data name="Button.OnlyStart" xml:space="preserve">
+    <value>Csak indítás</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Xbox irányítópult</value>
+  </data>
+</root>

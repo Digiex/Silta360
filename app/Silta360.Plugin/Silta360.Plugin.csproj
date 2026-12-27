@@ -17,10 +17,13 @@
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
     <AvaloniaXaml Include="..\Shared\*.axaml" Link="Shared\%(Filename)%(Extension)" />
   </ItemGroup>
+  <Import Project="..\Shared\Texts.targets" />
   <Import Project="$(Silverdash360Dir)plugins\Plugin.targets" />
   <!-- The native parts go in the plugin's own folder: the DLL is named by that path in Shared\Silta.cs. It is not
        moved at run time, so it must be linked at an address that is free in Silverdash (DLL_BASE). -->
   <Target Name="LayOutNative" AfterTargets="LayOutPlugin">
     <Copy SourceFiles="$(SiltaOut)siltaload.dll;$(SiltaOut)silta360.xex" DestinationFolder="$(PluginLayout)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SiltaTexts)" DestinationFolder="$(PluginLayout)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SiltaPluginTexts)" DestinationFolder="$(PluginLayout)lang" SkipUnchangedFiles="true" />
   </Target>
 </Project>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>português (Brasil)</value>
+  </data>
+  <data name="Bridge.EnterRoom" xml:space="preserve">
+    <value>Entrar em uma sala</value>
+  </data>
+  <data name="Bridge.EnterRoom.Legend" xml:space="preserve">
+    <value>Digitar um nome</value>
+  </data>
+  <data name="Bridge.NotReached" xml:space="preserve">
+    <value>{0} sem conexão</value>
+  </data>
+  <data name="Bridge.NotReached.Legend" xml:space="preserve">
+    <value>Por quê?</value>
+  </data>
+  <data name="Bridge.Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Bridge.Settings.Legend" xml:space="preserve">
+    <value>Abrir configurações</value>
+  </data>
+  <data name="Off.Title" xml:space="preserve">
+    <value>A ponte está fora do ar</value>
+  </data>
+  <data name="Off.Sub" xml:space="preserve">
+    <value>O Silta360 não está rodando neste console.</value>
+  </data>
+  <data name="Off.Text" xml:space="preserve">
+    <value>Ele fica ativo até o console reiniciar. Nas Configurações, você pode fazer com que ele inicie junto com o console.</value>
+  </data>
+  <data name="Notice.Lead" xml:space="preserve">
+    <value>Crie uma partida ou procure jogadores em um jogo com System Link e o Silta360 faz o resto. Só nas salas privadas é você quem entra. Desative nas Configurações.</value>
+  </data>
+  <data name="Notice.Seen" xml:space="preserve">
+    <value>Sua gamertag é enviada aos jogadores com quem você se conecta. Seu endereço IP público pode ser visto por qualquer pessoa que entre em um lobby público do jogo ou o observe, não só por esses jogadores. Em uma sala privada, só quem sabe o nome da sala pode vê-lo.</value>
+  </data>
+  <data name="Notice.Listed" xml:space="preserve">
+    <value>O Silta360 pergunta sempre que você cria uma partida. Se você der um nome ao lobby, esse nome, o jogo e o número de jogadores ficam públicos. Se disser que não, nada fica.</value>
+  </data>
+  <data name="Notice.JoinsTitle" xml:space="preserve">
+    <value>Quando ele entra em um lobby</value>
+  </data>
+  <data name="Notice.Joins" xml:space="preserve">
+    <value>Neste console não dá para distinguir quem cria uma partida, então ele também entra quando outra pessoa procura jogadores do jogo que está aberto, mesmo que você esteja jogando sem mais ninguém.</value>
+  </data>
+  <data name="Notice.GotIt" xml:space="preserve">
+    <value>Entendi</value>
+  </data>
+  <data name="Settings.Sub" xml:space="preserve">
+    <value>A ponte continua de pé enquanto você muda as coisas.</value>
+  </data>
+  <data name="Settings.Frames" xml:space="preserve">
+    <value>Quadros enviados: {0}, recebidos: {1}.</value>
+  </data>
+  <data name="Lobby.Title" xml:space="preserve">
+    <value>Você está no lobby de {0}</value>
+  </data>
+  <data name="Lobby.TitleUnnamed" xml:space="preserve">
+    <value>Você está no lobby de um jogo</value>
+  </data>
+  <data name="Lobby.Own" xml:space="preserve">
+    <value>Seu lobby: {0}.</value>
+  </data>
+  <data name="Lobby.TellFriends" xml:space="preserve">
+    <value>Passe o código para seus amigos.</value>
+  </data>
+  <data name="Lobby.StartGame" xml:space="preserve">
+    <value>Inicie o jogo e procure partidas de System Link nele.</value>
+  </data>
+  <data name="Lobby.OnlyYou" xml:space="preserve">
+    <value>Por enquanto, só você está na ponte.</value>
+  </data>
+  <data name="Room.Lead" xml:space="preserve">
+    <value>Sua sala privada. Compartilhe este nome com seus amigos:</value>
+  </data>
+  <data name="Idle.Off" xml:space="preserve">
+    <value>Os lobbies automáticos estão desativados. Crie uma sala ou ative-os nas Configurações.</value>
+  </data>
+  <data name="Idle.Hosting" xml:space="preserve">
+    <value>Há uma partida aberta neste console. Esperando alguém procurar jogadores.</value>
+  </data>
+  <data name="Idle.Waiting" xml:space="preserve">
+    <value>Esperando um jogo usar o System Link.</value>
+  </data>
+  <data name="Idle.Clock" xml:space="preserve">
+    <value>Não foi possível obter a hora da rede; verifique se o relógio do console está certo.</value>
+  </data>
+  <data name="Player.You" xml:space="preserve">
+    <value>Você</value>
+  </data>
+  <data name="Player.Waiting" xml:space="preserve">
+    <value>esperando</value>
+  </data>
+  <data name="Player.Connecting" xml:space="preserve">
+    <value>conectando</value>
+  </data>
+  <data name="Player.Direct" xml:space="preserve">
+    <value>conexão direta</value>
+  </data>
+  <data name="List.PrivateRoomHere" xml:space="preserve">
+    <value>você está nesta sala</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Nenhuma partida nos últimos três dias. Crie uma, dê um nome ao seu lobby e ela aparece aqui para todos.</value>
+  </data>
+  <data name="List.LoadingTitle" xml:space="preserve">
+    <value>Vasculhando as águas</value>
+  </data>
+  <data name="List.Loading" xml:space="preserve">
+    <value>Procurando partidas abertas.</value>
+  </data>
+  <data name="Settings.Automatic.Asks" xml:space="preserve">
+    <value>Entra em lobbies, pergunta antes de abrir o seu</value>
+  </data>
+  <data name="Settings.Automatic.Joins" xml:space="preserve">
+    <value>Entra em lobbies por você</value>
+  </data>
+  <data name="Settings.Slot" xml:space="preserve">
+    <value>Iniciar com o console</value>
+  </data>
+  <data name="Settings.Slot.Text" xml:space="preserve">
+    <value>Se não, inicia quando você abre este app</value>
+  </data>
+  <data name="Settings.AddRelay.Text" xml:space="preserve">
+    <value>Seus amigos precisam ter pelo menos um igual</value>
+  </data>
+  <data name="Message.NotTaken" xml:space="preserve">
+    <value>O plugin não aceitou a solicitação.</value>
+  </data>
+  <data name="Message.Starting" xml:space="preserve">
+    <value>Iniciando {0}…</value>
+  </data>
+  <data name="Message.RelayAddress" xml:space="preserve">
+    <value>O endereço de um relay começa com wss://.</value>
+  </data>
+  <data name="Message.Dashboard" xml:space="preserve">
+    <value>Não foi possível iniciar o Menu Xbox.</value>
+  </data>
+  <data name="Message.StartFailed" xml:space="preserve">
+    <value>O console não conseguiu iniciar o jogo.</value>
+  </data>
+  <data name="Message.StartFailedCode" xml:space="preserve">
+    <value>O console não conseguiu iniciar o jogo ({0}).</value>
+  </data>
+  <data name="Load.Busy" xml:space="preserve">
+    <value>Já há outro carregamento em andamento.</value>
+  </data>
+  <data name="Load.NoLoader" xml:space="preserve">
+    <value>O software de sistema deste console não tem a chamada de carregamento.</value>
+  </data>
+  <data name="Load.NoThread" xml:space="preserve">
+    <value>Não foi possível iniciar a thread do sistema.</value>
+  </data>
+  <data name="Load.PathTooLong" xml:space="preserve">
+    <value>O caminho do plugin é longo demais.</value>
+  </data>
+  <data name="Load.Refused" xml:space="preserve">
+    <value>O console recusou o plugin (0x{0}).</value>
+  </data>
+  <data name="Slot.NoFile" xml:space="preserve">
+    <value>O launcher deste console não tem arquivo de configurações.</value>
+  </data>
+  <data name="Slot.WrongDrive" xml:space="preserve">
+    <value>O launcher não consegue carregar plugins da unidade onde este app está.</value>
+  </data>
+  <data name="Slot.TooLarge" xml:space="preserve">
+    <value>O arquivo de configurações do launcher é grande demais.</value>
+  </data>
+  <data name="Slot.NotWritten" xml:space="preserve">
+    <value>Não foi possível gravar o arquivo de configurações do launcher.</value>
+  </data>
+  <data name="Summary.Description" xml:space="preserve">
+    <value>Partidas de System Link pela internet. Escolha uma sala e compartilhe o nome, ou ative os lobbies automáticos.</value>
+  </data>
+  <data name="Box.Slot" xml:space="preserve">
+    <value>O launcher do console vai carregar o Silta360 de onde ele está agora toda vez que o console ligar. Não mova nem apague este app sem desativar isto antes. Se um plugin carregado tão cedo falhar, o console pode não iniciar; as configurações atuais do launcher ficam em launch.ini.before-silta360. Sem isto, o Silta360 inicia quando você abre este app. Ativar?</value>
+  </data>
+  <data name="Box.UnreachableTitle" xml:space="preserve">
+    <value>Sem conexão</value>
+  </data>
+  <data name="Box.Unreachable" xml:space="preserve">
+    <value>O Silta360 conecta os consoles diretamente entre si e, com este jogador, não deu certo. Costuma ser um roteador ou uma rede móvel, de um lado ou de ambos, que dá a cada conexão uma porta externa diferente. Ele tenta de novo a cada meio minuto enquanto ambos estão na sala. Os outros não são afetados, mas na partida todos precisam de conexão com o anfitrião.</value>
+  </data>
+  <data name="Box.InRoom" xml:space="preserve">
+    <value>Você está em uma sala privada. Ficar nela e jogar com seus amigos ou ir para o lobby público do jogo? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem sua gamertag.</value>
+  </data>
+  <data name="Box.AutomaticOff" xml:space="preserve">
+    <value>Os lobbies automáticos estão desativados. Entrar neste lobby público enquanto o jogo estiver aberto? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem sua gamertag.</value>
+  </data>
+  <data name="Box.NotFound" xml:space="preserve">
+    <value>O jogo não foi encontrado neste console. Se você o tem em outro lugar ou em disco, inicie-o pelo Menu Xbox. Depois procure partidas de System Link nele.</value>
+  </data>
+  <data name="Box.RoomName" xml:space="preserve">
+    <value>O nome da sala. Quem digitar o mesmo nome joga junto.</value>
+  </data>
+  <data name="Box.RelayAddress" xml:space="preserve">
+    <value>O endereço de um relay, como wss://relay.example. Em uma sala, cada console precisa usar pelo menos um relay que os outros também usem.</value>
+  </data>
+  <data name="Button.XboxDashboard" xml:space="preserve">
+    <value>Menu Xbox</value>
+  </data>
+</root>
