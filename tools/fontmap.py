@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fontmap.py FONT.ttf [FONT.ttf ...] > strings/font.map
+"""fontmap.py FONT.ttf [FONT.ttf ...] > strings/font.chars
 
 Writes the characters every one of the given fonts has, as the ranges tools/strings.py checks translations against.
 The fonts are the console's own; they are not part of this repository. Needs fontTools.

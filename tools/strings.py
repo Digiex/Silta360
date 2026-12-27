@@ -27,16 +27,16 @@ ARGUMENTS = {'Notify.PlayerConnectedLobby': GAMERTAG, 'Notify.PlayerConnected': 
 BYTES = {'Text.PlayersLobby': 31, 'Text.MyLobby': 31}
 UNITS = {'Text.APlayer': GAMERTAG}
 
-# What the console's system fonts draw is in strings/font.map, made from the fonts by tools/fontmap.py. A letter
+# What the console's system fonts draw is in strings/font.chars, made from the fonts by tools/fontmap.py. A letter
 # they lack can stand in strings/font.subst with what is shown in its place: a letter that looks the same. The
 # language files get the replacement; the .resx keeps the right letter.
 def read_map(code=''):
-    # A language whose console draws with another font has a map of its own: font.<code>.map.
-    path = os.path.join(SOURCE, 'font.%s.map' % code)
+    # A language whose console draws with another font has a map of its own: font.<code>.chars.
+    path = os.path.join(SOURCE, 'font.%s.chars' % code)
     if not code or not os.path.exists(path):
-        path = os.path.join(SOURCE, 'font.%s.map' % code.split('-')[0])
+        path = os.path.join(SOURCE, 'font.%s.chars' % code.split('-')[0])
     if not code or not os.path.exists(path):
-        path = os.path.join(SOURCE, 'font.map')
+        path = os.path.join(SOURCE, 'font.chars')
     drawn = []
     for line in open(path, encoding='utf-8'):
         line = line.split('#')[0].strip()
