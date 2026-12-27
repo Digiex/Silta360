@@ -1,17 +1,18 @@
 # Translating
 
-Silta360 has two sets of texts, each with English and a file per language:
+Silta360 has three sets of texts, each with English and a file per language:
 
 | | English | A translation | Checked by |
 |---|---|---|---|
 | The console plugin | [`strings/Plugin.resx`](../strings) | `strings/Plugin.<code>.resx` | `python3 tools/strings.py check` |
 | The app, also as a Silverdash360 plugin | [`app/Strings/Strings.resx`](../app/Strings) | `app/Strings/Strings.<code>.resx` | the same |
+| The website | [`site/index.html`](../site/index.html) | `site/strings/<code>.json` | `python3 tools/site.py check` |
 
 They are in Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Estonian,
 Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese
 (Portugal, and Brazil where it differs), Romanian, Russian, Serbian in Latin letters, Slovak, Slovenian, Spanish,
 Swedish and Turkish. **They were made by machine translation, so they want a native speaker's eye**: corrections are very
-welcome. Use the same word for the same thing (lobby, room, host, relay) in both.
+welcome. Use the same word for the same thing (lobby, room, host, relay) in all three.
 
 ## The plugin
 
@@ -116,6 +117,23 @@ beside the app as `Strings.<code>.resources`. The way of it is Silverdash360's. 
 A new language needs no change in the code, unless it is one the console can be set to and `Languages.cs` and `src/texts.c` do not
 know, or has other forms for counts (`Strings.cs`). The standalone app shows Chinese, Japanese and Korean with fonts it
 takes from a Silverdash360 checkout when it is built ([BUILDING.md](BUILDING.md)).
+
+## The website
+
+`site/index.html` is the English page and the model for the rest. `tools/site.py build` makes the site that is published:
+English at its root and every other language in a folder, `fi/`, with a menu of the languages and the links search
+engines read. Only the English page is in the repository; the website's workflow makes the others.
+
+1. `python3 tools/site.py english > site/strings/<code>.json`
+2. Translate the texts. `language` is the language's name for itself, for the menu.
+3. Keep tags and `{0}` as they are; a count's forms are written in lower case (`w.players.few`).
+4. `python3 tools/site.py check`. To look at it: `python3 tools/site.py build out/site`, then
+   `python3 -m http.server -d out/site`.
+
+A new English text in `index.html` gets a mark, `data-t=KEY`, or `data-t-NAME=KEY` for the attribute `NAME`. The texts
+that `page.js` shows are in the block of words at the end of the page. Until a language
+has the new text, its page has it in English; the check lists those. When the meaning of an English text changes,
+give it a new key, or its old translations stay.
 
 ## The file the plugin reads
 

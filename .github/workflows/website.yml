@@ -3,7 +3,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [site/**, .github/workflows/website.yml]
+    paths: [site/**, tools/site.py, .github/workflows/website.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,9 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node site/test/test.js
-      - run: |
-          cp -r site published
-          rm -r published/test
+      - run: python3 tools/site.py build published
       - uses: actions/upload-pages-artifact@v5
         with:
           path: published

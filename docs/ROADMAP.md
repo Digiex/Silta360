@@ -30,6 +30,8 @@ the README's table.
   plugin ([TRANSLATING.md](TRANSLATING.md)). Translations are checked against the characters the console's own
   fonts have. On a console the plugin took Finnish from the console's settings by itself; translated texts in a
   notification and in a question over a game are still to be looked at there.
+  The plugin, the app and the website are in 30 languages beside English, machine translated: a native speaker has
+  yet to read them, and the app has no setting for the language.
 
 ## 2. Settings and a control channel
 

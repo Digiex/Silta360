@@ -9,7 +9,12 @@ const query = new URLSearchParams(location.search), tests = query.has('tests');
 const $ = id => document.getElementById(id), body = document.body;
 const make = (tag, name, text) => { const x = document.createElement(tag); if (name) x.className = name; if (text) x.textContent = text; return x; };
 const now = () => Math.floor(Date.now() / 1000);
-const players = n => n === 1 ? '1 player' : n + ' players';
+// The page's texts, in its language, with their {0} and {1} filled in; and a count's, in the form the count takes.
+const words = JSON.parse($('words').textContent), forms = new Intl.PluralRules(document.documentElement.lang);
+const text = (key, ...values) => words[key].replace(/\{(\d)\}/g, (all, i) => values[i]);
+const count = (key, n) => text(Object.hasOwn(words, key + '.' + forms.select(n)) ? key + '.' + forms.select(n) : key + '.other', n);
+const sentences = (...all) => all.reduce((before, next) => before + (before.endsWith('\u3002') ? '' : ' ') + next);
+const players = n => count('players', n);
 const list = new List();
 
 // --- The relays ---
@@ -105,7 +110,7 @@ function nameOf(game) {
 			if (typeof full === 'string' && full.trim()) { names.set(game.title, SiltaGames.clean(full, 80)); soon(); }
 		}).catch(() => {});
 	}
-	return names.get(game.title) || game.name || 'Game ' + game.title;
+	return names.get(game.title) || game.name || text('game', game.title);
 }
 // The ship stays until the picture is there, and for good if there is none.
 function art(host, title, file, name) {
@@ -122,12 +127,12 @@ const ship = (title, lit) => $((lit ? 'lit' : 'dim') + parseInt(title.slice(-4),
 
 function ago(at) {
 	const minutes = Math.floor((now() - at) / 60);
-	return minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 24 * 60 ? Math.floor(minutes / 60) + ' h ago'
-		: minutes < 48 * 60 ? 'yesterday' : Math.floor(minutes / (24 * 60)) + ' days ago';
+	return minutes < 1 ? text('now') : minutes < 60 ? text('minutes', minutes) : minutes < 24 * 60 ? text('hours', Math.floor(minutes / 60))
+		: minutes < 48 * 60 ? text('yesterday') : count('days', Math.floor(minutes / (24 * 60)));
 }
-const set = (x, text) => { if (x.textContent !== text) x.textContent = text; };
-const many = game => players(game.players) + (game.lobbies.length > 1 ? ' in ' + game.lobbies.length + ' lobbies' : '');
-const lobbyName = l => l.code ? l.label : l.lobby > 1 ? 'Shared lobby ' + l.lobby : 'Shared lobby';
+const set = (x, shown) => { if (x.textContent !== shown) x.textContent = shown; };
+const many = game => game.lobbies.length > 1 ? text('who', players(game.players), count('inLobbies', game.lobbies.length)) : players(game.players);
+const lobbyName = l => l.code ? l.label : l.lobby > 1 ? text('sharedNumber', l.lobby) : text('shared');
 
 function newCard(game) {
 	const li = make('li'), card = make('button', 'card'), inside = make('span', 'in');
@@ -142,7 +147,7 @@ function fillCard(li, game) {
 	const part = name => li.querySelector('.' + name), key = JSON.stringify(game.lobbies);
 	set(part('nm'), nameOf(game));
 	set(part('who'), many(game));
-	set(part('seen'), 'Seen ' + ago(game.at));
+	set(part('seen'), text('seen', ago(game.at)));
 	if (li.dataset.key === key) return;
 	const before = {}, slits = part('slits');
 	const known = li.dataset.key !== undefined;
@@ -164,7 +169,7 @@ function fillCard(li, game) {
 		}
 		slits.append(title, row);
 	}
-	if (game.lobbies.length > 4) slits.append(make('span', 'lb', 'and ' + (game.lobbies.length - 4) + ' more'));
+	if (game.lobbies.length > 4) slits.append(make('span', 'lb', text('more', game.lobbies.length - 4)));
 	li.classList.remove('hit');
 	if (more) { void li.offsetWidth; li.classList.add('hit'); }
 }
@@ -196,7 +201,7 @@ function sync(ul, games, create, fill) {
 let first = 0, lost = 0, shown = { live: [], past: [] };
 function render() {
 	const up = relays.filter(r => r.up).length, answered = relays.filter(r => r.answered).length;
-	set($('relays'), up + ' of ' + RELAYS.length + ' relays up');
+	set($('relays'), text('relays', up, RELAYS.length));
 	shown = list.view(now(), tests);
 	const { live, past } = shown, total = live.reduce((sum, g) => sum + g.players, 0);
 	if (answered && !first) first = Date.now();
@@ -207,12 +212,11 @@ function render() {
 	const offline = !up && (first ? Date.now() - lost > 30000 : relays.every(r => r.failed));
 	body.dataset.state = offline ? 'offline' : !settled ? 'loading' : live.length ? 'live' : 'quiet';
 	if (first && !settled) setTimeout(soon, 1300);
-	set($('count'), players(total) + ' in ' + (live.length === 1 ? '1 game' : live.length + ' games') + ' right now');
-	set($('last'), past.length ? 'The last one was ' + nameOf(past[0]) + ', ' + ago(past[0].at) + '. Host a game and you\u2019ll be the first light on the bridge.'
-		: 'Nobody has hosted in the last three days. Host a game and you\u2019ll be the first light on the bridge.');
+	set($('count'), text('count', players(total), count('inGames', live.length)));
+	set($('last'), past.length ? text('last', nameOf(past[0]), ago(past[0].at)) : text('none'));
 	sync($('live'), live.slice(0, CARDS), newCard, fillCard);
 	sync($('past'), past.slice(0, EARLIER), newRow, fillRow);
-	set($('more'), live.length > CARDS ? 'And ' + (live.length - CARDS) + ' more games.' : '');
+	set($('more'), live.length > CARDS ? count('moreGames', live.length - CARDS) : '');
 	$('earlier').hidden = !past.length;
 	if ($('game').open) fillGame();
 }
@@ -246,7 +250,7 @@ function fillGame() {
 	if (chosen.key === null) chosen.key = lobbies.length ? keyOf(lobbies[0]) : '';
 	const lobby = lobbies.find(l => keyOf(l) === chosen.key), closed = chosen.key && !lobby;
 	set($('name'), nameOf(game));
-	set($('who'), lobbies.length ? many(game) : 'Last hosted ' + ago(game.at));
+	set($('who'), lobbies.length ? many(game) : text('lastHosted', ago(game.at)));
 	const key = JSON.stringify(lobbies), group = $('lobbies');
 	if (group.dataset.key !== key) {
 		const focused = document.activeElement && document.activeElement.dataset.lobby;
@@ -263,20 +267,18 @@ function fillGame() {
 		}
 	}
 	for (const button of group.children) button.setAttribute('aria-pressed', String(button.dataset.lobby === chosen.key));
-	set($('xbox'), closed ? 'That lobby has just closed. Pick another one, or look for games to see who else is there.'
-		: 'Start the game and look for System Link games. ' + (!lobby ? 'You wait in its lobby for someone to host.'
-		: lobbies.length > 1 && lobby.code ? 'Silta360 asks which lobby: pick ' + lobby.code + '. Then look again.'
-		: lobby.code ? 'Silta360 joins ' + lobby.code + '. Then look again.' : 'Silta360 does the rest.'));
+	set($('xbox'), closed ? text('closed') : sentences(text('start'), !lobby ? text('wait')
+		: lobbies.length > 1 && lobby.code ? text('pick', lobby.code) : lobby.code ? text('joins', lobby.code) : text('rest')));
 	const room = closed ? '' : roomName(game.title, lobby);
 	$('xenia').hidden = !!closed;
-	if ($('room').textContent !== room) { $('room').textContent = room; set($('copy').firstChild, 'Copy the name'); }
+	if ($('room').textContent !== room) { $('room').textContent = room; set($('copy').firstChild, text('copy')); }
 }
 $('close').onclick = () => box.close();
 box.onclick = e => { if (e.target === box) box.close(); };
 $('copy').onclick = async () => {
 	let done = true;
 	try { await navigator.clipboard.writeText($('room').textContent); } catch { done = false; getSelection().selectAllChildren($('room')); }
-	set($('copy').firstChild, done ? 'Copied' : 'Press Ctrl+C');
+	set($('copy').firstChild, text(done ? 'copied' : 'press'));
 };
 $('retry').onclick = () => { lost = Date.now(); relays.forEach(r => r.again()); render(); };
 
@@ -288,7 +290,7 @@ try { choice = localStorage.getItem('motion'); } catch {}
 const motion = () => {
 	const on = choice ? choice === 'on' : !less.matches;
 	body.classList.toggle('still', !on);
-	set($('motion'), on ? 'Turn motion off' : 'Turn motion on');
+	set($('motion'), text(on ? 'motionOff' : 'motionOn'));
 };
 less.onchange = motion;
 $('motion').onclick = () => {
