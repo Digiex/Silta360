@@ -31,7 +31,8 @@ the README's table.
   fonts have. On a console the plugin took Finnish from the console's settings by itself; translated texts in a
   notification and in a question over a game are still to be looked at there.
   The plugin, the app and the website are in 30 languages beside English, machine translated: a native speaker has
-  yet to read them. The app's settings have the language; picking one there has yet to be tried on a console.
+  yet to read them. The app's settings have the language; picking one there was tried on a
+  retail-mode console (Japanese, Korean, English and back to the console's own), and it is kept over a restart.
 
 ## 2. Settings and a control channel
 
