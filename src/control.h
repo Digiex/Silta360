@@ -96,7 +96,8 @@ typedef struct {
 // forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "i 1" says the player closed the notice (and "i 0" that it
 // is owed again), "r URL" adds a relay to use in place of the
 // built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
-// notifications on and off, "b" reads the public directory of hosted games for the next 90 seconds (ask again
+// notifications on and off, "g CODE" picks the language of the plugin's texts and "g" goes back to the console's,
+// "b" reads the public directory of hosted games for the next 90 seconds (ask again
 // to go on).
 // They are taken in order, one at a time, by the plugin's own thread.
 typedef struct {

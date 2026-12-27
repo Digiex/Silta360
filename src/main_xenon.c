@@ -23,6 +23,7 @@
 #include "nostr.h"
 #include "room.h"
 #include "ping.h"
+#include "strings.h"
 #include "update.h"
 #include "roots.h"
 #include "ws.h"
@@ -327,12 +328,6 @@ static void notify_thread(void *text)
 	notify_system(TYPE_STAR, ANY_USER, PRIORITY_HIGH, text, NULL);
 }
 
-static void notify_logged(const char *text, const char *logged);
-static void notify(const char *text)
-{
-	notify_logged(text, text);
-}
-
 // |logged| is what the log gets in place of the text: another player's name is shown, never logged.
 static void notify_logged(const char *text, const char *logged)
 {
@@ -355,11 +350,9 @@ static void notify_logged(const char *text, const char *logged)
 	}
 	uint16_t *const out = wide[next++ % TEXTS];
 	uint32_t at = 0;
-	for (uint32_t i = 0; PREFIX[i] && at < CHARS - 1; i++)
-		out[at++] = (uint8_t)PREFIX[i];
-	for (uint32_t i = 0; text[i] && at < CHARS - 1; i++)
-		out[at++] = (uint8_t)text[i];
-	out[at] = 0;
+	for (; PREFIX[at]; at++)
+		out[at] = (uint8_t)PREFIX[at];
+	str_widen(out + at, CHARS - 1 - at, text);
 	// A short thread of the title's process makes the call and ends.
 	HANDLE thread = 0;
 	uint32_t id = 0;
@@ -367,6 +360,21 @@ static void notify_logged(const char *text, const char *logged)
 	if (NT_SUCCESS(status))
 		(void)NtClose(thread);
 	plat_log("main: notification: %s (0x%08X)", NT_SUCCESS(status) ? "handed to the system" : "NO THREAD", (unsigned)status);
+}
+
+// A text of strings.h as a notification, with its {0}. The log gets it in English, and logged_argument in place of
+// the argument: another player's name is shown, never logged.
+static void say_logged(int id, const char *argument, const char *logged_argument)
+{
+	char shown[400], logged[200];
+	(void)str_format(shown, sizeof shown, str(id), argument, NULL);
+	(void)str_format(logged, sizeof logged, str_english(id), logged_argument, NULL);
+	notify_logged(shown, logged);
+}
+
+static void say(int id, const char *argument)
+{
+	say_logged(id, argument, argument);
 }
 
 // The gamertag of the first signed-in player, "" for none. At most 15 letters.
@@ -384,14 +392,9 @@ static uint32_t in_lobby_now(void);
 // "NAME connected to the lobby", with "a player" for a member that told no name.
 static void say_player(const char *name, int came)
 {
-	char text[80], logged[80];
-	const char *const what = came ? (in_lobby_now() ? " connected to the lobby" : " connected")
-		: (in_lobby_now() ? " disconnected from the lobby" : " disconnected");
-	strcpy(text, name[0] ? name : "a player");
-	strcpy(text + strlen(text), what);
-	strcpy(logged, name[0] ? "(a name)" : "a player");
-	strcpy(logged + strlen(logged), what);
-	notify_logged(text, logged);
+	const int id = came ? (in_lobby_now() ? STR_Notify_PlayerConnectedLobby : STR_Notify_PlayerConnected)
+		: (in_lobby_now() ? STR_Notify_PlayerDisconnectedLobby : STR_Notify_PlayerDisconnected);
+	say_logged(id, name[0] ? name : str(STR_Text_APlayer), name[0] ? "(a name)" : str_english(STR_Text_APlayer));
 }
 
 // A player came or went: said once each, from the plugin's own thread. A member's name comes a moment after its
@@ -461,7 +464,7 @@ static void notify_unreachable(void)
 		for (int k = 0; k < SILTA_PEERS; k++)
 			known |= said[k] == now[i];
 		if (!known)
-			notify(in_lobby_now() ? "couldn't connect to a player in the lobby" : "couldn't connect to a player in the room");
+			say(in_lobby_now() ? STR_Notify_UnreachableLobby : STR_Notify_UnreachableRoom, NULL);
 	}
 	memset(said, 0, sizeof said);
 	memcpy(said, now, (size_t)count * sizeof now[0]);
@@ -492,7 +495,7 @@ static void update_tick(void)
 			update_state = 3;
 	} else if (update_state == 2) {
 		update_state = 3;
-		notify("Update available, please install the update.");
+		say(STR_Notify_Update, NULL);
 	}
 }
 
@@ -588,6 +591,45 @@ static void settings_locate(HANDLE module)
 	memcpy(settings_path + folder, FILE_NAME, sizeof FILE_NAME);
 }
 
+// --- The language of the texts (strings.h): "lang=CODE" in the settings for one the player picked in an app,
+// otherwise the console's. Its file is lang\silta360.CODE.txt beside the plugin; without one, English. ---
+
+static char language_picked[STRINGS_CODE_BYTES], language_shown[STRINGS_CODE_BYTES];
+
+static void language_load(void)
+{
+	static const char SETTINGS_NAME[] = "silta360.ini";
+	static char path[320], file[24 * 1024 + 1];
+	char candidates[STRINGS_CANDIDATES][STRINGS_CODE_BYTES];
+	const size_t length = strlen(settings_path);
+	const size_t folder = length >= sizeof SETTINGS_NAME - 1 ? length - (sizeof SETTINGS_NAME - 1) : 0;
+	// Countries up to 111 and locales up to 43, as the system's own call for the locale asks.
+	const uint32_t language = XGetLanguage(), country = XamGetLocaleEx(111, 43);
+	const int count = str_candidates(language_picked, language, country, candidates);
+	(void)str_use(NULL, 0);
+	strcpy(language_shown, "en");
+	for (int i = 0; i < count && folder; i++) {
+		buffer name = { path, 0, sizeof path - 1, 0 };
+		if (!strcmp(candidates[i], "en"))
+			break;
+		memcpy(path, settings_path, folder);
+		name.length = (uint32_t)folder;
+		put(&name, "lang\\silta360.");
+		put(&name, candidates[i]);
+		put(&name, ".txt");
+		path[name.length] = 0;
+		const int32_t bytes = plat_xenon_read_file(path, file, sizeof file - 1);
+		if (bytes <= 0)
+			continue;
+		const int taken = str_use(file, (uint32_t)bytes);
+		strcpy(language_shown, candidates[i]);
+		plat_log("main: language %s: %d of %d texts", candidates[i], taken, (int)STR_COUNT);
+		return;
+	}
+	plat_log("main: language: English (console language %u, country %u, picked \"%s\")", (unsigned)language,
+		(unsigned)country, language_picked);
+}
+
 static void settings_load(void)
 {
 	static char text[1024];
@@ -609,13 +651,15 @@ static void settings_load(void)
 			notifications = line[7] != '0';
 		if (!strncmp(line, "notice=", 7))
 			notice_seen = line[7] == '1';
+		if (!strncmp(line, "lang=", 5) && strlen(line + 5) < sizeof language_picked)
+			strcpy(language_picked, line + 5);
 		line = last ? end + 1 : NULL;
 	}
 }
 
 static void settings_save(void)
 {
-	static char text[SILTA_ROOM_NAME_BYTES + 48 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
+	static char text[SILTA_ROOM_NAME_BYTES + 72 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
@@ -623,6 +667,11 @@ static void settings_save(void)
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
 	strcpy(text + strlen(text), notice_seen ? "notice=1\r\n" : "notice=0\r\n");
+	if (language_picked[0]) {
+		strcpy(text + strlen(text), "lang=");
+		strcpy(text + strlen(text), language_picked);
+		strcpy(text + strlen(text), "\r\n");
+	}
 	for (int i = 0; i < own_relay_count; i++) {
 		strcpy(text + strlen(text), "relay=");
 		strcpy(text + strlen(text), own_relay[i]);
@@ -832,7 +881,7 @@ static void lobby_tick(void)
 				lobby_number++;
 				return;
 			}
-			notify(lobby_number > 1 ? "joined another lobby of this game, the first is full" : "joined this game's lobby");
+			say(lobby_number > 1 ? STR_Notify_JoinedAnotherLobby : STR_Notify_JoinedGameLobby, NULL);
 			plat_log("main: lobby %u of %08X: joining, %s", (unsigned)lobby_number, (unsigned)title,
 				want_fresh ? "the game uses System Link"
 				: hosting ? "the game hosts and someone is looking for players" : "someone is looking for players");
@@ -850,15 +899,11 @@ static void lobby_tick(void)
 		plat_log("main: lobby of %08X: idle%s", (unsigned)lobby_title, sent_nothing ? ", and this console sent nothing" : "");
 		if (sent_nothing)
 			deaf_until_ms = now + DEAF_MS;
-		static char closed[48];
+		char closed[DIRECTORY_CODE_BYTES];
 		const int own = lobby_own;
-		if (own) {
-			strcpy(closed, "lobby ");
-			strcpy(closed + strlen(closed), lobby_code);
-			strcpy(closed + strlen(closed), " is closed");
-		}
+		strcpy(closed, lobby_code);
 		leave();
-		notify(own ? closed : "left the lobby, nobody is playing");
+		say(own ? STR_Notify_LobbyClosed : STR_Notify_LeftIdle, closed);
 		lobby_number = 1;
 	}
 }
@@ -984,19 +1029,12 @@ static void directory_tick(void)
 		(unsigned)players, joined || browsing ? "" : " (no relay connection: not sent)");
 	// A host hears when its own lobby stops being hosted, and when the same lobby is hosted again before it closed.
 	static char ended_code[SILTA_CODE_BYTES];
-	static char said[72];
 	if (!hosting && published && published_code[0]) {
 		strcpy(ended_code, published_code);
-		strcpy(said, "lobby ");
-		strcpy(said + strlen(said), published_code);
-		strcpy(said + strlen(said), ": hosting ended, host again soon to keep it");
-		notify(said);
+		say(STR_Notify_HostingEnded, published_code);
 	} else if (hosting && lobby_code[0] && !strcmp(ended_code, lobby_code)) {
 		ended_code[0] = 0;
-		strcpy(said, "lobby ");
-		strcpy(said + strlen(said), lobby_code);
-		strcpy(said + strlen(said), " is open again");
-		notify(said);
+		say(STR_Notify_LobbyOpenAgain, lobby_code);
 	}
 	published = hosting;
 	published_at = now;
@@ -1036,10 +1074,7 @@ static void lobby_default_label(char *out, size_t size)
 {
 	char name[20];
 	gamertag(name);
-	buffer text = { out, 0, size - 1, 0 };
-	put(&text, name[0] ? name : "My");
-	put(&text, name[0] ? "'s lobby" : " lobby");
-	out[text.length] = 0;
+	(void)str_format(out, (uint32_t)size, str(name[0] ? STR_Text_PlayersLobby : STR_Text_MyLobby), name, NULL);
 }
 
 // The notice, shown by the plugin itself when a game first hosts or looks for players and the player has not yet
@@ -1048,7 +1083,7 @@ static void lobby_default_label(char *out, size_t size)
 static int notice_tick(void)
 {
 	enum { RETRY_MS = 5000 };
-	static const char *const BUTTONS[] = { "Got it", "Turn off" };
+	const char *const BUTTONS[] = { str(STR_Button_GotIt), str(STR_Button_TurnOff) };
 	static int showing;
 	static uint32_t seen, shown_title;
 	static uint64_t retry_ms;
@@ -1079,13 +1114,7 @@ static int notice_tick(void)
 		return 1;
 	if (ask_waiting() || plat_ms() < retry_ms)
 		return 1;
-	if (ask_choice("Silta360", watching
-		? "Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects you. "
-		  "Anyone who joins or watches the game's lobby can see your public IP address; players are sent your gamertag. "
-		  "Hosts are asked before a game is listed."
-		: "Public lobbies are automatic: when you or anyone else looks for players of the game you are running, "
-		  "Silta360 connects you over the internet. Anyone who joins or watches the game's lobby can see your public "
-		  "IP address; players are sent your gamertag.", BUTTONS, 2)) {
+	if (ask_choice("Silta360", str(watching ? STR_Box_NoticeHosts : STR_Box_Notice), BUTTONS, 2)) {
 		retry_ms = plat_ms() + RETRY_MS;
 		return 1;
 	}
@@ -1140,7 +1169,7 @@ static void named_tick(void)
 		if (was == NAME && answer == ASK_CANCELLED && still) {
 			declined = 1;
 			plat_log("main: the host named no lobby: the game stays on its own network");
-			notify("this game stays on your own network");
+			say(STR_Notify_StaysLocal, NULL);
 		} else if (was == NAME && still && hosting && !lobby_own) {
 			char code[DIRECTORY_CODE_BYTES], label[DIRECTORY_LABEL_BYTES];
 			directory_code_make(code);
@@ -1149,15 +1178,8 @@ static void named_tick(void)
 			strncpy(label, typed, sizeof label - 1);
 			label[sizeof label - 1] = 0;
 			lobby_enter(title, code, label, 1);
-			if (lobby_own) {
-				char text[80];
-				buffer line = { text, 0, sizeof text - 1, 0 };
-				put(&line, "lobby ");
-				put(&line, code);
-				put(&line, " is open, tell friends the code");
-				text[line.length] = 0;
-				notify(text);
-			}
+			if (lobby_own)
+				say(STR_Notify_LobbyOpen, code);
 		} else if (was == NOBODY) {
 			plat_log("main: told that nobody hosts this game");
 		} else if (was == PRIVATE) {
@@ -1167,18 +1189,12 @@ static void named_tick(void)
 				ask_again = 1;
 			} else if (valid && shown[answer] >= 0) {
 				const directory_lobby *const chosen = &lobbies[shown[answer]];
-				static char text[100];
-				buffer line = { text, 0, sizeof text - 1, 0 };
 				plat_log("main: a public lobby chosen over the private room: the room is forgotten");
 				room_name[0] = 0;
 				settings_save();
 				lobby_enter(title, chosen->code, chosen->label, 0);
-				put(&line, "left the private room, joined lobby ");
-				put(&line, chosen->code);
-				put(&line, ", search again");
-				text[line.length] = 0;
 				if (joined)
-					notify(text);
+					say(STR_Notify_LeftRoomJoinedLobby, chosen->code);
 			} else {
 				quiet_until_ms = now + PRIVATE_QUIET_MS;
 				plat_log("main: the player stays in the private room");
@@ -1192,15 +1208,9 @@ static void named_tick(void)
 				ask_again = 1;
 			} else {
 				const directory_lobby *const chosen = &lobbies[shown[answer]];
-				char text[80];
-				buffer line = { text, 0, sizeof text - 1, 0 };
 				lobby_enter(title, chosen->code, chosen->label, 0);
-				put(&line, "joined lobby ");
-				put(&line, chosen->code);
-				put(&line, ", search again");
-				text[line.length] = 0;
 				if (joined)
-					notify(text);
+					say(STR_Notify_JoinedLobby, chosen->code);
 			}
 		}
 	}
@@ -1229,7 +1239,7 @@ static void named_tick(void)
 			ask_again = 0;
 			if (lobby_count > 0) {
 				static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
-				static char question[256];
+				static char question[ASK_TEXT_CHARS * 3 + 1];
 				const char *buttons[ASK_BUTTONS];
 				// The room, then two lobbies, or one and "More lobbies" when there are more than two.
 				const int paged = lobby_count > ASK_BUTTONS - 1, each = paged ? 1 : lobby_count;
@@ -1239,10 +1249,7 @@ static void named_tick(void)
 				char room[15];
 				strncpy(room, room_name, sizeof room - 1);
 				room[sizeof room - 1] = 0;
-				buffer stay = { captions[0], 0, sizeof captions[0] - 1, 0 };
-				put(&stay, "Stay in ");
-				put(&stay, room);
-				captions[0][stay.length] = 0;
+				(void)str_format(captions[0], sizeof captions[0], str(STR_Button_StayInRoom), room, NULL);
 				shown[0] = STAY;
 				buttons[buttons_made++] = captions[0];
 				for (int i = paged ? page : 0; i < lobby_count && buttons_made < 1 + each; i++) {
@@ -1263,14 +1270,9 @@ static void named_tick(void)
 				}
 				if (paged) {
 					shown[buttons_made] = -1;
-					buttons[buttons_made++] = "More lobbies";
+					buttons[buttons_made++] = str(STR_Button_MoreLobbies);
 				}
-				buffer text = { question, 0, sizeof question - 1, 0 };
-				put(&text, "You are in the private room \"");
-				put(&text, room_name);
-				put(&text, "\" and nobody else is in it. Players are hosting public lobbies of this game: stay in "
-					"your room, or search one of them? The number is how many players are in it.");
-				question[text.length] = 0;
+				(void)str_format(question, sizeof question, str(STR_Box_PrivateRoom), room, NULL);
 				if (ask_choice("Silta360", question, buttons, buttons_made)) {
 					quiet_until_ms = now + RETRY_MS;
 					ask_again = 1;
@@ -1306,8 +1308,7 @@ static void named_tick(void)
 	if (hosting && !declined && !asking && !in_someones && now >= retry_ms) {
 		char suggestion[DIRECTORY_LABEL_BYTES];
 		lobby_default_label(suggestion, sizeof suggestion);
-		if (ask_text("Silta360", "Name your lobby to open it to players over the internet. The name is public, "
-			"and players who join are sent your gamertag. Back keeps this game on your own network.", suggestion)) {
+		if (ask_text("Silta360", str(STR_Box_NameLobby), suggestion)) {
 			retry_ms = now + RETRY_MS; // Another dialog is up: asked again in a moment.
 		} else {
 			asking = NAME;
@@ -1317,13 +1318,11 @@ static void named_tick(void)
 	// A host that stopped hosting and now searches wants someone else's game: its own lobby, which would stay a
 	// while longer for a host that hosts again, is closed at once, and the search is served like any other.
 	if (fresh && !hosting && lobby_own && !asking) {
-		static char closed[48];
-		strcpy(closed, "lobby ");
-		strcpy(closed + strlen(closed), lobby_code);
-		strcpy(closed + strlen(closed), " is closed");
+		char closed[DIRECTORY_CODE_BYTES];
+		strcpy(closed, lobby_code);
 		plat_log("main: the game searches now: closing its own lobby %s", lobby_code);
 		leave();
-		notify(closed);
+		say(STR_Notify_LobbyClosed, closed);
 	}
 	// Also from the shared lobby while nobody else is connected there: a game that goes on searching stays in it,
 	// and would otherwise never get to a lobby that a host opened in the meantime.
@@ -1340,10 +1339,8 @@ static void named_tick(void)
 		// (xenia, and consoles that cannot tell a host from a search).
 		if (lobby_count == 0 && nobody_told_title != title && now - list_since_ms >= LIST_SETTLE_MS && joined &&
 			lobby_listening && room_relays_up(joined) && !room_members_seen(joined)) {
-			static const char *const OK[] = { "OK" };
-			if (!ask_choice("Silta360", "Nobody is hosting this game over Silta360 right now. Host a game yourself and "
-				"name its lobby, and other players can find it. Until then you wait in the game's shared lobby, "
-				"and see a game as soon as someone hosts one there.", OK, 1)) {
+			const char *const OK[] = { str(STR_Button_OK) };
+			if (!ask_choice("Silta360", str(STR_Box_NobodyHosts), OK, 1)) {
 				asking = NOBODY;
 				asked_title = title;
 				nobody_told_title = title;
@@ -1352,7 +1349,7 @@ static void named_tick(void)
 		if (lobby_count == 1) {
 			lobby_enter(title, lobbies[0].code, lobbies[0].label, 0);
 			if (joined)
-				notify("joined the lobby hosted for this game, search again");
+				say(STR_Notify_JoinedHostedLobby, NULL);
 		} else if (lobby_count > 1) {
 			static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
 			const char *buttons[ASK_BUTTONS];
@@ -1379,10 +1376,9 @@ static void named_tick(void)
 			}
 			if (paged) {
 				shown[buttons_made] = -1;
-				buttons[buttons_made++] = "More lobbies";
+				buttons[buttons_made++] = str(STR_Button_MoreLobbies);
 			}
-			if (ask_choice("Silta360", "Players are hosting several lobbies of this game. Which one do you want to "
-				"search? The number is how many players are in it.", buttons, buttons_made)) {
+			if (ask_choice("Silta360", str(STR_Box_SeveralLobbies), buttons, buttons_made)) {
 				// The system is still closing a dialog, or shows one of its own: asked again in a moment.
 				quiet_until_ms = now + RETRY_MS;
 				ask_again = 1;
@@ -1423,7 +1419,7 @@ static void visit_tick(void)
 	visit_title = 0;
 	room_name[0] = 0;
 	leave();
-	notify("left the lobby, the game ended");
+	say(STR_Notify_LeftGameEnded, NULL);
 }
 
 static volatile int control_done;
@@ -1618,6 +1614,13 @@ static int execute(const char *command)
 		dev_hosting = command[1] && command[2] == '1' ? 1 : command[1] && command[2] == '0' ? 0 : -1;
 	if (command[0] == 'S') // Development: as if the game had sent a System Link search.
 		bridge.link_seen++;
+	if (command[0] == 'G' && command[1] == ' ') { // Development: this text in a message box and in a notification.
+		const char *const OK[] = { str(STR_Button_OK) };
+		plat_log("main: test text: box %d", ask_choice("Silta360", command + 2, OK, 1));
+		notify_logged(command + 2, "(test text)");
+		ask_testing = 1;
+		return 1;
+	}
 	if (command[0] == 'K') { // Development: the system keyboard from the plugin.
 		plat_log("main: test keyboard: %d", ask_text("Silta360", "Name your lobby", "My lobby"));
 		ask_testing = 1;
@@ -1650,12 +1653,8 @@ static int execute(const char *command)
 		strcpy(room_name, command + 2);
 		settings_save();
 		join();
-		if (joined) {
-			static char text[16 + SILTA_ROOM_NAME_BYTES];
-			strcpy(text, "in the room ");
-			strcpy(text + strlen(text), room_name);
-			notify(text);
-		}
+		if (joined)
+			say(STR_Notify_InRoom, room_name);
 	}
 	if (command[0] == 'b') {
 		enum { BROWSE_MS = 90000 };
@@ -1694,6 +1693,15 @@ static int execute(const char *command)
 				leave();
 				join();
 			}
+		}
+	}
+	// "g CODE" picks the language, "g" goes back to the console's.
+	if (command[0] == 'g' && (!command[1] || command[1] == ' ')) {
+		const char *const code = command[1] ? command + 2 : "";
+		if (strlen(code) < sizeof language_picked) {
+			strcpy(language_picked, code);
+			settings_save();
+			language_load();
 		}
 	}
 	if (command[0] == 'l') {
@@ -1751,6 +1759,7 @@ static void control_run(void *context)
 	enum { TICK_MS = 200, CLOCK_SOON_MS = 3000, CLOCK_LATER_MS = 20000, CLOCK_SOON_TRIES = 20, JOIN_WITHOUT_CLOCK_TRIES = 3 };
 	(void)context;
 	settings_load();
+	language_load();
 	plat_xenon_log_socket();
 	roots_load(); // Before the first connection to a relay.
 	plat_log("main: settings %s, room %s", settings_path[0] ? settings_path : "nowhere", room_name[0] ? "set" : "none");

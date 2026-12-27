@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>English</value>
+    <comment>The language's name for itself, as a language list shows it.</comment>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} connected to the lobby</value>
+    <comment>A notification. {0} is another player's gamertag, or the text of Text.APlayer.</comment>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} connected</value>
+    <comment>A notification, in a private room.</comment>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} disconnected from the lobby</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} disconnected</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>a player</value>
+    <comment>Stands in for a gamertag the other console did not send. Starts Notify.Player* texts.</comment>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>couldn't connect to a player in the lobby</value>
+    <comment>A direct connection to another player could not be made.</comment>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>couldn't connect to a player in the room</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Update available, please install the update.</value>
+    <comment>A newer release of Silta360 exists.</comment>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>joined this game's lobby</value>
+    <comment>The lobby every console running this game shares.</comment>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>joined another lobby of this game, the first is full</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>lobby {0} is closed</value>
+    <comment>{0} is the lobby's five-letter code.</comment>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>left the lobby, nobody is playing</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>lobby {0}: hosting ended, host again soon to keep it</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>lobby {0} is open again</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>this game stays on your own network</value>
+    <comment>The host closed the naming keyboard without a name.</comment>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>lobby {0} is open, tell friends the code</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>left the private room, joined lobby {0}, search again</value>
+    <comment>"search again": look for games in the game's System Link menu once more.</comment>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>joined lobby {0}, search again</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>joined the lobby hosted for this game, search again</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>left the lobby, the game ended</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>in the room {0}</value>
+    <comment>{0} is a private room's name.</comment>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects you. Anyone who joins or watches the game's lobby can see your public IP address; players are sent your gamertag. Hosts are asked before a game is listed.</value>
+    <comment>A message box, shown once. At most 255 characters.</comment>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Public lobbies are automatic: when you or anyone else looks for players of the game you are running, Silta360 connects you over the internet. Anyone who joins or watches the game's lobby can see your public IP address; players are sent your gamertag.</value>
+    <comment>The same notice on consoles that cannot tell a host from a search. At most 255 characters.</comment>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Got it</value>
+    <comment>Closes the notice.</comment>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Turn off</value>
+    <comment>Closes the notice and turns automatic lobbies off.</comment>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Name your lobby to open it to players over the internet. The name is public, and players who join are sent your gamertag. Back keeps this game on your own network.</value>
+    <comment>The on-screen keyboard's description when a game starts hosting. Back is the B button.</comment>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>{0}'s lobby</value>
+    <comment>The lobby name suggested to a host. {0} is the host's gamertag. Other players see it.</comment>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>My lobby</value>
+    <comment>The suggested lobby name when nobody is signed in.</comment>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Stay in {0}</value>
+    <comment>{0} is the private room's name, cut to 14 characters. At most 32 characters with it.</comment>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>More lobbies</value>
+    <comment>Shows the next lobbies of the list.</comment>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>You are in the private room "{0}" and nobody else is in it. Players are hosting public lobbies of this game: stay in your room, or search one of them? The number is how many players are in it.</value>
+    <comment>The buttons are Button.StayInRoom and lobbies as "NAME CODE (3)".</comment>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Nobody is hosting this game over Silta360 right now. Host a game yourself and name its lobby, and other players can find it. Until then you wait in the game's shared lobby, and see a game as soon as someone hosts one there.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Players are hosting several lobbies of this game. Which one do you want to search? The number is how many players are in it.</value>
+    <comment>The buttons are lobbies as "NAME CODE (3)".</comment>
+  </data>
+</root>

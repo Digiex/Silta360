@@ -5,6 +5,7 @@
 #include "xsdk/kernel.h"
 
 #include "plat.h"
+#include "strings.h"
 
 enum { STILL_UP = 997, TYPED_CHARS = 64 };
 
@@ -15,23 +16,6 @@ static int waiting, typing, abandoned;
 static uint16_t wide_title[ASK_TITLE_CHARS + 1], wide_text[ASK_TEXT_CHARS + 1], wide_initial[TYPED_CHARS + 1];
 static uint16_t wide_buttons[ASK_BUTTONS][ASK_BUTTON_CHARS + 1], typed[TYPED_CHARS + 1];
 static const uint16_t *button_list[ASK_BUTTONS];
-
-// UTF-8 to UTF-16, characters outside the basic plane left out.
-static void widen(uint16_t *out, uint32_t chars, const char *text)
-{
-	uint32_t at = 0;
-	for (const uint8_t *p = (const uint8_t *)(text ? text : ""); *p && at < chars;) {
-		uint32_t c = *p++;
-		int more = c >= 0xF0 ? 3 : c >= 0xE0 ? 2 : c >= 0xC0 ? 1 : 0;
-		if (more)
-			c &= 0x3F >> more;
-		for (; more && (*p & 0xC0) == 0x80; more--)
-			c = c << 6 | (*p++ & 0x3F);
-		if (c < 0x10000 && !more)
-			out[at++] = (uint16_t)c;
-	}
-	out[at] = 0;
-}
 
 static int started(uint32_t result, const char *what)
 {
@@ -54,10 +38,10 @@ int ask_choice(const char *title, const char *text, const char *const *buttons, 
 {
 	if (waiting || count < 1 || count > ASK_BUTTONS)
 		return 1;
-	widen(wide_title, ASK_TITLE_CHARS, title);
-	widen(wide_text, ASK_TEXT_CHARS, text);
+	str_widen(wide_title, ASK_TITLE_CHARS, title);
+	str_widen(wide_text, ASK_TEXT_CHARS, text);
 	for (int i = 0; i < count; i++) {
-		widen(wide_buttons[i], ASK_BUTTON_CHARS, buttons[i]);
+		str_widen(wide_buttons[i], ASK_BUTTON_CHARS, buttons[i]);
 		button_list[i] = wide_buttons[i];
 	}
 	clear();
@@ -71,9 +55,9 @@ int ask_text(const char *title, const char *description, const char *initial)
 {
 	if (waiting)
 		return 1;
-	widen(wide_title, ASK_TITLE_CHARS, title);
-	widen(wide_text, ASK_TEXT_CHARS, description);
-	widen(wide_initial, TYPED_CHARS, initial);
+	str_widen(wide_title, ASK_TITLE_CHARS, title);
+	str_widen(wide_text, ASK_TEXT_CHARS, description);
+	str_widen(wide_initial, TYPED_CHARS, initial);
 	typed[0] = 0;
 	clear();
 	typing = 1;

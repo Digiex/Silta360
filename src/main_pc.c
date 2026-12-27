@@ -12,6 +12,7 @@
 #include "directory.h"
 #include "plat.h"
 #include "room.h"
+#include "strings.h"
 #include "update.h"
 #include "ws.h"
 
@@ -80,6 +81,38 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 
 static const char *const directory_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
 
+// silta --strings FILE|- [PICKED LANGUAGE COUNTRY]: every text as a language file gives it, with A and B for its
+// placeholders, as UTF-8 and as 16-bit units; then the languages looked for. For tests.
+static int strings_mode(int argc, char **argv)
+{
+	static char data[64 * 1024 + 1];
+	FILE *file = argc > 2 && strcmp(argv[2], "-") ? fopen(argv[2], "rb") : NULL;
+	const size_t bytes = file ? fread(data, 1, sizeof data - 1, file) : 0;
+	if (file)
+		fclose(file);
+	printf("taken %d of %d\n", str_use(bytes ? data : NULL, (uint32_t)bytes), (int)STR_COUNT);
+	for (int id = 0; id < STR_COUNT; id++) {
+		char text[600], tight[24];
+		uint16_t wide[300];
+		uint32_t units = 0;
+		(void)str_format(text, sizeof text, str(id), "A", "B");
+		const uint32_t cut = str_format(tight, sizeof tight, str(id), "A", "B");
+		str_widen(wide, 299, text);
+		while (wide[units])
+			units++;
+		printf("%d|%u|%u|%s|%s\n", id, (unsigned)units, (unsigned)cut, text, tight);
+	}
+	if (argc > 5) {
+		char found[STRINGS_CANDIDATES][STRINGS_CODE_BYTES];
+		const int count = str_candidates(argv[3], (uint32_t)atoi(argv[4]), (uint32_t)atoi(argv[5]), found);
+		printf("candidates");
+		for (int i = 0; i < count; i++)
+			printf(" %s", found[i]);
+		printf("\n");
+	}
+	return 0;
+}
+
 // silta --games [SECONDS] [tests]: the public directory of hosted games, as the relays hold it.
 // silta --host TITLE NAME [PLAYERS] [LOBBY] [ended]: publishes an entry, for tests. TITLE is eight hex digits.
 static int directory_mode(int argc, char **argv)
@@ -147,6 +180,8 @@ int main(int argc, char **argv)
 		return 2;
 	}
 	const char *console = argc > 2 && strcmp(argv[2], "-") ? argv[2] : NULL;
+	if (!strcmp(argv[1], "--strings"))
+		return strings_mode(argc, argv);
 	const int update_mode = !strcmp(argv[1], "--update");
 	const int seconds = argc > 3 ? atoi(argv[3]) : 0;
 	plat_win_start(getenv("SILTA_LOG"));

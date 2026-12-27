@@ -63,6 +63,9 @@ to an Xbox 360 ADK checkout the script also writes `out/siltaload.relocs`, which
 broadcasts for half a minute, for testing automatic lobbies without a game (put it on the console as a `default.xex` in a
 folder of its own).
 
+The build also writes `out/lang`, one file for each translation in `strings` ([TRANSLATING.md](TRANSLATING.md));
+it goes beside the plugin as a folder `lang`. Both builds need `python3` for this.
+
 Optional environment variables for development builds:
 
 | Variable | Effect |
@@ -85,6 +88,7 @@ not use.
 ```sh
 python tests/check_upstream.py PATH_TO_XENIA_EDGE   # the room protocol's constants, as xenia-edge's source has them
 bash tests/loopback.sh                              # three members of out/silta.exe in a made-up room; needs the internet
+bash tests/strings.sh                               # the texts and languages (docs/TRANSLATING.md); no network
 bash tests/directory.sh                             # an entry in the directory of hosted games, published and read back
 gcc -Itests/fake -Isrc tests/slot_test.c src/slot.c -o slot_test && ./slot_test   # the launcher-slot code
 ```

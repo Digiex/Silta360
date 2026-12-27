@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Language.Name" xml:space="preserve">
+    <value>suomi</value>
+  </data>
+  <data name="Notify.PlayerConnectedLobby" xml:space="preserve">
+    <value>{0} liittyi aulaan</value>
+  </data>
+  <data name="Notify.PlayerConnected" xml:space="preserve">
+    <value>{0} liittyi</value>
+  </data>
+  <data name="Notify.PlayerDisconnectedLobby" xml:space="preserve">
+    <value>{0} poistui aulasta</value>
+  </data>
+  <data name="Notify.PlayerDisconnected" xml:space="preserve">
+    <value>{0} poistui</value>
+  </data>
+  <data name="Text.APlayer" xml:space="preserve">
+    <value>pelaaja</value>
+  </data>
+  <data name="Notify.UnreachableLobby" xml:space="preserve">
+    <value>yhteys aulan pelaajaan ei onnistunut</value>
+  </data>
+  <data name="Notify.UnreachableRoom" xml:space="preserve">
+    <value>yhteys huoneen pelaajaan ei onnistunut</value>
+  </data>
+  <data name="Notify.Update" xml:space="preserve">
+    <value>Päivitys saatavilla, asenna päivitys.</value>
+  </data>
+  <data name="Notify.JoinedGameLobby" xml:space="preserve">
+    <value>liityttiin tämän pelin aulaan</value>
+  </data>
+  <data name="Notify.JoinedAnotherLobby" xml:space="preserve">
+    <value>liityttiin pelin toiseen aulaan, ensimmäinen on täynnä</value>
+  </data>
+  <data name="Notify.LobbyClosed" xml:space="preserve">
+    <value>aula {0} on suljettu</value>
+  </data>
+  <data name="Notify.LeftIdle" xml:space="preserve">
+    <value>poistuttiin aulasta, kukaan ei pelaa</value>
+  </data>
+  <data name="Notify.HostingEnded" xml:space="preserve">
+    <value>aula {0}: isännöinti päättyi, isännöi pian uudelleen, niin aula säilyy</value>
+  </data>
+  <data name="Notify.LobbyOpenAgain" xml:space="preserve">
+    <value>aula {0} on taas auki</value>
+  </data>
+  <data name="Notify.StaysLocal" xml:space="preserve">
+    <value>tämä peli pysyy omassa verkossasi</value>
+  </data>
+  <data name="Notify.LobbyOpen" xml:space="preserve">
+    <value>aula {0} on auki, kerro koodi kavereille</value>
+  </data>
+  <data name="Notify.LeftRoomJoinedLobby" xml:space="preserve">
+    <value>poistuttiin yksityisestä huoneesta, liityttiin aulaan {0}, hae uudelleen</value>
+  </data>
+  <data name="Notify.JoinedLobby" xml:space="preserve">
+    <value>liityttiin aulaan {0}, hae uudelleen</value>
+  </data>
+  <data name="Notify.JoinedHostedLobby" xml:space="preserve">
+    <value>liityttiin tälle pelille avattuun aulaan, hae uudelleen</value>
+  </data>
+  <data name="Notify.LeftGameEnded" xml:space="preserve">
+    <value>poistuttiin aulasta, peli päättyi</value>
+  </data>
+  <data name="Notify.InRoom" xml:space="preserve">
+    <value>huoneessa {0}</value>
+  </data>
+  <data name="Box.NoticeHosts" xml:space="preserve">
+    <value>Julkiset aulat toimivat itsestään: isännöi tai hae pelaajia System Link -pelissä, niin Silta360 yhdistää. Pelin aulaan liittyvät ja sitä seuraavat näkevät julkisen IP-osoitteesi; pelaajille lähetetään pelaajatunnuksesi. Isännältä kysytään ennen listausta.</value>
+  </data>
+  <data name="Box.Notice" xml:space="preserve">
+    <value>Julkiset aulat toimivat itsestään: kun sinä tai joku muu hakee pelaajia käynnissä olevaan peliisi, Silta360 yhdistää teidät internetin yli. Pelin aulaan liittyvät ja sitä seuraavat näkevät julkisen IP-osoitteesi; pelaajille lähetetään pelaajatunnuksesi.</value>
+  </data>
+  <data name="Button.GotIt" xml:space="preserve">
+    <value>Selvä</value>
+  </data>
+  <data name="Button.TurnOff" xml:space="preserve">
+    <value>Poista käytöstä</value>
+  </data>
+  <data name="Button.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Box.NameLobby" xml:space="preserve">
+    <value>Nimeä aulasi, niin se avataan pelaajille internetin yli. Nimi on julkinen, ja liittyville pelaajille lähetetään pelaajatunnuksesi. Takaisin pitää pelin omassa verkossasi.</value>
+  </data>
+  <data name="Text.PlayersLobby" xml:space="preserve">
+    <value>Pelaajan {0} aula</value>
+  </data>
+  <data name="Text.MyLobby" xml:space="preserve">
+    <value>Oma aula</value>
+  </data>
+  <data name="Button.StayInRoom" xml:space="preserve">
+    <value>Pysy: {0}</value>
+  </data>
+  <data name="Button.MoreLobbies" xml:space="preserve">
+    <value>Lisää auloja</value>
+  </data>
+  <data name="Box.PrivateRoom" xml:space="preserve">
+    <value>Olet yksityisessä huoneessa "{0}", eikä siellä ole muita. Tälle pelille on avattu julkisia auloja: pysytkö huoneessasi vai haetko jostakin niistä? Luku kertoo, montako pelaajaa aulassa on.</value>
+  </data>
+  <data name="Box.NobodyHosts" xml:space="preserve">
+    <value>Kukaan ei juuri nyt isännöi tätä peliä Silta360:n kautta. Isännöi peli itse ja nimeä sen aula, niin muut löytävät sen. Siihen asti odotat pelin yhteisessä aulassa ja näet pelin heti, kun joku isännöi sellaista siellä.</value>
+  </data>
+  <data name="Box.SeveralLobbies" xml:space="preserve">
+    <value>Tälle pelille on avattu useita auloja. Mistä niistä haluat hakea? Luku kertoo, montako pelaajaa aulassa on.</value>
+  </data>
+</root>

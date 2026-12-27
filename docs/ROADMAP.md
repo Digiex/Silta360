@@ -26,6 +26,11 @@ the README's table.
 - [x] **Certificates.** Ten built-in roots (`tools/make_roots.py`), and more from a `roots.pem` beside the
   plugin. The file was read on the console; no relay that needs one of the added roots has been tried.
 
+- [ ] **Languages.** The plugin's texts come from `strings/Plugin.resx`, and a translation is a file beside the
+  plugin ([TRANSLATING.md](TRANSLATING.md)). Done and tested on a PC: the file reader, placeholders, the choice of
+  language, the checks, and a Finnish translation. Not yet run on a console; which characters the console draws is
+  from its fonts' tables and wants confirming there, Japanese, Korean and Chinese above all.
+
 ## 2. Settings and a control channel
 
 - [x] Settings file on the console: room, relays, automatic lobbies on or off.
