@@ -1445,7 +1445,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'i' && command[0] != 'b' && command[0] != 'v')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'i' && command[0] != 'b' && command[0] != 'v' && command[0] != 'g')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -1504,6 +1504,8 @@ static void state_publish(void)
 	next.notice_seen = notice_seen;
 	strcpy(next.version, SILTA_VERSION);
 	memcpy(next.update, update_latest, sizeof next.update);
+	_Static_assert(sizeof next.language == sizeof language_picked, "control.h");
+	memcpy(next.language, language_picked, sizeof next.language);
 	{
 		uint64_t ids[1];
 		next.unreachable = joined && !lobby_listening ? (uint32_t)room_unreachable(joined, ids, 0) : 0;

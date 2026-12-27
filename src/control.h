@@ -88,6 +88,8 @@ typedef struct {
 	uint32_t unreachable;
 	// This build's version, and the newer release's when the check at start found one ("" when not).
 	char version[16], update[16];
+	// The language picked with "g", "" for the console's. A plugin without this field takes no "g" from an app.
+	char language[12];
 	// New fields go here.
 } silta_state_t;
 
