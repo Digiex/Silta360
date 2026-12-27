@@ -117,7 +117,8 @@ public sealed class GameItem : Shown
 public sealed class SettingItem
 {
     public string Title { get; init; }
-    public string Detail { get; init; }
+    public string Detail { get; init; } = "";
+    public bool HasDetail => Detail.Length > 0;
     public string Value { get; init; } = "";
     public Func<Task> Run { get; init; }
 }

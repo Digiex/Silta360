@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Altrimenti si avvia quando apri questa app</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Come la console</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Aggiungi un relay</value>
   </data>
@@ -278,7 +284,7 @@
     <value>L’indirizzo di un relay inizia con wss://.</value>
   </data>
   <data name="Message.Dashboard" xml:space="preserve">
-    <value>Impossibile avviare la dashboard.</value>
+    <value>Impossibile avviare Xbox Dashboard.</value>
   </data>
   <data name="Message.StartFailed" xml:space="preserve">
     <value>La console non è riuscita ad avviare il gioco.</value>
@@ -350,7 +356,7 @@
     <value>Le lobby automatiche sono disattivate. Entrare in questa lobby pubblica finché il gioco è in esecuzione? Chi entra nella lobby o la osserva può vedere il tuo indirizzo IP pubblico, e ai suoi giocatori viene inviato il tuo gamertag.</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
-    <value>Il gioco non è stato trovato su questa console. Se lo hai altrove o su disco, avvialo dalla dashboard Xbox. Poi cerca lì le partite System Link.</value>
+    <value>Il gioco non è stato trovato su questa console. Se lo hai altrove o su disco, avvialo da Xbox Dashboard. Poi cerca lì le partite System Link.</value>
   </data>
   <data name="Box.RoomName" xml:space="preserve">
     <value>Il nome della stanza. Chi inserisce lo stesso nome gioca insieme.</value>
@@ -380,6 +386,6 @@
     <value>Avvia soltanto</value>
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
-    <value>Dashboard Xbox</value>
+    <value>Xbox Dashboard</value>
   </data>
 </root>

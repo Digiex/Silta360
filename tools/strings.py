@@ -113,7 +113,7 @@ def check(code, rows, english, drawn, subst):
 # start of the name, the first that fits. Texts of the console's own message boxes and keyboard are Box and Button.
 PAGE = [('Box.', 383), ('Button.', 32), ('Bridge.NotReached.Legend', 20), ('Bridge.', 28), ('Settings.Back', 26), ('Settings.Change', 20),
     ('Settings.Sub', 90), ('Settings.Frames', 90), ('Settings.On', 8), ('Settings.Off', 8), ('Settings.Automatic.', 49),
-    ('Settings.Notifications.', 49), ('Settings.Slot.', 49), ('Settings.AddRelay.', 49), ('Settings.BuiltIn.', 20), ('Settings.', 37),
+    ('Settings.Notifications.', 49), ('Settings.Slot.', 49), ('Settings.AddRelay.', 49), ('Settings.BuiltIn.', 20), ('Settings.Language.', 37), ('Settings.', 37),
     ('Notice.Lead', 180), ('Notice.SeenTitle', 40), ('Notice.Seen', 340), ('Notice.ListedTitle', 34), ('Notice.JoinsTitle', 34),
     ('Notice.Listed', 280), ('Notice.Joins', 280), ('Notice.GotIt', 20), ('Off.Text', 175), ('Off.Start', 24), ('Relays.', 25),
     ('Player.', 24), ('Game.', 27), ('List.PrivateRoom', 27), ('List.Empty', 250), ('Room.Lead', 90), ('Message.', 180), ('Load.', 175),
@@ -144,9 +144,13 @@ def check_app():
         if name.split('.')[0] in groups and name not in english and name + '.Other' not in english]
     problems += ['app: nothing asks for %s' % name for name in english if name != 'Language.Name' and name not in asked
         and not (name.rsplit('.', 1)[-1] in FORMS and name.rsplit('.', 1)[0] in asked)]
+    # The settings list the languages by the names in Languages.cs, so that not every file is read for its own.
+    listed = dict(re.findall(r'\("([\w-]+)", "([^"]+)"\)', open(os.path.join(APP, 'Shared', 'Languages.cs'), encoding='utf-8').read()))
     for path in sorted(glob.glob(os.path.join(APP, 'Strings', 'Strings*.resx'))):
         code = os.path.basename(path)[len('Strings.'):-len('.resx')].lower() or 'en'
         rows, drawn = read(path), read_map(code)
+        if listed.get(code) != rows.get('Language.Name'):
+            problems.append('app: %s: Languages.cs lists it as %s, its Language.Name is %s' % (code, listed.get(code), rows.get('Language.Name')))
         for name, text in rows.items():
             model, say = model_of(name, english), 'app: %s: %s: ' % (code, name)
             if model is None:

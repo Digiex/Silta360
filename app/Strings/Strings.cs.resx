@@ -271,6 +271,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Jinak se spustí až s touto aplikací</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Stejný jako konzole</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Přidat relay</value>
   </data>

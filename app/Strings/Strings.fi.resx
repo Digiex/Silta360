@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Muuten se käynnistyy, kun avaat tämän</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Sama kuin konsolissa</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Lisää välittäjä</value>
   </data>

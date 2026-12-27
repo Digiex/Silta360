@@ -30,34 +30,65 @@ public static class Languages
     };
     const uint TraditionalChinese = 8, SimplifiedChinese = 17;
 
+    // Every language there can be a file for, by its own name (Language.Name in its texts, which tools/strings.py
+    // checks these against), in the order the settings list them.
+    static readonly (string Code, string Name)[] Names =
+    {
+        ("ca", "català"), ("cs", "čeština"), ("da", "dansk"), ("de", "Deutsch"), ("et", "eesti"), ("en", "English"),
+        ("es", "español"), ("fr", "français"), ("hr", "hrvatski"), ("is", "íslenska"), ("it", "italiano"), ("hu", "magyar"),
+        ("nl", "Nederlands"), ("nb", "norsk bokmål"), ("pl", "polski"), ("pt", "português"), ("pt-br", "português (Brasil)"),
+        ("ro", "română"), ("sk", "slovenčina"), ("sl", "slovenščina"), ("sr", "srpski"), ("fi", "suomi"), ("sv", "svenska"),
+        ("tr", "Türkçe"), ("el", "ελληνικά"), ("bg", "български"), ("ru", "русский"), ("ja", "日本語"), ("ko", "한국어"),
+        ("zh-hans", "简体中文"), ("zh-hant", "繁體中文"),
+    };
+
+    static string folder = "";
+    static uint language, country;
+    static bool console;
+
+    // The language picked over the console's, or "".
+    public static string Picked { get; private set; } = "";
+
+    // Whether the host has the letters of a language.
+    public static Func<string, bool> CanShow = code => true;
+
     // Picks the language and reads its texts, before the page is made. The folder has the plugin's settings and the
     // Strings.<code>.resources files.
-    public static void Start(string folder)
+    public static void Start(string from)
     {
-        uint language = 0, country = 0;
-        bool console = false;
+        folder = from;
         try
         {
             (language, country) = (XGetLanguage(), XamGetLocale());
             console = true;
         }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException) { } // On a PC.
-        foreach (string code in Candidates(Picked(folder), language, country, console))
-        {
-            if (code == Strings.BaseLanguage)
-                break;
-            // The console's message boxes have all of a Chinese's characters only when the console is set to it.
-            if (console && (code == "zh-hant" && language != TraditionalChinese || code == "zh-hans" && language != SimplifiedChinese))
-                continue;
-            if (!File.Exists(Path.Combine(folder, Strings.FileOf(code))))
-                continue;
-            Strings.Use(code, folder);
-            return;
-        }
-        Strings.Use(Strings.BaseLanguage, folder);
+        Use(PickedBefore());
     }
 
-    static string Picked(string folder)
+    // Shows the texts in the language picked, "" for the console's. Keeping the choice is the plugin's work.
+    public static void Use(string picked)
+    {
+        Picked = picked;
+        Strings.Use(Candidates(picked, language, country, console).FirstOrDefault(Usable) ?? Strings.BaseLanguage, folder);
+    }
+
+    // The languages to pick from: those whose files are installed.
+    public static IEnumerable<(string Code, string Name)> List() => Names.Where(one => Usable(one.Code));
+
+    public static string NameOf(string code) => Names.FirstOrDefault(one => one.Code == code).Name ?? code;
+
+    static bool Usable(string code)
+    {
+        if (code == Strings.BaseLanguage)
+            return true;
+        // The console's message boxes have all of a Chinese's characters only when the console is set to it.
+        if (console && (code == "zh-hant" && language != TraditionalChinese || code == "zh-hans" && language != SimplifiedChinese))
+            return false;
+        return CanShow(code) && File.Exists(Path.Combine(folder, Strings.FileOf(code)));
+    }
+
+    static string PickedBefore()
     {
         try
         {

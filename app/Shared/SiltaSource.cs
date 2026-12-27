@@ -19,6 +19,7 @@ public class SiltaSource
     public virtual bool Leave() => Silta.Leave();
     public virtual bool SetAutomatic(bool on) => Silta.SetAutomatic(on);
     public virtual bool SetNotifications(bool on) => Silta.SetNotifications(on);
+    public virtual bool SetLanguage(string code) => Silta.SetLanguage(code);
     public virtual bool AddRelay(string url) => Silta.AddRelay(url);
     public virtual bool BuiltInRelays() => Silta.BuiltInRelays();
     public virtual bool Browse() => Silta.Browse();

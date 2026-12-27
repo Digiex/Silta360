@@ -227,10 +227,10 @@
     <value>vor {0} Tagen gehostet</value>
   </data>
   <data name="Settings.On" xml:space="preserve">
-    <value>an</value>
+    <value>Ein</value>
   </data>
   <data name="Settings.Off" xml:space="preserve">
-    <value>aus</value>
+    <value>Aus</value>
   </data>
   <data name="Settings.Automatic" xml:space="preserve">
     <value>Automatische Lobbys</value>
@@ -252,6 +252,12 @@
   </data>
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Sonst startet es, wenn du diese App öffnest</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Wie die Konsole</value>
   </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Relay hinzufügen</value>
@@ -350,7 +356,7 @@
     <value>Automatische Lobbys sind aus. Dieser öffentlichen Lobby beitreten, solange das Spiel läuft? Wer der Lobby beitritt oder sie beobachtet, kann deine öffentliche IP-Adresse sehen, und ihre Spieler erhalten deinen Gamertag.</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
-    <value>Das Spiel wurde auf dieser Konsole nicht gefunden. Wenn du es woanders oder auf Disc hast, starte es über die Xbox Steuerung. Such dann darin nach System Link-Spielen.</value>
+    <value>Das Spiel wurde auf dieser Konsole nicht gefunden. Wenn du es woanders oder auf Disk hast, starte es über die Xbox Steuerung. Such dann darin nach System Link-Spielen.</value>
   </data>
   <data name="Box.RoomName" xml:space="preserve">
     <value>Der Name des Raums. Alle, die denselben Namen eingeben, spielen zusammen.</value>

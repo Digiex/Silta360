@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Anders start het als je deze app opent</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Zelfde als de console</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Relay toevoegen</value>
   </data>

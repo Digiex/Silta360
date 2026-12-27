@@ -289,6 +289,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Sicer se zažene, ko odpreš to aplikacijo</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Enak kot na konzoli</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Dodaj posrednika</value>
   </data>

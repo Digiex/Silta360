@@ -34,7 +34,7 @@ public sealed partial class SiltaView : UserControl
     double sparkUntil;
 
     Screen screen;
-    bool settingsOpen, noticeClosed, busy;
+    bool settingsOpen, languagesOpen, noticeClosed, busy;
     long shownAt;
     string message = "", settingsShown = "";
     // A message stands where the page says what is going on, so it goes again after a while.
@@ -57,7 +57,7 @@ public sealed partial class SiltaView : UserControl
         this.silta = silta;
         this.covers = covers ?? Covers.Get;
         InitializeComponent();
-        NoticeSeen.Text = Strings.Get("Notice.Seen");
+        SetTexts();
         On(EnterButton, EnterRoom);
         On(NewButton, NewRoom);
         On(LeaveButton, () => { Take(silta.Leave()); return Task.CompletedTask; });
@@ -89,6 +89,27 @@ public sealed partial class SiltaView : UserControl
         DetachedFromVisualTree += (_, _) => { timer.Stop(); StopSpark(); };
     }
 
+    // The texts that stay as they are, once and again when another language is picked. Refresh has the others.
+    void SetTexts()
+    {
+        static void Name(ActionButton button, string text, string legend)
+        {
+            button.Content = Strings.Get(text);
+            ButtonLegend.SetAButtonText(button, Strings.Get(legend));
+        }
+        Name(EnterButton, "Bridge.EnterRoom", "Bridge.EnterRoom.Legend");
+        Name(NewButton, "Bridge.NewRoom", "Bridge.NewRoom.Legend");
+        Name(LeaveButton, "Bridge.Leave", "Bridge.Leave");
+        ButtonLegend.SetAButtonText(UnreachableButton, Strings.Get("Bridge.NotReached.Legend"));
+        Name(SettingsButton, "Bridge.Settings", "Bridge.Settings.Legend");
+        Name(NoticeSettingsButton, "Bridge.Settings", "Bridge.Settings.Legend");
+        Name(GotItButton, "Notice.GotIt", "Notice.GotIt");
+        Name(StartButton, "Off.Start", "Off.Start");
+        ButtonLegend.SetAButtonText(Settings, Strings.Get("Settings.Change.Legend"));
+        NoticeSeenTitle.Text = Strings.Get("Notice.SeenTitle");
+        NoticeSeen.Text = Strings.Get("Notice.Seen");
+    }
+
     // Loads the plugin if it isn't, and shows the result. For the host to call once at start.
     public void EnsureLoaded()
     {
@@ -102,6 +123,12 @@ public sealed partial class SiltaView : UserControl
     {
         settingsOpen = true;
         return this;
+    }
+
+    internal SiltaView WithLanguagesOpen()
+    {
+        languagesOpen = true;
+        return WithSettingsOpen();
     }
 
     void On(ActionButton button, Func<Task> run) => button.Pressed += (_, _) => _ = Invoke(run);
@@ -211,7 +238,7 @@ public sealed partial class SiltaView : UserControl
         else if (now == Screen.Settings)
         {
             haze = Haze.Settings;
-            title = Strings.Get("Bridge.Settings");
+            title = Strings.Get(languagesOpen ? "Settings.Language" : "Bridge.Settings");
             sub = Strings.Get("Settings.Sub")
                 + (state.FramesOut + state.FramesIn > 0 ? "\n" + Strings.Format("Settings.Frames", state.FramesOut, state.FramesIn) : "");
         }
@@ -477,6 +504,12 @@ public sealed partial class SiltaView : UserControl
 
     void ShowSettings(SiltaState state)
     {
+        ButtonLegend.SetBButtonText(Settings, Strings.Get(languagesOpen ? "Bridge.Settings" : "Settings.Back.Legend"));
+        if (languagesOpen)
+        {
+            ShowLanguages();
+            return;
+        }
         var rows = new List<object>();
         void Row(string title, string detail, string value, Func<Task> run) =>
             rows.Add(new SettingItem { Title = title, Detail = detail, Value = value, Run = run });
@@ -488,17 +521,60 @@ public sealed partial class SiltaView : UserControl
                 () => { Take(silta.SetNotifications(!state.Notifications)); return Task.CompletedTask; });
         if (slot == Silta.SlotOn || slot == Silta.SlotOff)
             Row(Strings.Get("Settings.Slot"), Strings.Get("Settings.Slot.Text"), OnOff(slot == Silta.SlotOn), () => ToggleSlot(slot == Silta.SlotOn));
+        if (state.HasLanguage)
+            Row(Strings.Get("Settings.Language"), Languages.Picked.Length > 0 ? Languages.NameOf(Strings.Language) : Strings.Get("Settings.Language.Console"), "",
+                () => { (languagesOpen, languageRow) = (true, Settings.SelectedIndex); return Task.CompletedTask; });
         bool builtIn = state.RelayList.Count == 0 || state.RelayList[0] == BuiltInFirst;
         Row(Strings.Get("Settings.AddRelay"), Strings.Get("Settings.AddRelay.Text"), "+", AddRelay);
         if (!builtIn)
             Row(Strings.Get("Settings.BuiltIn"), Strings.Format("Settings.BuiltIn.Text", string.Join(", ", state.RelayList.Select(Host))), "",
                 () => { Take(silta.BuiltInRelays()); return Task.CompletedTask; });
+        ShowRows(rows, backTo >= 0 ? backTo : Settings.SelectedIndex);
+        backTo = -1;
+    }
+
+    // The settings' tiles, with the languages in their place. The one in use is marked and selected.
+    int languageRow, backTo = -1;
+    // Read when the list opens: it looks for every language's file.
+    List<(string Code, string Name)> languages;
+
+    void ShowLanguages()
+    {
+        languages ??= Languages.List().Prepend(("", Strings.Get("Settings.Language.Console"))).ToList();
+        int now = Math.Max(0, languages.FindIndex(one => one.Code == (Languages.Picked.Length > 0 ? Strings.Language : "")));
+        ShowRows(languages.Select((one, i) => (object)new SettingItem
+        {
+            Title = one.Name, Value = i == now ? "\u2022" : "", Run = () => { PickLanguage(one.Code); return Task.CompletedTask; },
+        }).ToList(), now);
+    }
+
+    void PickLanguage(string code)
+    {
+        if (!silta.SetLanguage(code))
+        {
+            Take(false);
+            return;
+        }
+        Languages.Use(code);
+        SetTexts();
+        CloseLanguages();
+    }
+
+    void CloseLanguages()
+    {
+        languagesOpen = false;
+        languages = null;
+        backTo = languageRow;
+    }
+
+    void ShowRows(List<object> rows, int select)
+    {
         // Made again only when what it shows changed, so the selection stays put.
         string key = string.Join("\u0002", rows.Cast<SettingItem>().Select(row => row.Title + "\u0001" + row.Detail + "\u0001" + row.Value));
         if (key == settingsShown)
             return;
         settingsShown = key;
-        Settings.ShowItems(rows, Math.Clamp(Settings.SelectedIndex, 0, rows.Count - 1), 0);
+        Settings.ShowItems(rows, Math.Clamp(select, 0, rows.Count - 1), 0);
     }
 
     // ---- The gamepad ----
@@ -533,7 +609,10 @@ public sealed partial class SiltaView : UserControl
             // On the bridge B is the host's: it leaves the page.
             case GamePadButton.B when screen == Screen.Settings && !busy:
                 e.Handled = true;
-                settingsOpen = false;
+                if (languagesOpen)
+                    CloseLanguages();
+                else
+                    settingsOpen = false;
                 message = "";
                 Refresh();
                 break;

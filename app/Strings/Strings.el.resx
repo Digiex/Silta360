@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Αλλιώς ξεκινά όταν ανοίγεις την εφαρμογή</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Όπως η κονσόλα</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Προσθήκη αναμεταδότη</value>
   </data>

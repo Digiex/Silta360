@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Si no, se inicia cuando abres esta app</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Igual que la consola</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Agregar un relay</value>
   </data>
@@ -341,7 +347,7 @@
     <value>Sin conexión</value>
   </data>
   <data name="Box.Unreachable" xml:space="preserve">
-    <value>Silta360 conecta las consolas directamente entre sí, y con este jugador no funcionó. Suele deberse a un router o una red móvil, en uno o ambos lados, que da a cada conexión un puerto externo distinto. Se reintenta cada medio minuto mientras ambos estén en la sala. No afecta a los demás, pero en una partida todos deben poder conectarse con el anfitrión.</value>
+    <value>Silta360 conecta las consolas directamente entre sí, y con este jugador no funcionó. Suele deberse a un enrutador o una red móvil, en uno o ambos lados, que da a cada conexión un puerto externo distinto. Se reintenta cada medio minuto mientras ambos estén en la sala. No afecta a los demás, pero en una partida todos deben poder conectarse con el anfitrión.</value>
   </data>
   <data name="Box.InRoom" xml:space="preserve">
     <value>Estás en una sala privada. ¿Sigues en ella para jugar con tus amigos o vas al lobby público del juego? Cualquiera que entre en el lobby o lo observe puede ver tu dirección IP pública, y sus jugadores reciben tu gamertag.</value>

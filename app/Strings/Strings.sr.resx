@@ -271,6 +271,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Inače se pokreće kad otvoriš ovu aplikaciju</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Isti kao na konzoli</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Dodaj relej</value>
   </data>

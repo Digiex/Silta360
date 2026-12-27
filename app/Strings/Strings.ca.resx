@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Si no, s’inicia quan obres aquesta aplicació</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>El mateix que la consola</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Afegeix un repetidor</value>
   </data>

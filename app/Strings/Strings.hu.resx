@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Különben akkor indul, amikor ezt megnyitod</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Mint a konzolon</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Közvetítő hozzáadása</value>
   </data>

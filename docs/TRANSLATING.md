@@ -22,7 +22,7 @@ The plugin's texts for the player are the notifications, the notice, the questio
 
 ## Which language is shown
 
-1. The language picked in an app, kept as `lang=<code>` in `silta360.ini`.
+1. The language picked in the app's settings, kept as `lang=<code>` in `silta360.ini`.
 2. Otherwise the console's, chosen as the console's own apps choose:
    - the country's language, for Sweden and Norway and for the countries whose language the console has no menus
      in (Denmark, Finland, Greece, Hungary, Slovakia, the Czech Republic);
@@ -32,7 +32,8 @@ The plugin's texts for the player are the notifications, the notice, the questio
 
 The app makes the same choice for its page, from the same setting and the same tables (`app/Shared/Languages.cs`).
 The console has no Bulgarian, Catalan, Croatian, Estonian, Icelandic, Romanian, Serbian or Slovenian to choose, so those
-are shown only when picked, and the app has no setting for that yet: write `lang=<code>` in `silta360.ini`.
+are shown only when picked. The settings list the languages whose files are installed, each by its own name; the two
+kinds of Chinese are listed only on a console set to that one, whose own font is the only one with all its characters.
 
 A text a file lacks is shown in English, so a translation can be done a part at a time.
 
@@ -114,8 +115,9 @@ beside the app as `Strings.<code>.resources`. The way of it is Silverdash360's. 
   `.Other` in Croatian, Czech, Romanian, Serbian and Slovak; `.One`, `.Few`, `.Many` and `.Other` in Polish and Russian; `.One`, `.Two`, `.Few`
   and `.Other` in Slovenian; `.Other` alone in Chinese, Japanese, Korean and Turkish.
 
-A new language needs no change in the code, unless it is one the console can be set to and `Languages.cs` and `src/texts.c` do not
-know, or has other forms for counts (`Strings.cs`). The standalone app shows Chinese, Japanese and Korean with fonts it
+A new language needs a line in the list of names in `Languages.cs`, which the settings show and the checks compare with
+`Language.Name`. It needs no other change in the code, unless it is one the console can be set to and `Languages.cs` and
+`src/texts.c` do not know, or has other forms for counts (`Strings.cs`). The standalone app shows Chinese, Japanese and Korean with fonts it
 takes from a Silverdash360 checkout when it is built ([BUILDING.md](BUILDING.md)).
 
 ## The website

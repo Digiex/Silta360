@@ -209,10 +209,10 @@
     <value>{0} 天前有人创建</value>
   </data>
   <data name="Settings.On" xml:space="preserve">
-    <value>开</value>
+    <value>打开</value>
   </data>
   <data name="Settings.Off" xml:space="preserve">
-    <value>关</value>
+    <value>关闭</value>
   </data>
   <data name="Settings.Automatic" xml:space="preserve">
     <value>自动大厅</value>
@@ -234,6 +234,12 @@
   </data>
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>否则会在你打开本应用时启动</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>与主机相同</value>
   </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>添加中继节点</value>

@@ -47,13 +47,13 @@
     <value>橋に戻る</value>
   </data>
   <data name="Off.Start" xml:space="preserve">
-    <value>Silta360を起動</value>
+    <value>Silta360 を起動</value>
   </data>
   <data name="Off.Title" xml:space="preserve">
     <value>橋が架かっていません</value>
   </data>
   <data name="Off.Sub" xml:space="preserve">
-    <value>この本体ではSilta360が起動していません。</value>
+    <value>この本体では Silta360 が起動していません。</value>
   </data>
   <data name="Off.Text" xml:space="preserve">
     <value>起動すると、本体を再起動するまでオンのままです。設定で、本体と同時に起動するようにもできます。</value>
@@ -62,13 +62,13 @@
     <value>公開ロビーは自動です</value>
   </data>
   <data name="Notice.Lead" xml:space="preserve">
-    <value>System Linkゲームでホストするかプレイヤーを検索すれば、あとはSilta360におまかせです。自分で参加するのはプライベートルームだけです。設定でオフにできます。</value>
+    <value>System Link ゲームでホストするかプレイヤーを検索すれば、あとは Silta360 におまかせです。自分で参加するのはプライベートルームだけです。設定でオフにできます。</value>
   </data>
   <data name="Notice.SeenTitle" xml:space="preserve">
     <value>ほかのプレイヤーに見えるもの</value>
   </data>
   <data name="Notice.Seen" xml:space="preserve">
-    <value>ゲーマータグは、接続した相手のプレイヤーに送信されます。グローバルIPアドレスは、その相手だけでなく、ゲームの公開ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。プライベートルームでは、ルーム名を知っている人だけが見ることができます。</value>
+    <value>ゲーマータグは、接続した相手のプレイヤーに送信されます。グローバル IP アドレスは、その相手だけでなく、ゲームの公開ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。プライベートルームでは、ルーム名を知っている人だけが見ることができます。</value>
   </data>
   <data name="Notice.ListedTitle" xml:space="preserve">
     <value>一覧に載るもの</value>
@@ -113,7 +113,7 @@
     <value>フレンドにコードを伝えましょう。</value>
   </data>
   <data name="Lobby.StartGame" xml:space="preserve">
-    <value>ゲームを起動して、System Linkゲームを検索してください。</value>
+    <value>ゲームを起動して、System Link ゲームを検索してください。</value>
   </data>
   <data name="Lobby.OnlyYou" xml:space="preserve">
     <value>橋の上にいるのは、まだあなただけです。</value>
@@ -134,7 +134,7 @@
     <value>この本体のゲームがホスト中です。誰かが検索するのを待っています。</value>
   </data>
   <data name="Idle.Waiting" xml:space="preserve">
-    <value>ゲームがSystem Linkを使うのを待っています。</value>
+    <value>ゲームが System Link を使うのを待っています。</value>
   </data>
   <data name="Idle.Clock" xml:space="preserve">
     <value>ネットワークから時刻を取得できませんでした。本体の時計が正しいか確認してください。</value>
@@ -235,6 +235,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>オフの場合は、このアプリを開くと起動します</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>本体と同じ</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>リレーを追加</value>
   </data>
@@ -314,25 +320,25 @@
     <value>ルームなし</value>
   </data>
   <data name="Summary.Description" xml:space="preserve">
-    <value>System Linkゲームをインターネット経由で。ルームを選んで名前を伝えるか、自動ロビーをオンにしてください。</value>
+    <value>System Link ゲームをインターネット経由で。ルームを選んで名前を伝えるか、自動ロビーをオンにしてください。</value>
   </data>
   <data name="Box.Slot" xml:space="preserve">
-    <value>本体のランチャーは、起動のたびに現在の場所からSilta360を読み込むようになります。このアプリを移動または削除する前に、必ずこの設定をオフにしてください。このように早い段階で読み込まれるプラグインに問題があると、本体が起動しなくなることがあります。ランチャーの現在の設定は、launch.ini.before-silta360として保存されます。この設定がオフの場合、Silta360はこのアプリを開くと起動します。オンにしますか？</value>
+    <value>本体のランチャーは、起動のたびに現在の場所から Silta360 を読み込むようになります。このアプリを移動または削除する前に、必ずこの設定をオフにしてください。このように早い段階で読み込まれるプラグインに問題があると、本体が起動しなくなることがあります。ランチャーの現在の設定は、launch.ini.before-silta360として保存されます。この設定がオフの場合、Silta360 はこのアプリを開くと起動します。オンにしますか？</value>
   </data>
   <data name="Box.UnreachableTitle" xml:space="preserve">
     <value>接続できません</value>
   </data>
   <data name="Box.Unreachable" xml:space="preserve">
-    <value>Silta360は本体どうしを直接接続しますが、このプレイヤーとは接続できませんでした。多くの場合、一方または両方のルーターやモバイル回線が、接続ごとに異なる外部ポートを割り当てることが原因です。両方がルームにいる間は、30秒ごとに再試行します。ほかのプレイヤーに影響はありませんが、ゲームをするには全員がホストに接続している必要があります。</value>
+    <value>Silta360 は本体どうしを直接接続しますが、このプレイヤーとは接続できませんでした。多くの場合、一方または両方のルーターやモバイル回線が、接続ごとに異なる外部ポートを割り当てることが原因です。両方がルームにいる間は、30秒ごとに再試行します。ほかのプレイヤーに影響はありませんが、ゲームをするには全員がホストに接続している必要があります。</value>
   </data>
   <data name="Box.InRoom" xml:space="preserve">
-    <value>プライベートルームに参加中です。このまま残ってフレンドとプレイしますか？それとも、ゲームの公開ロビーに移動しますか？グローバルIPアドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
+    <value>プライベートルームに参加中です。このまま残ってフレンドとプレイしますか？それとも、ゲームの公開ロビーに移動しますか？グローバル IP アドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
   </data>
   <data name="Box.AutomaticOff" xml:space="preserve">
-    <value>自動ロビーはオフです。ゲームの起動中だけ、この公開ロビーに参加しますか？グローバルIPアドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
+    <value>自動ロビーはオフです。ゲームの起動中だけ、この公開ロビーに参加しますか？グローバル IP アドレスは、ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
-    <value>この本体でゲームが見つかりませんでした。別の場所やディスクにある場合は、Xboxダッシュボードから起動してください。その後、ゲーム内でSystem Linkゲームを検索してください。</value>
+    <value>この本体でゲームが見つかりませんでした。別の場所やディスクにある場合は、Xbox ダッシュボードから起動してください。その後、ゲーム内で System Link ゲームを検索してください。</value>
   </data>
   <data name="Box.RoomName" xml:space="preserve">
     <value>ルームの名前です。同じ名前を入力した人どうしで一緒にプレイできます。</value>
@@ -362,6 +368,6 @@
     <value>起動のみ</value>
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
-    <value>Xboxダッシュボード</value>
+    <value>Xbox ダッシュボード</value>
   </data>
 </root>

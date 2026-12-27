@@ -126,13 +126,3 @@ public static class Strings
         return texts;
     }
 }
-
-// A text in XAML: {local:Text Bridge.Leave}. Looked up when the page is made, after the language is known.
-public sealed class TextExtension
-{
-    readonly string key;
-
-    public TextExtension(string key) => this.key = key;
-
-    public object ProvideValue(IServiceProvider services) => Strings.Get(key);
-}

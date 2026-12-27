@@ -204,17 +204,17 @@
       <!-- Smaller in a language whose words would reach what A does, at the right. -->
       <Viewbox Canvas.Left="78" Canvas.Top="636" MaxWidth="885" StretchDirection="DownOnly" Stretch="Uniform" ClipToBounds="False">
       <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="14">
-        <local:ActionButton x:Name="EnterButton" Content="{local:Text Bridge.EnterRoom}" adk:ButtonLegend.AButtonText="{local:Text Bridge.EnterRoom.Legend}" />
-        <local:ActionButton x:Name="NewButton" Content="{local:Text Bridge.NewRoom}" adk:ButtonLegend.AButtonText="{local:Text Bridge.NewRoom.Legend}" />
-        <local:ActionButton x:Name="LeaveButton" Content="{local:Text Bridge.Leave}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Leave}" />
-        <local:ActionButton x:Name="UnreachableButton" adk:ButtonLegend.AButtonText="{local:Text Bridge.NotReached.Legend}" />
-        <local:ActionButton x:Name="SettingsButton" Content="{local:Text Bridge.Settings}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Settings.Legend}" />
+        <local:ActionButton x:Name="EnterButton" />
+        <local:ActionButton x:Name="NewButton" />
+        <local:ActionButton x:Name="LeaveButton" />
+        <local:ActionButton x:Name="UnreachableButton" />
+        <local:ActionButton x:Name="SettingsButton" />
       </StackPanel>
       </Viewbox>
     </Canvas>
 
     <adk:TileGrid x:Name="Settings" Canvas.Left="72" Canvas.Top="440" Width="1136" Height="194" TileWidth="561" TileHeight="58" Spacing="10" Lines="2"
-                  Direction="Vertical" adk:ButtonLegend.AButtonText="{local:Text Settings.Change.Legend}" adk:ButtonLegend.BButtonText="{local:Text Settings.Back.Legend}">
+                  Direction="Vertical">
       <adk:TileGrid.TileTemplate>
         <local:XamlTile>
           <DataTemplate x:DataType="local:SettingItem">
@@ -222,7 +222,7 @@
               <Grid ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center">
                   <TextBlock Text="{Binding Title}" FontSize="22" LineHeight="25" FontWeight="Bold" />
-                  <adk:TextLabel Text="{Binding Detail}" LineHeight="23" />
+                  <adk:TextLabel Text="{Binding Detail}" IsVisible="{Binding HasDetail}" LineHeight="23" />
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0" />
               </Grid>
@@ -236,7 +236,7 @@
     <Canvas x:Name="NoticePanel">
       <Border Canvas.Left="78" Canvas.Top="444" Width="590" BorderBrush="{StaticResource Light}" BorderThickness="4,0,0,0" Padding="18,0,0,0">
         <StackPanel>
-          <TextBlock Text="{local:Text Notice.SeenTitle}" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
+          <TextBlock x:Name="NoticeSeenTitle" FontSize="26" LineHeight="34" FontWeight="Bold" Foreground="White" />
           <TextBlock x:Name="NoticeSeen" Foreground="{StaticResource Sub}" LineHeight="26" TextWrapping="Wrap" />
         </StackPanel>
       </Border>
@@ -247,14 +247,13 @@
         </StackPanel>
       </Border>
       <StackPanel Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
-        <local:ActionButton x:Name="GotItButton" Content="{local:Text Notice.GotIt}" adk:ButtonLegend.AButtonText="{local:Text Notice.GotIt}" />
-        <local:ActionButton x:Name="NoticeSettingsButton" Content="{local:Text Bridge.Settings}" adk:ButtonLegend.AButtonText="{local:Text Bridge.Settings.Legend}" />
+        <local:ActionButton x:Name="GotItButton" />
+        <local:ActionButton x:Name="NoticeSettingsButton" />
       </StackPanel>
     </Canvas>
 
     <Canvas x:Name="OffPanel">
-      <local:ActionButton x:Name="StartButton" Content="{local:Text Off.Start}" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32"
-                          adk:ButtonLegend.AButtonText="{local:Text Off.Start}" />
+      <local:ActionButton x:Name="StartButton" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32" />
       <TextBlock x:Name="OffText" Classes="sub" Canvas.Left="172" Canvas.Top="568" Width="936" TextAlignment="Center" MaxLines="2" TextTrimming="CharacterEllipsis" />
     </Canvas>
 

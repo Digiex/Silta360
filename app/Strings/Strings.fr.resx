@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Sinon, il démarre quand tu ouvres cette appli</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Comme la console</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Ajouter un relais</value>
   </data>

@@ -271,6 +271,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Altfel pornește când deschizi aplicația</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>La fel ca pe consolă</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Adaugă un releu</value>
   </data>

@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Annars startar det när du öppnar den här appen</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Samma som konsolen</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Lägg till ett relä</value>
   </data>

@@ -298,6 +298,14 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Otherwise it starts when you open this</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Language</value>
+    <comment>A setting, and the title of the list of languages.</comment>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Same as the console</value>
+    <comment>The first in the list of languages: the page is in the console's own.</comment>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Add a relay</value>
   </data>

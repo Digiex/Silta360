@@ -253,6 +253,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Ellers starter det når du åpner denne appen</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Samme som konsollen</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Legg til et relé</value>
   </data>

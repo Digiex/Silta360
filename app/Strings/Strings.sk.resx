@@ -271,6 +271,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Inak sa spustí, až keď otvoríš túto aplikáciu</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Rovnaký ako konzola</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Pridať relay</value>
   </data>

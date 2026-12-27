@@ -38,7 +38,7 @@
     <value>Crie uma partida ou procure jogadores em um jogo com System Link e o Silta360 faz o resto. Só nas salas privadas é você quem entra. Desative nas Configurações.</value>
   </data>
   <data name="Notice.Seen" xml:space="preserve">
-    <value>Sua gamertag é enviada aos jogadores com quem você se conecta. Seu endereço IP público pode ser visto por qualquer pessoa que entre em um lobby público do jogo ou o observe, não só por esses jogadores. Em uma sala privada, só quem sabe o nome da sala pode vê-lo.</value>
+    <value>Seu gamertag é enviado aos jogadores com quem você se conecta. Seu endereço IP público pode ser visto por qualquer pessoa que entre em um lobby público do jogo ou o observe, não só por esses jogadores. Em uma sala privada, só quem sabe o nome da sala pode vê-lo.</value>
   </data>
   <data name="Notice.Listed" xml:space="preserve">
     <value>O Silta360 pergunta sempre que você cria uma partida. Se você der um nome ao lobby, esse nome, o jogo e o número de jogadores ficam públicos. Se disser que não, nada fica.</value>
@@ -127,6 +127,9 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Se não, inicia quando você abre este app</value>
   </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Igual ao console</value>
+  </data>
   <data name="Settings.AddRelay.Text" xml:space="preserve">
     <value>Seus amigos precisam ter pelo menos um igual</value>
   </data>
@@ -188,10 +191,10 @@
     <value>O Silta360 conecta os consoles diretamente entre si e, com este jogador, não deu certo. Costuma ser um roteador ou uma rede móvel, de um lado ou de ambos, que dá a cada conexão uma porta externa diferente. Ele tenta de novo a cada meio minuto enquanto ambos estão na sala. Os outros não são afetados, mas na partida todos precisam de conexão com o anfitrião.</value>
   </data>
   <data name="Box.InRoom" xml:space="preserve">
-    <value>Você está em uma sala privada. Ficar nela e jogar com seus amigos ou ir para o lobby público do jogo? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem sua gamertag.</value>
+    <value>Você está em uma sala privada. Ficar nela e jogar com seus amigos ou ir para o lobby público do jogo? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem seu gamertag.</value>
   </data>
   <data name="Box.AutomaticOff" xml:space="preserve">
-    <value>Os lobbies automáticos estão desativados. Entrar neste lobby público enquanto o jogo estiver aberto? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem sua gamertag.</value>
+    <value>Os lobbies automáticos estão desativados. Entrar neste lobby público enquanto o jogo estiver aberto? Qualquer pessoa que entre no lobby ou o observe pode ver seu endereço IP público, e os jogadores do lobby recebem seu gamertag.</value>
   </data>
   <data name="Box.NotFound" xml:space="preserve">
     <value>O jogo não foi encontrado neste console. Se você o tem em outro lugar ou em disco, inicie-o pelo Menu Xbox. Depois procure partidas de System Link nele.</value>

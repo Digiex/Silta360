@@ -27,6 +27,7 @@ public static class Previews
         public override bool Leave() { Now.Room = ""; Now.InRoom = false; Now.PeerList.Clear(); return true; }
         public override bool SetAutomatic(bool on) { Now.Automatic = on; return true; }
         public override bool SetNotifications(bool on) { Now.Notifications = on; return true; }
+        public override bool SetLanguage(string code) => true;
         public override bool AddRelay(string url) { Now.RelayList.Add(url); return true; }
         public override bool BuiltInRelays() { Now.RelayList.Clear(); return true; }
         public override bool Browse() => Now.Browsing = true;
@@ -37,7 +38,7 @@ public static class Previews
 
     static SiltaState State(params SiltaPeer[] peers) => new()
     {
-        Loaded = true, Automatic = true, HostWatch = true, HasNotifications = true, HasGames = true, Browsing = true, ClockFromNetwork = true,
+        Loaded = true, Automatic = true, HostWatch = true, HasNotifications = true, HasLanguage = true, HasGames = true, Browsing = true, ClockFromNetwork = true,
         Relays = 3, RelaysUp = 3, InRoom = peers.Length > 0, PeerList = peers.ToList(), Peers = peers.Length,
     };
 
@@ -65,7 +66,10 @@ public static class Previews
     public static void UseLanguage()
     {
         if (Environment.GetEnvironmentVariable("SILTA_LANG") is { Length: > 0 } language)
-            Strings.Use(language, AppContext.BaseDirectory);
+        {
+            Languages.Start(AppContext.BaseDirectory);
+            Languages.Use(language);
+        }
     }
 
     static SiltaView View(SiltaState state, params string[] rooms)
@@ -119,6 +123,8 @@ public static class Previews
         return View(state).WithSettingsOpen();
     }
 
+    public static Control LanguageList() => View(LobbyState()).WithLanguagesOpen();
+
     // As full as it gets: every player, the longest names, and one that can't be reached.
     public static Control Crowded()
     {
@@ -139,7 +145,7 @@ public static class Previews
     public static Control OldPlugin()
     {
         SiltaState state = State();
-        state.HasGames = state.HasNotifications = state.Browsing = false;
+        state.HasGames = state.HasNotifications = state.HasLanguage = state.Browsing = false;
         state.Relays = state.RelaysUp = 0;
         return View(state);
     }

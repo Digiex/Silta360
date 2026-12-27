@@ -35,6 +35,7 @@ public sealed class SiltaState
     public List<string> RelayList = new();
     public bool Notifications = true;
     public bool HasNotifications; // false with a plugin older than the setting
+    public bool HasLanguage; // the same
     public bool HasGames; // false with a plugin older than the directory
     public bool Browsing;
     public List<SiltaGame> Games = new();
@@ -89,12 +90,14 @@ public static class Silta
     const int CountedEnd = GamesEnd + GameSlots * 4;
     const int CodeBytes = 8, LabelBytes = 32;
     // Where each plugin generation's fields end: one that has lobby codes fills at least LobbyEnd, one that has the
-    // players' names all of StateBytes.
+    // players' names at least NamesEnd, and so on.
     const int LobbyEnd = CountedEnd + GameSlots * (CodeBytes + LabelBytes) + CodeBytes + LabelBytes + 4;
     const int PeerNameBytes = 16;
     const int NamesEnd = LobbyEnd + PeerSlots * PeerNameBytes;
     const int NoticeEnd = NamesEnd + 4;
-    const int StateBytes = NoticeEnd + 4;
+    const int UnreachableEnd = NoticeEnd + 4;
+    // Then this build's version, the newer release's and the language picked.
+    const int StateBytes = UnreachableEnd + 16 + 16 + 12;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -173,7 +176,8 @@ public static class Silta
         state.Automatic = Word(raw, 10) != 0;
         if (Word(raw, 0) >= NoticeEnd)
             state.NoticeSeen = Word(raw, NamesEnd / 4) != 0;
-        if (Word(raw, 0) >= StateBytes)
+        state.HasLanguage = Word(raw, 0) >= StateBytes;
+        if (Word(raw, 0) >= UnreachableEnd)
             state.Unreachable = (int)Math.Min(Word(raw, NoticeEnd / 4), 16u);
         state.InLobby = Word(raw, 11) != 0;
         state.TitleId = Word(raw, 12);
@@ -271,6 +275,8 @@ public static class Silta
     public const int RelayMax = 63;
     public static bool AddRelay(string url) => Request("r " + url);
     public static bool SetNotifications(bool on) => Request(on ? "n 1" : "n 0");
+    // The language of the plugin's texts, kept for the page's too; "" goes back to the console's.
+    public static bool SetLanguage(string code) => Request(code.Length > 0 ? "g " + code : "g");
     // Has the plugin read the public directory of hosted games for the next minute and a half.
     public static bool Browse() => Request("b");
     // Joins a room for one game: not kept over a restart, and a game's lobby is left when that game ends.

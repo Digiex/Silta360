@@ -235,6 +235,12 @@
   <data name="Settings.Slot.Text" xml:space="preserve">
     <value>Kapalıysa bu uygulamayı açınca başlar</value>
   </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Settings.Language.Console" xml:space="preserve">
+    <value>Konsolla aynı</value>
+  </data>
   <data name="Settings.AddRelay" xml:space="preserve">
     <value>Aktarıcı ekle</value>
   </data>
