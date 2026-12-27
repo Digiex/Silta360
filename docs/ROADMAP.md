@@ -130,10 +130,36 @@ the README's table.
 
 ## 6. Release
 
-- [ ] One download with the licence texts; a store listing.
-- [ ] A short user guide and a list of tested games.
+- [x] The two packages, each with the plugin, the guide and the licence texts: the standalone app
+  (`Silta360-VERSION.zip`, which names the plugin for a launcher's slot) and the Silverdash360 plugin
+  (`Silta360-Silverdash-VERSION.zip`). `tools/package.py` makes them and their store manifests, and stops when
+  something is wrong with either; see BUILDING.md. Both pass the Silverdash360 store's own checks.
+- [x] A user guide: [GUIDE.md](GUIDE.md), also in both packages.
+- [ ] A list of tested games.
+- [ ] The first release, and the store listing. The store lists the Silverdash plugin, for Silverdash's users;
+  the standalone app is a download for everyone else.
+- [ ] The app compiled ahead of time, as the kit's release workflow does, so it starts faster.
+- [ ] A release workflow that builds the packages on GitHub.
 
-## 7. Live-style matchmaking (research)
+## 7. Title updates
+
+Players need the same title update of a game: a game with another version usually refuses a host or does not
+show it. Nothing in Silta360 looks at the version yet, so two players in one lobby can fail to see each other
+with no word of why.
+
+- [ ] Read the running game's version, and say so when players in a lobby have different ones.
+- [ ] Decide whether lobbies are separated by version. For: players only meet those they can play with.
+  Against: the shared lobby's name is what a xenia-edge player types, and a version in it is one more thing to
+  get right; a game whose update did not change its network code would be split for nothing.
+
+What xenia-edge does (read in its source at 078e75d89): the game's LAN key, from the executable's header, is what
+separates games; broadcasts made with another key do not decode. The title ID and the version are sent in the
+clear beside each broadcast, and are compared only for a broadcast that fails to decode, to tell the game "older"
+or "newer" when it asks. The version is in its public session listings too, but nothing filters by it and no
+peer is refused over it. An update that changed the LAN key would split players by itself; whether any does was
+not checked.
+
+## 8. Live-style matchmaking (research)
 
 - [ ] Find out whether a console's network stack will exchange keys under an online-type session key with no
   Xbox Live behind it. The answer decides whether this is feasible.

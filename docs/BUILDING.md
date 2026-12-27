@@ -132,6 +132,35 @@ Copy `app/Silta360.Plugin/bin/Release/Plugins/silta360` into the `Plugins` folde
 `siltaload.dll` is loaded from the plugin's folder at the address it was linked for and is not moved, so
 `DLL_BASE` must be free in Silverdash; the default was.
 
+## The packages of a release
+
+```sh
+MBEDTLS=... SECP256K1=... LIBJUICE=... python tools/package.py --licenses PATH_TO_ADK_RELEASE/runtime/licenses
+```
+
+Build the console parts first, with none of the development options. The script builds the app and the
+Silverdash plugin with the version of `src/update.h` (`plugin.json` must say the same) and writes to
+`out/release`:
+
+| | |
+|---|---|
+| `Silta360-VERSION.zip` | The standalone app. Its `silta360.xex` is also what a launcher's plugin slot loads |
+| `Silta360-Silverdash-VERSION.zip` | The Silverdash360 plugin: the contents of `Plugins\silta360` |
+| `silverdash-app.json`, `icon.png` | The manifest for the [Silverdash360 store](https://github.com/Digiex/Silverdash360-Store/blob/main/FORMAT.md) |
+
+Each zip has its files at its root, with [GUIDE.md](GUIDE.md), the licence and a `licenses` folder
+([THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) says where each text comes from; the three variables are the
+checkouts the plugin was built from, here as paths `python` can open). The script stops, and writes nothing, when
+the plugin in `out/` is a development build or of another version, when a build left out the plugin's
+translations, the fonts or the certificates, when a package's plugin is not the one in `out/`, when settings, logs
+or test titles are among the files, or when a licence text is missing. Covers the app fetched while it ran in its
+build folder are left out. `--no-build` packages what the last `dotnet build` left; `--min-silverdash` is the
+lowest Silverdash360 the plugin's manifest names (1.1).
+
+A release is the tag `v` and the version, with those four files as its assets. The store lists one package for
+each repository, and from this one it is the Silverdash plugin: Silverdash's users get the page inside their
+dashboard, and the standalone app is the download for everyone else.
+
 ## Controlling the plugin
 
 Apps on the console send the plugin one-line commands and read its state through `siltaload.dll`
