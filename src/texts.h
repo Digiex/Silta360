@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 
-#include "strings_gen.h"
+#include "texts_gen.h"
 
 enum { STRINGS_CODE_BYTES = 12, STRINGS_CANDIDATES = 4 };
 

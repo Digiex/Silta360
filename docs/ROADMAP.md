@@ -28,8 +28,8 @@ the README's table.
 
 - [ ] **Languages.** The plugin's texts come from `strings/Plugin.resx`, and a translation is a file beside the
   plugin ([TRANSLATING.md](TRANSLATING.md)). Done and tested on a PC: the file reader, placeholders, the choice of
-  language, the checks, and a Finnish translation. Not yet run on a console; which characters the console draws is
-  from its fonts' tables and wants confirming there, Japanese, Korean and Chinese above all.
+  language, the checks, and a Finnish translation. Not yet run on a console; which characters the console draws
+  (`strings/font.map`) is from app copies of its fonts and wants confirming there.
 
 ## 2. Settings and a control channel
 

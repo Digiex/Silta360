@@ -1,7 +1,7 @@
 #!/bin/bash
 # strings.sh: the plugin's texts and languages, with out/silta.exe (build_pc.sh). No network.
 set -e
-S=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d); X=$S/out/silta.exe
+S=$(cd "$(dirname "$0")/.." && pwd); T=$S/out/strings-test; rm -rf $T; mkdir -p $T; X=$S/out/silta.exe
 P=$(command -v python3 || command -v python)
 fail() { echo "FAIL: $1"; exit 1; }
 $P $S/tools/strings.py check || fail "the checks of the translations"

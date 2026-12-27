@@ -14,7 +14,7 @@ M=${MBEDTLS:?path to Mbed TLS}; K=${SECP256K1:?path to secp256k1}; J=${LIBJUICE:
 D=$S/out; [ -n "$DEV_PORT$LOG_ADDRESS$LOG_FILE$LOBBY_MEMBERS" ] && D=$S/out/dev
 rm -rf $O/own $O/juice; mkdir -p $O/mbed $O/own $O/juice $D
 printf '%s\n' '-DMBEDTLS_CONFIG_FILE="<mbedtls_config.h>"' "-I$S/cfg" "-I$O" -DLINK_XENON > $O/cfg.rsp
-python3 $S/tools/strings.py header $O/strings_gen.h
+python3 $S/tools/strings.py header $O/texts_gen.h
 [ -n "$LOG_ADDRESS" ] && echo "-DLOG_ADDRESS=$LOG_ADDRESS" >> $O/cfg.rsp
 [ -n "$DEV_PORT" ] && echo "-DSILTA_DEV_PORT=$DEV_PORT" >> $O/cfg.rsp
 # For testing overflow lobbies with few members.
@@ -42,7 +42,7 @@ if [ $ICE = juice ]; then
 	done
 	JUICE="$O/juice/*.o"
 fi
-OWN="util nostr ws relay room directory update strings ice_$ICE plat_xenon libc_min juice_shim main_xenon ask hook ping host_xenon link_calloc secp_calls"
+OWN="util nostr ws relay room directory update texts ice_$ICE plat_xenon libc_min juice_shim main_xenon ask hook ping host_xenon link_calloc secp_calls"
 for f in $OWN; do
 	$CC -Wall -Wextra @$O/cfg.rsp -DSECP256K1_STATIC -I$X/include -I$M/include -I$K/include -DJUICE_STATIC \
 		-include $S/shim/juice_port.h -I$J/include -I$S/shim -c $S/src/$f.c -o $O/own/$f.o
@@ -53,7 +53,7 @@ cd $X
 ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
-TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -fno-tree-loop-distribute-patterns -Wall -Wextra -Iinclude -I$S/src -I$O"
+TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -fno-tree-loop-distribute-patterns -Wall -Wextra -Iinclude -I$S/src"
 for f in loader linktest dialogtest load load_dll control_client slot; do $TC -c $S/src/$f.c -o $O/$f.o; done
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex

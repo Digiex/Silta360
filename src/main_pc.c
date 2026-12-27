@@ -12,7 +12,7 @@
 #include "directory.h"
 #include "plat.h"
 #include "room.h"
-#include "strings.h"
+#include "texts.h"
 #include "update.h"
 #include "ws.h"
 

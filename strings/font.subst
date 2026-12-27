@@ -1,0 +1,10 @@
+# Letters the console's fonts lack, and what is shown in their place: a letter that looks the same.
+# LETTER SHOWN..., in hex. Only where a reader of the language would hardly notice.
+0218 015E   # Romanian S with comma below: with cedilla
+0219 015F
+021A 0162   # Romanian T with comma below: with cedilla
+021B 0163
+0132 0049 004A   # Dutch IJ as one letter: as two
+0133 0069 006A
+2011 002D   # non-breaking hyphen
+202F 00A0   # narrow no-break space

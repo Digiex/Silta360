@@ -1,6 +1,6 @@
-// See strings.h.
+// See texts.h.
 #define STRINGS_TABLES
-#include "strings.h"
+#include "texts.h"
 
 #include <string.h>
 

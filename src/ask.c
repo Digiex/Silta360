@@ -5,7 +5,7 @@
 #include "xsdk/kernel.h"
 
 #include "plat.h"
-#include "strings.h"
+#include "texts.h"
 
 enum { STILL_UP = 997, TYPED_CHARS = 64 };
 

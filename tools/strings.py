@@ -19,23 +19,42 @@ SOURCE = os.path.join(HERE, '..', 'strings')
 
 # The most 16-bit units the console shows, by the kind of text, and how long each placeholder can get.
 NOTIFICATION, BOX, BUTTON = 109, 255, 32
-GAMERTAG, CODE, ROOM, ROOM_SHOWN = 15, 5, 79, 14
+GAMERTAG, CODE, ROOM, ROOM_SHOWN, ROOM_BOX = 15, 5, 79, 14, 48
 ARGUMENTS = {'Notify.PlayerConnectedLobby': GAMERTAG, 'Notify.PlayerConnected': GAMERTAG,
     'Notify.PlayerDisconnectedLobby': GAMERTAG, 'Notify.PlayerDisconnected': GAMERTAG, 'Notify.InRoom': ROOM,
-    'Button.StayInRoom': ROOM_SHOWN, 'Box.PrivateRoom': ROOM_SHOWN, 'Text.PlayersLobby': GAMERTAG}
+    'Button.StayInRoom': ROOM_SHOWN, 'Box.PrivateRoom': ROOM_BOX, 'Text.PlayersLobby': GAMERTAG}
 # Lobby names travel as UTF-8 in 31 bytes; "a player" stands where a gamertag does.
 BYTES = {'Text.PlayersLobby': 31, 'Text.MyLobby': 31}
 UNITS = {'Text.APlayer': GAMERTAG}
 
-# What the console's system font draws (docs/TRANSLATING.md): inclusive ranges, from the font's character table.
-# Western and Central European Latin, Greek, Cyrillic and common punctuation. Not yet here: Japanese, Korean and
-# Chinese, which the console has in other fonts, until it is seen on a console that a text from the plugin gets them.
-DRAWN = [(0x20, 0x7E), (0xA0, 0xFF), (0x102, 0x107), (0x10C, 0x111), (0x118, 0x11B), (0x131, 0x131), (0x139, 0x13A),
-    (0x13D, 0x13E), (0x141, 0x144), (0x147, 0x148), (0x150, 0x155), (0x158, 0x15B), (0x15E, 0x165), (0x16E, 0x171),
-    (0x178, 0x17E), (0x384, 0x386), (0x388, 0x38A), (0x38C, 0x38C), (0x38E, 0x3A1), (0x3A3, 0x3CE), (0x401, 0x40C),
-    (0x40E, 0x44F), (0x451, 0x45C), (0x45E, 0x45F), (0x490, 0x491), (0x2013, 0x2015), (0x2018, 0x201A),
-    (0x201C, 0x201E), (0x2020, 0x2022), (0x2026, 0x2026), (0x2030, 0x2030), (0x2039, 0x203A), (0x20AC, 0x20AC),
-    (0x2122, 0x2122)]
+# What the console's system fonts draw is in strings/font.map, made from the fonts by tools/fontmap.py. A letter
+# they lack can stand in strings/font.subst with what is shown in its place: a letter that looks the same. The
+# language files get the replacement; the .resx keeps the right letter.
+def read_map():
+    drawn = []
+    for line in open(os.path.join(SOURCE, 'font.map'), encoding='utf-8'):
+        line = line.split('#')[0].strip()
+        if line:
+            ends = line.split('-')
+            drawn.append((int(ends[0], 16), int(ends[-1], 16)))
+    return drawn
+
+def read_subst(drawn):
+    subst = {}
+    for line in open(os.path.join(SOURCE, 'font.subst'), encoding='utf-8'):
+        line = line.split('#')[0].split()
+        if len(line) >= 2:
+            subst[chr(int(line[0], 16))] = ''.join(chr(int(c, 16)) for c in line[1:])
+    for letter, shown in subst.items():
+        if not all(has(drawn, c) for c in shown):
+            sys.exit('strings: font.subst: U+%04X is replaced with something the fonts lack too' % ord(letter))
+    return subst
+
+def has(drawn, c):
+    return any(a <= ord(c) <= b for a, b in drawn)
+
+def replaced(text, subst):
+    return ''.join(subst.get(c, c) for c in text)
 
 def read(path):
     rows = {}
@@ -54,9 +73,10 @@ def limit(name):
     return {'Notify': NOTIFICATION, 'Box': BOX, 'Button': BUTTON}.get(name.split('.')[0])
 
 
-def check(code, rows, english, drawn):
+def check(code, rows, english, drawn, subst):
     problems = []
     for name, text in rows.items():
+        text = replaced(text, subst)
         if name not in english:
             problems.append('%s: no such text in English' % name)
             continue
@@ -74,7 +94,7 @@ def check(code, rows, english, drawn):
             problems.append('%s: a line break' % name)
         if name.startswith('Language.'):
             continue
-        missing = sorted(set(c for c in text if not any(a <= ord(c) <= b for a, b in drawn)))
+        missing = sorted(set(c for c in text if not has(drawn, c)))
         if missing:
             problems.append('%s: the console cannot draw %s' % (name, ' '.join('%s (U+%04X)' % (c, ord(c)) for c in missing)))
     return ['%s: %s' % (code, p) for p in problems]
@@ -85,10 +105,12 @@ def load():
     translations = {}
     for path in sorted(glob.glob(os.path.join(SOURCE, 'Plugin.*.resx'))):
         translations[os.path.basename(path)[len('Plugin.'):-len('.resx')].lower()] = read(path)
-    problems = check('en', english, english, DRAWN)
+    drawn = read_map()
+    subst = read_subst(drawn)
+    problems = check('en', english, english, drawn, subst)
     for code, rows in translations.items():
-        problems += check(code, rows, english, DRAWN)
-    return english, translations, problems
+        problems += check(code, rows, english, drawn, subst)
+    return english, translations, problems, subst
 
 
 def c_string(text):
@@ -111,7 +133,7 @@ def header(english, path):
             out.write(text)
 
 
-def files(english, translations, folder):
+def files(english, translations, folder, subst):
     os.makedirs(folder, exist_ok=True)
     for code, rows in translations.items():
         # A country's file has only what the country says differently: the language's is under it.
@@ -121,11 +143,11 @@ def files(english, translations, folder):
             out.write('# Silta360 in %s. Made from strings/Plugin.%s.resx: change that, not this.\n' % (merged.get('Language.Name', code), code))
             for name in english:
                 if name in merged and merged[name]:
-                    out.write('%s=%s\n' % (name, merged[name]))
+                    out.write('%s=%s\n' % (name, replaced(merged[name], subst)))
 
 
 def main():
-    english, translations, problems = load()
+    english, translations, problems, subst = load()
     for problem in problems:
         print('strings: ' + problem, file=sys.stderr)
     if problems:
@@ -133,7 +155,7 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == 'header':
         header(english, sys.argv[2])
     elif len(sys.argv) == 3 and sys.argv[1] == 'files':
-        files(english, translations, sys.argv[2])
+        files(english, translations, sys.argv[2], subst)
     elif sys.argv[1:] != ['check']:
         print(__doc__, file=sys.stderr)
         return 2

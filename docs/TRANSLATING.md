@@ -43,26 +43,38 @@ language's (`Plugin.es.resx`).
   or code, a message box 255, a button 32. A suggested lobby name is 31 bytes, since other players are sent it.
 - **Placeholders.** The same ones as in English. The plugin also checks this when it reads a file, and shows
   English for a text that fails.
-- **Characters.** Only what the console's own font draws. The plugin shows its texts through the system, with the
+- **Characters.** Only what the console's own fonts draw (below). The plugin shows its texts through the system, with the
   system's fonts, so a character the font lacks would be an empty box.
 
 ## Characters the console can draw
 
-From the character tables of the console's two fonts:
+[`strings/font.map`](../strings/font.map) lists them, and the checks hold every translation to it. It is made from
+the fonts' own character tables with `tools/fontmap.py FONT.ttf ...`, which keeps what all the given fonts have;
+the fonts are the console's and are not in this repository.
+
+**The map here is not yet from a console's own font files.** Those are stored in a protected form that this
+project does not undo. It is from plain copies of the same two fonts as apps for the console carry them, which may
+differ from what a console of today has: the console has menus in Turkish, and these copies lack three Turkish
+letters. What a console really draws wants confirming there; a development build shows any text in a message box
+and a notification for it (`G TEXT` on its command port).
+
+By this map:
 
 | | |
 |---|---|
-| Drawn | Western and Central European Latin, Greek, Cyrillic, and the usual punctuation (`“ ” ‘ ’ … – — € ™`) |
-| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Norwegian, Polish, Portuguese, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
-| Letters missing | Turkish `Ğ ğ İ`, Romanian `Ș ș Ț ț`, Latvian and Lithuanian letters with macrons and ogoneks |
+| Drawn | Western and Central European Latin, Greek, Cyrillic, the usual punctuation (`“ ” ‘ ’ … – — € ™`), kana, and the Chinese characters both fonts share |
+| Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
+| Letters missing | Turkish `Ğ ğ İ`, Latvian and Lithuanian letters with macrons and ogoneks |
 | Not drawn at all | Arabic, Hebrew, Thai, Vietnamese |
-| Not yet allowed | Japanese, Korean, Chinese |
+| Unsure | Japanese, Korean and Chinese: each is whole in only one of the fonts, and which font a text from the plugin gets on a console set to another language is not known |
 
-The tables read were copies of the fonts that are older than the ones in a current console, and the console has
-menus in Turkish, so its own fonts may have more. Japanese, Korean and Chinese are in the console's fonts; what is
-not known is whether a text from the plugin gets them on a console set to another language, and Simplified Chinese
-is in a font that only some consoles have. Until that is seen on a console, the checks refuse them. A development
-build shows any text in a message box and a notification for this (`G TEXT` on its command port).
+### A similar letter for a missing one
+
+[`strings/font.subst`](../strings/font.subst) names letters the fonts lack and what is shown in their place. It is
+for letters a reader would hardly tell apart: Romanian `Ș ș Ț ț` are shown with a cedilla (`Ş ş Ţ ţ`), Dutch `ĳ` as
+`ij`. The `.resx` keeps the right letter; the replacement is made when the language files are written, so a later
+map that has the letter needs only the line taken out. A replacement that changes how a word reads, such as
+Turkish `ğ` as `g`, is not in the file; that is for a speaker of the language to decide.
 
 ## The file the plugin reads
 

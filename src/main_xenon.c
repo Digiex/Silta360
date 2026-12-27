@@ -23,7 +23,7 @@
 #include "nostr.h"
 #include "room.h"
 #include "ping.h"
-#include "strings.h"
+#include "texts.h"
 #include "update.h"
 #include "roots.h"
 #include "ws.h"
@@ -295,9 +295,12 @@ static void ping_report(void)
 	plat_log("main: ping limit: %s", SAID[ping_state]);
 }
 
+static char language_picked[STRINGS_CODE_BYTES], language_shown[STRINGS_CODE_BYTES];
+
 static void report(room *joined)
 {
 	ping_report();
+	plat_log("main: language %s", language_shown);
 	uint32_t base, bytes, used, peak, failed;
 	plat_xenon_memory(&base, &bytes, &used, &peak, &failed);
 	plat_log("main: room %s, relays up %d, peers %d; frames out %u (%u to one peer), in %u, dropped %u, refused %u; "
@@ -362,7 +365,7 @@ static void notify_logged(const char *text, const char *logged)
 	plat_log("main: notification: %s (0x%08X)", NT_SUCCESS(status) ? "handed to the system" : "NO THREAD", (unsigned)status);
 }
 
-// A text of strings.h as a notification, with its {0}. The log gets it in English, and logged_argument in place of
+// A text of texts.h as a notification, with its {0}. The log gets it in English, and logged_argument in place of
 // the argument: another player's name is shown, never logged.
 static void say_logged(int id, const char *argument, const char *logged_argument)
 {
@@ -591,10 +594,8 @@ static void settings_locate(HANDLE module)
 	memcpy(settings_path + folder, FILE_NAME, sizeof FILE_NAME);
 }
 
-// --- The language of the texts (strings.h): "lang=CODE" in the settings for one the player picked in an app,
+// --- The language of the texts (texts.h): "lang=CODE" in the settings for one the player picked in an app,
 // otherwise the console's. Its file is lang\silta360.CODE.txt beside the plugin; without one, English. ---
-
-static char language_picked[STRINGS_CODE_BYTES], language_shown[STRINGS_CODE_BYTES];
 
 static void language_load(void)
 {
@@ -1272,7 +1273,10 @@ static void named_tick(void)
 					shown[buttons_made] = -1;
 					buttons[buttons_made++] = str(STR_Button_MoreLobbies);
 				}
-				(void)str_format(question, sizeof question, str(STR_Box_PrivateRoom), room, NULL);
+				char whole[49]; // As much of a long name as leaves the question room in the box.
+				strncpy(whole, room_name, sizeof whole - 1);
+				whole[sizeof whole - 1] = 0;
+				(void)str_format(question, sizeof question, str(STR_Box_PrivateRoom), whole, NULL);
 				if (ask_choice("Silta360", question, buttons, buttons_made)) {
 					quiet_until_ms = now + RETRY_MS;
 					ask_again = 1;
