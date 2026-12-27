@@ -59,7 +59,7 @@ public static class Languages
         folder = from;
         try
         {
-            (language, country) = (XGetLanguage(), XamGetLocale());
+            (language, country) = (XamGetLanguage(), XamGetLocale());
             console = true;
         }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException) { } // On a PC.
@@ -133,8 +133,9 @@ public static class Languages
         return name.StartsWith("nn") || name.StartsWith("no") ? "nb" : name.Length > 0 ? name : Strings.BaseLanguage;
     }
 
-    [DllImport("xam.xex", EntryPoint = "#973")]
-    static extern uint XGetLanguage();
+    // Not XGetLanguage (#973), which gives English on a console set to a language after the ninth, such as Polish.
+    [DllImport("xam.xex", EntryPoint = "#978")]
+    static extern uint XamGetLanguage();
     [DllImport("xam.xex", EntryPoint = "#1193")]
     static extern uint XamGetLocale();
 }

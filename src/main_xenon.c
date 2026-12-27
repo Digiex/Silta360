@@ -597,6 +597,16 @@ static void settings_locate(HANDLE module)
 // --- The language of the texts (texts.h): "lang=CODE" in the settings for one the player picked in an app,
 // otherwise the console's. Its file is lang\silta360.CODE.txt beside the plugin; without one, English. ---
 
+// The console's language, 0 when it cannot be read. Not XGetLanguage's answer: that knows only the first nine and
+// gives English on a console set to a later one (Polish, Russian, Swedish, Turkish, Norwegian, Dutch, Simplified Chinese).
+static uint32_t console_language(void)
+{
+	uint32_t language = 0;
+	uint16_t bytes = 0;
+	const NTSTATUS status = ExGetXConfigSetting(XCONFIG_USER_CATEGORY, XCONFIG_USER_LANGUAGE, &language, sizeof language, &bytes);
+	return status < 0 ? 0 : language;
+}
+
 static void language_load(void)
 {
 	static const char SETTINGS_NAME[] = "silta360.ini";
@@ -605,7 +615,7 @@ static void language_load(void)
 	const size_t length = strlen(settings_path);
 	const size_t folder = length >= sizeof SETTINGS_NAME - 1 ? length - (sizeof SETTINGS_NAME - 1) : 0;
 	// Countries up to 111 and locales up to 43, as the system's own call for the locale asks.
-	const uint32_t language = XGetLanguage(), country = XamGetLocaleEx(111, 43);
+	const uint32_t language = console_language(), country = XamGetLocaleEx(111, 43);
 	const int count = str_candidates(language_picked, language, country, candidates);
 	(void)str_use(NULL, 0);
 	strcpy(language_shown, "en");
