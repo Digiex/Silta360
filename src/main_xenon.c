@@ -613,6 +613,9 @@ static void language_load(void)
 		buffer name = { path, 0, sizeof path - 1, 0 };
 		if (!strcmp(candidates[i], "en"))
 			break;
+		// Only a console set to Traditional Chinese draws with the font that has all of its characters.
+		if (!strncmp(candidates[i], "zh-hant", 7) && language != 8)
+			continue;
 		memcpy(path, settings_path, folder);
 		name.length = (uint32_t)folder;
 		put(&name, "lang\\silta360.");

@@ -53,7 +53,7 @@ the fonts' own character tables with `tools/fontmap.py FONT.ttf`; the font is th
 
 The console draws its texts with one font for nearly every language, the one that also has Japanese and Korean;
 only a console set to Chinese uses another. The map is of that one font, so a translation is checked against what
-a console set to any language but Chinese shows.
+a console set to any language but Chinese shows. A language can have a map of its own, `font.<code>.map`.
 
 **The map here is not yet from a console's own font file.** That is stored in a protected form that this project
 does not undo. It is from a plain copy of the same font as apps for the console carry it, which may differ from
@@ -69,7 +69,7 @@ By this map:
 | Languages that fit | Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Ukrainian |
 | Letters missing | Turkish `Ğ ğ İ`, Latvian and Lithuanian letters with macrons and ogoneks |
 | Not drawn at all | Arabic, Hebrew, Thai, Vietnamese |
-| Not yet | Chinese. A console set to Chinese draws with a Chinese font, and any other console lacks the characters only that font has; Chinese translations want a map of their own, used for them alone |
+| Chinese | Traditional Chinese (`zh-hant`) is checked against a map of its own, `strings/font.zh-hant.map`, of the font a console set to that language draws with; the plugin shows it only on such a console, since any other lacks the characters only that font has. Simplified Chinese (`zh-hans`) is checked against the main map: its own font is on some consoles only, and the others draw it with the main font |
 
 ### A similar letter for a missing one
 
