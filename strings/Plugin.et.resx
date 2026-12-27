@@ -86,7 +86,7 @@
     <value>OK</value>
   </data>
   <data name="Box.NameLobby" xml:space="preserve">
-    <value>Pane oma lobile nimi, et avada see mängijatele interneti kaudu. Nimi on avalik ja liituvatele mängijatele saadetakse sinu gamertag. Tagasi jätab mängu sinu enda võrku.</value>
+    <value>Pane oma lobile nimi, et avada see mängijatele interneti kaudu. Nimi on avalik ja liituvatele mängijatele saadetakse sinu gamertag. Nupp B jätab mängu sinu enda võrku.</value>
   </data>
   <data name="Text.PlayersLobby" xml:space="preserve">
     <value>Mängija {0} lobi</value>

@@ -86,7 +86,7 @@
     <value>D’acord</value>
   </data>
   <data name="Box.NameLobby" xml:space="preserve">
-    <value>Posa nom al teu lobby per obrir-lo als jugadors per Internet. El nom és públic, i els jugadors que hi entrin reben el teu gamertag. Amb Enrere, la partida es queda a la teva xarxa local.</value>
+    <value>Posa nom al teu lobby per obrir-lo als jugadors per Internet. El nom és públic, i els jugadors que hi entrin reben el teu gamertag. Amb B, la partida es queda a la teva xarxa local.</value>
   </data>
   <data name="Text.PlayersLobby" xml:space="preserve">
     <value>Lobby de {0}</value>
