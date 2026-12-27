@@ -153,16 +153,15 @@ body .ic-ok .ic{display:block;width:56px;height:56px;margin-left:27px}
 .empty{flex-direction:column;align-items:flex-start;gap:20px}
 .empty .ship{width:min(320px,100%)}}
 @media(max-width:860px){nav .dx{display:none}}
-@media(max-width:700px){nav .ln{flex-shrink:1;min-width:0;overflow-x:auto;scrollbar-width:none}}
-@media(max-width:480px){nav .ln{gap:14px;font-size:15px}.ln a:nth-child(1){display:none}}
+@media(max-width:700px){nav{flex-wrap:wrap}.wm{flex:1}nav .ln{order:1;flex:0 0 100%;flex-wrap:wrap;gap:4px 20px;margin-top:-10px}.ht{padding-top:132px}}
 @media(max-width:600px){
 .wm{flex:1}
 nav{gap:18px;padding:20px 5%}
-.ln{gap:16px;flex:none;font-size:16px}
+.ln{font-size:16px}
 .ln a:nth-child(4){display:none}
 .hero{height:640px}
 .hero>svg{left:calc(50% + 330px);bottom:-190px}
-.ht{padding-top:84px}
+.ht{padding-top:116px}
 .ht p{font-size:18px}
 .live{gap:10px}
 .card .in{padding:12px}
