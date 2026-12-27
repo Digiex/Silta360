@@ -41,7 +41,8 @@ For any dashboard.
 
 1. Unzip it on a PC and copy the folder to the console's hard drive or a USB drive, such as `Hdd1:\Apps\Silta360`.
 2. Start its `default.xex` from your dashboard or file manager.
-3. Choose **Start Silta360**. The plugin now stays on until the console restarts, also after you leave the app.
+3. The app starts the plugin by itself. The plugin then stays on until the console restarts, also after you
+   leave the app. The first time, read the notice about what other players see.
 
 To have it on from every start, open **Settings** in the app and turn on **Start with the console**. This puts
 the plugin in a free plugin slot of DashLaunch's `launch.ini` (the first one found on the first USB drive or the

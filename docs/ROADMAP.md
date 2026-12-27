@@ -134,6 +134,11 @@ the README's table.
   (`Silta360-VERSION.zip`, which names the plugin for a launcher's slot) and the Silverdash360 plugin
   (`Silta360-Silverdash-VERSION.zip`). `tools/package.py` makes them and their store manifests, and stops when
   something is wrong with either; see BUILDING.md. Both pass the Silverdash360 store's own checks.
+  Tried on a console from the zips, 2026-12-27, the first run of a plugin built without the development options:
+  the app started and loaded the plugin; the plugin showed its notice, asked a hosting test title for a lobby
+  name, and when a game searched it joined the game's lobby and connected to a PC there; Silverdash360 ran the
+  plugin package and showed its page. Not tried from the packages: **Start with the console**, and an update
+  over an installed copy.
 - [x] A user guide: [GUIDE.md](GUIDE.md), also in both packages.
 - [ ] A list of tested games.
 - [ ] The first release, and the store listing. The store lists the Silverdash plugin, for Silverdash's users;
@@ -159,7 +164,24 @@ or "newer" when it asks. The version is in its public session listings too, but 
 peer is refused over it. An update that changed the LAN key would split players by itself; whether any does was
 not checked.
 
-## 8. Live-style matchmaking (research)
+## 8. A PC program as the bridge for consoles that cannot run the plugin
+
+An Xbox One or Series console plays many Xbox 360 games, System Link included, but runs no plugin. A program on
+a PC on the same network could stand in for one: it joins the lobby as the plugin does, hands the console's
+System Link traffic to the room and puts the room's traffic on the local network for the console. The same would
+serve an unmodified Xbox 360.
+
+- [ ] Find out what such a console's System Link traffic looks like on the wire next to an Xbox 360's, and
+  whether the two play each other on one network at all.
+- [ ] Capture the console's frames and inject the room's on the PC's network card. `silta.exe` has the room side
+  and already bridges an emulator on the same PC (`SILTA_TUNNEL`); the capture side is new and needs a packet
+  capture driver on Windows.
+- [ ] Lobbies without the plugin's view of the game: the program cannot see which game runs or whether it
+  hosts, so the title comes from the traffic if it can be read there, or from the player.
+- [ ] The ping limit: the plugin removes it on the console it runs on, and a console without the plugin keeps
+  it, so matches may be limited to players near enough.
+
+## 9. Live-style matchmaking (research)
 
 - [ ] Find out whether a console's network stack will exchange keys under an online-type session key with no
   Xbox Live behind it. The answer decides whether this is feasible.
