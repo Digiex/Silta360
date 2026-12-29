@@ -58,7 +58,7 @@
  "faq.games.q": "어떤 게임이 되나요?",
  "faq.games.a": "<p>System Link 모드가 있는 모든 게임을 위해 만들었습니다. Xbox Live로만 플레이하는 게임은 작동하지 않습니다. 모두 같은 게임과 같은 타이틀 업데이트가 있어야 하며, 대부분의 게임에서는 맵 팩도 같아야 합니다.</p>",
  "faq.cost.q": "언제 받을 수 있고, 가격은 얼마인가요?",
- "faq.cost.a": "<p>무료입니다. 다만 아직 개발 초기 단계라서 설치할 수 있는 것은 없습니다.</p>",
+ "faq.cost.a": "<p>무료이며 <a href=\"#install\">지금 설치</a>할 수 있습니다.</p>",
  "faq.source.q": "소스 코드가 공개되어 있나요?",
  "faq.source.a": "<p>네, <a href=\"https://github.com/Digiex/Silta360\">GitHub에 있습니다</a>. 비상업적인 용도라면 자유롭게 읽고, 수정하고, 공유할 수 있습니다.</p>",
  "faq.friends": "친구와 플레이하기",
@@ -95,7 +95,7 @@
  "about.1": "“Silta”는 핀란드어로 다리라는 뜻입니다. Silta360은 게임의 System Link 통신을 인터넷으로 전달합니다. 본체는 공개 릴레이를 통해 서로를 찾은 다음 직접 통신하므로, 꺼질 수 있는 Silta360 서버가 없습니다.",
  "about.2": "2004년부터 이어져 온 기술 및 게임 커뮤니티 <a href=\"https://digiex.net/\">Digiex</a>에서 만들었습니다. 이곳에는 <a href=\"https://digiex.github.io/\">더 많은 Xbox 360 홈브루</a>가 있습니다.",
  "know.title": "알아 두세요",
- "know.1": "연결된 플레이어에게 내 게이머태그가 보입니다. 같은 공개 로비에 참가하거나 로비를 지켜보는 사람은 누구나 내 IP 주소를 볼 수 있습니다. 이 프로젝트는 개발 초기 단계이며 아직 설치할 수 있는 것이 없습니다.",
+ "know.1": "연결된 플레이어에게 내 게이머태그가 보입니다. 같은 공개 로비에 참가하거나 로비를 지켜보는 사람은 누구나 내 IP 주소를 볼 수 있습니다.",
  "know.2": "이 페이지에는 자체 서버도 추적기도 없습니다. 브라우저가 목록은 공개 릴레이에, 이름과 커버는 x360db에 요청합니다. 이들은 내 IP 주소를 볼 수 있으며, 이 페이지를 호스팅하는 GitHub도 볼 수 있습니다.",
  "footer.forums": "Digiex 포럼",
  "footer.more": "Digiex의 다른 프로젝트",
@@ -135,5 +135,14 @@
  "w.copied": "복사됨",
  "w.press": "Ctrl+C를 누르세요",
  "w.motionOff": "움직임 끄기",
- "w.motionOn": "움직임 켜기"
+ "w.motionOn": "움직임 켜기",
+ "footer.issues": "버그 신고 또는 기능 제안",
+ "install.title": "설치",
+ "install.silverdash": "Silverdash360을 사용하는 경우",
+ "install.silverdash.text": "Silverdash360에서 스토어를 열고 Silta360을 골라 설치하세요. Silverdash360 안에 전용 페이지가 생깁니다. Silverdash360이 없나요? <a href=\"https://digiex.github.io/Silverdash360/install/\">설치 방법은 여기에 있습니다</a>.",
+ "install.silverdash.download": "또는 플러그인 zip 다운로드",
+ "install.app": "Silverdash360 없이",
+ "install.app.text": "Silta360을 다운로드해 압축을 푸세요. 폴더를 본체의 하드 드라이브나 USB 드라이브에 복사한 다음 그 안의 <b>default.xex</b>를 실행하세요.",
+ "install.app.download": "Silta360 다운로드",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">사용자 가이드</a>에 모든 단계가 있습니다. 영어로 되어 있습니다."
 }

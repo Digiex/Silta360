@@ -183,6 +183,10 @@ A release is the tag `v` and the version, with those four files as its assets. T
 each repository, and from this one it is the Silverdash plugin: Silverdash's users get the page inside their
 dashboard, and the standalone app is the download for everyone else.
 
+The website's download links name the release of the version in `src/update.h`, and the website is published again
+when that file changes on `main`. So push a new version together with its release, or the links lead nowhere until
+the release is there.
+
 ## Controlling the plugin
 
 Apps on the console send the plugin one-line commands and read its state through `siltaload.dll`

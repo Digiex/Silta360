@@ -58,7 +58,7 @@
  "faq.games.q": "Ce jocuri merg?",
  "faq.games.a": "<p>E făcut pentru orice joc cu un mod System Link. Jocurile care merg doar prin Xbox Live nu vor funcționa. Toți trebuie să aibă același joc, cu aceeași actualizare (title update) și, la cele mai multe jocuri, aceleași pachete de hărți.</p>",
  "faq.cost.q": "Când îl pot avea și cât costă?",
- "faq.cost.a": "<p>E gratuit. E și abia la începutul dezvoltării, așa că încă nu e nimic de instalat.</p>",
+ "faq.cost.a": "<p>E gratuit și îl poți <a href=\"#install\">instala chiar acum</a>.</p>",
  "faq.source.q": "Codul sursă e disponibil?",
  "faq.source.a": "<p>Da, <a href=\"https://github.com/Digiex/Silta360\">e pe GitHub</a>. Îl poți citi, modifica și distribui în orice scop necomercial.</p>",
  "faq.friends": "Joacă cu prietenii",
@@ -95,7 +95,7 @@
  "about.1": "„Silta” înseamnă pod în finlandeză. Silta360 duce traficul System Link al unui joc prin internet. Consolele se găsesc prin relee publice și apoi vorbesc direct, așa că nu există niciun server Silta360 care să poată fi oprit.",
  "about.2": "E făcut la <a href=\"https://digiex.net/\">Digiex</a>, o comunitate de tehnologie și jocuri care există din 2004. De unde vine acesta mai e și <a href=\"https://digiex.github.io/\">alt homebrew pentru Xbox 360</a>.",
  "know.title": "Bine de știut",
- "know.1": "Jucătorii cu care te conectezi îți văd gamertagul. Adresa ta IP poate fi văzută de oricine intră în același lobby public sau îl urmărește. Proiectul e la începutul dezvoltării și încă nu e nimic de instalat.",
+ "know.1": "Jucătorii cu care te conectezi îți văd gamertagul. Adresa ta IP poate fi văzută de oricine intră în același lobby public sau îl urmărește.",
  "know.2": "Pagina aceasta nu are server propriu și nici trackere. Browserul tău cere lista de la releele publice, iar numele și coperțile de la x360db. Ele îți văd adresa IP, la fel și GitHub, care găzduiește pagina.",
  "footer.forums": "Forumurile Digiex",
  "footer.more": "Alte proiecte Digiex",
@@ -145,5 +145,14 @@
  "w.copied": "Copiat",
  "w.press": "Apasă Ctrl+C",
  "w.motionOff": "Oprește animația",
- "w.motionOn": "Pornește animația"
+ "w.motionOn": "Pornește animația",
+ "footer.issues": "Raportează o eroare sau cere o funcție",
+ "install.title": "Instalare",
+ "install.silverdash": "Cu Silverdash360",
+ "install.silverdash.text": "Deschide magazinul din Silverdash360, alege Silta360 și instalează-l. Acolo primește o pagină proprie. Nu ai Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Iată cum îl instalezi</a>.",
+ "install.silverdash.download": "Sau descarcă arhiva zip a pluginului",
+ "install.app": "Fără Silverdash360",
+ "install.app.text": "Descarcă Silta360 și dezarhivează-l. Copiază folderul pe hard diskul consolei sau pe o unitate USB și pornește fișierul <b>default.xex</b> din el.",
+ "install.app.download": "Descarcă Silta360",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Ghidul utilizatorului</a> are fiecare pas. E în engleză."
 }

@@ -58,7 +58,7 @@
  "faq.games.q": "Hvilke spil virker?",
  "faq.games.a": "<p>Det er lavet til alle spil, der har System Link. Spil, der kun kan spilles over Xbox Live, virker ikke. Alle bør have det samme spil med den samme spilopdatering og, i de fleste spil, de samme banepakker.</p>",
  "faq.cost.q": "Hvornår kan jeg få det, og hvad koster det?",
- "faq.cost.a": "<p>Det er gratis. Det er også stadig tidligt i udviklingen, så der er ikke noget at installere endnu.</p>",
+ "faq.cost.a": "<p>Den er gratis, og du kan <a href=\"#install\">installere den nu</a>.</p>",
  "faq.source.q": "Er kildekoden tilgængelig?",
  "faq.source.a": "<p>Ja, <a href=\"https://github.com/Digiex/Silta360\">den ligger på GitHub</a>. Du kan læse den, ændre den og dele den til alt ikke-kommercielt.</p>",
  "faq.friends": "Spil med venner",
@@ -95,7 +95,7 @@
  "about.1": "»Silta« er finsk og betyder bro. Silta360 fører et spils System Link-trafik over internettet. Konsollerne finder hinanden via offentlige relæer og taler så direkte sammen, så der er ingen Silta360-server, der kan slukkes.",
  "about.2": "Det er lavet hos <a href=\"https://digiex.net/\">Digiex</a>, et teknologi- og spilfællesskab, der har eksisteret siden 2004. Der er <a href=\"https://digiex.github.io/\">mere homebrew til Xbox 360</a>, hvor det her kommer fra.",
  "know.title": "Godt at vide",
- "know.1": "De spillere, du får forbindelse til, kan se dit gamertag. Din IP-adresse kan ses af alle, der går ind i eller følger den samme offentlige lobby. Projektet er tidligt i udviklingen, og der er ikke noget at installere endnu.",
+ "know.1": "De spillere, du får forbindelse til, kan se dit gamertag. Din IP-adresse kan ses af alle, der går ind i eller følger den samme offentlige lobby.",
  "know.2": "Siden har ingen egen server og ingen sporing. Din browser henter listen hos de offentlige relæer og navne og covere hos x360db. De ser din IP-adresse, og det gør GitHub, som er vært for siden, også.",
  "footer.forums": "Digiex-forum",
  "footer.more": "Flere Digiex-projekter",
@@ -140,5 +140,14 @@
  "w.copied": "Kopieret",
  "w.press": "Tryk på Ctrl+C",
  "w.motionOff": "Slå bevægelse fra",
- "w.motionOn": "Slå bevægelse til"
+ "w.motionOn": "Slå bevægelse til",
+ "footer.issues": "Rapportér en fejl, eller foreslå en funktion",
+ "install.title": "Installation",
+ "install.silverdash": "Med Silverdash360",
+ "install.silverdash.text": "Åbn butikken i Silverdash360, vælg Silta360, og installer den. Den får sin egen side der. Har du ikke Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Sådan installerer du den</a>.",
+ "install.silverdash.download": "Eller hent pluginets zip-fil",
+ "install.app": "Uden Silverdash360",
+ "install.app.text": "Hent Silta360, og pak den ud. Kopiér mappen til konsollens harddisk eller et USB-drev, og start dens <b>default.xex</b>.",
+ "install.app.download": "Hent Silta360",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Brugervejledningen</a> har hvert trin. Den er på engelsk."
 }

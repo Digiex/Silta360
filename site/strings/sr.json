@@ -58,7 +58,7 @@
  "faq.games.q": "Koje igre rade?",
  "faq.games.a": "<p>Napravljen je za svaku igru koja ima System Link. Igre koje se igraju samo preko Xbox Livea neće raditi. Svi bi trebalo da imaju istu igru sa istim ažuriranjem (title update) i, za većinu igara, iste pakete mapa.</p>",
  "faq.cost.q": "Kada mogu da ga nabavim i koliko košta?",
- "faq.cost.a": "<p>Besplatan je. Takođe je još u ranoj fazi razvoja, pa za sada nema šta da se instalira.</p>",
+ "faq.cost.a": "<p>Besplatan je i možeš da ga <a href=\"#install\">instaliraš odmah</a>.</p>",
  "faq.source.q": "Da li je izvorni kod dostupan?",
  "faq.source.a": "<p>Da, <a href=\"https://github.com/Digiex/Silta360\">na GitHubu je</a>. Možeš da ga čitaš, menjaš i deliš za sve što nije komercijalno.</p>",
  "faq.friends": "Igranje sa drugarima",
@@ -95,7 +95,7 @@
  "about.1": "„Silta“ na finskom znači most. Silta360 prenosi System Link saobraćaj igre preko interneta. Konzole se pronađu preko javnih releja, a onda razgovaraju direktno, pa nema Silta360 servera koji bi mogao da se isključi.",
  "about.2": "Nastaje na <a href=\"https://digiex.net/\">Digiexu</a>, tehnološkoj i gejmerskoj zajednici koja postoji od 2004. Tamo ima <a href=\"https://digiex.github.io/\">još homebrewa za Xbox 360</a>.",
  "know.title": "Dobro je znati",
- "know.1": "Igrači sa kojima se povežeš vide tvoj gamertag. Tvoju IP adresu može da vidi svako ko uđe u isti javni lobi ili ga prati. Projekat je u ranoj fazi razvoja i još nema šta da se instalira.",
+ "know.1": "Igrači sa kojima se povežeš vide tvoj gamertag. Tvoju IP adresu može da vidi svako ko uđe u isti javni lobi ili ga prati.",
  "know.2": "Ova stranica nema svoj server ni alate za praćenje. Tvoj pregledač traži spisak od javnih releja, a imena i omote od x360db. Oni vide tvoju IP adresu, kao i GitHub, na kom se nalazi ova stranica.",
  "footer.forums": "Digiexov forum",
  "footer.more": "Još projekata sa Digiexa",
@@ -145,5 +145,14 @@
  "w.copied": "Kopirano",
  "w.press": "Pritisni Ctrl+C",
  "w.motionOff": "Isključi animacije",
- "w.motionOn": "Uključi animacije"
+ "w.motionOn": "Uključi animacije",
+ "footer.issues": "Prijavi grešku ili predloži funkciju",
+ "install.title": "Instalacija",
+ "install.silverdash": "Sa Silverdash360",
+ "install.silverdash.text": "Otvori prodavnicu u Silverdash360, izaberi Silta360 i instaliraj ga. Tamo dobija svoju stranicu. Nemaš Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Evo kako da ga instaliraš</a>.",
+ "install.silverdash.download": "Ili preuzmi zip dodatka",
+ "install.app": "Bez Silverdash360",
+ "install.app.text": "Preuzmi Silta360 i raspakuj ga. Kopiraj fasciklu na čvrsti disk konzole ili na USB disk i pokreni njen <b>default.xex</b>.",
+ "install.app.download": "Preuzmi Silta360",
+ "install.guide": "U <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">korisničkom vodiču</a> je opisan svaki korak. Na engleskom je."
 }

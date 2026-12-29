@@ -58,7 +58,7 @@
  "faq.games.q": "Ktoré hry fungujú?",
  "faq.games.a": "<p>Je to pre každú hru s režimom System Link. Hry, ktoré sa hrajú len cez Xbox Live, fungovať nebudú. Všetci by mali mať rovnakú hru s rovnakou aktualizáciou (title update) a pri väčšine hier aj rovnaké balíčky máp.</p>",
  "faq.cost.q": "Kedy to bude a koľko to stojí?",
- "faq.cost.a": "<p>Je to zadarmo. Je to tiež ešte len v ranej fáze vývoja, takže zatiaľ nie je čo inštalovať.</p>",
+ "faq.cost.a": "<p>Je zadarmo a môžeš si ho <a href=\"#install\">nainštalovať hneď</a>.</p>",
  "faq.source.q": "Je dostupný zdrojový kód?",
  "faq.source.a": "<p>Áno, <a href=\"https://github.com/Digiex/Silta360\">je na GitHube</a>. Môžeš ho čítať, upravovať a zdieľať na čokoľvek nekomerčné.</p>",
  "faq.friends": "Hranie s kamarátmi",
@@ -95,7 +95,7 @@
  "about.1": "„Silta“ je po fínsky most. Silta360 prenáša prevádzku System Link z hier cez internet. Konzoly sa nájdu cez verejné relaye a potom sa rozprávajú priamo, takže neexistuje server Silta360, ktorý by sa dal vypnúť.",
  "about.2": "Vzniká na <a href=\"https://digiex.net/\">Digiexe</a>, v technologickej a hernej komunite, ktorá funguje od roku 2004. Nájdeš tam aj <a href=\"https://digiex.github.io/\">ďalší homebrew pre Xbox 360</a>.",
  "know.title": "Dobré vedieť",
- "know.1": "Hráči, s ktorými sa spojíš, vidia tvoj gamertag. Tvoju IP adresu môže vidieť každý, kto sa pripojí do rovnakého verejného lobby alebo ho sleduje. Projekt je v ranej fáze vývoja a zatiaľ nie je čo inštalovať.",
+ "know.1": "Hráči, s ktorými sa spojíš, vidia tvoj gamertag. Tvoju IP adresu môže vidieť každý, kto sa pripojí do rovnakého verejného lobby alebo ho sleduje.",
  "know.2": "Táto stránka nemá vlastný server a nikoho nesleduje. Tvoj prehliadač sa na zoznam pýta verejných relayov a na názvy a obaly x360db. Tie vidia tvoju IP adresu a vidí ju aj GitHub, ktorý túto stránku hostuje.",
  "footer.forums": "Fóra Digiex",
  "footer.more": "Ďalšie projekty Digiex",
@@ -145,5 +145,14 @@
  "w.copied": "Skopírované",
  "w.press": "Stlač Ctrl+C",
  "w.motionOff": "Vypnúť animácie",
- "w.motionOn": "Zapnúť animácie"
+ "w.motionOn": "Zapnúť animácie",
+ "footer.issues": "Nahlásiť chybu alebo navrhnúť funkciu",
+ "install.title": "Inštalácia",
+ "install.silverdash": "So Silverdash360",
+ "install.silverdash.text": "Otvor obchod v Silverdash360, vyber Silta360 a nainštaluj ho. Bude tam mať vlastnú stránku. Nemáš Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Takto ho nainštaluješ</a>.",
+ "install.silverdash.download": "Alebo si stiahni zip pluginu",
+ "install.app": "Bez Silverdash360",
+ "install.app.text": "Stiahni Silta360 a rozbaľ ho. Skopíruj priečinok na pevný disk konzoly alebo na USB disk a spusti jeho <b>default.xex</b>.",
+ "install.app.download": "Stiahnuť Silta360",
+ "install.guide": "V <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">používateľskej príručke</a> je každý krok. Je v angličtine."
 }

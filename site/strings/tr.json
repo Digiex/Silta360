@@ -58,7 +58,7 @@
  "faq.games.q": "Hangi oyunlar çalışır?",
  "faq.games.a": "<p>System Link modu olan her oyun için yapıldı. Yalnızca Xbox Live üzerinden oynanan oyunlar çalışmaz. Herkeste aynı oyun, aynı oyun güncellemesi (title update) ve çoğu oyunda aynı harita paketleri olmalıdır.</p>",
  "faq.cost.q": "Ne zaman çıkacak ve fiyatı ne?",
- "faq.cost.a": "<p>Ücretsiz. Ama geliştirmenin daha çok başında, yani henüz yüklenecek bir şey yok.</p>",
+ "faq.cost.a": "<p>Ücretsiz ve <a href=\"#install\">hemen yükleyebilirsin</a>.</p>",
  "faq.source.q": "Kaynak kodu açık mı?",
  "faq.source.a": "<p>Evet, <a href=\"https://github.com/Digiex/Silta360\">GitHub’da</a>. Ticari olmayan her amaç için okuyabilir, değiştirebilir ve paylaşabilirsin.</p>",
  "faq.friends": "Arkadaşlarla oynamak",
@@ -95,7 +95,7 @@
  "about.1": "“Silta” Fincede köprü demektir. Silta360, bir oyunun System Link trafiğini internet üzerinden taşır. Konsollar birbirini herkese açık aktarıcılar sayesinde bulur, sonra doğrudan konuşur; yani kapatılabilecek bir Silta360 sunucusu yoktur.",
  "about.2": "2004’ten beri var olan bir teknoloji ve oyun topluluğu olan <a href=\"https://digiex.net/\">Digiex</a> bünyesinde yapılıyor. Aynı yerde <a href=\"https://digiex.github.io/\">başka Xbox 360 homebrew’ları</a> da var.",
  "know.title": "Bilmekte fayda var",
- "know.1": "Bağlandığın oyuncular gamertag’ini görür. IP adresini, aynı herkese açık lobiye katılan veya onu izleyen herkes görebilir. Proje geliştirmenin başında ve henüz yüklenecek bir şey yok.",
+ "know.1": "Bağlandığın oyuncular gamertag’ini görür. IP adresini, aynı herkese açık lobiye katılan veya onu izleyen herkes görebilir.",
  "know.2": "Bu sayfanın kendi sunucusu ve izleyicileri yok. Tarayıcın listeyi herkese açık aktarıcılardan, adları ve kapakları x360db’den ister. Onlar IP adresini görür; bu sayfayı barındıran GitHub da görür.",
  "footer.forums": "Digiex forumları",
  "footer.more": "Diğer Digiex projeleri",
@@ -135,5 +135,14 @@
  "w.copied": "Kopyalandı",
  "w.press": "Ctrl+C’ye bas",
  "w.motionOff": "Hareketi kapat",
- "w.motionOn": "Hareketi aç"
+ "w.motionOn": "Hareketi aç",
+ "footer.issues": "Hata bildir veya özellik iste",
+ "install.title": "Kurulum",
+ "install.silverdash": "Silverdash360 ile",
+ "install.silverdash.text": "Silverdash360’ta mağazayı aç, Silta360’ı seç ve yükle. Orada kendi sayfası olur. Silverdash360’ın yok mu? <a href=\"https://digiex.github.io/Silverdash360/install/\">Nasıl yükleneceği burada</a>.",
+ "install.silverdash.download": "Ya da eklentinin zip dosyasını indir",
+ "install.app": "Silverdash360 olmadan",
+ "install.app.text": "Silta360’ı indir ve zip’ten çıkar. Klasörü konsolunun sabit diskine veya bir USB sürücüye kopyala ve içindeki <b>default.xex</b> dosyasını başlat.",
+ "install.app.download": "Silta360’ı indir",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kullanım kılavuzunda</a> her adım var. Kılavuz İngilizce."
 }

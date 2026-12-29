@@ -58,7 +58,7 @@
  "faq.games.q": "Millised mängud töötavad?",
  "faq.games.a": "<p>See on tehtud kõigi mängude jaoks, millel on System Linki režiim. Mängud, mida saab mängida ainult Xbox Live’is, ei tööta. Kõigil peaks olema sama mäng, sama mänguvärskendus ja enamikus mängudes samad kaardipakid.</p>",
  "faq.cost.q": "Millal ma selle saan ja mis see maksab?",
- "faq.cost.a": "<p>See on tasuta. See on ka alles varases arendusjärgus, nii et paigaldada pole veel midagi.</p>",
+ "faq.cost.a": "<p>See on tasuta ja saad selle <a href=\"#install\">kohe paigaldada</a>.</p>",
  "faq.source.q": "Kas lähtekood on saadaval?",
  "faq.source.a": "<p>Jah, <a href=\"https://github.com/Digiex/Silta360\">see on GitHubis</a>. Võid seda lugeda, muuta ja jagada kõigeks mitteäriliseks.</p>",
  "faq.friends": "Sõpradega mängimine",
@@ -95,7 +95,7 @@
  "about.1": "„Silta“ tähendab soome keeles silda. Silta360 viib mängu System Linki liikluse üle interneti. Konsoolid leiavad üksteist avalike vahendajate kaudu ja suhtlevad siis otse, nii et pole ühtegi Silta360 serverit, mille saaks välja lülitada.",
  "about.2": "Seda teeb <a href=\"https://digiex.net/\">Digiex</a>, tehnoloogia- ja mängukogukond, mis on tegutsenud aastast 2004. Samast kohast leiab <a href=\"https://digiex.github.io/\">veel Xbox 360 homebrew’d</a>.",
  "know.title": "Hea teada",
- "know.1": "Mängijad, kellega sind ühendatakse, näevad sinu gamertagi. Sinu IP-aadressi näevad kõik, kes sama avaliku lobiga liituvad või seda jälgivad. Projekt on varases arendusjärgus ja paigaldada pole veel midagi.",
+ "know.1": "Mängijad, kellega sind ühendatakse, näevad sinu gamertagi. Sinu IP-aadressi näevad kõik, kes sama avaliku lobiga liituvad või seda jälgivad.",
  "know.2": "Sellel lehel pole oma serverit ega jälgijaid. Sinu brauser küsib nimekirja avalikelt vahendajatelt ning nimed ja kaanepildid x360db-st. Need näevad sinu IP-aadressi, samuti GitHub, kus see leht asub.",
  "footer.forums": "Digiexi foorumid",
  "footer.more": "Veel Digiexi projekte",
@@ -140,5 +140,14 @@
  "w.copied": "Kopeeritud",
  "w.press": "Vajuta Ctrl+C",
  "w.motionOff": "Lülita liikumine välja",
- "w.motionOn": "Lülita liikumine sisse"
+ "w.motionOn": "Lülita liikumine sisse",
+ "footer.issues": "Teata veast või soovi uut funktsiooni",
+ "install.title": "Paigaldamine",
+ "install.silverdash": "Silverdash360-ga",
+ "install.silverdash.text": "Ava Silverdash360 pood, vali Silta360 ja paigalda see. See saab seal oma lehe. Sul pole Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Nii saad selle paigaldada</a>.",
+ "install.silverdash.download": "Või laadi alla plugina zip",
+ "install.app": "Ilma Silverdash360-ta",
+ "install.app.text": "Laadi Silta360 alla ja paki lahti. Kopeeri kaust konsooli kõvakettale või USB-draivile ja käivita selle <b>default.xex</b>.",
+ "install.app.download": "Laadi Silta360 alla",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kasutusjuhendis</a> on iga samm kirjas. See on inglise keeles."
 }

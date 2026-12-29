@@ -58,7 +58,7 @@
  "faq.games.q": "Mely játékok működnek?",
  "faq.games.a": "<p>Minden olyan játékhoz készült, amelyben van System Link mód. A csak Xbox Live-on játszható játékok nem működnek. Mindenkinek ugyanaz a játék kell ugyanazzal a játékfrissítéssel (title update), és a legtöbb játéknál ugyanazokkal a pályacsomagokkal.</p>",
  "faq.cost.q": "Mikor lehet az enyém, és mennyibe kerül?",
- "faq.cost.a": "<p>Ingyenes. Viszont még a fejlesztés korai szakaszában van, így egyelőre nincs mit telepíteni.</p>",
+ "faq.cost.a": "<p>Ingyenes, és <a href=\"#install\">már most telepítheted</a>.</p>",
  "faq.source.q": "Elérhető a forráskód?",
  "faq.source.a": "<p>Igen, <a href=\"https://github.com/Digiex/Silta360\">fent van a GitHubon</a>. Bármilyen nem kereskedelmi célra olvashatod, módosíthatod és megoszthatod.</p>",
  "faq.friends": "Játék barátokkal",
@@ -95,7 +95,7 @@
  "about.1": "A „silta” finnül hidat jelent. A Silta360 az interneten át viszi a játék System Link-forgalmát. A konzolok nyilvános közvetítőkön át találják meg egymást, aztán közvetlenül beszélnek, így nincs Silta360-szerver, amelyet ki lehetne kapcsolni.",
  "about.2": "A <a href=\"https://digiex.net/\">Digiex</a> készíti, egy 2004 óta létező technológiai és játékos közösség. Ugyanitt <a href=\"https://digiex.github.io/\">további Xbox 360-as homebrew</a> is van.",
  "know.title": "Jó tudni",
- "know.1": "Azok a játékosok, akikhez kapcsolódsz, látják a gamertagedet. Az IP-címedet bárki láthatja, aki belép ugyanabba a nyilvános lobbiba vagy figyeli azt. A projekt a fejlesztés korai szakaszában van, és még nincs mit telepíteni.",
+ "know.1": "Azok a játékosok, akikhez kapcsolódsz, látják a gamertagedet. Az IP-címedet bárki láthatja, aki belép ugyanabba a nyilvános lobbiba vagy figyeli azt.",
  "know.2": "Ennek az oldalnak nincs saját szervere, és nem követ. A böngésződ a listát a nyilvános közvetítőktől, a neveket és borítókat az x360db-től kéri le. Ők látják az IP-címedet, ahogy a GitHub is, ahol ez az oldal található.",
  "footer.forums": "Digiex-fórumok",
  "footer.more": "További Digiex-projektek",
@@ -140,5 +140,14 @@
  "w.copied": "Másolva",
  "w.press": "Nyomj Ctrl+C-t",
  "w.motionOff": "Mozgás kikapcsolása",
- "w.motionOn": "Mozgás bekapcsolása"
+ "w.motionOn": "Mozgás bekapcsolása",
+ "footer.issues": "Hiba bejelentése vagy funkció kérése",
+ "install.title": "Telepítés",
+ "install.silverdash": "Silverdash360-nal",
+ "install.silverdash.text": "Nyisd meg az áruházat a Silverdash360-ban, válaszd ki a Silta360-at, és telepítsd. Ott saját oldalt kap. Nincs Silverdash360-ad? <a href=\"https://digiex.github.io/Silverdash360/install/\">Így telepítheted</a>.",
+ "install.silverdash.download": "Vagy töltsd le a bővítmény zip-fájlját",
+ "install.app": "Silverdash360 nélkül",
+ "install.app.text": "Töltsd le a Silta360-at, és csomagold ki. Másold a mappát a konzol merevlemezére vagy egy USB-meghajtóra, és indítsd el a benne lévő <b>default.xex</b> fájlt.",
+ "install.app.download": "A Silta360 letöltése",
+ "install.guide": "A <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">felhasználói útmutató</a> minden lépést leír. Angol nyelvű."
 }

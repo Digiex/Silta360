@@ -114,6 +114,8 @@ button.card:focus-visible{outline:0;padding:4px}
 .go{position:relative;padding:11px 26px;margin-top:20px;color:#081004;font-weight:700;isolation:isolate}
 .go:before{content:'';position:absolute;inset:0;background:#A8F02A;transform:skewX(-14deg);z-index:-1}
 .go:hover:before{background:#D2FF7E}
+a.go{display:inline-block;text-decoration:none}
+.alt{margin-top:14px}
 .past li+li{border-top:1px solid #26312A}
 .past button{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;width:100%;padding:12px 10px}
 .past .nm{margin:0;font-size:21px}

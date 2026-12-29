@@ -7,7 +7,8 @@
 
 site/index.html is the English page and the model for the others. What is translated in it is marked: data-t=KEY for
 what is inside an element, data-t-NAME=KEY for its attribute NAME, and every text of the block of words that page.js
-shows ("w." and its name). The marks are left out of what is published. docs/TRANSLATING.md has the rest.
+shows ("w." and its name). The marks are left out of what is published. SILTA_VERSION in it is published as the version in
+src/update.h, which is how the download links name a release's files. docs/TRANSLATING.md has the rest.
 """
 import glob
 import json
@@ -99,6 +100,12 @@ def address(code):
     return ADDRESS if code == 'en' else ADDRESS + code + '/'
 
 
+def version():
+    """The version the download links are for: the one the source says it is."""
+    source = open(os.path.join(HERE, '..', 'src', 'update.h'), encoding='utf-8').read()
+    return re.search(r'#define SILTA_VERSION "(\d+\.\d+\.\d+)"', source)[1]
+
+
 def make(page, code, languages):
     texts, up = languages[code], '' if code == 'en' else '../'
     order = sorted(languages, key=lambda c: (c != 'en', unicodedata.normalize('NFD', languages[c]['language']).casefold()))
@@ -110,6 +117,7 @@ def make(page, code, languages):
     links = ''.join('<li><a href="%s%s" lang=%s hreflang=%s%s>%s</a></li>' % (up or './', '' if c == 'en' else c + '/', tag(c), tag(c),
         ' aria-current=page' if c == code else '', languages[c]['language']) for c in order)
     page = page.replace(LANGUAGES, links)
+    page = page.replace('SILTA_VERSION', version())
     page = page.replace('<html lang=en>', '<html lang=%s>' % tag(code), 1)
     alternates = ''.join('<link rel=alternate hreflang=%s href="%s">\n' % (tag(c), address(c)) for c in order)
     alternates += '<link rel=alternate hreflang=x-default href="%s">\n' % ADDRESS

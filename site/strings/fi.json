@@ -58,7 +58,7 @@
  "faq.games.q": "Mitkä pelit toimivat?",
  "faq.games.a": "<p>Se on tehty kaikille peleille, joissa on System Link -tila. Vain Xbox Livessä pelattavat pelit eivät toimi. Kaikilla pitäisi olla sama peli, sama pelin päivitys ja useimmissa peleissä samat karttapaketit.</p>",
  "faq.cost.q": "Milloin sen saa, ja mitä se maksaa?",
- "faq.cost.a": "<p>Se on ilmainen. Se on myös vasta varhaisessa kehitysvaiheessa, joten asennettavaa ei vielä ole.</p>",
+ "faq.cost.a": "<p>Se on ilmainen, ja voit <a href=\"#install\">asentaa sen nyt</a>.</p>",
  "faq.source.q": "Onko lähdekoodi saatavilla?",
  "faq.source.a": "<p>Kyllä, <a href=\"https://github.com/Digiex/Silta360\">se on GitHubissa</a>. Voit lukea, muuttaa ja jakaa sitä kaikkeen ei-kaupalliseen.</p>",
  "faq.friends": "Kavereiden kanssa pelaaminen",
@@ -95,7 +95,7 @@
  "about.1": "Silta360 kuljettaa pelin System Link -liikenteen internetin yli kuin siltaa pitkin. Konsolit löytävät toisensa julkisten välittäjien kautta ja puhuvat sitten suoraan keskenään, joten ei ole Silta360-palvelinta, jonka voisi sammuttaa.",
  "about.2": "Sen tekee <a href=\"https://digiex.net/\">Digiex</a>, tekniikka- ja peliyhteisö, joka on ollut olemassa vuodesta 2004. Samasta paikasta löytyy <a href=\"https://digiex.github.io/\">lisää Xbox 360 -homebrewta</a>.",
  "know.title": "Hyvä tietää",
- "know.1": "Pelaajat, joihin sinut yhdistetään, näkevät pelaajatunnuksesi. IP-osoitteesi voivat nähdä kaikki, jotka liittyvät samaan julkiseen aulaan tai seuraavat sitä. Projekti on varhaisessa kehitysvaiheessa, eikä asennettavaa vielä ole.",
+ "know.1": "Pelaajat, joihin sinut yhdistetään, näkevät pelaajatunnuksesi. IP-osoitteesi voivat nähdä kaikki, jotka liittyvät samaan julkiseen aulaan tai seuraavat sitä.",
  "know.2": "Tällä sivulla ei ole omaa palvelinta eikä seurantaa. Selaimesi kysyy listan julkisilta välittäjiltä ja nimet ja kannet x360db:ltä. Ne näkevät IP-osoitteesi, samoin GitHub, jossa tämä sivu on.",
  "footer.forums": "Digiexin foorumit",
  "footer.more": "Lisää Digiexin projekteja",
@@ -140,5 +140,14 @@
  "w.copied": "Kopioitu",
  "w.press": "Paina Ctrl+C",
  "w.motionOff": "Pysäytä liike",
- "w.motionOn": "Käynnistä liike"
+ "w.motionOn": "Käynnistä liike",
+ "footer.issues": "Ilmoita viasta tai ehdota ominaisuutta",
+ "install.title": "Asennus",
+ "install.silverdash": "Silverdash360:n kanssa",
+ "install.silverdash.text": "Avaa Silverdash360:n kauppa, valitse Silta360 ja asenna se. Se saa siellä oman sivunsa. Eikö sinulla ole Silverdash360:tä? <a href=\"https://digiex.github.io/Silverdash360/install/\">Näin asennat sen</a>.",
+ "install.silverdash.download": "Tai lataa liitännäisen zip",
+ "install.app": "Ilman Silverdash360:tä",
+ "install.app.text": "Lataa Silta360 ja pura se. Kopioi kansio konsolin kiintolevylle tai USB-asemaan ja käynnistä sen <b>default.xex</b>.",
+ "install.app.download": "Lataa Silta360",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Käyttöoppaassa</a> on jokainen vaihe. Se on englanniksi."
 }

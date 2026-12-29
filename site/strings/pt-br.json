@@ -37,7 +37,7 @@
  "faq.need.a": "<p>Um Xbox 360 que rode homebrew, uma conexão com a internet e um jogo com System Link. Um console não modificado não consegue rodar o Silta360. Consoles iniciados com um exploit de software, como o ABadAvatar, ainda não foram testados.</p>",
  "faq.games.q": "Quais jogos funcionam?",
  "faq.games.a": "<p>Ele foi feito para qualquer jogo com modo System Link. Jogos que só funcionam pelo Xbox Live não vão funcionar. Todos devem ter o mesmo jogo com a mesma atualização (title update) e, na maioria dos jogos, os mesmos pacotes de mapas.</p>",
- "faq.cost.a": "<p>É grátis. Também ainda está no início do desenvolvimento, então ainda não há nada para instalar.</p>",
+ "faq.cost.a": "<p>É gratuito, e você já pode <a href=\"#install\">instalar</a>.</p>",
  "faq.source.a": "<p>Sim, <a href=\"https://github.com/Digiex/Silta360\">está no GitHub</a>. Você pode ler, alterar e compartilhar o código para qualquer fim não comercial.</p>",
  "faq.room.a": "<p>Sim. Escolha <b>Nova sala privada</b> no Silta360 e passe aos seus amigos o nome que ele cria. As salas privadas nunca são listadas aqui. Qualquer pessoa que saiba o nome pode entrar, então só o compartilhe com quem você quer jogar.</p>",
  "faq.pc.a": "<p>Ele precisa do emulador <a href=\"https://github.com/has207/xenia-edge\">xenia-edge</a>. No arquivo de configurações do emulador, seu amigo coloca o nome da sua sala em <b>network_test_room</b> e depois vocês dois usam o System Link no jogo. Para um lobby público, clique no jogo nesta página e copie o nome.</p><p>Isso é novo. Um console e o xenia-edge já correram um contra o outro na mesma rede doméstica, mas ainda não entre duas casas.</p>",
@@ -65,7 +65,7 @@
  "about.1": "“Silta” significa ponte em finlandês. O Silta360 leva o tráfego de System Link de um jogo pela internet. Os consoles se encontram por meio de relays públicos e depois conversam diretamente, então não há nenhum servidor do Silta360 que possa ser desligado.",
  "about.2": "Ele é feito na <a href=\"https://digiex.net/\">Digiex</a>, uma comunidade de tecnologia e jogos que existe desde 2004. Há <a href=\"https://digiex.github.io/\">mais homebrew para Xbox 360</a> no mesmo lugar.",
  "know.title": "Bom saber",
- "know.1": "Os jogadores com quem você se conecta veem seu gamertag. Seu endereço IP pode ser visto por qualquer pessoa que entre no mesmo lobby público ou o observe. O projeto está no início do desenvolvimento e ainda não há nada para instalar.",
+ "know.1": "Os jogadores com quem você se conecta veem seu gamertag. Seu endereço IP pode ser visto por qualquer pessoa que entre no mesmo lobby público ou o observe.",
  "know.2": "Esta página não tem servidor próprio nem rastreadores. Seu navegador pede a lista aos relays públicos, e os nomes e as capas ao x360db. Eles veem seu endereço IP, assim como o GitHub, que hospeda esta página.",
  "game.xbox": "Em um Xbox 360",
  "game.xbox.first": "Se os lobbies automáticos estiverem desativados ou você estiver em uma sala privada, escolha primeiro o lobby no Silta360.",
@@ -81,5 +81,14 @@
  "w.wait": "Você espera no lobby dele até alguém criar uma partida.",
  "w.pick": "O Silta360 pergunta em qual lobby: escolha {0}. Depois procure de novo.",
  "w.joins": "O Silta360 entra em {0}. Depois procure de novo.",
- "w.press": "Pressione Ctrl+C"
+ "w.press": "Pressione Ctrl+C",
+ "footer.issues": "Relatar um erro ou pedir um recurso",
+ "install.title": "Instalar",
+ "install.silverdash": "Com o Silverdash360",
+ "install.silverdash.text": "Abra a loja no Silverdash360, escolha o Silta360 e instale. Ele ganha uma página própria lá. Não tem o Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Veja como instalar</a>.",
+ "install.silverdash.download": "Ou baixe o zip do plugin",
+ "install.app": "Sem o Silverdash360",
+ "install.app.text": "Baixe o Silta360 e descompacte. Copie a pasta para o disco rígido do console ou para uma unidade USB e inicie o <b>default.xex</b> que está nela.",
+ "install.app.download": "Baixar o Silta360",
+ "install.guide": "O <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guia do usuário</a> tem todos os passos. Está em inglês."
 }

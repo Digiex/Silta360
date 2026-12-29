@@ -58,7 +58,7 @@
  "faq.games.q": "支持哪些游戏？",
  "faq.games.a": "<p>它适用于所有带 System Link 模式的游戏。只能通过 Xbox Live 联机的游戏不行。所有人都应该有同一款游戏、相同的游戏更新（TU），而且大多数游戏还要有相同的地图包。</p>",
  "faq.cost.q": "什么时候能用上？要花多少钱？",
- "faq.cost.a": "<p>免费。不过它还在早期开发阶段，所以现在还没有可以安装的东西。</p>",
+ "faq.cost.a": "<p>免费，而且<a href=\"#install\">现在就可以安装</a>。</p>",
  "faq.source.q": "源代码公开吗？",
  "faq.source.a": "<p>公开，<a href=\"https://github.com/Digiex/Silta360\">就在 GitHub 上</a>。只要不用于商业用途，你可以随意阅读、修改和分享。</p>",
  "faq.friends": "和好友一起玩",
@@ -95,7 +95,7 @@
  "about.1": "“Silta”是芬兰语里的“桥”。Silta360 通过互联网传输游戏的 System Link 流量。主机通过公共中继节点找到彼此，然后直接通信，所以没有会被关掉的 Silta360 服务器。",
  "about.2": "它由 <a href=\"https://digiex.net/\">Digiex</a> 制作，这是一个创建于 2004 年的科技与游戏社区。这里还有<a href=\"https://digiex.github.io/\">更多 Xbox 360 自制软件</a>。",
  "know.title": "须知",
- "know.1": "与你连接的玩家会看到你的玩家代号。任何加入或观察同一个公共大厅的人都能看到你的 IP 地址。项目还在早期开发阶段，现在还没有可以安装的东西。",
+ "know.1": "与你连接的玩家会看到你的玩家代号。任何加入或观察同一个公共大厅的人都能看到你的 IP 地址。",
  "know.2": "本页面没有自己的服务器，也没有跟踪器。你的浏览器会向公共中继节点查询列表，并向 x360db 获取名称和封面。它们会看到你的 IP 地址，托管本页面的 GitHub 也会。",
  "footer.forums": "Digiex 论坛",
  "footer.more": "更多 Digiex 项目",
@@ -135,5 +135,14 @@
  "w.copied": "已复制",
  "w.press": "请按 Ctrl+C",
  "w.motionOff": "关闭动态效果",
- "w.motionOn": "开启动态效果"
+ "w.motionOn": "开启动态效果",
+ "footer.issues": "报告问题或提出功能建议",
+ "install.title": "安装",
+ "install.silverdash": "使用 Silverdash360",
+ "install.silverdash.text": "在 Silverdash360 中打开商店，选择 Silta360 并安装。它会在那里有自己的页面。还没有 Silverdash360？<a href=\"https://digiex.github.io/Silverdash360/install/\">看这里了解如何安装</a>。",
+ "install.silverdash.download": "或者下载插件的 zip",
+ "install.app": "不使用 Silverdash360",
+ "install.app.text": "下载 Silta360 并解压。把文件夹复制到主机的硬盘或 USB 驱动器上，然后启动其中的 <b>default.xex</b>。",
+ "install.app.download": "下载 Silta360",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">用户指南</a>里有每一步的说明，内容为英文。"
 }

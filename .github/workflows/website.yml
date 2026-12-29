@@ -3,7 +3,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [site/**, tools/site.py, .github/workflows/website.yml]
+    paths: [site/**, tools/site.py, src/update.h, .github/workflows/website.yml]
   workflow_dispatch:
 permissions:
   contents: read

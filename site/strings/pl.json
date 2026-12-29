@@ -58,7 +58,7 @@
  "faq.games.q": "Które gry działają?",
  "faq.games.a": "<p>To rozwiązanie dla każdej gry z trybem System Link. Gry tylko przez Xbox Live nie zadziałają. Wszyscy powinni mieć tę samą grę z tą samą aktualizacją (title update), a w większości gier także te same pakiety map.</p>",
  "faq.cost.q": "Kiedy będzie dostępna i ile kosztuje?",
- "faq.cost.a": "<p>Jest za darmo. Jest też wciąż na wczesnym etapie rozwoju, więc nie ma jeszcze czego instalować.</p>",
+ "faq.cost.a": "<p>Jest darmowy i możesz go <a href=\"#install\">zainstalować już teraz</a>.</p>",
  "faq.source.q": "Czy kod źródłowy jest dostępny?",
  "faq.source.a": "<p>Tak, <a href=\"https://github.com/Digiex/Silta360\">jest na GitHubie</a>. Możesz go czytać, zmieniać i udostępniać do wszystkiego, co niekomercyjne.</p>",
  "faq.friends": "Gra ze znajomymi",
@@ -95,7 +95,7 @@
  "about.1": "„Silta” to po fińsku most. Silta360 przenosi ruch System Link gry przez internet. Konsole odnajdują się przez publiczne przekaźniki, a potem rozmawiają bezpośrednio, więc nie ma serwera Silta360, który można by wyłączyć.",
  "about.2": "Powstaje w <a href=\"https://digiex.net/\">Digiex</a>, społeczności technologicznej i graczy, która działa od 2004 roku. Tam jest też <a href=\"https://digiex.github.io/\">więcej homebrew na Xbox 360</a>.",
  "know.title": "Warto wiedzieć",
- "know.1": "Gracze, z którymi się łączysz, widzą twój tag gracza. Twój adres IP może zobaczyć każdy, kto dołączy do tego samego publicznego lobby lub je obserwuje. Projekt jest na wczesnym etapie rozwoju i nie ma jeszcze czego instalować.",
+ "know.1": "Gracze, z którymi się łączysz, widzą twój tag gracza. Twój adres IP może zobaczyć każdy, kto dołączy do tego samego publicznego lobby lub je obserwuje.",
  "know.2": "Ta strona nie ma własnego serwera ani modułów śledzących. Twoja przeglądarka pyta publiczne przekaźniki o listę, a x360db o nazwy i okładki. Widzą one twój adres IP, podobnie jak GitHub, który hostuje tę stronę.",
  "footer.forums": "Forum Digiex",
  "footer.more": "Więcej projektów Digiex",
@@ -150,5 +150,14 @@
  "w.copied": "Skopiowano",
  "w.press": "Naciśnij Ctrl+C",
  "w.motionOff": "Wyłącz animacje",
- "w.motionOn": "Włącz animacje"
+ "w.motionOn": "Włącz animacje",
+ "footer.issues": "Zgłoś błąd lub zaproponuj funkcję",
+ "install.title": "Instalacja",
+ "install.silverdash": "Z Silverdash360",
+ "install.silverdash.text": "Otwórz sklep w Silverdash360, wybierz Silta360 i zainstaluj. Dostanie tam własną stronę. Nie masz Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Zobacz, jak go zainstalować</a>.",
+ "install.silverdash.download": "Albo pobierz zip wtyczki",
+ "install.app": "Bez Silverdash360",
+ "install.app.text": "Pobierz Silta360 i rozpakuj. Skopiuj folder na dysk twardy konsoli lub na dysk USB i uruchom znajdujący się w nim <b>default.xex</b>.",
+ "install.app.download": "Pobierz Silta360",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Podręcznik użytkownika</a> opisuje każdy krok. Jest po angielsku."
 }

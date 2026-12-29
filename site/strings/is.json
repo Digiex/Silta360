@@ -58,7 +58,7 @@
  "faq.games.q": "Hvaða leikir virka?",
  "faq.games.a": "<p>Það er gert fyrir alla leiki sem eru með System Link. Leikir sem er aðeins hægt að spila á Xbox Live virka ekki. Allir ættu að vera með sama leik, sömu leikjauppfærslu (title update) og í flestum leikjum sömu kortapakka.</p>",
  "faq.cost.q": "Hvenær get ég fengið það og hvað kostar það?",
- "faq.cost.a": "<p>Það er ókeypis. Það er líka enn á fyrstu stigum þróunar, svo það er ekkert til að setja upp enn.</p>",
+ "faq.cost.a": "<p>Það er ókeypis og þú getur <a href=\"#install\">sett það upp núna</a>.</p>",
  "faq.source.q": "Er frumkóðinn aðgengilegur?",
  "faq.source.a": "<p>Já, <a href=\"https://github.com/Digiex/Silta360\">hann er á GitHub</a>. Þú mátt lesa hann, breyta honum og deila honum til alls sem er ekki í hagnaðarskyni.</p>",
  "faq.friends": "Að spila með vinum",
@@ -95,7 +95,7 @@
  "about.1": "„Silta“ er finnska og þýðir brú. Silta360 flytur System Link umferð leiks yfir netið. Leikjatölvur finna hver aðra í gegnum opinbera endurvarpa og tala svo beint saman, svo það er enginn Silta360-þjónn sem hægt væri að slökkva á.",
  "about.2": "Það er búið til hjá <a href=\"https://digiex.net/\">Digiex</a>, tækni- og leikjasamfélagi sem hefur verið til síðan 2004. Þaðan kemur líka <a href=\"https://digiex.github.io/\">meira homebrew fyrir Xbox 360</a>.",
  "know.title": "Gott að vita",
- "know.1": "Spilararnir sem þú tengist sjá gamertagið þitt. Allir sem tengjast sama opinbera lobbíi eða fylgjast með því geta séð IP-töluna þína. Verkefnið er á fyrstu stigum þróunar og það er ekkert til að setja upp enn.",
+ "know.1": "Spilararnir sem þú tengist sjá gamertagið þitt. Allir sem tengjast sama opinbera lobbíi eða fylgjast með því geta séð IP-töluna þína.",
  "know.2": "Þessi síða er ekki með eigin þjón og engar rakningar. Vafrinn þinn biður opinberu endurvarpana um listann og x360db um heitin og kápurnar. Þau sjá IP-töluna þína og það gerir líka GitHub, sem hýsir þessa síðu.",
  "footer.forums": "Spjallborð Digiex",
  "footer.more": "Fleiri verkefni frá Digiex",
@@ -140,5 +140,14 @@
  "w.copied": "Afritað",
  "w.press": "Ýttu á Ctrl+C",
  "w.motionOff": "Slökkva á hreyfingu",
- "w.motionOn": "Kveikja á hreyfingu"
+ "w.motionOn": "Kveikja á hreyfingu",
+ "footer.issues": "Tilkynna villu eða stinga upp á eiginleika",
+ "install.title": "Uppsetning",
+ "install.silverdash": "Með Silverdash360",
+ "install.silverdash.text": "Opnaðu verslunina í Silverdash360, veldu Silta360 og settu það upp. Þar fær það sína eigin síðu. Ertu ekki með Silverdash360? <a href=\"https://digiex.github.io/Silverdash360/install/\">Svona seturðu það upp</a>.",
+ "install.silverdash.download": "Eða sæktu zip-skrá viðbótarinnar",
+ "install.app": "Án Silverdash360",
+ "install.app.text": "Sæktu Silta360 og afþjappaðu það. Afritaðu möppuna á harða disk leikjatölvunnar eða á USB-drif og ræstu <b>default.xex</b> í henni.",
+ "install.app.download": "Sækja Silta360",
+ "install.guide": "Í <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">notendahandbókinni</a> er hvert skref. Hún er á ensku."
 }

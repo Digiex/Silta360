@@ -58,7 +58,7 @@
  "faq.games.q": "どのゲームで使えますか？",
  "faq.games.a": "<p>System Link モードのあるすべてのゲームを対象に作られています。Xbox Live でしか対戦や協力プレイができないゲームでは使えません。全員が同じゲームと同じタイトルアップデートを用意し、ほとんどのゲームではマップパックもそろえる必要があります。</p>",
  "faq.cost.q": "いつ入手できますか？料金はかかりますか？",
- "faq.cost.a": "<p>無料です。ただし、まだ開発の初期段階なので、インストールできるものはまだありません。</p>",
+ "faq.cost.a": "<p>無料で、<a href=\"#install\">今すぐインストール</a>できます。</p>",
  "faq.source.q": "ソースコードは公開されていますか？",
  "faq.source.a": "<p>はい、<a href=\"https://github.com/Digiex/Silta360\">GitHubにあります</a>。非営利目的であれば、自由に読み、変更し、共有できます。</p>",
  "faq.friends": "フレンドとプレイする",
@@ -95,7 +95,7 @@
  "about.1": "「Silta」はフィンランド語で「橋」という意味です。Silta360 は、ゲームの System Link 通信をインターネット経由で届けます。本体どうしは公開リレーを通じてお互いを見つけ、その後は直接通信するため、停止されてしまうような Silta360 のサーバーはありません。",
  "about.2": "2004年から続くテクノロジーとゲームのコミュニティ、<a href=\"https://digiex.net/\">Digiex</a>で作られています。<a href=\"https://digiex.github.io/\">Xbox 360 用の自作ソフト</a>はほかにもあります。",
  "know.title": "知っておきたいこと",
- "know.1": "接続した相手のプレイヤーにはゲーマータグが表示されます。IP アドレスは、同じ公開ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。このプロジェクトは開発の初期段階で、インストールできるものはまだありません。",
+ "know.1": "接続した相手のプレイヤーにはゲーマータグが表示されます。IP アドレスは、同じ公開ロビーに参加した人やロビーを見ている人なら誰でも見ることができます。",
  "know.2": "このページには独自のサーバーもトラッカーもありません。ブラウザーが、一覧を公開リレーに、ゲーム名とカバーをx360dbに問い合わせます。これらの相手と、このページをホストしているGitHubには、IP アドレスが見えます。",
  "footer.forums": "Digiexフォーラム",
  "footer.more": "Digiexのその他のプロジェクト",
@@ -135,5 +135,14 @@
  "w.copied": "コピーしました",
  "w.press": "Ctrl+Cを押してください",
  "w.motionOff": "動きをオフにする",
- "w.motionOn": "動きをオンにする"
+ "w.motionOn": "動きをオンにする",
+ "footer.issues": "不具合の報告・機能のリクエスト",
+ "install.title": "インストール",
+ "install.silverdash": "Silverdash360 を使う場合",
+ "install.silverdash.text": "Silverdash360 のストアを開き、Silta360 を選んでインストールしてください。Silverdash360 の中に専用のページができます。Silverdash360 をお持ちでない場合は、<a href=\"https://digiex.github.io/Silverdash360/install/\">インストール方法はこちら</a>。",
+ "install.silverdash.download": "またはプラグインの zip をダウンロード",
+ "install.app": "Silverdash360 を使わない場合",
+ "install.app.text": "Silta360 をダウンロードして展開してください。フォルダーを本体のハードディスクまたは USB ドライブにコピーし、中の <b>default.xex</b> を起動します。",
+ "install.app.download": "Silta360 をダウンロード",
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">ユーザーガイド</a>にすべての手順があります。英語です。"
 }
