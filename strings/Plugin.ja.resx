@@ -68,7 +68,7 @@
     <value>ゲームが終了したため、ロビーを退出しました</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>ルーム「{0}」に参加中です</value>
+    <value>プライベートルーム「{0}」（非公開）</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>公開ロビーは自動です。System Link ゲームでホストするかプレイヤーを検索すると、Silta360 が接続します。グローバル IP アドレスは、ゲームのロビーに参加した人やロビーを見ている人なら誰でも見ることができます。ゲーマータグはロビーのプレイヤーに送信されます。ホストの場合は、ゲームを一覧に載せる前に確認します。</value>

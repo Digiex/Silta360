@@ -68,7 +68,7 @@
     <value>tu as quitté le lobby, la partie est finie</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>dans le salon {0}</value>
+    <value>salon privé {0}, non listé</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Lobbys publics automatiques : héberge ou cherche une partie System Link, Silta360 te connecte. Quiconque rejoint ou observe le lobby du jeu peut voir ton adresse IP publique ; ses joueurs reçoivent ton gamertag. Rien n’est listé sans l’accord de l’hôte.</value>

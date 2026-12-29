@@ -122,7 +122,7 @@
     <value>Köprüde {0} oyuncu var.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Senin özel odan. Bu adı arkadaşlarınla paylaş:</value>
+    <value>Senin özel odan. Hiçbir listede görünmez. Bu adı arkadaşlarınla paylaş:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Köprüde henüz kimse yok</value>
@@ -369,5 +369,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox panosu</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Nasıl oynanır</value>
   </data>
 </root>

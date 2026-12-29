@@ -68,7 +68,7 @@
     <value>nisi več v lobiju, igra je končana</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>v sobi {0}</value>
+    <value>zasebna soba {0}, ni na seznamu</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Javni lobiji so samodejni: gosti ali išči igralce v igri System Link in Silta360 te poveže. Kdor vstopi v lobi igre ali ga spremlja, lahko vidi tvoj javni naslov IP; igralcem se pošlje tvoj gamertag. Gostitelja vpraša pred objavo igre.</value>

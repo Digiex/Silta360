@@ -68,7 +68,7 @@
     <value>выход из лобби: игра закончилась</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>ты в комнате {0}</value>
+    <value>приват. комната {0}, вне списка</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Публичные лобби работают сами: создай игру System Link или ищи игроков, и Silta360 вас соединит. Твой внешний IP-адрес видят все, кто входит в лобби игры или наблюдает за ним; игроки получают твой тег. Перед публикацией игры хоста спросят.</value>

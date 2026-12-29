@@ -68,7 +68,7 @@
     <value>þú fórst úr lobbíinu, leiknum lauk</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>í herberginu {0}</value>
+    <value>einkaherbergi {0}, ekki á lista</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Opinber lobbí eru sjálfvirk: hýstu eða leitaðu að spilurum í System Link leik og Silta360 tengir þig. Þau sem tengjast lobbíi leiksins eða fylgjast með því geta séð opinbera IP-tölu þína; spilarar fá gamertagið þitt. Hýsendur eru spurðir fyrir skráningu.</value>

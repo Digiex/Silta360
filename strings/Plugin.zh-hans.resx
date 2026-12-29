@@ -68,7 +68,7 @@
     <value>游戏已结束，已离开大厅</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>当前在房间 {0}</value>
+    <value>私人房间 {0}，不公开</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>公共大厅是自动的：在 System Link 游戏里创建游戏或搜索玩家，Silta360 就会帮你连接。任何加入或观察该游戏大厅的人都能看到你的公网 IP 地址；你的玩家代号会发送给大厅里的玩家。公开列出游戏之前，会先询问房主。</value>

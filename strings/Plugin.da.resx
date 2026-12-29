@@ -68,7 +68,7 @@
     <value>du har forladt lobbyen, spillet er slut</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>i rummet {0}</value>
+    <value>privat rum {0}, ikke på listen</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Offentlige lobbyer er automatiske: vær vært eller søg spillere i System Link-spil, så forbinder Silta360 jer. Alle, der går ind i eller følger spillets lobby, kan se din offentlige IP-adresse; spillerne får dit gamertag. Værter spørges, før et spil vises.</value>

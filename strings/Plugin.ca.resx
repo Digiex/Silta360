@@ -68,7 +68,7 @@
     <value>has sortit del lobby, la partida s’ha acabat</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>a la sala {0}</value>
+    <value>sala privada {0}, no es llista</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Els lobbys públics són automàtics: allotja o cerca una partida System Link i Silta360 et connecta. Qui entri al lobby del joc o l’observi pot veure la teva IP pública; els jugadors reben el teu gamertag. A l’amfitrió se li demana abans de llistar res.</value>

@@ -68,7 +68,7 @@
     <value>lahkusid lobist, mäng lõppes</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>toas {0}</value>
+    <value>privaattuba {0}, pole loendis</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Avalikud lobid on automaatsed: hosti või otsi mängijaid System Linki mängus ja Silta360 ühendab teid. Su avalikku IP-aadressi näevad kõik, kes mängu lobiga liituvad või seda jälgivad; mängijad saavad su gamertagi. Enne mängu avaldamist küsitakse hostilt.</value>

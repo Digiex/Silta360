@@ -68,7 +68,7 @@
     <value>kiléptél a lobbiból, a játék véget ért</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>ebben a szobában vagy: {0}</value>
+    <value>privát szoba: {0}, nem listázott</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>A nyilvános lobbik automatikusak: hostolj vagy keress játékosokat System Linken, és a Silta360 összeköt. Aki belép a lobbiba vagy figyeli, láthatja a nyilvános IP-címed; a játékosok megkapják a gamertaged. A hostot listázás előtt megkérdezzük.</value>

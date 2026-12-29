@@ -128,7 +128,7 @@
     <value>{0} de jucători pe pod.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Camera ta privată. Spune-le prietenilor acest nume:</value>
+    <value>Camera ta privată. Nu apare în nicio listă. Spune-le prietenilor acest nume:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Încă nu e nimeni pe pod</value>
@@ -405,5 +405,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Dashboard Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Cum se joacă</value>
   </data>
 </root>

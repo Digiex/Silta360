@@ -131,7 +131,7 @@
     <value>На мосту {0} игрока.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Твоя приватная комната. Сообщи друзьям её название:</value>
+    <value>Твоя приватная комната. Её нет ни в одном списке. Сообщи друзьям её название:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>На мосту пока никого</value>
@@ -423,5 +423,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Панель Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Как играть</value>
   </data>
 </root>

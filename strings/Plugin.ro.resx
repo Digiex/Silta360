@@ -68,7 +68,7 @@
     <value>ai ieșit din lobby, jocul s-a încheiat</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>în camera {0}</value>
+    <value>camera privată {0}, nelistată</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Lobby-uri publice automate: găzduiește sau caută un joc System Link și Silta360 te conectează. Cine intră în lobby-ul jocului sau îl urmărește îți poate vedea adresa IP publică; jucătorii primesc gamertagul tău. Gazda e întrebată înainte de listare.</value>

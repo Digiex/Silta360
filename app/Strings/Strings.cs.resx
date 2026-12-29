@@ -128,7 +128,7 @@
     <value>{0} hráčů na mostě.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Tvoje soukromá místnost. Pověz tento název kamarádům:</value>
+    <value>Tvoje soukromá místnost. Nikde není uvedena. Pověz tento název kamarádům:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Na mostě zatím nikdo není</value>
@@ -405,5 +405,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Panel Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Jak hrát</value>
   </data>
 </root>

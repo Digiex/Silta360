@@ -204,6 +204,7 @@
       <!-- Smaller in a language whose words would reach what A does, at the right. -->
       <Viewbox Canvas.Left="78" Canvas.Top="636" MaxWidth="885" StretchDirection="DownOnly" Stretch="Uniform" ClipToBounds="False">
       <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="14">
+        <local:ActionButton x:Name="GuideButton" />
         <local:ActionButton x:Name="EnterButton" />
         <local:ActionButton x:Name="NewButton" />
         <local:ActionButton x:Name="LeaveButton" />
@@ -255,6 +256,24 @@
     <Canvas x:Name="OffPanel">
       <local:ActionButton x:Name="StartButton" Canvas.Left="440" Canvas.Top="476" Width="400" Height="74" FontSize="32" />
       <TextBlock x:Name="OffText" Classes="sub" Canvas.Left="172" Canvas.Top="568" Width="936" TextAlignment="Center" MaxLines="2" TextTrimming="CharacterEllipsis" />
+    </Canvas>
+
+    <!-- How to play, a step at a time: a picture of what the console shows, in English, and what to do. -->
+    <Canvas x:Name="GuidePanel">
+      <Border Canvas.Top="128" Width="1280" Height="500" Background="#F7040704" />
+      <Border Canvas.Left="76" Canvas.Top="150" Width="646" Height="367" BorderBrush="#5C6A5E" BorderThickness="3.5">
+        <Image x:Name="GuideImage" Width="639" Height="360" Stretch="Fill" />
+      </Border>
+      <StackPanel Canvas.Left="756" Canvas.Top="150" Width="452">
+        <TextBlock x:Name="GuideCount" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Light}" />
+        <TextBlock x:Name="GuideTitle" FontSize="30" LineHeight="36" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" Margin="0,6,0,8" />
+        <TextBlock x:Name="GuideText" Classes="sub" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="14" Canvas.Left="78" Canvas.Top="636">
+        <local:ActionButton x:Name="GuideNextButton" />
+        <local:ActionButton x:Name="GuidePreviousButton" />
+        <local:ActionButton x:Name="GuideCloseButton" />
+      </StackPanel>
     </Canvas>
 
     <local:BridgeRib x:Name="LeftRib" Width="60" Height="720" />

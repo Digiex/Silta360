@@ -125,7 +125,7 @@
     <value>{0} παίκτες στη γέφυρα.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Το ιδιωτικό σου δωμάτιο. Πες αυτό το όνομα στους φίλους σου:</value>
+    <value>Το ιδιωτικό σου δωμάτιο. Δεν εμφανίζεται πουθενά. Πες αυτό το όνομα στους φίλους σου:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Κανείς στη γέφυρα ακόμα</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Πίνακας ελέγχου Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Πώς παίζεις</value>
   </data>
 </root>

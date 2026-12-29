@@ -128,7 +128,7 @@
     <value>{0} igrača na mostu.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Tvoja privatna soba. Pošalji ovo ime prijateljima:</value>
+    <value>Tvoja privatna soba. Nije ni na jednom popisu. Pošalji ovo ime prijateljima:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Na mostu još nema nikoga</value>
@@ -405,5 +405,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox dashboard</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Kako igrati</value>
   </data>
 </root>

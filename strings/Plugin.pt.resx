@@ -68,7 +68,7 @@
     <value>saíste do lobby, o jogo foi fechado</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>na sala {0}</value>
+    <value>sala privada {0}, não listada</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Os lobbies públicos são automáticos: cria ou procura uma partida de System Link e o Silta360 liga-te. Quem entrar num lobby ou o observar pode ver o teu IP público; os jogadores recebem o teu gamertag. Pergunta-se ao anfitrião antes de listar a partida.</value>

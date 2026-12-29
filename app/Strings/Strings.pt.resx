@@ -125,7 +125,7 @@
     <value>{0} jogadores na ponte.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>A tua sala privada. Partilha este nome com os teus amigos:</value>
+    <value>A tua sala privada. Não aparece em nenhuma lista. Partilha este nome com os teus amigos:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Ainda não há ninguém na ponte</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Menu Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Como jogar</value>
   </data>
 </root>

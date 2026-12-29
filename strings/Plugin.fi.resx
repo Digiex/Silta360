@@ -68,7 +68,7 @@
     <value>poistuttiin aulasta, peli päättyi</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>huoneessa {0}</value>
+    <value>yksityishuone {0}, ei listassa</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Julkiset aulat toimivat itsestään: isännöi tai hae pelaajia System Link -pelissä, niin Silta360 yhdistää. Pelin aulaan liittyvät ja sitä seuraavat näkevät julkisen IP-osoitteesi; pelaajille lähetetään pelaajatunnuksesi. Isännältä kysytään ennen listausta.</value>

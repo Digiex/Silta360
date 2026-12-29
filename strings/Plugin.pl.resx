@@ -68,7 +68,7 @@
     <value>opuszczono lobby, gra się skończyła</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>w pokoju {0}</value>
+    <value>prywatny pokój {0}, poza listą</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Publiczne lobby są automatyczne: hostuj lub szukaj graczy w grze System Link, a Silta360 was połączy. Każdy, kto dołącza do lobby lub je obserwuje, widzi twój publiczny adres IP; gracze dostają twój tag gracza. Przed wpisaniem gry na listę pytamy hosta.</value>

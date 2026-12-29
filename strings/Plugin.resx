@@ -78,8 +78,8 @@
     <value>left the lobby, the game ended</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>in the room {0}</value>
-    <comment>{0} is a private room's name.</comment>
+    <value>in private room {0}, not listed</value>
+    <comment>{0} is a private room's name. Not listed: it is not shown on the website or in the list of games. Very short: the name can take most of the line.</comment>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Public lobbies are automatic: host or look for players in a System Link game and Silta360 connects you. Anyone who joins or watches the game's lobby can see your public IP address; players are sent your gamertag. Hosts are asked before a game is listed.</value>

@@ -68,7 +68,7 @@
     <value>βγήκες από το lobby, το παιχνίδι τελείωσε</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>στο δωμάτιο {0}</value>
+    <value>ιδιωτ. δωμάτιο {0}, εκτός λίστας</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Τα δημόσια lobby είναι αυτόματα: κάνε host ή ψάξε παίκτες σε παιχνίδι System Link και το Silta360 σας συνδέει. Όποιος μπει στο lobby ή το παρακολουθεί βλέπει τη δημόσια IP σου. Οι παίκτες λαμβάνουν το gamertag σου. Ο host ερωτάται πριν από τη δημοσίευση.</value>

@@ -125,7 +125,7 @@
     <value>{0} pelaajaa sillalla.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Yksityinen huoneesi. Kerro tämä nimi kavereillesi:</value>
+    <value>Yksityinen huoneesi. Sitä ei näy missään listassa. Kerro tämä nimi kavereillesi:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Sillalla ei ole vielä ketään</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox Dashboard</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Näin pelaat</value>
   </data>
 </root>

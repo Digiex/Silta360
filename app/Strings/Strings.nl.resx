@@ -125,7 +125,7 @@
     <value>{0} spelers op de brug.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Jouw privékamer. Deel deze naam met je vrienden:</value>
+    <value>Jouw privékamer. Die staat nergens in een lijst. Deel deze naam met je vrienden:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Nog niemand op de brug</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox Dashboard</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Zo speel je</value>
   </data>
 </root>

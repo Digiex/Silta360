@@ -68,7 +68,7 @@
     <value>게임이 끝나 로비에서 나왔습니다</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>참가 중인 방: {0}</value>
+    <value>비공개 방 {0}, 목록에 없음</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>공개 로비는 자동입니다. System Link 게임에서 호스트하거나 플레이어를 찾으면 Silta360이 연결해 줍니다. 게임 로비에 참가하거나 로비를 지켜보는 사람은 누구나 내 공인 IP 주소를 볼 수 있습니다. 로비의 플레이어에게는 내 게이머태그가 전송됩니다. 호스트할 때는 게임을 목록에 올리기 전에 먼저 물어봅니다.</value>

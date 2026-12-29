@@ -68,7 +68,7 @@
     <value>lobiden ayrıldın, oyun kapandı</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>{0} odasındasın</value>
+    <value>özel oda {0}, listede yok</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Herkese açık lobiler otomatiktir: System Link oyununda oyun kur ya da oyuncu ara, Silta360 seni bağlar. Oyunun lobisine katılan veya onu izleyen herkes genel IP adresini görebilir; oyunculara gamertag'in gönderilir. Oyun listelenmeden kurucuya sorulur.</value>

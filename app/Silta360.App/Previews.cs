@@ -114,6 +114,10 @@ public static class Previews
 
     public static Control Off() => View(new SiltaState());
 
+    public static Control Guide() => View(LobbyState()).WithGuideOpen(0);
+    public static Control GuideName() => View(LobbyState()).WithGuideOpen(2);
+    public static Control GuideLast() => View(LobbyState()).WithGuideOpen(5);
+
     public static Control Settings()
     {
         SiltaState state = LobbyState();

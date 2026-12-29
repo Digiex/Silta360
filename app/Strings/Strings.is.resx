@@ -125,7 +125,7 @@
     <value>{0} spilarar á brúnni.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Einkaherbergið þitt. Segðu vinum þínum þetta heiti:</value>
+    <value>Einkaherbergið þitt. Það birtist hvergi á lista. Segðu vinum þínum þetta heiti:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Enginn á brúnni enn</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox-mælaborð</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Svona spilarðu</value>
   </data>
 </root>

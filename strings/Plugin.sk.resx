@@ -68,7 +68,7 @@
     <value>lobby opustené, hra sa skončila</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>v miestnosti {0}</value>
+    <value>súkromná miestnosť {0}, skrytá</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Verejné lobby sú automatické: hostuj alebo hľadaj hráčov v hre so System Link a Silta360 vás spojí. Kto sa pripojí do lobby hry alebo ho sleduje, môže vidieť tvoju verejnú IP adresu; hráči dostanú tvoj gamertag. Pred zverejnením hry sa hostiteľa spýtame.</value>

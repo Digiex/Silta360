@@ -68,7 +68,7 @@
     <value>излезе от лобито, играта свърши</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>в стаята {0}</value>
+    <value>частна стая {0}, не е в списък</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Публичните лобита са автоматични: хостни или търси играчи в игра със System Link и Silta360 ви свързва. Всеки, който влезе в лобито или го наблюдава, вижда публичния ти IP адрес; играчите получават геймъртага ти. Хостът се пита, преди играта да се обяви.</value>

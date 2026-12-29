@@ -125,7 +125,7 @@
     <value>{0} spelare på bron.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Ditt privata rum. Dela det här namnet med dina vänner:</value>
+    <value>Ditt privata rum. Det visas ingenstans. Dela det här namnet med dina vänner:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Ingen på bron än</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xbox Dashboard</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Så spelar du</value>
   </data>
 </root>

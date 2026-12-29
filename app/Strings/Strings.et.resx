@@ -125,7 +125,7 @@
     <value>{0} mängijat sillal.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Sinu privaattuba. Jaga seda nime oma sõpradega:</value>
+    <value>Sinu privaattuba. Seda ei näidata kusagil. Jaga seda nime oma sõpradega:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Sillal pole veel kedagi</value>
@@ -387,5 +387,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Xboxi dashboard</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Kuidas mängida</value>
   </data>
 </root>

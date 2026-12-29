@@ -4,6 +4,8 @@
        those files, and SiltaPluginTexts the console plugin's own, which build_xenon.sh writes. -->
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Strings\Strings.resx" LogicalName="Silta360.Strings.resources" />
+    <!-- The guide's pictures, the website's own (site\guide): read by name in SiltaView. -->
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\site\guide\*.png" LogicalName="Silta360.Guide.%(Filename).png" />
     <Translation Include="$(MSBuildThisFileDirectory)..\Strings\Strings.*.resx" />
     <SiltaPluginTexts Include="$(SiltaOut)lang\silta360.*.txt" />
   </ItemGroup>

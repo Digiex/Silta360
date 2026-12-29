@@ -131,7 +131,7 @@
     <value>{0} gracza na moście.</value>
   </data>
   <data name="Room.Lead" xml:space="preserve">
-    <value>Twój prywatny pokój. Podaj tę nazwę znajomym:</value>
+    <value>Twój prywatny pokój. Nie ma go na żadnej liście. Podaj tę nazwę znajomym:</value>
   </data>
   <data name="Idle.Title" xml:space="preserve">
     <value>Na moście nie ma jeszcze nikogo</value>
@@ -423,5 +423,8 @@
   </data>
   <data name="Button.XboxDashboard" xml:space="preserve">
     <value>Interfejs główny konsoli Xbox</value>
+  </data>
+  <data name="Guide.Open" xml:space="preserve">
+    <value>Jak grać</value>
   </data>
 </root>

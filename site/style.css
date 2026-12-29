@@ -116,6 +116,13 @@ button.card:focus-visible{outline:0;padding:4px}
 .go:hover:before{background:#D2FF7E}
 a.go{display:inline-block;text-decoration:none}
 .alt{margin-top:14px}
+.guide{margin-top:44px}
+.guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 32px;margin-top:14px;counter-reset:g}
+.guide li{counter-increment:g}
+.guide img{display:block;width:100%;height:auto;border:2px solid #46524A;margin-bottom:12px;background:#000}
+.guide b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
+.guide b:before{content:counter(g) '. ';color:#A8F02A}
+.guide .fine{margin-top:22px}
 .past li+li{border-top:1px solid #26312A}
 .past button{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;width:100%;padding:12px 10px}
 .past .nm{margin:0;font-size:21px}
@@ -150,6 +157,7 @@ body .ic-ok .ic{display:block;width:56px;height:56px;margin-left:27px}
 @media(max-width:900px){.rl{display:none}
 .live{grid-template-columns:1fr 1fr!important}
 .steps,.two{grid-template-columns:1fr;gap:20px}
+.guide ol{grid-template-columns:minmax(0,1fr)}
 .steps li:before{display:none}
 .steps li{padding-top:4px}
 .empty{flex-direction:column;align-items:flex-start;gap:20px}

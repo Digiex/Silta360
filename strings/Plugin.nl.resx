@@ -68,7 +68,7 @@
     <value>lobby verlaten, de game is afgelopen</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>in de kamer {0}</value>
+    <value>privékamer {0}, niet vermeld</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Openbare lobby's gaan vanzelf: host of zoek spelers in een System Link-game en Silta360 verbindt je. Wie de lobby volgt of eraan meedoet, kan je openbare IP-adres zien; spelers krijgen je gamertag. Hosts beslissen eerst of hun game op de lijst komt.</value>

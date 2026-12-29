@@ -20,7 +20,7 @@ namespace Silta360;
 
 public sealed partial class SiltaView : UserControl
 {
-    enum Screen { None, Off, Notice, Bridge, Settings }
+    enum Screen { None, Off, Notice, Bridge, Settings, Guide }
 
     readonly SiltaSource silta;
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -35,6 +35,13 @@ public sealed partial class SiltaView : UserControl
 
     Screen screen;
     bool settingsOpen, languagesOpen, noticeClosed, busy;
+    // The guide's pictures, in the order of its steps: what the console shows, kept in English.
+    static readonly string[] GuidePictures = { "game-host", "notice", "name", "game-find", "choose", "nobody" };
+    static readonly string[] GuideTitles = { "Guide.Host.Title", "Guide.Notice.Title", "Guide.Name.Title", "Guide.Find.Title", "Guide.Choose.Title", "Guide.Nobody.Title" };
+    static readonly string[] GuideTexts = { "Guide.Host.Text", "Guide.Notice.Text", "Guide.Name.Text", "Guide.Find.Text", "Guide.Choose.Text", "Guide.Nobody.Text" };
+    readonly IImage[] guideLoaded = new IImage[GuidePictures.Length];
+    bool guideOpen;
+    int guideStep;
     long shownAt;
     string message = "", settingsShown = "";
     // A message stands where the page says what is going on, so it goes again after a while.
@@ -63,6 +70,10 @@ public sealed partial class SiltaView : UserControl
         On(LeaveButton, () => { Take(silta.Leave()); return Task.CompletedTask; });
         On(UnreachableButton, ExplainUnreachable);
         On(SettingsButton, () => { settingsOpen = true; return Task.CompletedTask; });
+        On(GuideButton, () => { guideOpen = true; guideStep = 0; return Task.CompletedTask; });
+        On(GuideNextButton, () => GuideGo(1));
+        On(GuidePreviousButton, () => GuideGo(-1));
+        On(GuideCloseButton, () => { guideOpen = false; return Task.CompletedTask; });
         On(StartButton, () => { message = silta.Load() ?? ""; return Task.CompletedTask; });
         On(GotItButton, () => CloseNotice(false));
         On(NoticeSettingsButton, () => CloseNotice(true));
@@ -102,6 +113,9 @@ public sealed partial class SiltaView : UserControl
         Name(LeaveButton, "Bridge.Leave", "Bridge.Leave");
         ButtonLegend.SetAButtonText(UnreachableButton, Strings.Get("Bridge.NotReached.Legend"));
         Name(SettingsButton, "Bridge.Settings", "Bridge.Settings.Legend");
+        Name(GuideButton, "Guide.Open", "Guide.Open");
+        Name(GuidePreviousButton, "Guide.Previous", "Guide.Previous");
+        Name(GuideCloseButton, "Guide.Close", "Guide.Close");
         Name(NoticeSettingsButton, "Bridge.Settings", "Bridge.Settings.Legend");
         Name(GotItButton, "Notice.GotIt", "Notice.GotIt");
         Name(StartButton, "Off.Start", "Off.Start");
@@ -122,6 +136,13 @@ public sealed partial class SiltaView : UserControl
     internal SiltaView WithSettingsOpen()
     {
         settingsOpen = true;
+        return this;
+    }
+
+    internal SiltaView WithGuideOpen(int step)
+    {
+        guideOpen = true;
+        guideStep = step;
         return this;
     }
 
@@ -179,7 +200,8 @@ public sealed partial class SiltaView : UserControl
                 message = Strings.Format("Message.Library", e.Message);
         }
         // Until the plugin hears that the notice was closed, automatic lobbies do nothing.
-        Screen now = !state.Loaded ? Screen.Off : !state.NoticeSeen && !noticeClosed ? Screen.Notice : settingsOpen ? Screen.Settings : Screen.Bridge;
+        Screen now = !state.Loaded ? Screen.Off : !state.NoticeSeen && !noticeClosed ? Screen.Notice : guideOpen ? Screen.Guide
+            : settingsOpen ? Screen.Settings : Screen.Bridge;
         if (message != timedMessage)
             (timedMessage, messageAt) = (message, Environment.TickCount64);
         else if (message.Length > 0 && now != Screen.Off && Environment.TickCount64 - messageAt > MessageMs)
@@ -202,6 +224,8 @@ public sealed partial class SiltaView : UserControl
         }
         if (now == Screen.Off)
             OffText.Text = message.Length > 0 ? message : Strings.Get("Off.Text");
+        if (now == Screen.Guide)
+            ShowGuide();
         // The public directory: asked for again while the page is shown, so the plugin stops reading it after.
         if (state.Loaded && state.HasGames && browseTick++ % 30 == 0)
             silta.Browse();
@@ -210,6 +234,7 @@ public sealed partial class SiltaView : UserControl
         NoticePanel.IsVisible = now == Screen.Notice;
         BridgePanel.IsVisible = now == Screen.Bridge;
         Settings.IsVisible = now == Screen.Settings;
+        GuidePanel.IsVisible = now == Screen.Guide;
         bool changed = now != screen;
         if (changed)
             shownAt = Environment.TickCount64;
@@ -241,6 +266,12 @@ public sealed partial class SiltaView : UserControl
             title = Strings.Get(languagesOpen ? "Settings.Language" : "Bridge.Settings");
             sub = Strings.Get("Settings.Sub")
                 + (state.FramesOut + state.FramesIn > 0 ? "\n" + Strings.Format("Settings.Frames", state.FramesOut, state.FramesIn) : "");
+        }
+        else if (now == Screen.Guide)
+        {
+            haze = Haze.Settings;
+            title = Strings.Get("Guide.Open");
+            sub = Strings.Get("Guide.Sub");
         }
         else if (LobbyOf(state) is { } lobby)
         {
@@ -586,6 +617,7 @@ public sealed partial class SiltaView : UserControl
             Screen.Off => StartButton,
             Screen.Notice => GotItButton,
             Screen.Settings => Settings,
+            Screen.Guide => GuideNextButton,
             Screen.Bridge => games.Count > 0 ? Games : NewButton,
             _ => null,
         };
@@ -613,6 +645,12 @@ public sealed partial class SiltaView : UserControl
                     CloseLanguages();
                 else
                     settingsOpen = false;
+                message = "";
+                Refresh();
+                break;
+            case GamePadButton.B when screen == Screen.Guide && !busy:
+                e.Handled = true;
+                guideOpen = false;
                 message = "";
                 Refresh();
                 break;
@@ -751,6 +789,42 @@ public sealed partial class SiltaView : UserControl
         name = name?.Trim();
         if (!string.IsNullOrEmpty(name))
             Take(silta.Join(name));
+    }
+
+    // ---- The guide ----
+
+    Task GuideGo(int steps)
+    {
+        guideStep += steps;
+        // After the last step the guide is done.
+        if (guideStep >= GuidePictures.Length)
+            guideOpen = false;
+        guideStep = Math.Clamp(guideStep, 0, GuidePictures.Length - 1);
+        return Task.CompletedTask;
+    }
+
+    void ShowGuide()
+    {
+        int step = guideStep, last = GuidePictures.Length - 1;
+        // The pictures are in the assembly, so that the page has them in a dashboard too.
+        if (guideLoaded[step] == null)
+        {
+            try
+            {
+                using var file = typeof(SiltaView).Assembly.GetManifestResourceStream("Silta360.Guide." + GuidePictures[step] + ".png");
+                if (file != null)
+                    guideLoaded[step] = new Avalonia.Media.Imaging.Bitmap(file);
+            }
+            catch (Exception) { } // The step is shown with its words alone.
+        }
+        GuideImage.Source = guideLoaded[step];
+        GuideCount.Text = Strings.Format("Guide.Count", step + 1, last + 1);
+        GuideTitle.Text = Strings.Get(GuideTitles[step]);
+        GuideText.Text = Strings.Get(GuideTexts[step]);
+        string next = Strings.Get(step == last ? "Guide.Done" : "Guide.Next");
+        GuideNextButton.Content = next;
+        ButtonLegend.SetAButtonText(GuideNextButton, next);
+        GuidePreviousButton.IsVisible = step > 0;
     }
 
     Task NewRoom()

@@ -68,7 +68,7 @@
     <value>Lobby verlassen, das Spiel ist zu Ende</value>
   </data>
   <data name="Notify.InRoom" xml:space="preserve">
-    <value>im Raum {0}</value>
+    <value>Privatraum {0}, nicht gelistet</value>
   </data>
   <data name="Box.NoticeHosts" xml:space="preserve">
     <value>Öffentliche Lobbys sind automatisch: Hoste oder such Spieler per System Link, und Silta360 verbindet dich. Wer der Lobby beitritt oder sie beobachtet, kann deine öffentliche IP sehen; Spieler erhalten deinen Gamertag. Hosts werden vor dem Listen gefragt.</value>
