@@ -134,8 +134,7 @@ the README's table.
   (`Silta360-VERSION.zip`, which names the plugin for a launcher's slot) and the Silverdash360 plugin
   (`Silta360-Silverdash-VERSION.zip`). `tools/package.py` makes them and their store manifests, and stops when
   something is wrong with either; see BUILDING.md. Both pass the Silverdash360 store's own checks.
-  Tried on a console from the zips of 2026-12-27 (before the rebuild of 2026-12-29 below, whose console parts
-  and app have not run on a console), the first run of a plugin built without the development options:
+  Tried on a console from the zips of 2026-12-27 (before the rebuild of 2026-12-29 below), the first run of a plugin built without the development options:
   the app started and loaded the plugin; the plugin showed its notice, asked a hosting test title for a lobby
   name, and when a game searched it joined the game's lobby and connected to a PC there; Silverdash360 ran the
   plugin package and showed its page. Not tried from the packages: **Start with the console**, a named lobby
@@ -147,9 +146,10 @@ the README's table.
   the standalone app is a download for everyone else.
 - [x] The app compiled ahead of time and made one file, on the kit's NuGet packages (1.4.0), from a profile
   recorded on xenia-edge, with the console parts rebuilt against xsdk's `adk` branch of 2026-12-28. On xenia-edge
-  (2026-12-29) the app started, loaded `siltaload.dll` and the plugin, and the plugin read its settings; nothing
-  of this build has run on a console yet, the Silverdash plugin was only compiled, and the profile has no
-  controller use in it.
+  (2026-12-29) the app started, loaded `siltaload.dll` and the plugin, and the plugin read its settings. On a
+  console the same day, from the zips: the app started and showed the plugin's state, the plugin joined a
+  searching game's lobby and connected to a PC there, and Silverdash360 ran the plugin package and showed its
+  page. The profile has no controller use in it.
 - [ ] A release workflow that builds the packages on GitHub.
 
 ## 7. Title updates
