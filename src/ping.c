@@ -7,12 +7,12 @@
 //
 // Retail: the places are the ones DashLaunch's source lists for its own option (dll/launch_constants.h), which
 // are all the builds it has it for. The three instructions are `subf r11,r10,r11; cmplwi cr6,r11,30; bgt cr6,...`
-// and the compare is replaced by a no-op, as the launcher does. Read in the system's own files for 17150, 17489
-// and 17559, where the three are the same; the other builds have not been read, and are written to only if they
-// hold the same three.
+// and the one at the listed place is replaced by a no-op, as the launcher does: the compare in 17150, 17489 and
+// 17559, the branch in 9199. Those four were read in the system's own files; the other builds have not been
+// read, and are written to only if they hold the same three, with the place on the compare or on the branch.
 //
 // Development kits: the same check is compiled the other way round, `cmplwi cr6,r29,30; ble cr6,...`, and there
-// the branch is made unconditional. Read in the files of 17150 and 17489; not tried on a console.
+// the branch is made unconditional. Read in the files of 9199, 17150 and 17489; not tried on a console.
 #include "ping.h"
 
 #include <stdint.h>
@@ -42,16 +42,16 @@ static const struct {
 	{ 17349, 0x817510FC }, { 17489, 0x81753248 }, { 17502, 0x81753570 }, { 17511, 0x817536D0 }, { 17526, 0x817539C8 },
 	{ 17544, 0x81753D38 }, { 17559, 0x81754230 },
 }, KIT[] = {
-	{ 17150, 0x81888FA0 }, { 17489, 0x8188BE38 },
+	{ 9199, 0x81A8AF2C }, { 17150, 0x81888FA0 }, { 17489, 0x8188BE38 },
 };
 
 static uint32_t removed_at, removed_word, written_word;
 
-// Whether the place and the instruction before it are inside the loaded module and readable.
+// Whether the place and the instructions around it are inside the loaded module and readable.
 static int inside(const LDR_DATA_TABLE_ENTRY *entry, uint32_t address)
 {
-	return address >= entry->image_base + 4 && address - entry->image_base < entry->image_size - 4 &&
-		MmIsAddressValid((const void *)(uintptr_t)(address - 4)) && MmIsAddressValid((const void *)(uintptr_t)(address + 4));
+	return address >= entry->image_base + 8 && address - entry->image_base < entry->image_size - 4 &&
+		MmIsAddressValid((const void *)(uintptr_t)(address - 8)) && MmIsAddressValid((const void *)(uintptr_t)(address + 4));
 }
 
 static uint32_t word_at(uint32_t address)
@@ -85,13 +85,21 @@ int ping_limit_remove(void)
 		if (RETAIL[i].build != build || !inside(entry, address))
 			continue;
 		result = PING_DIFFERENT;
-		const uint32_t now = word_at(address);
-		if (word_at(address - 4) != RETAIL_BEFORE || word_at(address + 4) >> 16 != RETAIL_AFTER_HIGH)
-			continue;
-		if (now == NOP)
-			return PING_ALREADY;
-		if (now == RETAIL_STOCK)
-			return remove_at(address, now, NOP);
+		const uint32_t now = word_at(address), before = word_at(address - 4);
+		// The place is the compare...
+		if (before == RETAIL_BEFORE && word_at(address + 4) >> 16 == RETAIL_AFTER_HIGH) {
+			if (now == NOP)
+				return PING_ALREADY;
+			if (now == RETAIL_STOCK)
+				return remove_at(address, now, NOP);
+		}
+		// ...or the branch after it.
+		if (before == RETAIL_STOCK && word_at(address - 8) == RETAIL_BEFORE) {
+			if (now == NOP)
+				return PING_ALREADY;
+			if (now >> 16 == RETAIL_AFTER_HIGH)
+				return remove_at(address, now, NOP);
+		}
 	}
 	for (uint32_t i = 0; i < sizeof KIT / sizeof KIT[0]; i++) {
 		const uint32_t address = KIT[i].address;
