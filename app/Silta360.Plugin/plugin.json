@@ -1,7 +1,7 @@
 {
   "id": "silta360",
   "name": "Silta360",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "api": 1,
   "assembly": "Silta360.Plugin",
   "author": "Digiex",

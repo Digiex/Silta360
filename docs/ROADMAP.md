@@ -142,7 +142,8 @@ the README's table.
   settings are in), and the plugin package in Silverdash360 1.0.
 - [x] A user guide: [GUIDE.md](GUIDE.md), also in both packages.
 - [ ] A list of tested games.
-- [ ] The first release, and the store listing. The store lists the Silverdash plugin, for Silverdash's users;
+- [x] The first release: 1.0.0, 2026-12-29.
+- [ ] The store listing. The store lists the Silverdash plugin, for Silverdash's users;
   the standalone app is a download for everyone else.
 - [x] The app compiled ahead of time and made one file, on the kit's NuGet packages (1.4.0), from a profile
   recorded on xenia-edge, with the console parts rebuilt against xsdk's `adk` branch of 2026-12-28. On xenia-edge
