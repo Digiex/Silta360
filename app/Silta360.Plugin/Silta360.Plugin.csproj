@@ -12,6 +12,8 @@
     <Silverdash360Dir Condition="!HasTrailingSlash('$(Silverdash360Dir)')">$(Silverdash360Dir)\</Silverdash360Dir>
     <Silverdash360Bin Condition="'$(Silverdash360Bin)' == ''">$(Silverdash360Dir)src\Silverdash360\bin\$(Configuration)\net10.0\</Silverdash360Bin>
     <SiltaOut>$(MSBuildThisFileDirectory)..\..\out\</SiltaOut>
+    <!-- The Xbox 360 ADK's version: the same as in Silta360.App's first line. -->
+    <SiltaAdk360Version>1.4.0</SiltaAdk360Version>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
@@ -19,6 +21,13 @@
   </ItemGroup>
   <Import Project="..\Shared\Texts.targets" />
   <Import Project="$(Silverdash360Dir)plugins\Plugin.targets" />
+  <!-- The kit's libraries come from its NuGet packages, at the version the standalone app is built with, in place
+       of the copies in Silverdash's build. They are compiled against only: Silverdash has its own at run time. -->
+  <ItemGroup>
+    <Reference Remove="Adk360.Controls;Adk360.Platform" />
+    <PackageReference Include="Adk360.Platform" Version="[$(SiltaAdk360Version)]" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Adk360.Controls" Version="[$(SiltaAdk360Version)]" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
   <!-- The native parts go in the plugin's own folder: the DLL is named by that path in Shared\Silta.cs. It is not
        moved at run time, so it must be linked at an address that is free in Silverdash (DLL_BASE). -->
   <Target Name="LayOutNative" AfterTargets="LayOutPlugin">

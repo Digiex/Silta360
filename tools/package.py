@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the two packages of a release, and stops at the first thing that is wrong with either.
 
-    python tools/package.py --licenses ADK_LICENSES [--out out/release] [--no-build]
+    python tools/package.py [--out out/release] [--no-build] [--licenses ADK_LICENSES]
 
 The console parts must be built first (build_xenon.sh, with none of the development options), so that out/ holds
 the plugin others are given. The script then builds the app and the Silverdash plugin and writes, in --out:
@@ -14,8 +14,8 @@ These four files are a release's assets.
 Each zip has its files at its root, as the store's FORMAT.md wants them, and carries the user guide, the licence
 and the licence texts of what is linked into it. VERSION is SILTA_VERSION of src/update.h; plugin.json must agree.
 
-Licence texts come from: --licenses (the runtime\\licenses folder of an Xbox 360 ADK release, for what the app's
-runtime is built from), the checkouts the build scripts use (MBEDTLS, SECP256K1, LIBJUICE), the NuGet cache
+Licence texts come from: the licenses folder of the Adk360.Runtime.Xenon NuGet package the app was built with (or
+--licenses, another folder of them), for what the app's runtime is built from, the checkouts the build scripts use (MBEDTLS, SECP256K1, LIBJUICE), the NuGet cache
 (SkiaSharp, HarfBuzzSharp) and this repository's licenses folder.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, zipfile
@@ -36,9 +36,9 @@ NATIVE = ['mbedtls.txt', 'libjuice.txt', 'secp256k1.txt', 'xsdk.txt', 'newlib.tx
 # What the app adds: the files of the kit's runtime\licenses are all taken as well.
 MANAGED = ['avalonia.txt', 'microcom.txt', 'inter-ofl.txt', 'skiasharp.txt', 'harfbuzzsharp.txt']
 # Never in a package: settings, logs and what only development uses.
-STRAYS = re.compile(r'(?i)(^|/)(silta360\.ini|.*\.log|linktest\.xex|dialogtest\.xex|.*\.pdb|launch\.ini.*)$')
+STRAYS = re.compile(r'(?i)(^|/)(silta360\.ini|.*\.log|linktest\.xex|dialogtest\.xex|.*\.pdb|launch\.ini.*|.*\.aotprofile)$')
 # Left out of a package: what the app fetched while it ran in a build folder.
-LEFT_OUT = re.compile(r'(?i)^covers/')
+LEFT_OUT = re.compile(r'(?i)^(covers|shaders|tmp)/')
 DEV_MARK = b'main: development port'  # the log line of a plugin built with DEV_PORT
 
 
@@ -67,8 +67,21 @@ def newest(folder):
     return os.path.join(folder, names[-1]) if names else None
 
 
+def nuget_cache():
+    return os.environ.get('NUGET_PACKAGES') or os.path.join(os.path.expanduser('~'), '.nuget', 'packages')
+
+
+def kit_licences():
+    """The licenses folder of the kit's runtime package, at the version the app's project names."""
+    project = open(os.path.join(ROOT, 'app', 'Silta360.App', 'Silta360.App.csproj'), encoding='utf-8').read()
+    named = re.search(r'<Project Sdk="Adk360\.Sdk/([^"]+)"', project)
+    if not named:
+        stop('Silta360.App.csproj names no Adk360.Sdk version')
+    return os.path.join(nuget_cache(), 'adk360.runtime.xenon', named.group(1), 'licenses')
+
+
 def licence_sources(kit):
-    nuget = os.environ.get('NUGET_PACKAGES') or os.path.join(os.path.expanduser('~'), '.nuget', 'packages')
+    nuget = nuget_cache()
     here = os.path.join(ROOT, 'licenses')
 
     def checkout(variable, name):
@@ -91,7 +104,7 @@ def licence_sources(kit):
     for name in ('avalonia.txt', 'microcom.txt', 'inter-ofl.txt'):
         sources[name] = os.path.join(here, name)
     if not os.path.isdir(kit):
-        stop('no folder %s: give --licenses the runtime\\licenses folder of an Xbox 360 ADK release' % kit)
+        stop('no folder %s: build the app first, or give --licenses a folder of the kit\'s licence texts' % kit)
     for name in os.listdir(kit):
         sources.setdefault(name, os.path.join(kit, name))
     return sources, sorted(os.listdir(kit))
@@ -170,7 +183,7 @@ def manifest(folder, fields, icon):
 
 def main():
     args = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    args.add_argument('--licenses', required=True, help='runtime\\licenses of an Xbox 360 ADK release')
+    args.add_argument('--licenses', help='the kit\'s licence texts, in place of its runtime package\'s')
     args.add_argument('--out', default=os.path.join(ROOT, 'out', 'release'))
     args.add_argument('--no-build', action='store_true', help='package what the last dotnet builds left')
     args.add_argument('--icon', default=os.path.join(ROOT, 'site', 'touch-icon.png'))
@@ -190,19 +203,25 @@ def main():
     if ver.encode() not in open(plugin, 'rb').read():
         stop('out/silta360.xex is not version %s' % ver)
 
-    sources, kit = licence_sources(a.licenses)
     if not a.no_build:
         build('Silta360.App', ver)
         build('Silta360.Plugin', ver)
+    sources, kit = licence_sources(a.licenses or kit_licences())
 
     app = os.path.join(ROOT, 'app', 'Silta360.App', 'bin', 'Release', 'xbox')
     dash = os.path.join(ROOT, 'app', 'Silta360.Plugin', 'bin', 'Release', 'Plugins', 'silta360')
-    check_layout('the app', app, ['default.xex', 'Silta360.dll', 'silta360.xex', 'siltaload.dll', 'siltaload.relocs',
+    check_layout('the app', app, ['default.xex', 'silta360.xex', 'siltaload.dll', 'siltaload.relocs',
                                   'lang', 'ssl/cert.pem', 'Fonts', 'Strings.fi.resources'], plugin)
     check_layout('the Silverdash plugin', dash, ['plugin.json', 'plugin.dll', 'silta360.xex', 'siltaload.dll', 'lang',
                                                  'Strings.fi.resources'], plugin)
     if sha(os.path.join(app, 'default.xex')) == sha(os.path.join(ROOT, 'out', 'default.xex')):
         stop('the app\'s default.xex is the development loader')
+    # One file: the assemblies and their compiled images are all in default.xex, and the build is not a recording one.
+    loose = [rel for rel, _ in files_of(app) if re.search(r'(?i)\.dll$', rel) and rel.lower() != 'siltaload.dll']
+    if loose:
+        stop('the app has assemblies beside default.xex (%s...): it is not a single-file build' % loose[0])
+    if 'XSDK_AOT_PROFILE' in open(os.path.join(app, 'app.txt'), encoding='utf-8').read():
+        stop('the app records an AOT profile at every run: build it without Adk360AotRecordProfile')
     laid = json.load(open(os.path.join(dash, 'plugin.json'), encoding='utf-8-sig'))
     if laid.get('version') != ver:
         stop('the built plugin.json says version %s' % laid.get('version'))

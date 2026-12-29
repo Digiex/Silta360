@@ -58,7 +58,9 @@ their own ranges. A second argument `none` builds without direct connections (re
 
 Output: `out/silta360.xex` (the plugin), `out/default.xex` (a development loader title that loads the plugin
 from its own folder) and `out/siltaload.dll` (the load call for apps; see [LOADING.md](LOADING.md)). With `ADK` set
-to an Xbox 360 ADK checkout the script also writes `out/siltaload.relocs`, which lets an app's build move the DLL;
+to the folder of the Xbox 360 ADK's SDK package (`~/.nuget/packages/adk360.sdk/VERSION`, there once the app has
+been restored; a checkout of the kit works too) the script also writes `out/siltaload.relocs`, with the
+`tools/xex-relocs.py` of that folder, which lets an app's build move the DLL;
 `DLL_BASE` changes the address it is linked at (default 0x8B000000). Also `out/linktest.xex`, a test title that is silent for a minute and then sends System Link
 broadcasts for half a minute, for testing automatic lobbies without a game (put it on the console as a `default.xex` in a
 folder of its own).
@@ -101,8 +103,8 @@ development options it goes to `out/dev/`.
 ## The app
 
 `app/Silta360.App` is the configuration app for the console, built on the Xbox 360 ADK. It needs the .NET 10 SDK
-and an ADK checkout (the `Adk360Dir` property, the `ADK360` environment variable, or a clone beside this
-repository), and takes `silta360.xex`, `siltaload.dll` and `siltaload.relocs` from `out/`, so build the console
+and nothing else of the kit: the project's first line names the kit's SDK (`Adk360.Sdk/VERSION`), and the build
+brings its NuGet packages in. It takes `silta360.xex`, `siltaload.dll` and `siltaload.relocs` from `out/`, so build the console
 parts first, without `DEV_PORT` for anything you give to others.
 
 It also takes three things that are optional, and is built without what is missing: the plugin's translations from
@@ -114,6 +116,25 @@ its font the app is in English on a console set to one of those languages.
 dotnet build -c Release app/Silta360.App
 ```
 
+A Release build is compiled ahead of time and made one file (`Adk360SingleFile`): the app's and the runtime's
+assemblies and their compiled images are all inside `default.xex`, and beside it are only the plugin, its load
+call, the texts, the fonts and the certificates. The images are compiled on xenia-edge, which the build downloads
+if `adk360 configure --xenia` has named none, from `app.aotprofile` beside the project: the methods the app ran
+while it was recorded. What the profile does not list is compiled on the console as it is first used. To record
+it again, after the page has changed much:
+
+```sh
+cd app/Silta360.App
+dotnet build -c Release -p:Adk360Aot=false -p:Adk360AotRecordProfile=true
+dotnet ~/.nuget/packages/adk360.sdk/VERSION/tools/build/Adk360.Build.dll run bin/Release/xbox --seconds 170 --headless
+cp bin/Release/xbox/app.aotprofile app.aotprofile
+```
+
+and use the app in that time where it runs with a controller (on a console: copy the profile back from the app's
+folder). The kit's guide to ahead-of-time builds says how a second recording, on the compiled build, is merged in.
+The profile in the repository was recorded both ways on xenia-edge on 2026-12-29 with no controller: it has the
+start and the main page, and not the settings or the room dialogs.
+
 The package is `app/Silta360.App/bin/Release/xbox`: copy the folder to the console, such as to
 `Hdd1:\Apps\Silta360`, and start its `default.xex`. The app starts the plugin from its own folder, and the
 plugin keeps its settings there.
@@ -121,7 +142,8 @@ plugin keeps its settings there.
 ## The Silverdash plugin
 
 `app/Silta360.Plugin` puts the same page into Silverdash360. It needs a built Silverdash360 checkout (the
-`Silverdash360Dir` property, or a clone beside this repository) and the console parts in `out/`.
+`Silverdash360Dir` property, or a clone beside this repository) and the console parts in `out/`. The kit's
+libraries it is compiled against are the NuGet packages of the version the app uses (`SiltaAdk360Version`).
 
 ```sh
 dotnet build -c Release app/Silta360.Plugin
@@ -135,7 +157,7 @@ Copy `app/Silta360.Plugin/bin/Release/Plugins/silta360` into the `Plugins` folde
 ## The packages of a release
 
 ```sh
-MBEDTLS=... SECP256K1=... LIBJUICE=... python tools/package.py --licenses PATH_TO_ADK_RELEASE/runtime/licenses
+MBEDTLS=... SECP256K1=... LIBJUICE=... python tools/package.py
 ```
 
 Build the console parts first, with none of the development options. The script builds the app and the

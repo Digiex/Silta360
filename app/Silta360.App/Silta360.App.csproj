@@ -1,15 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Needs the Xbox 360 ADK: the Adk360Dir property, else the ADK360 environment variable, else a clone beside
-       this repository. Build the native parts first (build_xenon.sh): they are taken from ..\..\out. -->
+<Project Sdk="Adk360.Sdk/1.4.0">
+  <!-- Built with the Xbox 360 ADK's NuGet packages, which the SDK named above brings in: no clone of the kit is
+       needed. Build the native parts first (build_xenon.sh): they are taken from ..\..\out. A Release build is
+       compiled ahead of time, from app.aotprofile beside this file (docs/BUILDING.md says how it is recorded). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Silta360</AssemblyName>
     <RootNamespace>Silta360</RootNamespace>
     <Adk360TitleName>Silta360</Adk360TitleName>
-    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
-    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
-    <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
+    <!-- What the console's lists show for the app: the site's icon (site\touch-icon.png) at 64 by 64. -->
+    <Adk360TitleIcon>icon.png</Adk360TitleIcon>
+    <!-- One file: the assemblies and their compiled images all go into default.xex. -->
+    <Adk360SingleFile Condition="'$(Adk360SingleFile)' == ''">true</Adk360SingleFile>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- The certificate authorities covers are fetched with (Mozilla's, PEM), packaged as ssl\cert.pem, where the
          runtime's OpenSSL looks: by default those of a Silverdash360 checkout beside this repository. Without the
@@ -36,5 +38,4 @@
       <None Include="@(SiltaPluginTexts)" Link="lang\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     </ItemGroup>
   </Target>
-  <Import Project="$(Adk360Dir)msbuild\Adk360.targets" />
 </Project>

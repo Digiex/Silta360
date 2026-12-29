@@ -144,7 +144,8 @@ the README's table.
 - [ ] A list of tested games.
 - [ ] The first release, and the store listing. The store lists the Silverdash plugin, for Silverdash's users;
   the standalone app is a download for everyone else.
-- [ ] The app compiled ahead of time, as the kit's release workflow does, so it starts faster.
+- [x] The app compiled ahead of time and made one file, on the kit's NuGet packages (1.4.0), from a profile
+  recorded on xenia-edge. It started there; not yet tried on a console. The profile has no controller use in it.
 - [ ] A release workflow that builds the packages on GitHub.
 
 ## 7. Title updates

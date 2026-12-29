@@ -20,7 +20,8 @@ none of the software below; a build links it in, and a release must carry each l
 
 A release's packages ([tools/package.py](tools/package.py)) carry the licence texts in a `licenses` folder: those of
 the table above in both, and in the app's package also those of what an app made with the
-[Xbox 360 ADK](https://github.com/Digiex/Xbox360ADK) holds:
+[Xbox 360 ADK](https://github.com/Digiex/Xbox360ADK) holds. The app is one file: the assemblies the table names
+are inside its `default.xex`.
 
 | Software | Where it is in the app's package | License |
 |---|---|---|
