@@ -306,8 +306,12 @@ the part it would share.
 - **Clock.** Members whose clocks differ by more than 60 s ignore each other. The plugin takes the time from an
   SNTP server (`time.cloudflare.com`); where that is blocked, the console's own clock has to be right.
 - **Ping limit.** Games refuse System Link hosts that answer too slowly. Launchers have an option that removes
-  the limit, and the plugin removes it itself where none has, on kernel 17559 only: the place is one instruction
-  inside a system module, known per kernel build, and it is written only if the build matches and the stock
-  instruction is there. On other builds the launcher's option is still needed. The plugin puts the instruction
-  back when it is unloaded, and leaves it alone when a launcher removed it. Confirmed on a console by comparing
-  memory with the launcher's own result; not yet tried with a slow host and the launcher's option off.
+  the limit, and the plugin removes it itself where none has. The place is one instruction inside a system
+  module, known per kernel build: the table (`src/ping.c`) has the 27 retail builds DashLaunch's source lists for
+  its own option, 9199 to 17559, and development kits 17150 and 17489. It is written only if the build matches and
+  the instructions there are the expected ones; otherwise the launcher's option is still needed, and the log says
+  so. The plugin puts the instruction back when it is unloaded, and leaves it alone when a launcher removed it.
+  How far this is checked: the expected instructions were read in the system's files for retail 17150, 17489 and
+  17559 and for the two development kit builds; the other retail builds are taken from the launcher's list and
+  guarded by the same comparison. On a console: 17559 only, by comparing memory with the launcher's own result;
+  not yet tried with a slow host and the launcher's option off, nor on a development kit.

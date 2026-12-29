@@ -68,7 +68,7 @@ of it has been tested with Silta360 yet.
 - **What this means for Silta360:** loading from an app is the one way that covers both payloads, since it needs
   only the patched kernel. That the plugin lasts "until restart" matches what these consoles offer anyway.
 - **Open points to test:** that an unsigned system DLL loads under each payload; that the ping limit is removed
-  under XeUnshackle (through its launcher settings, or by the plugin itself on kernel 17559); that the relays are reachable where a payload blocks Live.
+  under XeUnshackle (through its launcher settings, or by the plugin itself); that the relays are reachable where a payload blocks Live.
 
 Sources: the README files of [Xbox360BadUpdate](https://github.com/grimdoomer/Xbox360BadUpdate),
 [ABadAvatar](https://github.com/shutterbug2000/ABadAvatar), [XeUnshackle](https://github.com/Byrom90/XeUnshackle)

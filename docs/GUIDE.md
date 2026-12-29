@@ -14,9 +14,10 @@ It also plays with [xenia-edge](https://github.com/has207/xenia-edge), the emula
 - A game with a System Link mode, and the same game for everyone you play with. Players should also have the
   same title update of the game: a game may refuse, or not show, a host with another version.
 
-Silta360 removes the console's System Link ping limit by itself on system version 2.0.17559.0. On another
-version, turn on the ping patch of your launcher (DashLaunch: `pingpatch`) or games will not connect over the
-internet.
+Silta360 removes the console's System Link ping limit by itself on the system versions DashLaunch has its
+ping patch for (2.0.9199.0 to 2.0.17559.0). Only 2.0.17559.0 has been tried on a console: on another version,
+turn on the ping patch of your launcher as well (DashLaunch: `pingpatch`) if games will not connect over the
+internet. The two work together.
 
 ## What other players see
 
