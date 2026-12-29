@@ -35,6 +35,8 @@ int main(void)
 		(int)got, (unsigned)state.in_room, (unsigned)state.relays_up, (unsigned)state.relays, (unsigned)state.peers,
 		(unsigned)state.frames_out, (unsigned)state.frames_in, (unsigned)state.unix_time,
 		state.clock_from_network ? "network" : "console");
+	// A plugin older than these fields leaves them empty.
+	xsdk_log_write("loader: plugin version \"%.15s\", newer release found \"%.15s\"", state.version, state.update);
 	xsdk_log_write("loader: request (automatic lobbies off): %d", (int)silta_request("a 0"));
 	return status == 0 || status == SILTA_LOAD_ALREADY ? 0 : 1;
 }
