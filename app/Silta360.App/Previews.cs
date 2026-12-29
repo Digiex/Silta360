@@ -82,11 +82,21 @@ public static class Previews
 
     public static Control Lobby() => View(LobbyState());
 
-    public static Control Private()
+    static SiltaState PrivateState()
     {
         SiltaState state = State(Peer("C21E", "TinyAnvil42", "direct"));
         state.Games = Games.GetRange(2, 5);
         state.Room = "silta-k7mp-3xwd-9fhe";
+        return state;
+    }
+
+    public static Control Private() => View(PrivateState(), "friday night");
+
+    // The row of buttons at its fullest.
+    public static Control PrivateUnreached()
+    {
+        SiltaState state = PrivateState();
+        state.Unreachable = 2;
         return View(state, "friday night");
     }
 
@@ -116,7 +126,7 @@ public static class Previews
 
     public static Control Guide() => View(LobbyState()).WithGuideOpen(0);
     public static Control GuideName() => View(LobbyState()).WithGuideOpen(2);
-    public static Control GuideLast() => View(LobbyState()).WithGuideOpen(5);
+    public static Control GuideLast() => View(PrivateState()).WithGuideOpen(5);
 
     public static Control Settings()
     {

@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Como jogar</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Não precisas de uma sala: cria ou procura uma partida System Link no teu jogo.</value>
+  </data>
 </root>

@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Как се играе</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Не ти трябва стая: хоствай или търси System Link игра в самата игра.</value>
+  </data>
 </root>

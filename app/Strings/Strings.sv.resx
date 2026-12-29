@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Så spelar du</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Du behöver inget rum: var värd för eller sök efter en System Link-match i ditt spel.</value>
+  </data>
 </root>

@@ -409,4 +409,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Jak hrát</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Místnost nepotřebuješ: založ nebo hledej hru System Link přímo ve hře.</value>
+  </data>
 </root>

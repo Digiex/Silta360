@@ -427,4 +427,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Как играть</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Комната не нужна: создай или найди игру System Link прямо в своей игре.</value>
+  </data>
 </root>

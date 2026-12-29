@@ -108,7 +108,7 @@ beside the app as `Strings.<code>.resources`. The way of it is Silverdash360's. 
 - **Room.** The page is a television's, and does not grow. The checks count letters, a Chinese, Japanese or Korean one
   as two. To see the page in a language, build the app and draw it on the PC with the ADK's `adk360-preview`:
   `SILTA_LANG=de adk360-preview app/Silta360.App --view Previews.Settings` (the others are in `Previews.cs`).
-- **The guide.** Its steps (`Guide.` texts other than `Guide.Open`) go with pictures of the console's screens in
+- **The guide.** Its steps (`Guide.` texts other than `Guide.Open` and `Guide.Sub`) go with pictures of the console's screens in
   English, and stay in English with them, here and on the website (`site/guide`).
 - **Characters.** The page has fonts of its own, but `Box.` and `Button.` texts, and `Settings.Slot`, are shown by the console: the
   plugin's rules for characters hold for them, and a message box shows 383 characters. The letters of `font.subst` are replaced when

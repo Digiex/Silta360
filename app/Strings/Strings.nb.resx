@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Slik spiller du</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Du trenger ikke et rom: vær vert for eller søk etter en System Link-kamp i spillet ditt.</value>
+  </data>
 </root>

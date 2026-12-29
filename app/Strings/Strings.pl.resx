@@ -427,4 +427,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Jak grać</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Nie potrzebujesz pokoju: załóż albo wyszukaj grę System Link w swojej grze.</value>
+  </data>
 </root>

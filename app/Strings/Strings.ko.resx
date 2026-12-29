@@ -373,4 +373,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>플레이 방법</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>방은 필요 없습니다. 게임에서 System Link 매치를 호스트하거나 찾으세요.</value>
+  </data>
 </root>

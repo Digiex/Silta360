@@ -409,4 +409,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Kako igrati</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Ne treba ti soba: pokreni ili potraži System Link igru u svojoj igri.</value>
+  </data>
 </root>

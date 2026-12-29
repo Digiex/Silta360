@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Svona spilarðu</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Þú þarft ekki herbergi: hýstu eða leitaðu að System Link-leik í leiknum þínum.</value>
+  </data>
 </root>

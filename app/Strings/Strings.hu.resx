@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Így játssz</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Nem kell szoba: indíts vagy keress System Link meccset a játékodban.</value>
+  </data>
 </root>

@@ -373,4 +373,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Nasıl oynanır</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Odaya gerek yok: oyununda bir System Link maçı kur ya da ara.</value>
+  </data>
 </root>

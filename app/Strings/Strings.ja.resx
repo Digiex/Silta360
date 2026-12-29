@@ -373,4 +373,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>遊び方</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>ルームは不要です。ゲーム内でSystem Linkの対戦をホストするか、探してください。</value>
+  </data>
 </root>

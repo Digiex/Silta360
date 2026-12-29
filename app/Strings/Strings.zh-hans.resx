@@ -373,4 +373,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>怎么玩</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>无需房间：在游戏里主持或搜索 System Link 对战即可。</value>
+  </data>
 </root>

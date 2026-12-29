@@ -409,4 +409,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Cum se joacă</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Nu ai nevoie de o cameră: găzduiește sau caută un meci System Link în jocul tău.</value>
+  </data>
 </root>

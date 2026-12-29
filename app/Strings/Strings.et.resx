@@ -391,4 +391,7 @@
   <data name="Guide.Open" xml:space="preserve">
     <value>Kuidas mängida</value>
   </data>
+  <data name="Guide.Sub" xml:space="preserve">
+    <value>Tuba pole vaja: hosti või otsi System Linki mängu oma mängus.</value>
+  </data>
 </root>
