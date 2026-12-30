@@ -223,8 +223,11 @@ of the original Xbox to its last:
   game (tried on one game). So the plugin can find out whether its own game hosts by handing it any member's search and seeing
   whether an answer comes, and can keep a member's last search to repeat it. That matters for the game that
   searches only once per refresh, where the one frame goes out before the room is connected.
-- Nothing in the frames names the game in the clear. The lobby's id would come from the game's own executable
-  on the disc device, which the emulator itself reads it from; not yet tried from the plugin.
+- Four of the five games name themselves in every search and answer: the game's id and its version stand in
+  the clear at a fixed place, 21 bytes from the end of the payload. The plugin can take the lobby's id from
+  the first search frame, and tell versions of a game apart. The oldest game uses an earlier frame form
+  without this; for such games the id would come from the game's own executable on the disc device, which the
+  emulator itself reads it from (not yet tried from the plugin).
 - One game switches to a second executable for multiplayer. The console's own network stack came back for a
   moment during the switch, which suggests the emulator lets the callbacks go and takes them again inside one
   session. What the plugin did in that moment was not recorded.
