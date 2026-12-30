@@ -39,6 +39,7 @@ It joins the room, lists peers and counts their frames. Environment variables:
 | `SILTA_NO_STUN` | Use host addresses only |
 | `SILTA_BIND` | Local IPv4 address for the ICE socket |
 | `SILTA_TUNNEL` | Address to listen on as the peer of a xenia instance's LAN tunnel on this PC |
+| `SILTA_RAW` | `OWN:THEIR`, two UDP ports: whole Ethernet frames with no tag, one per datagram, between port OWN here and port THEIR on the address given after the room. For an original Xbox emulator's UDP network mode (xemu: `bind_addr` the address and THEIR, `remote_addr` this PC and OWN); only its System Link frames go to the room |
 
 ## Console plugin
 

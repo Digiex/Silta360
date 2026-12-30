@@ -269,9 +269,8 @@ What the trials turned up, to settle before the stand-in is on in a release:
   | Retail (with other plugins loaded) | 5.4 MB | 2.6 / 4.7 MB | 1.9 / 4.3 MB |
 
   A title start and exit with a room joined no longer stops the development console, and no request is
-  refused; with one more member connected 1.0 MB stays free there. A retail console never ran out. Not
-  measured: stack use while game frames go to a peer, a room with many players, and a start of an original
-  Xbox game with a room joined.
+  refused; with one more member connected and a match being carried 1.0 MB stays free there, and the deepest
+  stack use was 27 KB of 64. A retail console never ran out. Not measured: a room with many players.
 - [ ] **The end of a game, exactly.** The plugin stops calling the emulator's receive function when that
   function is no longer what it was. The system's "the title is ending" answer was meant to stop it earlier
   and never said yes in the trials; games were started over running ones four times without trouble, but the
@@ -285,10 +284,12 @@ What the trials turned up, to settle before the stand-in is on in a release:
 
 Then the build, in this order:
 
-- [ ] **Frames into and out of the room.** The room carries whole frames unchanged, hardware addresses
+- [x] **Frames into and out of the room.** The room carries whole frames unchanged, hardware addresses
   included: these games check that a connecting console's frames come from the hardware address it names, and
   take only frames addressed to themselves or to everyone. Outgoing frames come from the watch on the transmit
-  function; incoming ones are handed to the emulator's receive function.
+  function; incoming ones are handed to the emulator's receive function. Both directions carried a match (see
+  "Two players"). Still by hand: the stand-in is turned on with a development command and the room is joined
+  by name.
 - [ ] **The lobby.** Same names as for Xbox 360 games, from the game's id. The id comes from the first search
   frame where the game puts it there (eight of the nine games tried), otherwise from trial B. The version in
   the frame is only shown when members differ; lobbies are not split by it (item 7).
@@ -299,10 +300,17 @@ Then the build, in this order:
   joins quietly, hands that member's searches to its own game, and stays only if the game answers; otherwise it
   leaves without a word. That replaces the watch on the session functions, which the game calls inside the
   emulator where the plugin cannot see them, and it is the same test a PC program can make from the wire.
-- [ ] **Two players.** What the games send after a join has not been seen, and it decides whether all this
-  carries a match. Needs a second player on the same network first, then across the internet: a second
-  console, or an original Xbox emulator on a PC bridged by `silta.exe` (its network modes are to be checked,
-  not assumed).
+- [x] **Two players.** One game, hosted in the emulator on a development console with the plugin standing in,
+  joined from the original Xbox emulator xemu on a PC:
+  - First with no Silta360 at all, xemu bridged to the network: the match was listed and joined. After the join
+    the two talk in directed frames of 76 to 106 bytes, some of 1106 bytes while joining; searches (84 bytes)
+    and answers (203 bytes) stay broadcasts.
+  - Then through a private room: xemu in its UDP network mode sends whole frames to `silta.exe`
+    (`SILTA_RAW`, see [BUILDING.md](BUILDING.md)), which carries its System Link frames into the room. The
+    console's match was listed in xemu, joined, both chose teams and played on the map; over a thousand frames
+    went each way with none dropped, and the plugin read the game's id from the frames.
+  - Both were on one network, connected host to host. Not tried: across the internet, a second console, more
+    than two players, another game, a retail console.
 - [ ] **Delay.** At least one of the games runs in lockstep, every console waiting for the host's update of
   each tick, so delay is felt directly. Measure what is playable per game and say it in the list of tested
   games.

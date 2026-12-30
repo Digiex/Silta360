@@ -1,6 +1,9 @@
 // silta ROOM [ADDRESS] [SECONDS]: joins a room from a PC, for development. Without an address it only reports
 // peers and the frames they send. With one it carries System Link frames for whatever sends them tagged to UDP
 // port 36021 and takes tagged frames on its port 36020; with SILTA_TUNNEL that is a xenia instance on this PC.
+// With SILTA_RAW=OWN:THEIR the frames are whole Ethernet frames with no tag, one per datagram, between UDP port
+// OWN here and port THEIR on the address: what an original Xbox emulator's UDP network mode sends (in xemu,
+// bind_addr = ADDRESS:THEIR and remote_addr = this PC:OWN). Only its System Link frames go to the room.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,6 +28,7 @@ static struct {
 	SOCKET udp;
 	struct sockaddr_in console;
 	int has_console;
+	int raw; // Frames have no tag: an original Xbox emulator is on the other end.
 	CRITICAL_SECTION section;
 	struct {
 		uint8_t mac[6];
@@ -57,8 +61,17 @@ static void on_frame(void *context, uint64_t peer, const uint8_t *data, size_t b
 	if (helper.has_console) {
 		char packet[4 + 1514] = { 'X', 'E', 'S', 'L' };
 		memcpy(packet + 4, data, bytes);
-		sendto(helper.udp, packet, (int)bytes + 4, 0, (const struct sockaddr *)&helper.console, sizeof helper.console);
+		const int skip = helper.raw ? 4 : 0;
+		sendto(helper.udp, packet + skip, (int)bytes + 4 - skip, 0, (const struct sockaddr *)&helper.console,
+			sizeof helper.console);
 	}
+}
+
+// A System Link frame of an original Xbox game: IPv4, UDP, from the address those games send from, 0.0.0.1.
+static int system_link(const uint8_t *frame, size_t bytes)
+{
+	return bytes >= 14 + 20 + 8 && frame[12] == 0x08 && frame[13] == 0x00 && (frame[14] >> 4) == 4 &&
+		frame[23] == 17 && !memcmp(frame + 26, "\0\0\0\1", 4);
 }
 
 static void on_connected(void *context, uint64_t peer, const char *path)
@@ -217,12 +230,22 @@ int main(int argc, char **argv)
 			any.sin_port = htons(CONSOLE_PORT);
 			any.sin_addr.s_addr = inet_addr(getenv("SILTA_TUNNEL"));
 		}
+		unsigned own_port = 0, their_port = CONSOLE_PORT;
+		if (getenv("SILTA_RAW")) {
+			if (sscanf(getenv("SILTA_RAW"), "%u:%u", &own_port, &their_port) != 2 || !own_port || own_port > 65535 ||
+				!their_port || their_port > 65535) {
+				printf("SILTA_RAW=OWN:THEIR, two UDP ports\n");
+				return 2;
+			}
+			any.sin_port = htons((uint16_t)own_port);
+			helper.raw = 1;
+		}
 		if (bind(helper.udp, (const struct sockaddr *)&any, sizeof any)) {
-			plat_log("main: UDP port %u is taken", HELPER_PORT);
+			plat_log("main: UDP port %u is taken", (unsigned)ntohs(any.sin_port));
 			return 1;
 		}
 		helper.console.sin_family = AF_INET;
-		helper.console.sin_port = htons(CONSOLE_PORT);
+		helper.console.sin_port = htons((uint16_t)their_port);
 		helper.console.sin_addr.s_addr = inet_addr(console);
 		helper.has_console = 1;
 	}
@@ -253,9 +276,11 @@ int main(int argc, char **argv)
 	while (plat_ms() < end) {
 		char packet[2048];
 		const int got = console ? recv(helper.udp, packet, sizeof packet, 0) : (Sleep(250), 0);
-		if (got >= 4 + 14 && !memcmp(packet, "XESL", 4)) {
-			const uint8_t *frame = (const uint8_t *)packet + 4;
-			const size_t bytes = (size_t)got - 4;
+		const int tag = helper.raw ? 0 : 4;
+		if (got >= tag + 14 && got <= tag + 1514 && (helper.raw ? system_link((const uint8_t *)packet, (size_t)got)
+			: !memcmp(packet, "XESL", 4))) {
+			const uint8_t *frame = (const uint8_t *)packet + tag;
+			const size_t bytes = (size_t)got - tag;
 			uint64_t peer = 0;
 			int known = 0;
 			if (!(frame[0] & 1)) {
@@ -278,7 +303,7 @@ int main(int argc, char **argv)
 		}
 		// A firewall lets the console's datagrams in only as answers to ours, so it hears from us every 2 s.
 		// The other end drops what has no tag.
-		if (console && plat_ms() >= next_keepalive) {
+		if (console && !helper.raw && plat_ms() >= next_keepalive) {
 			next_keepalive = plat_ms() + 2000;
 			sendto(helper.udp, "k", 1, 0, (const struct sockaddr *)&helper.console, sizeof helper.console);
 		}
