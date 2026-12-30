@@ -3,6 +3,8 @@
 (() => {
 const RELAYS = ['wss://nos.lol', 'wss://relay.nostr.net', 'wss://relay.snort.social'];
 const ART = 'https://xenia-manager.github.io/x360db/titles/';
+// Original Xbox games' covers, from xdb (github.com/xemu-project/xdb).
+const ORIGINAL_ART = 'https://raw.githubusercontent.com/xemu-project/xdb/main/titles/';
 const CARDS = 24, EARLIER = 12, SLITS = 12;
 const { List, read, isEntry, roomName, request } = SiltaGames;
 const query = new URLSearchParams(location.search), tests = query.has('tests');
@@ -112,12 +114,22 @@ function nameOf(game) {
 	}
 	return names.get(game.title) || game.name || text('game', game.title);
 }
+// An original Xbox game's title id has a game number below 2000, where Xbox 360 games' start. xdb's folders are
+// the id's two publisher letters, then that number in decimal: 4D530002 is MS/002.
+function originalCover(title) {
+	if (!/^[0-9A-F]{8}$/.test(title)) return '';
+	const letters = String.fromCharCode(parseInt(title.slice(0, 2), 16), parseInt(title.slice(2, 4), 16)), number = parseInt(title.slice(4), 16);
+	return /^[A-Z0-9]{2}$/.test(letters) && number < 2000 ? ORIGINAL_ART + letters + '/' + String(number).padStart(3, '0') + '/cover_front_thumbnail.jpg' : '';
+}
 // The ship stays until the picture is there, and for good if there is none.
 function art(host, title, file, name) {
 	const picture = make('img', name);
 	picture.alt = '';
 	picture.referrerPolicy = 'no-referrer';
 	picture.onload = () => host.classList.add(name + '-ok');
+	// x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others' covers.
+	const other = file === 'boxart.jpg' && originalCover(title);
+	if (other) picture.onerror = () => { picture.onerror = null; picture.src = other; };
 	picture.src = ART + title + '/artwork/' + file;
 	return picture;
 }

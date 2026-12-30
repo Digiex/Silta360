@@ -1,5 +1,5 @@
-// Games' covers from x360db (github.com/xenia-manager/x360db), for the standalone app; in a dashboard the dashboard's
-// own copies are used. A cover is fetched once and kept in the covers folder beside the app. Without one the page
+// Games' covers from x360db (github.com/xenia-manager/x360db), and original Xbox games' from xdb
+// (github.com/xemu-project/xdb), for the standalone app; in a dashboard the dashboard's own copies are used. A cover is fetched once and kept in the covers folder beside the app. Without one the page
 // shows its ship, so nothing here is ever an error.
 using System;
 using System.Collections.Generic;
@@ -16,6 +16,8 @@ namespace Silta360;
 public static class Covers
 {
     const string Address = "https://xenia-manager.github.io/x360db/titles/{0:X8}/artwork/boxart.jpg";
+    // xdb's folders are the title ID's two publisher letters, then its game number in decimal: 4D530002 is MS/002.
+    const string OriginalAddress = "https://raw.githubusercontent.com/xemu-project/xdb/main/titles/{0}/{1:D3}/cover_front_thumbnail.jpg";
     // As it is drawn; x360db's are twice that.
     public const int Width = 110;
     const int LargestBytes = 1 << 20;
@@ -28,6 +30,10 @@ public static class Covers
 
     // Homebrew and system titles have no cover: they are not asked about.
     public static bool Has(uint titleId) => titleId != 0 && titleId >> 16 is not (0xFFFF or 0xFFFE or 0xC0DE);
+
+    // An original Xbox game's title ID: a game number below 2000, where Xbox 360 games' start.
+    public static bool Original(uint titleId) => Has(titleId) && (titleId & 0xFFFF) < 2000 && Letter(titleId >> 24) && Letter(titleId >> 16 & 0xFF);
+    static bool Letter(uint c) => c is >= 'A' and <= 'Z' or >= '0' and <= '9';
 
     // Call on the UI thread; done is called there, and only when there is a cover.
     public static async void Get(uint titleId, Action<IImage> done)
@@ -64,10 +70,28 @@ public static class Covers
         catch (Exception) { }
         if (Environment.TickCount64 < quietUntil)
             return null;
+        // x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others.
+        byte[] file = await Fetch(string.Format(Address, titleId));
+        if (file is { Length: 0 } && Original(titleId))
+            file = await Fetch(string.Format(OriginalAddress, $"{(char)(titleId >> 24)}{(char)(titleId >> 16 & 0xFF)}", titleId & 0xFFFF));
+        if (file == null || file.Length == 0)
+            return file;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(kept));
+            File.WriteAllBytes(kept, file);
+        }
+        catch (Exception) { }
+        return file;
+    }
+
+    // Null when it could not be asked for now, empty when there is no picture at that address.
+    static async Task<byte[]> Fetch(string address)
+    {
         byte[] file;
         try
         {
-            using HttpResponseMessage answer = await http.GetAsync(string.Format(Address, titleId));
+            using HttpResponseMessage answer = await http.GetAsync(address);
             if (answer.StatusCode == HttpStatusCode.NotFound)
                 return Array.Empty<byte>();
             answer.EnsureSuccessStatusCode();
@@ -78,14 +102,6 @@ public static class Covers
             quietUntil = Environment.TickCount64 + QuietMs;
             return null;
         }
-        if (file.Length < 4 || file[0] != 0xFF || file[1] != 0xD8)
-            return Array.Empty<byte>();
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(kept));
-            File.WriteAllBytes(kept, file);
-        }
-        catch (Exception) { }
-        return file;
+        return file.Length < 4 || file[0] != 0xFF || file[1] != 0xD8 ? Array.Empty<byte>() : file;
     }
 }
