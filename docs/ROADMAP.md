@@ -201,10 +201,21 @@ them, the console's own network stack sends nothing, and that stack is what the 
 
 - [x] Stand aside: the plugin gives the callbacks up while the emulator's title runs, stock or modified builds
   alike, and treats it as no game for the lobbies. Before this, a console with automatic lobbies on left such a
-  game without incoming network traffic. On a console (2026-12-30) the plugin gave the callbacks up as the game
-  started and kept running; that console's own software switches the emulator's network calls off, so whether
-  the game's network then works was not seen.
+  game without incoming network traffic. Tried on a console (2026-12-30) with the plugin loaded and automatic
+  lobbies on: the game's search broadcasts reached the network, and as a host it answered searches sent to it.
 - [ ] Carry these games: the plugin would hold the callbacks in the emulator's place and pass frames both ways,
   keeping its own connections apart from the game's traffic. It also needs the game's frames as the emulator
   sends them, a way to hand it the room's frames, and the game's own id for the lobby.
+
+What such a game does on the wire, seen in a capture of one game on a console (2026-12-30):
+
+- Searching, it broadcasts one System Link frame every two seconds, in the same outer form as an Xbox 360 game
+  (IPv4 from 0.0.0.1, UDP port 3074). The plugin's test for a System Link frame fits unchanged.
+- Hosting, it sends nothing until a search reaches it, then answers each search with a broadcast. So a host
+  cannot be told from the wire, as on the Xbox 360, and the game makes none of the system calls the plugin
+  watches there. The existing rule for hosts that cannot be told applies: join for anyone who announces.
+- Nothing in the frames names the game in the clear. The lobby's id would come from the game's own executable
+  on the disc device, which the emulator itself reads it from; not yet tried from the plugin.
+- Not known: how much delay the game's own network code accepts, and whether a system message box can be
+  shown over the emulator for naming a lobby.
 

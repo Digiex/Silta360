@@ -162,7 +162,7 @@ is left.
 
 ## Not tried yet
 
-Consoles started with a software-only exploit, System Link in an original Xbox game with Silta360 loaded, two consoles in one lobby, more than three players, and play
+Consoles started with a software-only exploit, two consoles in one lobby, more than three players, and play
 sessions of several hours. Reports are welcome at <https://github.com/Digiex/Silta360/issues>.
 
 ## Licence
