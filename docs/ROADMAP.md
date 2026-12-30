@@ -216,27 +216,45 @@ that run no plugin.
 disables the emulator's frame calls, and on such a console an original Xbox game has no network with or without
 Silta360.
 
-Three trials come first. Each is a day or less on a console and each can end the plan or change it.
+Three trials came first (2026-12-30, on a development console, the stand-in switched on with the development
+command `E 1`; releases leave it off).
 
-- [ ] **Trial A: stand in for the emulator** (everything depends on it). The plugin keeps the frame callbacks
-  for itself. It watches the system's registration function, so when the emulator asks for the callbacks the
-  plugin notes the emulator's two functions, answers that it worked, and from then on passes frames both ways:
-  frames from 0.0.0.1 and broadcasts for the game go to the emulator's receive function, the rest to the
-  console's own stack, which the plugin's connections run on. The console's own frames go out; the emulator's
-  transmit function is no longer asked about them. The plugin watches the system's raw transmit function too,
-  because the game's frames leave through it without passing the transmit callback. Acting at the system's
-  functions, not inside the emulator, covers every emulator build alike (six were met in testing).
-  Passes when, with a game running: the plugin's log and commands keep answering, the game's searches still
-  reach the network, and a host still answers a search played to it. To check: a game that changes its
-  executable (the emulator lets go and registers again), and whether the emulator's receive function may be
-  called from the plugin's own thread.
-- [ ] **Trial B: the running game's id, from the plugin.** A host that never searched sends nothing, so there
-  is no frame to read the id from, and without the id the plugin does not know which lobby to listen in. Read
-  it from the game's executable on the disc device, for a game started from a disc, from a package and from a
-  folder.
-- [ ] **Trial C: the system's pop-ups over the emulator.** Whether a notification and the lobby-name question
-  show while an original Xbox game runs. Does not block: if they do not show, these games use the default
-  lobby and say nothing.
+- [x] **Trial A: stand in for the emulator.** The plugin keeps the frame callbacks for itself and watches the
+  two system calls the emulator makes, the one that asks for the callbacks and the one that sends a frame
+  (`src/main_xenon.c`, "emulator"). When the emulator asks, the plugin notes its receive function and answers
+  that it worked. From then on System Link frames from the network go to the game, address lookups and address
+  assignment go to both, and the rest goes to the console's own stack, which the plugin's connections run on.
+  Seen with a game running:
+  - the plugin kept logging and answering commands, connected to its three relays and joined a lobby;
+  - the game's searches reached the network, and the plugin saw each of them;
+  - a hosting game answered a search played to it from a PC, through the plugin;
+  - starting another game over the running one: the new game's emulator asked again and was served;
+  - a game that changes to a second executable for multiplayer: the emulator kept what it had, nothing to do;
+  - two games on two builds of the emulator.
+
+  Not tried: a console in retail mode; frames from the room handed to the game, which needs a second player.
+- [x] **Trial B: the running game's id, from the plugin.** The game's executable can be read at
+  `\??\D:\default.xbe` while the game runs, and its header gave the same id and version as the frames (the
+  development command `F`). Tried for a game started from a folder; not from a disc or a package.
+- [x] **Trial C: the system's pop-ups over the emulator.** The notice shown before the first lobby came up over
+  the game, with its buttons working. The notification that follows was handed to the system without error;
+  whether it was drawn was not looked at.
+
+What the trials turned up, to settle before the stand-in is on in a release:
+
+- [ ] **The game's own internet traffic.** While the plugin stands in, only System Link, address lookups and
+  address assignment reach the game. A game that goes online through the emulator (a replacement service for
+  the original one) would get no answers. The two stacks share one hardware address and most likely one IP
+  address, so the split has to learn which connections are the plugin's.
+- [ ] **A title that ends while the plugin is in a lobby** stops a development console on one of the system's
+  own debug checks (a thread of the system's could not be made). Seen when the plugin's loader title ended and
+  when one game was started over another, each time with a lobby joined; not seen with the stand-in on and no
+  lobby. Whether it happens without the stand-in is not known: standing aside mutes the plugin, so it was in no
+  lobby then. A retail system has no such check, but what fails there silently is not known either.
+- [x] **Watching system calls on a development console.** Code there cannot be written in place; the write
+  goes through the console's debug monitor where one is loaded (`src/hook.c`). The usual start of a function
+  (the return address kept, then a call that saves registers) is now moved correctly, which the functions on
+  that console needed. Telling hosts apart works there as well since.
 
 Then the build, in this order:
 

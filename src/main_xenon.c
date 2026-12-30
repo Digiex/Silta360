@@ -3,6 +3,7 @@
 // A build with LOG_ADDRESS also sends every log line to that address (UDP port 4701), and one with LOG_FILE
 // writes them to that file:
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
+//   E 1 / E 0   original Xbox games carried or left alone (before the game starts)   F PATH   the game id in that executable
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 //   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
 //   n 1 / n 0   pop-up notifications on / off, kept
@@ -18,6 +19,7 @@
 #include "plat.h"
 #include "ask.h"
 #include "control.h"
+#include "hook.h"
 #include "host.h"
 #include "directory.h"
 #include "nostr.h"
@@ -52,6 +54,8 @@ enum {
 	LOG_PORT = 4701,
 	ARENA_BYTES = 2 * 1024 * 1024,
 	ORDINAL_SET_CALLBACKS = 109,
+	ORDINAL_XMIT = 110,
+	ORDINAL_TITLE_ENDING = 0x1BC,
 	ORDINAL_RECV = 111,
 	FRAME_BYTES = 1514,
 	SLOTS = 64,
@@ -133,24 +137,83 @@ static int link_frame(const uint8_t *frame, uint32_t length)
 		frame[27] == 0 && frame[28] == 0 && frame[29] == 1;
 }
 
-static uint32_t on_transmit(void *context, uint8_t *frame, uint32_t length)
+// An original Xbox game runs in the console's emulator, which asks the system for the frame callbacks for the
+// game's network card. One module can hold them and the plugin needs them too, so the plugin keeps them, answers
+// the emulator's request itself and passes the game's frames on in both directions. For that it watches the two
+// system calls the emulator makes: the one that asks for the callbacks and the one that sends a frame.
+typedef uint32_t (*ReceiveCall)(void *context, uint8_t *frame, uint32_t length);
+
+static struct {
+	hook set, xmit;
+	int watched;
+	// 0: the callbacks are left to the emulator and the plugin carries nothing while its game runs. That is how
+	// releases behave until two consoles have played a match through this (docs/ROADMAP.md, item 10).
+	volatile uint32_t carry;
+	volatile ReceiveCall receive; // the emulator's, while it believes it holds the callbacks
+	void *volatile context;
+	uint32_t begins[4]; // how that function starts, to know it is still there
+	uint32_t (*ending)(void); // the system's answer to "is the running title being closed"
+	volatile uint32_t asked, let_go, ended, to_game, taken, sent, title, version;
+} emulator;
+
+// The emulator's receive function takes its own lock, so it can be called from the plugin's threads as well as
+// from the network stack. The game is gone with its title; the function is called only while it is still what
+// it was.
+static uint32_t to_game(uint8_t *frame, uint32_t length)
 {
-	if (!context || !frame || !link_frame(frame, length))
+	const ReceiveCall receive = emulator.receive;
+	// A title that is being closed takes its functions with it, and the system, which believes the callbacks
+	// are the plugin's alone, does not take them back as it would the emulator's own.
+	if (receive && emulator.ending && emulator.ending()) {
+		emulator.receive = NULL;
+		emulator.ended++;
 		return 0;
+	}
+	if (!receive || !MmIsAddressValid((const void *)(uintptr_t)receive) ||
+		memcmp((const void *)(uintptr_t)receive, emulator.begins, sizeof emulator.begins))
+		return 0;
+	emulator.to_game++;
+	const uint32_t taken = receive(emulator.context, frame, length);
+	if (taken)
+		emulator.taken++;
+	return taken;
+}
+
+// A System Link frame the console sent: copied for the thread that sends it into the room.
+static void carry(const uint8_t *frame, uint32_t length)
+{
 	bridge.link_seen++;
 	const uint32_t index = __sync_fetch_and_add(&bridge.next, 1) % SLOTS;
 	bridge.slot[index].length = 0;
 	for (uint32_t i = 0; i < length; i++)
 		bridge.slot[index].bytes[i] = frame[i];
 	bridge.slot[index].length = length;
+}
+
+static uint32_t on_transmit(void *context, uint8_t *frame, uint32_t length)
+{
+	if (!context || !frame || !link_frame(frame, length))
+		return 0;
+	carry(frame, length);
 	return 0; // Not consumed: it also goes out on the wire.
 }
 
+// With a game in the emulator, two network stacks share the console's card: the game's and the console's own,
+// which the plugin's connections run on. System Link frames are the game's. Address lookups and address
+// assignment go to both. Everything else is the console's.
 static uint32_t on_receive(void *context, uint8_t *frame, uint32_t length)
 {
 	(void)context;
-	(void)frame;
-	(void)length;
+	if (!emulator.receive || !frame || length < 42)
+		return 0;
+	if (link_frame(frame, length))
+		return to_game(frame, length);
+	const int arp = frame[12] == 0x08 && frame[13] == 0x06;
+	const int ipv4 = frame[12] == 0x08 && frame[13] == 0x00 && (frame[14] & 0xF0) == 0x40;
+	const uint32_t udp = 14 + (frame[14] & 15) * 4u;
+	const int assign = ipv4 && frame[23] == 17 && udp + 4 <= length && frame[udp + 2] == 0 && frame[udp + 3] == 68;
+	if (arp || assign)
+		(void)to_game(frame, length);
 	return 0;
 }
 
@@ -216,6 +279,13 @@ static void on_frame(void *context, uint64_t peer, const uint8_t *data, size_t b
 	plat_unlock(bridge.mutex);
 	uint8_t frame[FRAME_BYTES];
 	memcpy(frame, data, bytes);
+	if (emulator.receive) {
+		if (to_game(frame, (uint32_t)bytes))
+			__sync_fetch_and_add(&bridge.in, 1);
+		else
+			__sync_fetch_and_add(&bridge.refused, 1);
+		return;
+	}
 	if (bridge.inject(CALLER_TITLE, frame, (uint32_t)bytes) == 0)
 		__sync_fetch_and_add(&bridge.in, 1);
 	else
@@ -291,11 +361,115 @@ static int emulator_running(void)
 	return seen && now - seen_ms < LINGER_MS;
 }
 
+// The emulator asks for the callbacks, or gives them back. The plugin holds the real ones for it.
+static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, void *context, uint32_t unknown)
+{
+	const SetCallbacksCall original = (SetCallbacksCall)(uintptr_t)emulator.set.bridge;
+	if (caller != CALLER_TITLE || !emulator.carry || !emulator_running())
+		return original(caller, transmit, receive, context, unknown);
+	if (!receive) {
+		emulator.receive = NULL;
+		emulator.let_go++;
+		return 0;
+	}
+	if (!bridge.registered) {
+		if (original(CALLER_SYSTEM, (void *)on_transmit, (void *)on_receive, &bridge, 0) != 0)
+			return original(caller, transmit, receive, context, unknown);
+		bridge.registered = 1;
+	}
+	memcpy(emulator.begins, receive, sizeof emulator.begins);
+	emulator.context = context;
+	emulator.receive = (ReceiveCall)(uintptr_t)receive;
+	emulator.asked++;
+	return 0;
+}
+
+// The newer games name themselves in what they send to everyone: the game's id and its version stand 21 bytes
+// before the end, in a message whose first word has only its lowest byte set.
+static void game_named(const uint8_t *frame, uint32_t length)
+{
+	const uint32_t udp = 14 + (frame[14] & 15) * 4u;
+	if (!(frame[0] & 1) || frame[23] != 17 || udp + 8 + 33 > length)
+		return;
+	const uint8_t *const data = frame + udp + 8, *const end = frame + length;
+	if (data[1] || data[2] || data[3])
+		return;
+	const uint32_t id = (uint32_t)end[-21] | (uint32_t)end[-20] << 8 | (uint32_t)end[-19] << 16 | (uint32_t)end[-18] << 24;
+	const uint8_t first = (uint8_t)(id >> 24), second = (uint8_t)(id >> 16);
+	if (first < '0' || first > 'Z' || second < '0' || second > 'Z')
+		return;
+	emulator.version = (uint32_t)end[-17] | (uint32_t)end[-16] << 8 | (uint32_t)end[-15] << 16 | (uint32_t)end[-14] << 24;
+	emulator.title = id;
+}
+
+// The game's frames leave through this call and pass no callback.
+static int32_t on_xmit(uint32_t caller, uint8_t *frame, uint32_t length, uint32_t fourth, uint32_t fifth)
+{
+	if (emulator.receive && caller == CALLER_TITLE && frame && link_frame(frame, length)) {
+		emulator.sent++;
+		game_named(frame, length);
+		carry(frame, length);
+	}
+	return ((int32_t (*)(uint32_t, uint8_t *, uint32_t, uint32_t, uint32_t))(uintptr_t)emulator.xmit.bridge)(caller, frame,
+		length, fourth, fifth);
+}
+
+static void emulator_watch_start(void)
+{
+	static int tried;
+	if (tried || !emulator.carry)
+		return;
+	tried = 1;
+	HANDLE xam = 0;
+	void *set = NULL, *xmit = NULL;
+	int failed = 1;
+	if (XexGetModuleHandle("xam.xex", &xam) == 0 && NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_SET_CALLBACKS, &set)) &&
+		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_XMIT, &xmit)) && set && xmit) {
+		failed = hook_install(&emulator.set, (uint32_t)(uintptr_t)set, (void *)on_set_callbacks,
+			silta_hook_bridges + 5 * HOOK_BRIDGE_WORDS);
+		if (!failed) {
+			failed = hook_install(&emulator.xmit, (uint32_t)(uintptr_t)xmit, (void *)on_xmit,
+				silta_hook_bridges + 6 * HOOK_BRIDGE_WORDS);
+			if (failed)
+				(void)hook_remove(&emulator.set);
+		}
+	}
+	emulator.watched = !failed;
+	void *ending = NULL;
+	if (!failed && NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_TITLE_ENDING, &ending)))
+		emulator.ending = (uint32_t (*)(void))ending;
+	plat_log("main: original Xbox games: %s", failed ? "not carried, the system calls cannot be watched" : "watched");
+	if (failed && set && xmit) {
+		const uint32_t *const one = (const uint32_t *)set, *const two = (const uint32_t *)xmit;
+		plat_log("main: (%d) the calls begin %08X %08X %08X %08X and %08X %08X %08X %08X", failed, (unsigned)one[0], (unsigned)one[1],
+			(unsigned)one[2], (unsigned)one[3], (unsigned)two[0], (unsigned)two[1], (unsigned)two[2], (unsigned)two[3]);
+	}
+}
+
+// 0 when the two calls are as they were.
+static int emulator_watch_stop(void)
+{
+	if (!emulator.watched)
+		return 0;
+	emulator.receive = NULL;
+	if (hook_remove(&emulator.xmit) | hook_remove(&emulator.set))
+		return 1;
+	emulator.watched = 0;
+	return 0;
+}
+
+static int emulator_carried(void)
+{
+	return emulator.watched && emulator.carry;
+}
+
 // The network stack's frame callbacks: one module at a time can hold them, so they are taken only while needed.
 static void callbacks(int on)
 {
-	if (on && emulator_running())
+	if (on && emulator_running() && !emulator_carried())
 		on = 0;
+	if (!on && emulator.receive)
+		return; // The game's network card depends on them.
 	if (!on) {
 		if (bridge.registered) {
 			(void)bridge.set_callbacks(CALLER_SYSTEM, NULL, NULL, NULL, 0);
@@ -328,14 +502,30 @@ static room *joined;
 static void emulator_tick(void)
 {
 	static int before;
+	emulator_watch_start();
 	const int now = emulator_running();
 	if (now != before) {
 		before = now;
-		plat_log(now ? "main: an original Xbox game runs: the frame callbacks are left to it"
-					 : "main: the original Xbox game was left");
+		plat_log(!now ? "main: the original Xbox game was left"
+			: emulator_carried() ? "main: an original Xbox game runs: the plugin holds the frame callbacks for it"
+			: "main: an original Xbox game runs: the frame callbacks are left to it");
+		if (!now) {
+			emulator.receive = NULL;
+			emulator.title = emulator.version = 0;
+		}
+	}
+	static uint32_t logged[6];
+	static uint64_t logged_ms;
+	const uint32_t counts[6] = { emulator.asked, emulator.let_go, emulator.sent, emulator.to_game, emulator.taken, emulator.ended };
+	if (memcmp(counts, logged, sizeof counts) && plat_ms() - logged_ms >= 5000) {
+		memcpy(logged, counts, sizeof counts);
+		logged_ms = plat_ms();
+		plat_log("main: emulator: asked %u, let go %u, ended %u, sent %u, to the game %u (taken %u), game %08X version %u, holds %d",
+			(unsigned)counts[0], (unsigned)counts[1], (unsigned)counts[5], (unsigned)counts[2], (unsigned)counts[3], (unsigned)counts[4],
+			(unsigned)emulator.title, (unsigned)emulator.version, emulator.receive != NULL);
 	}
 	if (now)
-		callbacks(0);
+		callbacks(emulator_carried());
 	else if (joined && bridge.running)
 		callbacks(1);
 }
@@ -834,9 +1024,9 @@ static void leave(void)
 static uint32_t running_title(void)
 {
 	enum { DASHBOARD = 0xFFFE07D1 };
-	// An original Xbox game is no game to the lobbies: its System Link is not carried.
+	// An original Xbox game counts once it has named itself in a frame.
 	if (emulator_running())
-		return 0;
+		return emulator_carried() ? emulator.title : 0;
 	const uint32_t title = xam_title();
 #ifdef SILTA_DEV_PORT
 	if (dev_title && title && title != DASHBOARD)
@@ -1661,7 +1851,7 @@ static int execute(const char *command)
 			return 1;
 		}
 		const int was_watching = host_watching();
-		if (host_watch_stop()) {
+		if (host_watch_stop() | emulator_watch_stop()) {
 			plat_log("main: staying: other software has changed the watched system calls since");
 			return 1;
 		}
@@ -1700,6 +1890,25 @@ static int execute(const char *command)
 	}
 	if (command[0] == 'H') // Development: the game hosts (1), does not (0), or as the plugin sees it (-).
 		dev_hosting = command[1] && command[2] == '1' ? 1 : command[1] && command[2] == '0' ? 0 : -1;
+	if (command[0] == 'E' && command[1]) { // Development: original Xbox games carried (1) or left alone (0). Before the game starts.
+		emulator.carry = command[2] == '1';
+		plat_log("main: original Xbox games carried: %d", (int)emulator.carry);
+	}
+	if (command[0] == 'F' && command[1] == ' ') { // Development: the game id in an original Xbox executable at this path.
+		static char head[4096];
+		const int32_t got = plat_xenon_read_file(command + 2, head, sizeof head);
+		uint32_t id = 0, version = 0;
+		if (got >= 0x180 && !memcmp(head, "XBEH", 4)) {
+			const uint8_t *const h = (const uint8_t *)head;
+			const uint32_t base = h[0x104] | h[0x105] << 8 | h[0x106] << 16 | (uint32_t)h[0x107] << 24;
+			const uint32_t at = (h[0x118] | h[0x119] << 8 | h[0x11A] << 16 | (uint32_t)h[0x11B] << 24) - base;
+			if (at + 0xB0 <= (uint32_t)got) {
+				id = h[at + 8] | h[at + 9] << 8 | h[at + 10] << 16 | (uint32_t)h[at + 11] << 24;
+				version = h[at + 0xAC] | h[at + 0xAD] << 8 | h[at + 0xAE] << 16 | (uint32_t)h[at + 0xAF] << 24;
+			}
+		}
+		plat_log("main: test file %s: read %d, game %08X version %u", command + 2, (int)got, (unsigned)id, (unsigned)version);
+	}
 	if (command[0] == 'S') // Development: as if the game had sent a System Link search.
 		bridge.link_seen++;
 	if (command[0] == 'G' && command[1] == ' ') { // Development: this text in a message box and in a notification.
@@ -1978,7 +2187,7 @@ static void silta_main(HANDLE module)
 	// Returning unloads the image. Any system function still pointing into it (host.h) must be let go first, or a
 	// later call would jump into freed memory. This is the clean path; a title that is force-replaced while the
 	// plugin is loaded into it, rather than loaded to persist, is why host-watching is for the persistent slot.
-	if (host_watch_stop())
+	if (host_watch_stop() | emulator_watch_stop())
 		plat_log("main: leaving with watched system calls still hooked: other software changed them");
 	if (ping_state == PING_REMOVED && !ping_limit_restore())
 		plat_log("main: ping limit: put back");

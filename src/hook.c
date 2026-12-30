@@ -30,9 +30,9 @@ enum {
 };
 
 // Zeroes would do, but tools that list a module's code take them for bad instructions: these are no-ops.
-__asm__(".section .text\n.balign 4\n.globl silta_hook_bridges\nsilta_hook_bridges:\n.fill 228, 4, 0x60000000\n.previous\n");
+__asm__(".section .text\n.balign 4\n.globl silta_hook_bridges\nsilta_hook_bridges:\n.fill 266, 4, 0x60000000\n.previous\n");
 
-_Static_assert(HOOK_BRIDGES * HOOK_BRIDGE_WORDS == 228, "the .fill above");
+_Static_assert(HOOK_BRIDGES * HOOK_BRIDGE_WORDS == 266, "the .fill above");
 
 // The jump written over the function's first instructions. It clobbers r11, which is why it may only go where the
 // function has not yet set r11 up: at the very entry.
@@ -100,6 +100,25 @@ static int write_code(uint32_t address, const uint32_t *words, int count)
 	if (!MmIsAddressValid((const void *)(uintptr_t)address) ||
 		!MmIsAddressValid((const void *)(uintptr_t)(address + 4u * (uint32_t)count - 1)))
 		return 2;
+	// A development console keeps code pages read-only for good, and a store to one is an error there, not a
+	// write that does not land. Its debug monitor writes memory for the tools that talk to it: where the monitor
+	// is loaded, the write goes through it.
+	enum { MONITOR_WRITE = 40 };
+	HANDLE monitor = 0;
+	void *write = NULL;
+	if (XexGetModuleHandle("xbdm.xex", &monitor) == 0 && NT_SUCCESS(XexGetProcedureAddress(monitor, MONITOR_WRITE, &write)) && write) {
+		uint32_t done = 0;
+		const int32_t status = ((int32_t (*)(uint32_t, uint32_t, const void *, uint32_t *))write)(address, 4u * (uint32_t)count,
+			words, &done);
+		const volatile uint32_t *const now = (const volatile uint32_t *)(uintptr_t)address;
+		for (int i = 0; i < count; i++)
+			__asm__ volatile("icbi 0,%0; sync; isync" : : "r"(address + 4u * (uint32_t)i) : "memory");
+		for (int i = 0; i < count; i++) {
+			if (now[i] != words[i])
+				return 2;
+		}
+		return status < 0 ? 2 : 0;
+	}
 	const uint32_t before = MmQueryAddressProtect(address);
 	MmSetAddressProtect((void *)(uintptr_t)first, bytes, PAGE_EXECUTE_READWRITE); // honoured on some consoles, a no-op on others
 	volatile uint32_t *const code = (volatile uint32_t *)(uintptr_t)address;
@@ -128,14 +147,18 @@ int hook_install(hook *h, uint32_t target, void *handler, uint32_t *bridge)
 	// so a branch into the prologue can be aimed at the copy rather than at the overwritten original.
 	uint32_t at[HOOK_WORDS + 1];
 	at[0] = 0;
+	int linked = 0;
 	for (int i = 0; i < HOOK_WORDS; i++) {
 		const uint32_t word = code[i];
 		if (!word)
 			return 1; // Not code.
-		// mflr in the first instructions means the function reads its own address and would read the bridge's
-		// instead. None of the functions watched here does this; refuse rather than move it wrongly.
-		if ((word & 0xFC1FFFFF) == 0x7C0802A6)
+		// mflr after a call among these instructions means the function reads its own address and would read
+		// the bridge's instead: refused rather than moved wrongly. Before any call it only keeps the caller's
+		// return address, as the usual start of a function does (mflr, then a call that saves registers).
+		if ((word & 0xFC1FFFFF) == 0x7C0802A6 && linked)
 			return 1;
+		if ((word >> 26 == 18 || word >> 26 == 16) && (word & 1))
+			linked = 1;
 		at[i + 1] = at[i] + (uint32_t)reloc_words(word);
 		h->before[i] = word;
 	}
