@@ -230,7 +230,8 @@ command `E 1`; releases leave it off).
   - a hosting game answered a search played to it from a PC, through the plugin;
   - starting another game over the running one: the new game's emulator asked again and was served;
   - a game that changes to a second executable for multiplayer: the emulator kept what it had, nothing to do;
-  - two games on two builds of the emulator.
+  - the same game started over itself: served again;
+  - three games on three builds of the emulator.
 
   Not tried: a console in retail mode; frames from the room handed to the game, which needs a second player.
 - [x] **Trial B: the running game's id, from the plugin.** The game's executable can be read at
@@ -246,15 +247,23 @@ What the trials turned up, to settle before the stand-in is on in a release:
   address assignment reach the game. A game that goes online through the emulator (a replacement service for
   the original one) would get no answers. The two stacks share one hardware address and most likely one IP
   address, so the split has to learn which connections are the plugin's.
-- [ ] **A title that ends while the plugin is in a lobby** stops a development console on one of the system's
-  own debug checks (a thread of the system's could not be made). Seen when the plugin's loader title ended and
-  when one game was started over another, each time with a lobby joined; not seen with the stand-in on and no
-  lobby. Whether it happens without the stand-in is not known: standing aside mutes the plugin, so it was in no
-  lobby then. A retail system has no such check, but what fails there silently is not known either.
+- [ ] **A development console runs out of something while the plugin is in a room.** Its system stops on one
+  of its own debug checks: a thread could not be made, for lack of resources. Seen two seconds after a room was
+  joined on the dashboard, and when a title ended with a lobby joined. The build from before the stand-in does
+  the same, so it is older than this work and has nothing to do with original Xbox games; it was not met
+  earlier because a development console joined no lobby by itself until its system calls could be watched.
+  A retail system has no such check and has run many games with a room joined, but whether a thread fails to
+  be made there, silently, is not known. To find: what the plugin's threads and memory take from the system.
+- [ ] **The end of a game, exactly.** The plugin stops calling the emulator's receive function when that
+  function is no longer what it was. The system's "the title is ending" answer was meant to stop it earlier
+  and never said yes in the trials; games were started over running ones four times without trouble, but the
+  moment between is not proven safe.
 - [x] **Watching system calls on a development console.** Code there cannot be written in place; the write
   goes through the console's debug monitor where one is loaded (`src/hook.c`). The usual start of a function
   (the return address kept, then a call that saves registers) is now moved correctly, which the functions on
-  that console needed. Telling hosts apart works there as well since.
+  that console needed, when the new stack frame is made among the moved instructions. Telling hosts apart
+  works there as well since. Other consoles are written as before; that path was not run again after the
+  change.
 
 Then the build, in this order:
 
@@ -309,9 +318,9 @@ of the original Xbox to its last:
   the first search frame, and tell versions of a game apart. The oldest game uses an earlier frame form
   without this; for such games the id would come from the game's own executable on the disc device, which the
   emulator itself reads it from (not yet tried from the plugin).
-- One game switches to a second executable for multiplayer. The console's own network stack came back for a
-  moment during the switch, which suggests the emulator lets the callbacks go and takes them again inside one
-  session. What the plugin did in that moment was not recorded.
+- One game switches to a second executable for multiplayer. In the first captures the console's own network
+  stack came back for a moment during the switch; with the plugin standing in (the trials above), the emulator
+  did not ask for the callbacks again across it.
 - The plugin was loaded when the first of these games started and stood aside. Whether it was still loaded for
   the later ones was not checked.
 - Not known: what the games send once a player joins (it takes a second player to see), how much delay their

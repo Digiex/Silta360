@@ -101,12 +101,14 @@ static int write_code(uint32_t address, const uint32_t *words, int count)
 		!MmIsAddressValid((const void *)(uintptr_t)(address + 4u * (uint32_t)count - 1)))
 		return 2;
 	// A development console keeps code pages read-only for good, and a store to one is an error there, not a
-	// write that does not land. Its debug monitor writes memory for the tools that talk to it: where the monitor
-	// is loaded, the write goes through it.
-	enum { MONITOR_WRITE = 40 };
+	// write that does not land. Its debug monitor writes memory for the tools that talk to it, so there the
+	// write goes through the monitor. Every other console is written as before, monitor loaded or not.
+	enum { MONITOR_WRITE = 40, CONSOLE_FLAGS = 0x8E038610, RETAIL = 0x8000 };
 	HANDLE monitor = 0;
 	void *write = NULL;
-	if (XexGetModuleHandle("xbdm.xex", &monitor) == 0 && NT_SUCCESS(XexGetProcedureAddress(monitor, MONITOR_WRITE, &write)) && write) {
+	const int development = MmIsAddressValid((const void *)(uintptr_t)CONSOLE_FLAGS) &&
+		!(*(const volatile uint32_t *)(uintptr_t)CONSOLE_FLAGS & RETAIL);
+	if (development && XexGetModuleHandle("xbdm.xex", &monitor) == 0 && NT_SUCCESS(XexGetProcedureAddress(monitor, MONITOR_WRITE, &write)) && write) {
 		uint32_t done = 0;
 		const int32_t status = ((int32_t (*)(uint32_t, uint32_t, const void *, uint32_t *))write)(address, 4u * (uint32_t)count,
 			words, &done);
@@ -154,9 +156,18 @@ int hook_install(hook *h, uint32_t target, void *handler, uint32_t *bridge)
 			return 1; // Not code.
 		// mflr after a call among these instructions means the function reads its own address and would read
 		// the bridge's instead: refused rather than moved wrongly. Before any call it only keeps the caller's
-		// return address, as the usual start of a function does (mflr, then a call that saves registers).
-		if ((word & 0xFC1FFFFF) == 0x7C0802A6 && linked)
-			return 1;
+		// return address, as the usual start of a function does (mflr, a call that saves registers, then the
+		// new stack frame). The return address is saved just below the stack pointer, where the bridge's last
+		// jump parks r11: so the new frame has to be made among these instructions too, before that jump.
+		if ((word & 0xFC1FFFFF) == 0x7C0802A6) {
+			if (linked)
+				return 1;
+			int framed = 0;
+			for (int j = i + 1; j < HOOK_WORDS; j++)
+				framed |= (code[j] & 0xFFFF0000) == 0x94210000; // stwu r1,-N(r1)
+			if (!framed)
+				return 1;
+		}
 		if ((word >> 26 == 18 || word >> 26 == 16) && (word & 1))
 			linked = 1;
 		at[i + 1] = at[i] + (uint32_t)reloc_words(word);

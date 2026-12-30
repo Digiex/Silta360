@@ -379,6 +379,7 @@ static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, 
 	}
 	memcpy(emulator.begins, receive, sizeof emulator.begins);
 	emulator.context = context;
+	emulator.title = emulator.version = 0; // Another game may run now.
 	emulator.receive = (ReceiveCall)(uintptr_t)receive;
 	emulator.asked++;
 	return 0;
