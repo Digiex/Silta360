@@ -158,11 +158,11 @@ settings and room, as it is. Do not delete the folder first unless you want to s
 Silta360 does not carry System Link for original Xbox games that the console runs through its built-in
 compatibility. While such a game runs, Silta360 stands aside so the game's own networking works as it does
 without Silta360: System Link on the local network is unaffected. Lobbies and rooms carry nothing until the game
-is left; a private room you had joined is used again afterwards.
+is left.
 
 ## Not tried yet
 
-Consoles started with a software-only exploit, standing aside for an original Xbox game, two consoles in one lobby, more than three players, and play
+Consoles started with a software-only exploit, System Link in an original Xbox game with Silta360 loaded, two consoles in one lobby, more than three players, and play
 sessions of several hours. Reports are welcome at <https://github.com/Digiex/Silta360/issues>.
 
 ## Licence

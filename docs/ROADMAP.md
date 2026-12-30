@@ -201,7 +201,9 @@ them, the console's own network stack sends nothing, and that stack is what the 
 
 - [x] Stand aside: the plugin gives the callbacks up while the emulator's title runs, stock or modified builds
   alike, and treats it as no game for the lobbies. Before this, a console with automatic lobbies on left such a
-  game without incoming network traffic. Built, not yet tried on a console.
+  game without incoming network traffic. On a console (2026-12-30) the plugin gave the callbacks up as the game
+  started and kept running; that console's own software switches the emulator's network calls off, so whether
+  the game's network then works was not seen.
 - [ ] Carry these games: the plugin would hold the callbacks in the emulator's place and pass frames both ways,
   keeping its own connections apart from the game's traffic. It also needs the game's frames as the emulator
   sends them, a way to hand it the room's frames, and the game's own id for the lobby.

@@ -276,9 +276,19 @@ static uint32_t executable_title(void)
 
 // An original Xbox game runs. The emulator takes the frame callbacks for the game's network card and needs the
 // console's network to itself, so the plugin holds nothing and carries nothing until the game is left.
+// The emulator is two titles in a row, a launcher and then the emulator itself, and between them neither is
+// there for a moment; so it counts as running for a while after it was last seen.
 static int emulator_running(void)
 {
-	return xam_title() == EMULATOR_TITLE || executable_title() == EMULATOR_TITLE;
+	enum { LINGER_MS = 10000 };
+	static uint64_t seen_ms;
+	static int seen;
+	const uint64_t now = plat_ms();
+	if (xam_title() == EMULATOR_TITLE || executable_title() == EMULATOR_TITLE) {
+		seen = 1;
+		seen_ms = now;
+	}
+	return seen && now - seen_ms < LINGER_MS;
 }
 
 // The network stack's frame callbacks: one module at a time can hold them, so they are taken only while needed.
@@ -1883,6 +1893,8 @@ static void control_run(void *context)
 		else
 #endif
 			plat_sleep(TICK_MS);
+		// First, before anything that can take seconds: the emulator asks for the callbacks once.
+		emulator_tick();
 		// Loaded from a launcher's slot, the plugin starts before the network does, so this is tried until it
 		// works. The kept room is joined once the time is known: with a clock that is off the room stays empty.
 		// Where the time can't be had, the console's own clock has to do.
@@ -1910,8 +1922,6 @@ static void control_run(void *context)
 			visit_tick();
 		if (running && started)
 			update_tick();
-		if (running)
-			emulator_tick();
 		if (running && started) {
 			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
