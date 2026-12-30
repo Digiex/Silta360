@@ -207,15 +207,26 @@ them, the console's own network stack sends nothing, and that stack is what the 
   keeping its own connections apart from the game's traffic. It also needs the game's frames as the emulator
   sends them, a way to hand it the room's frames, and the game's own id for the lobby.
 
-What such a game does on the wire, seen in a capture of one game on a console (2026-12-30):
+What such games do on the wire, seen in captures of five games on a console (2026-12-30), from the first year
+of the original Xbox to its last:
 
-- Searching, it broadcasts one System Link frame every two seconds, in the same outer form as an Xbox 360 game
-  (IPv4 from 0.0.0.1, UDP port 3074). The plugin's test for a System Link frame fits unchanged.
-- Hosting, it sends nothing until a search reaches it, then answers each search with a broadcast. So a host
-  cannot be told from the wire, as on the Xbox 360, and the game makes none of the system calls the plugin
-  watches there. The existing rule for hosts that cannot be told applies: join for anyone who announces.
+- Searching, a game broadcasts System Link frames in the same outer form as an Xbox 360 game (IPv4 from
+  0.0.0.1, UDP port 3074). The plugin's test for a System Link frame fits unchanged. How often differs: every
+  0.2 s, 0.5 s or 2 s while the search screen is open, and in one game a single frame each time the player
+  refreshes the list. The frame's size differs per game (41 to 60 bytes of payload).
+- Hosting, every one of the five sends nothing until a search reaches it, then answers each search with a
+  broadcast. So a host cannot be told from the wire, as on the Xbox 360, and the game makes none of the system
+  calls the plugin watches there. One game let the player host without ever searching.
+- A host answers only its own game's searches: searches of other games played to it got no answer. A wrong
+  lobby would so be harmless but useless.
+- A search frame stays good: a host started fresh answered search frames recorded in an earlier run of the
+  game. So the plugin can find out whether its own game hosts by handing it any member's search and seeing
+  whether an answer comes, and can keep a member's last search to repeat it. That matters for the game that
+  searches only once per refresh, where the one frame goes out before the room is connected.
 - Nothing in the frames names the game in the clear. The lobby's id would come from the game's own executable
   on the disc device, which the emulator itself reads it from; not yet tried from the plugin.
-- Not known: how much delay the game's own network code accepts, and whether a system message box can be
-  shown over the emulator for naming a lobby.
-
+- One game switches to a second executable for multiplayer. The console's own network stack came back for a
+  moment during the switch, so the emulator lets the callbacks go and takes them again inside one session.
+- Not known: what the games send once a player joins (it takes a second player to see), how much delay their
+  network code accepts, whether an answer that comes seconds after a one-time search is still shown, and
+  whether a system message box can be shown over the emulator for naming a lobby.
