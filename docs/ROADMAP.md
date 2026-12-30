@@ -258,7 +258,9 @@ What the trials turned up, to settle before the stand-in is on in a release:
     seen. The build from before the stand-in did the same: this was not about original Xbox games.
 
   Changed: working memory is taken as it is used and given back (it was 2 MB, or 1 MB, at load), and threads
-  have 32 or 64 KB of stack instead of 128 KB. The deepest stack use seen was 10 KB. Free in the system's pool,
+  have 32 or 64 KB of stack instead of 128 KB. The deepest stack use seen, with a file log on: 9 KB on the 32 KB
+  threads, and with another member connected 25 KB on the 64 KB threads that run the peer connection code. Free
+  in the system's pool,
   before and after the change, with three relays connected and nobody else in the room:
 
   | Console | Dashboard | Plugin loaded, before / after | In a room, before / after |
@@ -266,9 +268,10 @@ What the trials turned up, to settle before the stand-in is on in a release:
   | Development | 2.3 MB | 0.44 / 1.5 MB | 0.02 / 1.16 MB |
   | Retail (with other plugins loaded) | 5.4 MB | 2.6 / 4.7 MB | 1.9 / 4.3 MB |
 
-  Title starts and exits with a room joined no longer stop the development console, and no request is
-  refused. A retail console never ran out. Not measured: stack use with another player connected (the peer
-  connection code has the largest frames and runs on the 64 KB threads), and a room with many players.
+  A title start and exit with a room joined no longer stops the development console, and no request is
+  refused; with one more member connected 1.0 MB stays free there. A retail console never ran out. Not
+  measured: stack use while game frames go to a peer, a room with many players, and a start of an original
+  Xbox game with a room joined.
 - [ ] **The end of a game, exactly.** The plugin stops calling the emulator's receive function when that
   function is no longer what it was. The system's "the title is ending" answer was meant to stop it earlier
   and never said yes in the trials; games were started over running ones four times without trouble, but the

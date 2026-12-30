@@ -277,7 +277,7 @@ A system plugin built with xsdk has no export table, which is why the table is f
 The plugin keeps one range of addresses (2 MB) and takes memory for it from the system's small share in 64 KB
 pieces as it is used, giving free pieces at the end back; it frees the range on unload. In a two-player game
 it used about 200 KB. Its threads' stacks come from the same share: 64 KB for the threads that run the peer
-connection code, 32 KB for the others (relays, sender, commands, update check). It runs with its own small C library, without floating point
+connection code (the room, its connections, the sender), 32 KB for the others (relays, commands, update check). It runs with its own small C library, without floating point
 or vector instructions, and uses the system's sockets.
 
 ## Live sessions (research)

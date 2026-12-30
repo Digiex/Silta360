@@ -537,7 +537,7 @@ static void bridge_start(room *joined)
 	bridge.mac_count = 0;
 	bridge.stop = 0;
 	bridge.running = 1;
-	if (plat_thread_light(sender, NULL))
+	if (plat_thread(sender, NULL)) // It sends to peers, through the peer connection code.
 		bridge.running = 0;
 	callbacks(1);
 }
