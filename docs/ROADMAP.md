@@ -217,16 +217,19 @@ of the original Xbox to its last:
 - Hosting, every one of the five sends nothing until a search reaches it, then answers each search with a
   broadcast. So a host cannot be told from the wire, as on the Xbox 360, and the game makes none of the system
   calls the plugin watches there. One game let the player host without ever searching.
-- A host answers only its own game's searches: searches of other games played to it got no answer. A wrong
-  lobby would so be harmless but useless.
+- A host answers only its own game's searches: searches of other games played to it got no answer (tried on
+  two hosts). A wrong lobby would so be harmless but useless.
 - A search frame stays good: a host started fresh answered search frames recorded in an earlier run of the
-  game. So the plugin can find out whether its own game hosts by handing it any member's search and seeing
+  game (tried on one game). So the plugin can find out whether its own game hosts by handing it any member's search and seeing
   whether an answer comes, and can keep a member's last search to repeat it. That matters for the game that
   searches only once per refresh, where the one frame goes out before the room is connected.
 - Nothing in the frames names the game in the clear. The lobby's id would come from the game's own executable
   on the disc device, which the emulator itself reads it from; not yet tried from the plugin.
 - One game switches to a second executable for multiplayer. The console's own network stack came back for a
-  moment during the switch, so the emulator lets the callbacks go and takes them again inside one session.
+  moment during the switch, which suggests the emulator lets the callbacks go and takes them again inside one
+  session. What the plugin did in that moment was not recorded.
+- The plugin was loaded when the first of these games started and stood aside. Whether it was still loaded for
+  the later ones was not checked.
 - Not known: what the games send once a player joins (it takes a second player to see), how much delay their
   network code accepts, whether an answer that comes seconds after a one-time search is still shown, and
   whether a system message box can be shown over the emulator for naming a lobby.
