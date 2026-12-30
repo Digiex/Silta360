@@ -247,13 +247,21 @@ What the trials turned up, to settle before the stand-in is on in a release:
   address assignment reach the game. A game that goes online through the emulator (a replacement service for
   the original one) would get no answers. The two stacks share one hardware address and most likely one IP
   address, so the split has to learn which connections are the plugin's.
-- [ ] **A development console runs out of something while the plugin is in a room.** Its system stops on one
-  of its own debug checks: a thread could not be made, for lack of resources. Seen two seconds after a room was
-  joined on the dashboard, and when a title ended with a lobby joined. The build from before the stand-in does
-  the same, so it is older than this work and has nothing to do with original Xbox games; it was not met
-  earlier because a development console joined no lobby by itself until its system calls could be watched.
-  A retail system has no such check and has run many games with a room joined, but whether a thread fails to
-  be made there, silently, is not known. To find: what the plugin's threads and memory take from the system.
+- [ ] **The plugin uses up the system's memory on a development console.** Found from the system's code and
+  from its counters, read on the console:
+  - The system has a small memory pool of its own, apart from the game's. Every system thread's stack comes
+    from it, the plugin's threads and memory too, since the plugin is a system module.
+  - A development console's dashboard leaves 2.3 MB of it free. The loaded plugin takes 1.9 MB (its image, 1 MB
+    of working memory because the 2 MB it asks for is refused, three threads). Joining a room takes the rest:
+    24 KB were left, no 64 KB block among them, and 25 requests had been refused within a second.
+  - From then on nobody can start a system thread. The system starts one for many of its own jobs, ending a
+    title among them; a development console's system stops on a debug check when that fails, which is what was
+    seen. The build from before the stand-in does the same: this is not about original Xbox games.
+  - A retail system has smaller files and no such check. How much it leaves free was not measured; a failed
+    thread there would be a job silently not done.
+
+  To do: measure a retail console the same way; give the plugin's threads smaller stacks (128 KB each now),
+  use fewer threads (one per relay now), and take working memory as it is needed.
 - [ ] **The end of a game, exactly.** The plugin stops calling the emulator's receive function when that
   function is no longer what it was. The system's "the title is ending" answer was meant to stop it earlier
   and never said yes in the trials; games were started over running ones four times without trouble, but the
