@@ -192,3 +192,17 @@ serve an unmodified Xbox 360.
 
 - [ ] Find out whether a console's network stack will exchange keys under an online-type session key with no
   Xbox Live behind it. The answer decides whether this is feasible.
+
+## 10. Original Xbox games
+
+The console runs an original Xbox game in an emulator that gives the game a network card of its own. The
+emulator takes the same frame callbacks the plugin uses, and only one module can hold them. While it holds
+them, the console's own network stack sends nothing, and that stack is what the plugin's connections run on.
+
+- [x] Stand aside: the plugin gives the callbacks up while the emulator's title runs, stock or modified builds
+  alike, and treats it as no game for the lobbies. Before this, a console with automatic lobbies on left such a
+  game without incoming network traffic. Built, not yet tried on a console.
+- [ ] Carry these games: the plugin would hold the callbacks in the emulator's place and pass frames both ways,
+  keeping its own connections apart from the game's traffic. It also needs the game's frames as the emulator
+  sends them, a way to hand it the room's frames, and the game's own id for the lobby.
+

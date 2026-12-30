@@ -240,9 +240,52 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 	plat_unlock(bridge.mutex);
 }
 
+// The title id every build of the console's original Xbox emulator carries, and its launcher too.
+enum { EMULATOR_TITLE = 0xFFFE07D2 };
+
+static uint32_t xam_title(void)
+{
+	enum { ORDINAL_CURRENT_TITLE = 0x1CF };
+	static uint32_t (*call)(void);
+	HANDLE xam = 0;
+	void *address = NULL;
+	if (!call && XexGetModuleHandle("xam.xex", &xam) == 0 &&
+		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_CURRENT_TITLE, &address)))
+		call = (uint32_t (*)(void))address;
+	return call ? call() : 0;
+}
+
+// The title id in the running executable's own header, 0 where it can't be read.
+static uint32_t executable_title(void)
+{
+	enum { HEADER_BASE = 0x58, COUNT = 0x14, ENTRIES = 0x18, EXECUTION_INFO = 0x00040006, TITLE = 0x0C, MOST = 64 };
+	if (!XexExecutableModuleHandle || !*XexExecutableModuleHandle)
+		return 0;
+	const uint8_t *const entry = (const uint8_t *)*XexExecutableModuleHandle;
+	const uint8_t *const header = (const uint8_t *)(uintptr_t)(*(const uint32_t *)(entry + HEADER_BASE));
+	if (!header || memcmp(header, "XEX2", 4))
+		return 0;
+	const uint32_t count = *(const uint32_t *)(header + COUNT);
+	for (uint32_t i = 0; i < count && i < MOST; i++) {
+		const uint32_t *const field = (const uint32_t *)(header + ENTRIES + 8 * i);
+		if (field[0] == EXECUTION_INFO)
+			return *(const uint32_t *)(header + field[1] + TITLE);
+	}
+	return 0;
+}
+
+// An original Xbox game runs. The emulator takes the frame callbacks for the game's network card and needs the
+// console's network to itself, so the plugin holds nothing and carries nothing until the game is left.
+static int emulator_running(void)
+{
+	return xam_title() == EMULATOR_TITLE || executable_title() == EMULATOR_TITLE;
+}
+
 // The network stack's frame callbacks: one module at a time can hold them, so they are taken only while needed.
 static void callbacks(int on)
 {
+	if (on && emulator_running())
+		on = 0;
 	if (!on) {
 		if (bridge.registered) {
 			(void)bridge.set_callbacks(CALLER_SYSTEM, NULL, NULL, NULL, 0);
@@ -266,6 +309,25 @@ static void callbacks(int on)
 	} else {
 		plat_log("main: no frame calls in xam; the room carries nothing");
 	}
+}
+
+static room *joined;
+
+// Gives the frame callbacks up as soon as an original Xbox game starts, before its network card does, and takes
+// them back for a room that is still joined once the game is left.
+static void emulator_tick(void)
+{
+	static int before;
+	const int now = emulator_running();
+	if (now != before) {
+		before = now;
+		plat_log(now ? "main: an original Xbox game runs: the frame callbacks are left to it"
+					 : "main: the original Xbox game was left");
+	}
+	if (now)
+		callbacks(0);
+	else if (joined && bridge.running)
+		callbacks(1);
 }
 
 static void bridge_start(room *joined)
@@ -316,7 +378,6 @@ static void report(room *joined)
 static uint32_t notifications = 1; // on unless the player turned them off
 static int room_visit;        // the room named in room_name is for a visit: not kept
 static uint32_t visit_title; // the visited lobby's game, once it has been seen running
-static room *joined;
 static int lobby_listening_now(void);
 static uint32_t rooms_made; // counts the rooms made: a new room can have the address of the one before
 
@@ -762,14 +823,11 @@ static void leave(void)
 
 static uint32_t running_title(void)
 {
-	enum { ORDINAL_CURRENT_TITLE = 0x1CF, DASHBOARD = 0xFFFE07D1 };
-	static uint32_t (*call)(void);
-	HANDLE xam = 0;
-	void *address = NULL;
-	if (!call && XexGetModuleHandle("xam.xex", &xam) == 0 &&
-		NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_CURRENT_TITLE, &address)))
-		call = (uint32_t (*)(void))address;
-	const uint32_t title = call ? call() : 0;
+	enum { DASHBOARD = 0xFFFE07D1 };
+	// An original Xbox game is no game to the lobbies: its System Link is not carried.
+	if (emulator_running())
+		return 0;
+	const uint32_t title = xam_title();
 #ifdef SILTA_DEV_PORT
 	if (dev_title && title && title != DASHBOARD)
 		return dev_title;
@@ -1852,6 +1910,8 @@ static void control_run(void *context)
 			visit_tick();
 		if (running && started)
 			update_tick();
+		if (running)
+			emulator_tick();
 		if (running && started) {
 			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
