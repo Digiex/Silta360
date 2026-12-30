@@ -335,7 +335,7 @@ int pthread_create(pthread_t *thread, const pthread_attr_t *attributes, void *(*
 	HANDLE handle = 0;
 	uint32_t id = 0;
 	__sync_fetch_and_add(&juice_threads, 1);
-	if (!NT_SUCCESS(ExCreateThread(&handle, 128 * 1024, &id, NULL, (void *)thread_entry, start, 2 | 1u << (24 + 4)))) {
+	if (!NT_SUCCESS(ExCreateThread(&handle, 64 * 1024, &id, NULL, (void *)thread_entry, start, 2 | 1u << (24 + 4)))) {
 		__sync_fetch_and_sub(&juice_threads, 1);
 		plat_free(start);
 		return EAGAIN;

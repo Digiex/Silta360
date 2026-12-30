@@ -18,7 +18,17 @@ enum {
 	TCP_NODELAY_ = 1,
 	DNS_PENDING = 10036,
 	ARENA_ALIGN = 16,
-	THREAD_STACK = 128 * 1024,
+	// Every stack comes out of the system's own small share of memory. The deepest use seen was 10 KB on a relay
+	// thread; the peer connection code has frames of up to 15 KB and gets the larger one.
+	THREAD_STACK = 64 * 1024,
+	THREAD_STACK_LIGHT = 32 * 1024,
+	ARENA_STEP = 64 * 1024, // Memory is taken and given back in pieces of this size.
+	ARENA_SPARE = 2 * ARENA_STEP, // Free memory at the end beyond this goes back to the system.
+	MEM_COMMIT_ = 0x1000,
+	MEM_RESERVE_ = 0x2000,
+	MEM_DECOMMIT_ = 0x4000,
+	MEM_RELEASE_ = 0x8000,
+	PAGE_READWRITE_ = 4,
 	// A system thread on hardware thread 4, away from the title's main threads.
 	THREAD_FLAGS = 2 | 1u << (24 + 4),
 };
@@ -30,7 +40,8 @@ typedef struct {
 	uint8_t zero[8];
 } ADDRESS;
 
-// --- memory: one region taken at start, first fit, neighbours merged on free ---
+// --- memory: one range of addresses kept at start and filled in as it is used; first fit, neighbours merged on
+// free ---
 
 typedef struct block {
 	uint32_t bytes; // Of the whole block, header included; the low bit says it is in use.
@@ -39,7 +50,9 @@ typedef struct block {
 
 static struct {
 	uint8_t *base;
-	uint32_t bytes, used, peak, failed;
+	uint32_t bytes; // In use by blocks: the part of the range that has memory behind it.
+	uint32_t most; // The whole range.
+	uint32_t used, peak, failed;
 	RTL_CRITICAL_SECTION section;
 } arena;
 
@@ -57,23 +70,66 @@ void plat_xenon_log_file(int on)
 	log_to_file = on;
 }
 
+void plat_xenon_release(void);
+
+// Puts memory behind more of the range, enough for a block of `need` bytes at the end. In the arena's section.
+static int arena_grow(uint32_t last, uint32_t need)
+{
+	block *tail = arena.bytes ? (block *)(arena.base + last) : NULL;
+	const uint32_t have = tail && !(tail->bytes & 1) ? tail->bytes : 0;
+	const uint32_t more = (need - have + ARENA_STEP - 1) & ~(uint32_t)(ARENA_STEP - 1);
+	if (more > arena.most - arena.bytes)
+		return -1;
+	void *at = arena.base + arena.bytes;
+	uint32_t bytes = more;
+	if (!NT_SUCCESS(NtAllocateVirtualMemory(&at, &bytes, MEM_COMMIT_, PAGE_READWRITE_, 0)))
+		return -1;
+	if (have)
+		tail->bytes += more;
+	else
+		*(block *)(arena.base + arena.bytes) = (block){ more, tail ? tail->bytes & ~1u : 0 };
+	arena.bytes += more;
+	return 0;
+}
+
+// Gives the end of the range back when the last block is free and long. In the arena's section.
+static void arena_trim(uint32_t at, block *tail)
+{
+	const uint32_t keep = (at + sizeof(block) + ARENA_STEP - 1) & ~(uint32_t)(ARENA_STEP - 1);
+	if (arena.bytes < keep + ARENA_SPARE)
+		return;
+	void *from = arena.base + keep + ARENA_STEP;
+	uint32_t bytes = arena.bytes - keep - ARENA_STEP;
+	if (!NT_SUCCESS(NtFreeVirtualMemory(&from, &bytes, MEM_DECOMMIT_, 0)))
+		return;
+	arena.bytes = keep + ARENA_STEP;
+	tail->bytes = arena.bytes - at;
+}
+
 int plat_xenon_start(uint32_t arena_bytes, uint32_t log_address, uint16_t log_port)
 {
 	RtlInitializeCriticalSection(&arena.section);
 	RtlInitializeCriticalSection(&log_section);
-	// The system's share of memory is small on a retail console: take what was asked for, or half, or a quarter.
+	// Only addresses are kept here, so this costs the system's small share of memory nothing yet.
 	void *base = NULL;
 	uint32_t bytes = 0;
 	for (uint32_t want = arena_bytes; want >= arena_bytes / 4 && !base; want /= 2) {
 		bytes = want;
-		if (!NT_SUCCESS(NtAllocateVirtualMemory(&base, &bytes, 0x3000, 4, 0)))
+		if (!NT_SUCCESS(NtAllocateVirtualMemory(&base, &bytes, MEM_RESERVE_, PAGE_READWRITE_, 0)))
 			base = NULL;
 	}
 	if (!base)
 		return -1;
 	arena.base = base;
-	arena.bytes = bytes & ~(uint32_t)(ARENA_ALIGN - 1);
-	*(block *)base = (block){ arena.bytes, 0 };
+	arena.most = bytes & ~(uint32_t)(ARENA_STEP - 1);
+	arena.bytes = 0;
+	RtlEnterCriticalSection(&arena.section);
+	const int grown = arena_grow(0, ARENA_STEP);
+	RtlLeaveCriticalSection(&arena.section);
+	if (grown) {
+		plat_xenon_release();
+		return -1;
+	}
 	if (log_address)
 		log_to = (ADDRESS){ AF_INET_, log_port, log_address, { 0 } };
 	return 0;
@@ -107,7 +163,7 @@ void plat_xenon_release(void)
 	uint32_t bytes = 0;
 	arena.base = NULL;
 	if (base)
-		(void)NtFreeVirtualMemory(&base, &bytes, 0x8000, 0);
+		(void)NtFreeVirtualMemory(&base, &bytes, MEM_RELEASE_, 0);
 }
 
 void plat_xenon_memory(uint32_t *base, uint32_t *bytes, uint32_t *used, uint32_t *peak, uint32_t *failed)
@@ -136,9 +192,20 @@ void *plat_alloc(size_t bytes)
 	const uint32_t need = ((uint32_t)bytes + sizeof(block) + ARENA_ALIGN - 1) & ~(uint32_t)(ARENA_ALIGN - 1);
 	void *found = NULL;
 	RtlEnterCriticalSection(&arena.section);
-	for (uint32_t at = 0; at < arena.bytes;) {
+	uint32_t last = 0;
+	int grown = 0;
+	for (uint32_t at = 0;;) {
+		if (at >= arena.bytes) {
+			// Nothing free is long enough: once, take more memory and look again from the last block.
+			if (grown || arena_grow(last, need))
+				break;
+			grown = 1;
+			at = last;
+			continue;
+		}
 		block *b = (block *)(arena.base + at);
 		const uint32_t size = b->bytes & ~1u;
+		last = at;
 		if (!(b->bytes & 1) && size >= need) {
 			if (size - need >= 2 * ARENA_ALIGN) {
 				block *rest = (block *)(arena.base + at + need);
@@ -195,6 +262,8 @@ void plat_free(void *pointer)
 	b->bytes = size;
 	if (at + size < arena.bytes)
 		((block *)(arena.base + at + size))->before = size;
+	else
+		arena_trim(at, b);
 	RtlLeaveCriticalSection(&arena.section);
 }
 
@@ -471,7 +540,7 @@ uint32_t plat_xenon_threads(void)
 	return threads_running;
 }
 
-int plat_thread(void (*run)(void *), void *context)
+static int thread_start_with(void (*run)(void *), void *context, uint32_t stack)
 {
 	thread_start *start = plat_alloc(sizeof *start);
 	if (!start)
@@ -480,13 +549,23 @@ int plat_thread(void (*run)(void *), void *context)
 	HANDLE thread = 0;
 	uint32_t id = 0;
 	__sync_fetch_and_add(&threads_running, 1);
-	if (!NT_SUCCESS(ExCreateThread(&thread, THREAD_STACK, &id, NULL, (void *)thread_entry, start, THREAD_FLAGS))) {
+	if (!NT_SUCCESS(ExCreateThread(&thread, stack, &id, NULL, (void *)thread_entry, start, THREAD_FLAGS))) {
 		__sync_fetch_and_sub(&threads_running, 1);
 		plat_free(start);
 		return -1;
 	}
 	(void)NtClose(thread);
 	return 0;
+}
+
+int plat_thread(void (*run)(void *), void *context)
+{
+	return thread_start_with(run, context, THREAD_STACK);
+}
+
+int plat_thread_light(void (*run)(void *), void *context)
+{
+	return thread_start_with(run, context, THREAD_STACK_LIGHT);
 }
 
 char *plat_read_file(const char *path, size_t *bytes)

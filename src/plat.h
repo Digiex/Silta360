@@ -26,6 +26,8 @@ plat_mutex *plat_mutex_new(void);
 void plat_lock(plat_mutex *mutex);
 void plat_unlock(plat_mutex *mutex);
 int plat_thread(void (*run)(void *), void *context); // 0 when started.
+// The same for a thread that never runs the peer connection code: it gets a smaller stack on the console.
+int plat_thread_light(void (*run)(void *), void *context);
 
 // A whole file into a block from plat_alloc, with a zero byte after it. NULL when it can't be read.
 char *plat_read_file(const char *path, size_t *bytes);

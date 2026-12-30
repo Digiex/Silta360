@@ -204,6 +204,11 @@ int plat_thread(void (*run)(void *), void *context)
 	return 0;
 }
 
+int plat_thread_light(void (*run)(void *), void *context)
+{
+	return plat_thread(run, context);
+}
+
 char *plat_read_file(const char *path, size_t *bytes)
 {
 	FILE *file = fopen(path, "rb");

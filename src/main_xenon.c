@@ -52,7 +52,7 @@ enum {
 	CALLER_TITLE = 1,
 	CALLER_SYSTEM = 2,
 	LOG_PORT = 4701,
-	ARENA_BYTES = 2 * 1024 * 1024,
+	ARENA_BYTES = 2 * 1024 * 1024, // The most the plugin's memory may grow to; it takes what it uses.
 	ORDINAL_SET_CALLBACKS = 109,
 	ORDINAL_XMIT = 110,
 	ORDINAL_TITLE_ENDING = 0x1BC,
@@ -537,7 +537,7 @@ static void bridge_start(room *joined)
 	bridge.mac_count = 0;
 	bridge.stop = 0;
 	bridge.running = 1;
-	if (plat_thread(sender, NULL))
+	if (plat_thread_light(sender, NULL))
 		bridge.running = 0;
 	callbacks(1);
 }
@@ -756,7 +756,7 @@ static void update_tick(void)
 {
 	if (update_state == 0) {
 		update_state = 1;
-		if (plat_thread(update_run, NULL))
+		if (plat_thread_light(update_run, NULL))
 			update_state = 3;
 	} else if (update_state == 2) {
 		update_state = 3;
@@ -2181,7 +2181,7 @@ static void silta_main(HANDLE module)
 	bridge.mutex = plat_mutex_new();
 	report(NULL);
 
-	if (plat_thread(control_run, NULL))
+	if (plat_thread_light(control_run, NULL))
 		control_done = 1;
 	while (!control_done)
 		plat_sleep(200);

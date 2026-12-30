@@ -150,7 +150,7 @@ relays *relays_start(const char *const *urls, int count, relay_handlers handlers
 		strcpy(r->url, urls[i]);
 		r->pool = pool;
 		r->running = 1;
-		if (plat_thread(run, r))
+		if (plat_thread_light(run, r))
 			r->running = 0;
 		else
 			pool->count++;
