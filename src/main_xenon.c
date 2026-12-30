@@ -154,6 +154,13 @@ static struct {
 	uint32_t begins[4]; // how that function starts, to know it is still there
 	uint32_t (*ending)(void); // the system's answer to "is the running title being closed"
 	volatile uint32_t asked, let_go, ended, to_game, taken, sent, title, version;
+	uint32_t read_for;   // the request (asked) whose game was looked up in its executable
+	char name[64];       // the game's name from its executable, UTF-8, "" for none
+	// The player chose "Create a lobby" for the running game. Such a game makes none of the system calls a host
+	// is told by, so this choice stands for them.
+	int hosts;
+	uint64_t since_ms;     // when the emulator was first seen running
+	uint32_t asked_before; // the requests counted by then
 } emulator;
 
 // The emulator's receive function takes its own lock, so it can be called from the plugin's threads as well as
@@ -379,7 +386,6 @@ static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, 
 	}
 	memcpy(emulator.begins, receive, sizeof emulator.begins);
 	emulator.context = context;
-	emulator.title = emulator.version = 0; // Another game may run now.
 	emulator.receive = (ReceiveCall)(uintptr_t)receive;
 	emulator.asked++;
 	return 0;
@@ -399,6 +405,8 @@ static void game_named(const uint8_t *frame, uint32_t length)
 	const uint8_t first = (uint8_t)(id >> 24), second = (uint8_t)(id >> 16);
 	if (first < '0' || first > 'Z' || second < '0' || second > 'Z')
 		return;
+	if (emulator.title)
+		return; // Known from the game's executable, or from an earlier frame.
 	emulator.version = (uint32_t)end[-17] | (uint32_t)end[-16] << 8 | (uint32_t)end[-15] << 16 | (uint32_t)end[-14] << 24;
 	emulator.title = id;
 }
@@ -469,8 +477,8 @@ static void callbacks(int on)
 {
 	if (on && emulator_running() && !emulator_carried())
 		on = 0;
-	if (!on && emulator.receive)
-		return; // The game's network card depends on them.
+	if (!on && (emulator.receive || (emulator_carried() && emulator_running())))
+		return; // The game's network card depends on them, or is about to.
 	if (!on) {
 		if (bridge.registered) {
 			(void)bridge.set_callbacks(CALLER_SYSTEM, NULL, NULL, NULL, 0);
@@ -498,6 +506,45 @@ static void callbacks(int on)
 
 static room *joined;
 
+// An original Xbox executable's own account of its game: the id, the version, and the name as UTF-8 where name
+// is given. 0 for the id when the file is none or cannot be read.
+static uint32_t xbox_executable(const char *path, uint32_t *version, char *name, uint32_t name_bytes)
+{
+	enum { BASE = 0x104, CERTIFICATE = 0x118, ID = 8, NAME = 0x0C, NAME_UNITS = 40, VERSION = 0xAC, END = 0xB0 };
+	static char head[4096];
+	const int32_t got = plat_xenon_read_file(path, head, sizeof head);
+	const uint8_t *const h = (const uint8_t *)head;
+#define LE32(at) ((uint32_t)h[at] | (uint32_t)h[(at) + 1] << 8 | (uint32_t)h[(at) + 2] << 16 | (uint32_t)h[(at) + 3] << 24)
+	if (name && name_bytes)
+		name[0] = 0;
+	*version = 0;
+	if (got < 0x180 || memcmp(head, "XBEH", 4))
+		return 0;
+	const uint32_t at = LE32(CERTIFICATE) - LE32(BASE);
+	if (at > (uint32_t)got || at + END > (uint32_t)got)
+		return 0;
+	*version = LE32(at + VERSION);
+	uint32_t out = 0;
+	for (uint32_t i = 0; name && i < NAME_UNITS && out + 4 < name_bytes; i++) {
+		const uint32_t unit = (uint32_t)h[at + NAME + 2 * i] | (uint32_t)h[at + NAME + 2 * i + 1] << 8;
+		if (!unit)
+			break;
+		if (unit < 0x80) {
+			name[out++] = (char)unit;
+		} else if (unit < 0x800) {
+			name[out++] = (char)(0xC0 | unit >> 6);
+			name[out++] = (char)(0x80 | (unit & 0x3F));
+		} else if (unit < 0xD800 || unit > 0xDFFF) {
+			name[out++] = (char)(0xE0 | unit >> 12);
+			name[out++] = (char)(0x80 | (unit >> 6 & 0x3F));
+			name[out++] = (char)(0x80 | (unit & 0x3F));
+		}
+		name[out] = 0;
+	}
+	return LE32(at + ID);
+#undef LE32
+}
+
 // Gives the frame callbacks up as soon as an original Xbox game starts, before its network card does, and takes
 // them back for a room that is still joined once the game is left.
 static void emulator_tick(void)
@@ -507,13 +554,35 @@ static void emulator_tick(void)
 	const int now = emulator_running();
 	if (now != before) {
 		before = now;
+		emulator.since_ms = plat_ms();
+		emulator.asked_before = emulator.asked;
 		plat_log(!now ? "main: the original Xbox game was left"
 			: emulator_carried() ? "main: an original Xbox game runs: the plugin holds the frame callbacks for it"
 			: "main: an original Xbox game runs: the frame callbacks are left to it");
 		if (!now) {
 			emulator.receive = NULL;
 			emulator.title = emulator.version = 0;
+			emulator.hosts = 0;
 		}
+	}
+	// The emulator asked for the callbacks: the game has started its network. Which game it is stands in its
+	// executable, long before the game sends a frame that names it. Read here and not where the request is seen:
+	// that is the emulator's own thread.
+	const uint32_t asked = emulator.asked;
+	if (now && emulator.receive && asked != emulator.read_for) {
+		uint32_t version = 0;
+		const uint32_t id = xbox_executable("\\??\\D:\\default.xbe", &version, emulator.name, sizeof emulator.name);
+		emulator.read_for = asked;
+		// The same game again is one that changed to another of its executables, or was started over: it keeps
+		// what its player chose.
+		if (id != emulator.title) {
+			emulator.hosts = 0;
+			emulator.version = version;
+			emulator.title = id;
+		}
+		plat_log(id ? "main: the original Xbox game set its network up: game %08X version %u"
+			: "main: the original Xbox game set its network up: its executable could not be read (%08X %u)", (unsigned)id,
+			(unsigned)version);
 	}
 	static uint32_t logged[6];
 	static uint64_t logged_ms;
@@ -805,7 +874,7 @@ static void roots_load(void)
 }
 
 // --- Settings: silta360.ini beside the plugin: "room=NAME" for the room to be in, "auto=0" for no automatic
-// lobbies, "notice=1" once the player closed the notice,
+// lobbies, "notice=1" once the player closed the notice, "xbox=1" to carry original Xbox games,
 // and a "relay=wss://..." line for each relay to use in place of the built-in ones. ---
 
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
@@ -928,6 +997,8 @@ static void settings_load(void)
 			notifications = line[7] != '0';
 		if (!strncmp(line, "notice=", 7))
 			notice_seen = line[7] == '1';
+		if (!strncmp(line, "xbox=", 5))
+			emulator.carry = line[5] == '1';
 		if (!strncmp(line, "lang=", 5) && strlen(line + 5) < sizeof language_picked)
 			strcpy(language_picked, line + 5);
 		line = last ? end + 1 : NULL;
@@ -936,7 +1007,7 @@ static void settings_load(void)
 
 static void settings_save(void)
 {
-	static char text[SILTA_ROOM_NAME_BYTES + 72 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
+	static char text[SILTA_ROOM_NAME_BYTES + 80 + SILTA_RELAYS * (SILTA_RELAY_BYTES + 8)];
 	if (!settings_path[0])
 		return;
 	strcpy(text, "room=");
@@ -944,6 +1015,8 @@ static void settings_save(void)
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
 	strcpy(text + strlen(text), notice_seen ? "notice=1\r\n" : "notice=0\r\n");
+	if (emulator.carry)
+		strcpy(text + strlen(text), "xbox=1\r\n");
 	if (language_picked[0]) {
 		strcpy(text + strlen(text), "lang=");
 		strcpy(text + strlen(text), language_picked);
@@ -1036,6 +1109,19 @@ static uint32_t running_title(void)
 	return title == DASHBOARD ? 0 : title;
 }
 
+// An original Xbox game whose frames the plugin carries. It gets no lobby by itself: its player is asked once,
+// when the game sets its network up (named_tick).
+static int xbox_game(void)
+{
+	return emulator_carried() && emulator_running();
+}
+
+// Whether the game here hosts: the system calls a host makes, or for an original Xbox game what its player chose.
+static int game_hosts(void)
+{
+	return xbox_game() ? emulator.hosts : host_watching() && host_hosting();
+}
+
 // The lobby's name is public by design: anyone, on any software that speaks the room protocol, who names the same
 // room is in it.
 // A game's first lobby has no number; the ones used when it is full are numbered from 2.
@@ -1102,7 +1188,8 @@ static void lobby_tick(void)
 	}
 	if (owed)
 		return;
-	const int hosting = host_hosting();
+	const int xbox = xbox_game();
+	const int hosting = xbox ? emulator.hosts : host_hosting();
 	const host_counts calls = host_seen();
 	if (hosting != hosting_before || calls.made != calls_before.made || calls.registered != calls_before.registered ||
 		calls.unregistered != calls_before.unregistered) {
@@ -1123,7 +1210,8 @@ static void lobby_tick(void)
 		want = 0;
 		lobby_number = 1;
 	}
-	if (!joined && title && !lobby_hold) {
+	// An original Xbox game is in the lobby its player chose, or in none: no shared lobby for it.
+	if (!joined && title && !lobby_hold && !xbox) {
 		char name[40];
 		lobby_name(title, lobby_number, name);
 		lobby_title = title;
@@ -1165,8 +1253,10 @@ static void lobby_tick(void)
 			want = 0;
 			room_activate(joined);
 		}
-	} else if (hosts_own) {
-		seen_ms = now; // A host waits in its own lobby for as long as it hosts.
+	} else if (hosts_own || (xbox && coded)) {
+		// A host waits in its own lobby for as long as it hosts. So does an original Xbox game in the lobby its
+		// player chose as the game started: minutes can pass before the player opens the game's System Link menu.
+		seen_ms = now;
 	} else if (now - seen_ms > IDLE_MS) {
 		// Leaving says bye; the next tick listens again.
 		const int sent_nothing = !coded && count == sent_at_join;
@@ -1270,7 +1360,7 @@ static void directory_tick(void)
 	const uint32_t title = running_title();
 	// A lobby of someone else's is theirs to list, and a host without a lobby of its own keeps its game local.
 	const int hosting = automatic_on() && !room_name[0] && joined && in_lobby && title && title == lobby_title &&
-		host_watching() && host_hosting() && !lobby_hold && (lobby_own || !lobby_code[0]);
+		game_hosts() && !lobby_hold && (lobby_own || !lobby_code[0]);
 	if (!hosting && !published)
 		return;
 	if (!have_keys && nostr_keys_generate(&keys))
@@ -1283,7 +1373,12 @@ static void directory_tick(void)
 		return;
 	if (hosting && name_title != title) {
 		name_title = title;
-		title_name(title, name, sizeof name);
+		if (xbox_game()) {
+			strncpy(name, emulator.name, sizeof name - 1);
+			name[sizeof name - 1] = 0;
+		} else {
+			title_name(title, name, sizeof name);
+		}
 	}
 	buffer message = { text, 0, sizeof text, 0 };
 	if (directory_entry(&message, &keys, now, hosting ? title : published_title, name,
@@ -1384,7 +1479,8 @@ static int notice_tick(void)
 	if (!automatic || notice_seen || room_name[0] || !title)
 		return 0;
 	const int watching = host_watching();
-	if (!(watching && host_hosting()) && !searched)
+	// An original Xbox game is asked about its lobby as it starts, so the notice comes then.
+	if (!(watching && host_hosting()) && !searched && !xbox_game())
 		return 1;
 	if (ask_waiting() || plat_ms() < retry_ms)
 		return 1;
@@ -1398,13 +1494,69 @@ static int notice_tick(void)
 	return 1;
 }
 
+// Which of a game's hosted lobbies: two to a page with "More lobbies" when there are more than three. shown gets
+// the lobby behind each button, -1 for "More lobbies". 0 when the question is up.
+static int lobbies_ask(const directory_lobby *lobbies, int lobby_count, int *page, int shown[ASK_BUTTONS])
+{
+	enum { PAGE = 2 };
+	static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
+	const char *buttons[ASK_BUTTONS];
+	const int paged = lobby_count > ASK_BUTTONS, each = paged ? PAGE : lobby_count;
+	int buttons_made = 0;
+	if (*page * PAGE >= lobby_count)
+		*page = 0;
+	for (int i = *page * PAGE; i < lobby_count && buttons_made < each; i++) {
+		// "NAME CODE (N)", the name cut so that the code always shows.
+		char label[19];
+		strncpy(label, lobbies[i].label, sizeof label - 1);
+		label[sizeof label - 1] = 0;
+		buffer caption = { captions[buttons_made], 0, sizeof captions[0] - 1, 0 };
+		put(&caption, label);
+		put(&caption, label[0] ? " " : "");
+		put(&caption, lobbies[i].code);
+		put(&caption, " (");
+		put_number(&caption, lobbies[i].players);
+		put(&caption, ")");
+		captions[buttons_made][caption.length] = 0;
+		shown[buttons_made] = i;
+		buttons[buttons_made] = captions[buttons_made];
+		buttons_made++;
+	}
+	if (paged) {
+		shown[buttons_made] = -1;
+		buttons[buttons_made++] = str(STR_Button_MoreLobbies);
+	}
+	return ask_choice("Silta360", str(STR_Box_SeveralLobbies), buttons, buttons_made);
+}
+
+// Every original Xbox game tried starts its network within seconds of starting. Where the emulator has run for a
+// good while and never asked for the frame callbacks, its game has no network on this console: something loaded
+// before it keeps the emulator from them (a plugin that hides the console does). Said once for each game start.
+static void xbox_blocked_tick(void)
+{
+	enum { WAIT_MS = 90000 };
+	static uint64_t told_for;
+	if (!xbox_game() || !automatic_on() || emulator.asked != emulator.asked_before || told_for == emulator.since_ms ||
+		plat_ms() - emulator.since_ms < WAIT_MS)
+		return;
+	told_for = emulator.since_ms;
+	plat_log("main: the original Xbox game never asked for the frame callbacks: no network for it on this console");
+	say(STR_Notify_XboxNoNetwork, NULL);
+}
+
 static void named_tick(void)
 {
-	enum { NOTHING, NAME, LOBBY, PRIVATE, NOBODY };
+	enum { NOTHING, NAME, LOBBY, PRIVATE, NOBODY, XBOX };
+	// An original Xbox game's question, once for a game, when it sets its network up: to be asked, then the lobby
+	// to be picked or named, then settled. xbox_run is the game it was put for.
+	enum { X_ASK, X_PICK, X_NAME, X_SETTLED };
+	enum { FOLLOW_MS = 1000 };
+	static int xbox_step, xbox_join_shown;
+	static uint32_t xbox_run;
 	enum { LIST_SETTLE_MS = 8000 };
 	static uint32_t nobody_told_title; // the game the player was told of that nobody hosts it, once each time it starts
 	static uint64_t list_since_ms;     // since when the list is being read
-	enum { RETRY_MS = 5000, QUIET_MS = 60000, PRIVATE_QUIET_MS = 600000, BROWSE_MS = 90000, LOBBIES = 12, PAGE = 2, STAY = -2 };
+	enum { RETRY_MS = 5000, QUIET_MS = 60000, PRIVATE_QUIET_MS = 600000, BROWSE_MS = 90000, LOBBIES = 12, STAY = -2 };
 	static int asking, declined, page, shown[ASK_BUTTONS], lobby_count;
 	static int ask_again; // The chooser is owed: its next page was asked for, or the system was showing something else.
 	static uint32_t seen, asked_title;
@@ -1413,7 +1565,15 @@ static void named_tick(void)
 	const uint64_t now = plat_ms();
 	const uint32_t title = running_title(), count = bridge.link_seen;
 	const int active = automatic_on() && !room_name[0] && title;
-	const int hosting = active && host_watching() && host_hosting();
+	const int xbox = active && xbox_game();
+	const int hosting = active && game_hosts();
+	// Asked once for a game: again only for another game, or once the emulator was left.
+	if (!emulator_running())
+		xbox_run = 0;
+	if (xbox && xbox_run != title) {
+		xbox_run = title;
+		xbox_step = X_ASK;
+	}
 	// In a private room of the player's own choosing, with a game running: see below.
 	const int private = automatic_on() && room_name[0] && !room_visit && joined && !in_lobby && title;
 	const int fresh = count != seen;
@@ -1440,11 +1600,24 @@ static void named_tick(void)
 	if (asking && answer != ASK_PENDING) {
 		const int was = asking, still = active && title == asked_title;
 		asking = NOTHING;
-		if (was == NAME && answer == ASK_CANCELLED && still) {
+		if (was == XBOX && still && xbox) {
+			// Join, where it was offered; then Create a lobby and Play offline. Back plays offline.
+			const int chosen = answer < 0 ? 2 : answer + (xbox_join_shown ? 0 : 1);
+			plat_log("main: original Xbox game %08X: %s", (unsigned)title,
+				chosen == 0 ? "join a lobby" : chosen == 1 ? "create a lobby" : "play offline");
+			xbox_step = chosen == 1 ? X_NAME : chosen == 2 ? X_SETTLED : lobby_count == 1 ? X_SETTLED : X_PICK;
+			if (chosen == 0 && lobby_count == 1) {
+				lobby_enter(title, lobbies[0].code, lobbies[0].label, 0);
+				if (joined)
+					say(STR_Notify_JoinedLobbyLook, lobbies[0].code);
+			}
+		} else if (was == NAME && answer == ASK_CANCELLED && still) {
 			declined = 1;
+			if (xbox)
+				xbox_step = X_SETTLED;
 			plat_log("main: the host named no lobby: the game stays on its own network");
 			say(STR_Notify_StaysLocal, NULL);
-		} else if (was == NAME && still && hosting && !lobby_own) {
+		} else if (was == NAME && still && (hosting || (xbox && xbox_step == X_NAME)) && !lobby_own) {
 			char code[DIRECTORY_CODE_BYTES], label[DIRECTORY_LABEL_BYTES];
 			directory_code_make(code);
 			if (!typed[0])
@@ -1452,6 +1625,10 @@ static void named_tick(void)
 			strncpy(label, typed, sizeof label - 1);
 			label[sizeof label - 1] = 0;
 			lobby_enter(title, code, label, 1);
+			if (xbox) {
+				emulator.hosts = lobby_own;
+				xbox_step = X_SETTLED;
+			}
 			if (lobby_own)
 				say(STR_Notify_LobbyOpen, code);
 		} else if (was == NOBODY) {
@@ -1475,6 +1652,8 @@ static void named_tick(void)
 			}
 		} else if (was == LOBBY && answer == ASK_CANCELLED) {
 			quiet_until_ms = now + QUIET_MS;
+			if (xbox)
+				xbox_step = X_SETTLED;
 			plat_log("main: no lobby chosen");
 		} else if (was == LOBBY && still && answer >= 0 && answer < ASK_BUTTONS) {
 			if (shown[answer] < 0) {
@@ -1483,8 +1662,10 @@ static void named_tick(void)
 			} else {
 				const directory_lobby *const chosen = &lobbies[shown[answer]];
 				lobby_enter(title, chosen->code, chosen->label, 0);
+				if (xbox)
+					xbox_step = X_SETTLED;
 				if (joined)
-					say(STR_Notify_JoinedLobby, chosen->code);
+					say(xbox ? STR_Notify_JoinedLobbyLook : STR_Notify_JoinedLobby, chosen->code);
 			}
 		}
 	}
@@ -1574,6 +1755,55 @@ static void named_tick(void)
 		browsing = directory_open(list, urls);
 		plat_log("main: directory: %s for the running game", browsing ? "opened" : "COULD NOT BE OPENED");
 	}
+	// An original Xbox game: its player is asked once, when the game has set its network up, and the game is in
+	// the lobby chosen then or in none. The question waits for the list of hosted lobbies to come in.
+	if (xbox) {
+		const int ready = !asking && !ask_waiting() && now >= retry_ms;
+		if (xbox_step == X_ASK && ready && list_since_ms && now - list_since_ms >= LIST_SETTLE_MS) {
+			static char join[ASK_BUTTON_CHARS * 3 + 1];
+			const char *buttons[ASK_BUTTONS];
+			char number[12];
+			buffer digits = { number, 0, sizeof number - 1, 0 };
+			int buttons_made = 0;
+			lobby_count = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
+			page = 0;
+			put_number(&digits, lobby_count);
+			number[digits.length] = 0;
+			(void)str_format(join, sizeof join, str(lobby_count == 1 ? STR_Button_JoinLobby : STR_Button_JoinLobbies), number, NULL);
+			xbox_join_shown = lobby_count > 0;
+			if (xbox_join_shown)
+				buttons[buttons_made++] = join;
+			buttons[buttons_made++] = str(STR_Button_CreateLobby);
+			buttons[buttons_made++] = str(STR_Button_PlayOffline);
+			if (ask_choice("Silta360", str(xbox_join_shown ? STR_Box_XboxJoinOrCreate : STR_Box_XboxCreate), buttons, buttons_made)) {
+				retry_ms = now + RETRY_MS; // Another dialog is up: asked again in a moment.
+			} else {
+				asking = XBOX;
+				asked_title = title;
+				plat_log("main: original Xbox game %08X: asked, %d lobbies hosted", (unsigned)title, lobby_count);
+			}
+		} else if (xbox_step == X_PICK && ready) {
+			// Refused while the system still closes the question before it: tried again soon.
+			if (lobbies_ask(lobbies, lobby_count, &page, shown)) {
+				retry_ms = now + FOLLOW_MS;
+			} else {
+				asking = LOBBY;
+				asked_title = title;
+			}
+		} else if (xbox_step == X_NAME && ready) {
+			char suggestion[DIRECTORY_LABEL_BYTES];
+			lobby_default_label(suggestion, sizeof suggestion);
+			if (ask_text("Silta360", str(STR_Box_NameLobby), suggestion)) {
+				retry_ms = now + FOLLOW_MS;
+			} else {
+				asking = NAME;
+				asked_title = title;
+			}
+		}
+		ask_again = 0;
+		lobby_hold = asking != NOTHING || !lobby_code[0];
+		return;
+	}
 	int in_someones = joined && in_lobby && !lobby_listening;
 	// A game that searched, found nothing and now hosts is still in the lobby its search took it to. Its session
 	// is not shared before its player has said so: it leaves, and is asked.
@@ -1628,34 +1858,7 @@ static void named_tick(void)
 			if (joined)
 				say(STR_Notify_JoinedHostedLobby, NULL);
 		} else if (lobby_count > 1) {
-			static char captions[ASK_BUTTONS][ASK_BUTTON_CHARS * 3 + 1];
-			const char *buttons[ASK_BUTTONS];
-			const int paged = lobby_count > ASK_BUTTONS, each = paged ? PAGE : lobby_count;
-			int buttons_made = 0;
-			if (page * PAGE >= lobby_count)
-				page = 0;
-			for (int i = page * PAGE; i < lobby_count && buttons_made < each; i++) {
-				// "NAME CODE (N)", the name cut so that the code always shows.
-				char label[19];
-				strncpy(label, lobbies[i].label, sizeof label - 1);
-				label[sizeof label - 1] = 0;
-				buffer caption = { captions[buttons_made], 0, sizeof captions[0] - 1, 0 };
-				put(&caption, label);
-				put(&caption, label[0] ? " " : "");
-				put(&caption, lobbies[i].code);
-				put(&caption, " (");
-				put_number(&caption, lobbies[i].players);
-				put(&caption, ")");
-				captions[buttons_made][caption.length] = 0;
-				shown[buttons_made] = i;
-				buttons[buttons_made] = captions[buttons_made];
-				buttons_made++;
-			}
-			if (paged) {
-				shown[buttons_made] = -1;
-				buttons[buttons_made++] = str(STR_Button_MoreLobbies);
-			}
-			if (ask_choice("Silta360", str(STR_Box_SeveralLobbies), buttons, buttons_made)) {
+			if (lobbies_ask(lobbies, lobby_count, &page, shown)) {
 				// The system is still closing a dialog, or shows one of its own: asked again in a moment.
 				quiet_until_ms = now + RETRY_MS;
 				ask_again = 1;
@@ -1896,19 +2099,10 @@ static int execute(const char *command)
 		plat_log("main: original Xbox games carried: %d", (int)emulator.carry);
 	}
 	if (command[0] == 'F' && command[1] == ' ') { // Development: the game id in an original Xbox executable at this path.
-		static char head[4096];
-		const int32_t got = plat_xenon_read_file(command + 2, head, sizeof head);
-		uint32_t id = 0, version = 0;
-		if (got >= 0x180 && !memcmp(head, "XBEH", 4)) {
-			const uint8_t *const h = (const uint8_t *)head;
-			const uint32_t base = h[0x104] | h[0x105] << 8 | h[0x106] << 16 | (uint32_t)h[0x107] << 24;
-			const uint32_t at = (h[0x118] | h[0x119] << 8 | h[0x11A] << 16 | (uint32_t)h[0x11B] << 24) - base;
-			if (at + 0xB0 <= (uint32_t)got) {
-				id = h[at + 8] | h[at + 9] << 8 | h[at + 10] << 16 | (uint32_t)h[at + 11] << 24;
-				version = h[at + 0xAC] | h[at + 0xAD] << 8 | h[at + 0xAE] << 16 | (uint32_t)h[at + 0xAF] << 24;
-			}
-		}
-		plat_log("main: test file %s: read %d, game %08X version %u", command + 2, (int)got, (unsigned)id, (unsigned)version);
+		static char name[64];
+		uint32_t version = 0;
+		const uint32_t id = xbox_executable(command + 2, &version, name, sizeof name);
+		plat_log("main: test file %s: game %08X version %u \"%s\"", command + 2, (unsigned)id, (unsigned)version, name);
 	}
 	if (command[0] == 'S') // Development: as if the game had sent a System Link search.
 		bridge.link_seen++;
@@ -2133,6 +2327,7 @@ static void control_run(void *context)
 		if (running && started)
 			update_tick();
 		if (running && started) {
+			xbox_blocked_tick();
 			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();

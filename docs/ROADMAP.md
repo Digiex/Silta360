@@ -290,16 +290,38 @@ Then the build, in this order:
   function; incoming ones are handed to the emulator's receive function. Both directions carried a match (see
   "Two players"). Still by hand: the stand-in is turned on with a development command and the room is joined
   by name.
-- [ ] **The lobby.** Same names as for Xbox 360 games, from the game's id. The id comes from the first search
-  frame where the game puts it there (eight of the nine games tried), otherwise from trial B. The version in
-  the frame is only shown when members differ; lobbies are not split by it (item 7).
-- [ ] **Searchers.** Join on the first search, as now. Keep the last search and repeat it into the room every
-  two seconds while the lobby is joined, for the game that searches once per refresh and for members who join
-  later. Only real frames are repeated; the plugin makes none up.
-- [ ] **Hosts.** A console with the game running listens in the game's lobby. When another member announces, it
-  joins quietly, hands that member's searches to its own game, and stays only if the game answers; otherwise it
-  leaves without a word. That replaces the watch on the session functions, which the game calls inside the
-  emulator where the plugin cannot see them, and it is the same test a PC program can make from the wire.
+- [x] **The lobby: the player is asked as the game starts.** A game starts its network within seconds of
+  starting, long before its System Link menu is opened, and that is the first thing the plugin sees of it: the
+  emulator asks for the frame callbacks. The plugin then reads the game's id, version and name from its
+  executable (trial B), waits for the list of hosted lobbies, and asks over the game: "Would you like to join
+  or create a System Link lobby for this game?"
+  - **Join (N lobbies available)**, shown when lobbies of the game are hosted: one is joined at once, several
+    are picked from the list Xbox 360 games use.
+  - **Create a lobby**: the lobby's name is asked for as from an Xbox 360 host, and the lobby is opened and
+    listed under the game's own name. It stays for as long as the game runs: such a game makes none of the
+    calls a host is told by, so the player's choice stands for them.
+  - **Play offline**, or Back: the game stays on the player's own network.
+
+  Asked once for a game. A game that changes to another of its executables, or is started over itself, keeps
+  what was chosen; the question comes again for another game or once the emulator was left. These games get no
+  shared lobby and none by themselves. Nothing is asked with automatic lobbies off or a private room set; a
+  private room carries the game as it is. The notice of what lobbies share is shown first where it was never
+  closed.
+
+  Tried on a development console (2026-12-31) with one game: the question with no lobby hosted and with two;
+  a lobby created, listed and still listed after the two minutes at which an idle lobby is left; a lobby
+  joined from the list; Play offline; the same game started over itself (not asked again, lobby kept); and
+  with no profile signed in, where the game starts as usual and the lobby gets the name used without a
+  gamertag. Not tried: a match played in a lobby made this way, a game with two executables, a retail console
+  (see "A console where it cannot work").
+
+  Carrying these games is still off unless the settings say `xbox=1`: the open points above (the game's own
+  internet traffic, the end of a game) and a retail console's test come first.
+- [ ] **Searchers.** Keep the last search and repeat it into the lobby every two seconds while it is joined,
+  for the game that searches once per refresh and for members who join later. Only real frames are repeated;
+  the plugin makes none up.
+- [ ] **Hosts without the question.** For a PC program, which cannot ask over the game: hand a member's search
+  to the game and see whether it answers (the same test from the wire).
 - [x] **Two players.** One game, hosted in the emulator on a development console with the plugin standing in,
   joined from the original Xbox emulator xemu on a PC:
   - First with no Silta360 at all, xemu bridged to the network: the match was listed and joined. After the join
@@ -314,8 +336,14 @@ Then the build, in this order:
 - [ ] **Delay.** At least one of the games runs in lockstep, every console waiting for the host's update of
   each tick, so delay is felt directly. Measure what is playable per game and say it in the list of tested
   games.
-- [ ] **A console where it cannot work.** If the emulator runs for a while without ever asking for the
-  callbacks, say once that original Xbox games have no network on this console and why.
+- [x] **A console where it cannot work.** When the emulator has run for 90 seconds without ever asking for
+  the callbacks, the plugin says once that the game has no network: blocked by another plugin, or a game
+  without any. Seen on a retail console with the plugin Proto loaded (2026-12-31): the emulator ran, never
+  asked, and the notification was handed to the system; whether it was drawn was not looked at. Proto's log
+  names what it does as the emulator loads: it disables the call that tells the emulator whether a network
+  cable is connected, so the game's network card never comes up. Its settings file has no switch for that.
+  Silta360 does not undo another plugin's changes; on such a console these games have no network with or
+  without it. Not tried: a retail console without such a plugin.
 - [ ] Guide, list of tested games, release.
 
 What this adds to item 8 (the PC program): the frame test, the id from the frame, the kept search and the

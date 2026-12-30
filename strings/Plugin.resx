@@ -131,4 +131,36 @@
     <value>Players are hosting several lobbies of this game. Which one do you want to search? The number is how many players are in it.</value>
     <comment>The buttons are lobbies as "NAME CODE (3)".</comment>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Would you like to join or create a System Link lobby for this game? Players in a lobby are sent your gamertag and can see your public IP address.</value>
+    <comment>Message box as an original Xbox game starts, when lobbies of it are hosted. Buttons: Button.JoinLobbies or Button.JoinLobby, Button.CreateLobby, Button.PlayOffline.</comment>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Would you like to create a System Link lobby for this game? Nobody is hosting one right now. Players who join are sent your gamertag and can see your public IP address.</value>
+    <comment>Message box as an original Xbox game starts, when no lobby of it is hosted. Buttons: Button.CreateLobby, Button.PlayOffline.</comment>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Join ({0} lobbies available)</value>
+    <comment>Button. {0} is a number from 2 up.</comment>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Join (1 lobby available)</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Create a lobby</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Play offline</value>
+    <comment>Button. The game stays on the player's own network.</comment>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>joined lobby {0}, look for its game in System Link</value>
+    <comment>Notification after "Silta360: ". {0} is the lobby's code.</comment>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>this game has no network: System Link is blocked by another plugin, or the game has none</value>
+    <comment>Notification after "Silta360: ", when an original Xbox game runs and its network never starts.</comment>
+  </data>
 </root>
