@@ -183,6 +183,8 @@ serve an unmodified Xbox 360.
 - [ ] Capture the console's frames and inject the room's on the PC's network card. `silta.exe` has the room side
   and already bridges an emulator on the same PC (`SILTA_TUNNEL`); the capture side is new and needs a packet
   capture driver on Windows.
+- [ ] Original Xbox games (item 10): their traffic has the same outer form, most name themselves in their
+  frames, and a host is found by playing a search to it, so the program needs nothing the plugin alone knows.
 - [ ] Lobbies without the plugin's view of the game: the program cannot see which game runs or whether it
   hosts, so the title comes from the traffic if it can be read there, or from the player.
 - [ ] The ping limit: the plugin removes it on the console it runs on, and a console without the plugin keeps
@@ -203,18 +205,79 @@ them, the console's own network stack sends nothing, and that stack is what the 
   alike, and treats it as no game for the lobbies. Before this, a console with automatic lobbies on left such a
   game without incoming network traffic. Tried on a console (2026-12-30) with the plugin loaded and automatic
   lobbies on: the game's search broadcasts reached the network, and as a host it answered searches sent to it.
-- [ ] Carry these games: the plugin would hold the callbacks in the emulator's place and pass frames both ways,
-  keeping its own connections apart from the game's traffic. It also needs the game's frames as the emulator
-  sends them, a way to hand it the room's frames, and the game's own id for the lobby.
+### The plan for carrying these games
 
-What such games do on the wire, seen in captures of five games on a console (2026-12-30), from the first year
+The aim: as easy as an Xbox 360 game. The player starts the game and opens its System Link menu; the plugin
+does the rest with automatic lobbies on, and nothing is set up per game. Every rule below is written so that a
+program on a PC could follow it from the network traffic alone (item 8), for other emulators and for consoles
+that run no plugin.
+
+**Precondition.** The emulator's network must work. A boot-time plugin can switch it off: Proto's log says it
+disables the emulator's frame calls, and on such a console an original Xbox game has no network with or without
+Silta360.
+
+Three trials come first. Each is a day or less on a console and each can end the plan or change it.
+
+- [ ] **Trial A: stand in for the emulator** (everything depends on it). The plugin keeps the frame callbacks
+  for itself. It watches the system's registration function, so when the emulator asks for the callbacks the
+  plugin notes the emulator's two functions, answers that it worked, and from then on passes frames both ways:
+  frames from 0.0.0.1 and broadcasts for the game go to the emulator's receive function, the rest to the
+  console's own stack, which the plugin's connections run on. The console's own frames go out; the emulator's
+  transmit function is no longer asked about them. The plugin watches the system's raw transmit function too,
+  because the game's frames leave through it without passing the transmit callback. Acting at the system's
+  functions, not inside the emulator, covers every emulator build alike (six were met in testing).
+  Passes when, with a game running: the plugin's log and commands keep answering, the game's searches still
+  reach the network, and a host still answers a search played to it. To check: a game that changes its
+  executable (the emulator lets go and registers again), and whether the emulator's receive function may be
+  called from the plugin's own thread.
+- [ ] **Trial B: the running game's id, from the plugin.** A host that never searched sends nothing, so there
+  is no frame to read the id from, and without the id the plugin does not know which lobby to listen in. Read
+  it from the game's executable on the disc device, for a game started from a disc, from a package and from a
+  folder.
+- [ ] **Trial C: the system's pop-ups over the emulator.** Whether a notification and the lobby-name question
+  show while an original Xbox game runs. Does not block: if they do not show, these games use the default
+  lobby and say nothing.
+
+Then the build, in this order:
+
+- [ ] **Frames into and out of the room.** The room carries whole frames unchanged, hardware addresses
+  included: these games check that a connecting console's frames come from the hardware address it names, and
+  take only frames addressed to themselves or to everyone. Outgoing frames come from the watch on the transmit
+  function; incoming ones are handed to the emulator's receive function.
+- [ ] **The lobby.** Same names as for Xbox 360 games, from the game's id. The id comes from the first search
+  frame where the game puts it there (eight of the nine games tried), otherwise from trial B. The version in
+  the frame is only shown when members differ; lobbies are not split by it (item 7).
+- [ ] **Searchers.** Join on the first search, as now. Keep the last search and repeat it into the room every
+  two seconds while the lobby is joined, for the game that searches once per refresh and for members who join
+  later. Only real frames are repeated; the plugin makes none up.
+- [ ] **Hosts.** A console with the game running listens in the game's lobby. When another member announces, it
+  joins quietly, hands that member's searches to its own game, and stays only if the game answers; otherwise it
+  leaves without a word. That replaces the watch on the session functions, which the game calls inside the
+  emulator where the plugin cannot see them, and it is the same test a PC program can make from the wire.
+- [ ] **Two players.** What the games send after a join has not been seen, and it decides whether all this
+  carries a match. Needs a second player on the same network first, then across the internet: a second
+  console, or an original Xbox emulator on a PC bridged by `silta.exe` (its network modes are to be checked,
+  not assumed).
+- [ ] **Delay.** At least one of the games runs in lockstep, every console waiting for the host's update of
+  each tick, so delay is felt directly. Measure what is playable per game and say it in the list of tested
+  games.
+- [ ] **A console where it cannot work.** If the emulator runs for a while without ever asking for the
+  callbacks, say once that original Xbox games have no network on this console and why.
+- [ ] Guide, list of tested games, release.
+
+What this adds to item 8 (the PC program): the frame test, the id from the frame, the kept search and the
+host test go into the shared C code that `silta.exe` is built from, so the PC program gets them with its
+capture side. A PC program cannot do trial B; for a game that does not name itself in its frames, the player
+picks the game.
+
+What such games do on the wire, seen in captures of nine games on a console (2026-12-30), from the first year
 of the original Xbox to its last:
 
 - Searching, a game broadcasts System Link frames in the same outer form as an Xbox 360 game (IPv4 from
   0.0.0.1, UDP port 3074). The plugin's test for a System Link frame fits unchanged. How often differs: every
-  0.2 s, 0.5 s or 2 s while the search screen is open, and in one game a single frame each time the player
-  refreshes the list. The frame's size differs per game (41 to 60 bytes of payload).
-- Hosting, every one of the five sends nothing until a search reaches it, then answers each search with a
+  0.2 s, 0.5 s, 1.5 s or 2 s while the search screen is open, and in one game a single frame each time the player
+  refreshes the list. The frame's size differs per game (33 to 60 bytes of payload).
+- Hosting, every one of the nine sends nothing until a search reaches it, then answers each search with a
   broadcast. So a host cannot be told from the wire, as on the Xbox 360, and the game makes none of the system
   calls the plugin watches there. One game let the player host without ever searching.
 - A host answers only its own game's searches: searches of other games played to it got no answer (tried on
@@ -223,7 +286,7 @@ of the original Xbox to its last:
   game (tried on one game). So the plugin can find out whether its own game hosts by handing it any member's search and seeing
   whether an answer comes, and can keep a member's last search to repeat it. That matters for the game that
   searches only once per refresh, where the one frame goes out before the room is connected.
-- Four of the five games name themselves in every search and answer: the game's id and its version stand in
+- Eight of the nine games name themselves in every search and answer: the game's id and its version stand in
   the clear at a fixed place, 21 bytes from the end of the payload. The plugin can take the lobby's id from
   the first search frame, and tell versions of a game apart. The oldest game uses an earlier frame form
   without this; for such games the id would come from the game's own executable on the disc device, which the
