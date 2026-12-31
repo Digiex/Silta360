@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Du brauchst keinen Raum: Hoste oder suche in deinem Spiel ein System-Link-Spiel.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Schritt {0} von {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Anleitung schließen</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hoste eine Partie in deinem Spiel</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Öffne Silta360 einmal, damit es läuft. Starte dann dein Spiel und hoste eine System Link-Partie, so wie es das Spiel vorsieht. Jedes Spiel nennt das in seinem Menü anders.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Beim ersten Mal ein Hinweis</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 sagt dir einmal, was andere Spieler sehen können. Wähl „Verstanden“, um weiterzumachen, oder „Ausschalten“, damit alles in deinem eigenen Netzwerk bleibt.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Gib deiner Lobby einen Namen</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Drück Start, um den Namen zu übernehmen. Deine Lobby steht dann hier und auf der Website, und du bekommst einen Code aus fünf Buchstaben für deine Freunde. Drückst du stattdessen B, bleibt das Spiel in deinem eigenen Netzwerk.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Beitreten: Such nach Partien</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Um bei jemandem mitzuspielen, starte dasselbe Spiel und such nach System Link-Partien. Silta360 tritt der Lobby des Spiels für dich bei.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Wähl eine Lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Sind mehrere Lobbys offen, fragt Silta360, welche es sein soll. Such dann noch einmal nach Partien, und der Host erscheint wie in deinem eigenen Netzwerk.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Wenn niemand hostet</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Du wartest in der gemeinsamen Lobby des Spiels, bis jemand hostet. Damit andere dich finden, hoste selbst eine Partie. Private Räume aus Silta360 sind nur für Freunde, die den Namen kennen: Sie werden nie aufgelistet.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Menü der Guide-Taste</value>
   </data>

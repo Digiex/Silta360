@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>No et cal cap sala: crea o cerca una partida System Link al teu joc.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Pas {0} de {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Següent</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Fet</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Tanca la guia</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Allotja una partida al teu joc</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Obre Silta360 una vegada perquè funcioni, després inicia el teu joc i allotja una partida System Link tal com ho fa el joc. Cada joc té un menú amb paraules diferents.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>El primer cop, un avís</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 diu una sola vegada què poden veure els altres jugadors. Tria «Entesos» per continuar o «Desactiva» perquè tot es quedi a la teva xarxa local.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Posa nom al teu lobby</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Prem Start per acceptar el nom. Llavors el teu lobby surt aquí i al lloc web, i reps un codi de cinc lletres per dir-lo als amics. Si en canvi prems B, la partida es queda a la teva xarxa local.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Unir-s’hi: cerca partides</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Per unir-te a algú, inicia el mateix joc i cerca partides System Link. Silta360 entra al lobby del joc per tu.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Tria un lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Quan hi ha més d’un lobby obert, Silta360 et pregunta quin. Després cerca partides un altre cop, i l’amfitrió surt com si fos a la teva xarxa local.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Si no hi ha cap amfitrió</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Esperes al lobby compartit del joc fins que algú allotgi una partida. Perquè et trobin, allotja’n una tu. Les sales privades fetes a Silta360 són només per als amics que en saben el nom: no es llisten mai.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Menú del botó Guia</value>
   </data>

@@ -376,6 +376,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>방은 필요 없습니다. 게임에서 System Link 매치를 호스트하거나 찾으세요.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>{1}단계 중 {0}단계</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>안내 닫기</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>게임에서 매치를 호스트하세요</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Silta360을 한 번 열어 실행해 둔 다음, 게임을 시작하고 그 게임의 방식대로 System Link 매치를 호스트하세요. 메뉴에 쓰인 말은 게임마다 다릅니다.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>처음 한 번 나오는 안내</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360이 다른 플레이어에게 무엇이 보이는지 한 번 알려 줍니다. 계속하려면 ‘알겠습니다’, 모든 것을 내 네트워크에만 두려면 ‘끄기’를 선택하세요.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>로비 이름을 정하세요</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Start 버튼을 누르면 이름이 정해집니다. 그러면 로비가 여기와 웹사이트의 목록에 올라가고, 친구에게 알려 줄 다섯 글자 코드가 나옵니다. 대신 B 버튼을 누르면 게임은 내 네트워크에만 머뭅니다.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>참가: 매치를 찾으세요</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>다른 사람의 게임에 참가하려면 같은 게임을 시작하고 System Link 매치를 찾으세요. Silta360이 게임의 로비에 대신 참가합니다.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>로비를 고르세요</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>열린 로비가 여러 개면 Silta360이 어느 로비인지 물어봅니다. 그런 다음 매치를 한 번 더 찾으면 호스트가 내 네트워크에 있는 것처럼 나타납니다.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>호스트하는 사람이 없다면</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>누군가 호스트할 때까지 게임의 공용 로비에서 기다립니다. 다른 사람이 나를 찾게 하려면 직접 매치를 호스트하세요. Silta360에서 만든 비공개 방은 이름을 아는 친구만을 위한 것이며, 목록에 절대 올라가지 않습니다.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>가이드 버튼 메뉴</value>
   </data>

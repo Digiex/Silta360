@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Þú þarft ekki herbergi: hýstu eða leitaðu að System Link-leik í leiknum þínum.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Skref {0} af {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Áfram</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Til baka</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Lokið</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Loka leiðbeiningum</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hýstu viðureign í leiknum þínum</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Opnaðu Silta360 einu sinni svo að það sé í gangi. Ræstu svo leikinn þinn og hýstu System Link viðureign eins og leikurinn gerir það. Orðalagið í valmyndinni er misjafnt eftir leikjum.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Tilkynning í fyrsta skiptið</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 segir einu sinni hvað aðrir spilarar geta séð. Veldu „Ég skil“ til að halda áfram eða „Slökkva“ til að halda öllu á þínu eigin neti.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Gefðu lobbíinu þínu nafn</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Ýttu á Start til að samþykkja nafnið. Lobbíið þitt er þá skráð hér og á vefsíðunni, og þú færð fimm stafa kóða til að segja vinum þínum. Ef þú ýtir á B í staðinn verður leikurinn áfram á þínu eigin neti.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Að vera með: leitaðu að viðureignum</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Til að spila með einhverjum skaltu ræsa sama leik og leita að System Link viðureignum. Silta360 tengist lobbíi leiksins fyrir þig.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Veldu lobbí</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Þegar nokkur lobbí eru opin spyr Silta360 hvaða lobbíi eigi að tengjast. Leitaðu svo að viðureignum einu sinni enn og þá birtist hýsandinn eins og á þínu eigin neti.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Ef enginn er að hýsa</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Þú bíður í sameiginlegu lobbíi leiksins þar til einhver hýsir. Hýstu viðureign ef þú vilt að aðrir finni þig. Einkaherbergi sem eru búin til í Silta360 eru aðeins fyrir vini sem vita heitið: þau eru aldrei skráð á listann.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Valmynd Guide-hnappsins</value>
   </data>

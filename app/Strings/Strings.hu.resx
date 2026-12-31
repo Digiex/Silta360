@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Nem kell szoba: indíts vagy keress System Link meccset a játékodban.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>{0}. lépés, összesen {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Tovább</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Vissza</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Útmutató bezárása</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hostolj egy meccset a játékodban</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Nyisd meg egyszer a Silta360-at, hogy fusson, aztán indítsd el a játékodat, és hostolj egy System Link-meccset úgy, ahogy a játékban szokás. Minden játék menüje más szavakat használ.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Első alkalommal egy értesítés</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>A Silta360 egyszer elmondja, mit láthatnak a többi játékosok. A folytatáshoz válaszd ezt: „Értem”, vagy ha azt szeretnéd, hogy minden a saját hálózatodon maradjon, ezt: „Kikapcsolás”.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Nevezd el a lobbidat</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>A név elfogadásához nyomd meg a Start gombot. A lobbid ezután megjelenik itt és a webhelyen, te pedig kapsz egy ötbetűs kódot, amelyet elmondhatsz a barátaidnak. Ha inkább a B gombot nyomod meg, a játék a saját hálózatodon marad.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Csatlakozás: keress meccseket</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Ha csatlakoznál valakihez, indítsd el ugyanazt a játékot, és keress System Link-meccseket. A Silta360 belép helyetted a játék lobbijába.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Válassz lobbit</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Ha több lobbi is nyitva van, a Silta360 megkérdezi, melyikbe lépjen be. Ezután keress meccseket még egyszer, és a host úgy jelenik meg, mintha a saját hálózatodon lenne.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Ha senki sem hostol</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>A játék közös lobbijában vársz, amíg valaki hostolni nem kezd. Ha azt szeretnéd, hogy megtaláljanak, hostolj te egy meccset. A Silta360-ban létrehozott privát szobák csak azoknak a barátoknak szólnak, akik tudják a nevet: soha nem kerülnek fel a listára.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>A Guide gomb menüje</value>
   </data>

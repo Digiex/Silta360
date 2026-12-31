@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Не ти трябва стая: хоствай или търси System Link игра в самата игра.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Стъпка {0} от {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Напред</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Затвори ръководството</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Хостни мач в играта си</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Отвори Silta360 веднъж, за да работи, после пусни играта си и хостни мач през System Link така, както става в нея. Във всяка игра менюто е с различни думи.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Първия път: съобщение</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 казва еднократно какво могат да видят другите играчи. Избери „Разбрах“, за да продължиш, или „Изключи“, за да остане всичко в твоята мрежа.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Дай име на лобито си</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Натисни Start, за да приемеш името. Тогава лобито ти се появява тук и на уебсайта, а ти получаваш код от пет букви за приятелите си. Ако вместо това натиснеш B, играта остава в твоята мрежа.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Включване: потърси мачове</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>За да се включиш при някого, пусни същата игра и потърси мачове през System Link. Silta360 влиза в лобито на играта вместо теб.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Избери лоби</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Когато има няколко отворени лобита, Silta360 пита в кое. После потърси мачове още веднъж и хостът ще се появи, сякаш е в твоята мрежа.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Ако никой не хоства</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Чакаш в общото лоби на играта, докато някой хостне. За да те намерят, хостни мач ти. Частните стаи, създадени в Silta360, са само за приятели, които знаят името: те никога не се показват в списъка.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Меню с бутона Guide</value>
   </data>

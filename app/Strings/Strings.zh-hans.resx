@@ -376,6 +376,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>无需房间：在游戏里主持或搜索 System Link 对战即可。</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>关闭指南</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>在游戏里创建一场对战</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>先打开一次 Silta360，让它运行起来，再启动你的游戏，按游戏自己的方式创建一场 System Link 对战。每款游戏的菜单用词都不一样。</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>第一次会有提示</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 会告诉你其他玩家能看到什么，只说一次。选择“知道了”继续；选择“关闭自动大厅”，一切就只留在你自己的网络里。</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>给大厅起名</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>按 Start 键确认名称。之后你的大厅会列在这里和网站上，你也会得到一个五个字母的代码，告诉好友就行。如果按 B 键，游戏就只在你自己的网络中进行。</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>加入：搜索对战</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>想加入别人，就启动同一款游戏，搜索 System Link 对战。Silta360 会替你加入该游戏的大厅。</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>选择大厅</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>有好几个大厅开放时，Silta360 会问你要进哪一个。然后再搜索一次对战，房主就会出现，就像在你自己的网络里一样。</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>如果没有人创建游戏</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>你会在该游戏的公用大厅里等待，直到有人创建对战。想让别人找到你，就自己创建一场。在 Silta360 里新建的私人房间只给知道名称的好友使用，绝不会列出来。</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>导航键菜单</value>
   </data>

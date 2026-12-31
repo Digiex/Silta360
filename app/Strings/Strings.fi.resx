@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Et tarvitse huonetta: isännöi tai etsi System Link -peliä omassa pelissäsi.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Vaihe {0}/{1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Sulje opas</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Isännöi ottelua pelissäsi</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Avaa Silta360 kerran, jotta se on käynnissä. Käynnistä sitten pelisi ja isännöi System Link -ottelua pelin omalla tavalla. Jokaisen pelin valikossa on eri sanat.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Ensimmäisellä kerralla ilmoitus</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 kertoo kerran, mitä muut pelaajat voivat nähdä. Jatka valitsemalla ”Selvä” tai pidä kaikki omassa verkossasi valitsemalla ”Poista käytöstä”.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Nimeä aulasi</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Hyväksy nimi painamalla Start. Aulasi näkyy sitten täällä ja verkkosivulla, ja saat viiden kirjaimen koodin, jonka voit kertoa kavereillesi. Jos painat B, peli pysyy omassa verkossasi.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Liittyminen: hae otteluita</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Kun haluat liittyä jonkun peliin, käynnistä sama peli ja hae System Link -otteluita. Silta360 liittyy pelin aulaan puolestasi.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Valitse aula</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Kun auloja on auki useita, Silta360 kysyy, mihin niistä liitytään. Hae sitten otteluita vielä kerran, niin isäntä näkyy kuin omassa verkossasi.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Jos kukaan ei isännöi</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Odotat pelin yhteisessä aulassa, kunnes joku isännöi. Jos haluat, että sinut löydetään, isännöi ottelua itse. Silta360:ssä tehdyt yksityiset huoneet ovat vain kavereille, jotka tietävät nimen: niitä ei koskaan listata.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Guide-painikkeen valikko</value>
   </data>

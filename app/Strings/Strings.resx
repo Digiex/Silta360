@@ -479,7 +479,7 @@
   </data>
   <data name="Guide.Host.Title" xml:space="preserve">
     <value>Host a match in your game</value>
-    <comment>The guide’s steps go with pictures of the console’s screens in English.</comment>
+    <comment>The pictures beside the guide’s steps show the console’s screens in English.</comment>
   </data>
   <data name="Guide.Host.Text" xml:space="preserve">
     <value>Open Silta360 once so that it runs, then start your game and host a System Link match the way the game has it. Every game words its menu differently.</value>

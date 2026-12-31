@@ -376,6 +376,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>ルームは不要です。ゲーム内でSystem Linkの対戦をホストするか、探してください。</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>ステップ {0}/{1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>ガイドを閉じる</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>ゲームで対戦をホストする</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Silta360 を一度開いて動作させてから、ゲームを起動し、そのゲームの方法で System Link の対戦をホストします。メニューの言葉はゲームによって異なります。</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>初回だけのお知らせ</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 は、ほかのプレイヤーに見える情報を一度だけお知らせします。続けるには「わかりました」を、すべてを自分のネットワーク内にとどめるには「オフにする」を選びます。</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>ロビーに名前を付ける</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>START ボタンを押すと名前が決まります。ロビーがここと Web サイトに表示され、フレンドに伝えるための5文字のコードが届きます。代わりに B ボタンを押すと、ゲームは自分のネットワーク内にとどまります。</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>参加する：対戦を検索する</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>だれかの対戦に参加するには、同じゲームを起動して System Link の対戦を検索します。ゲームのロビーには Silta360 が代わりに参加します。</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>ロビーを選ぶ</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>開いているロビーが複数ある場合は、Silta360 がどれにするか確認します。もう一度対戦を検索すると、自分のネットワーク内にいるかのようにホストが表示されます。</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>だれもホストしていないとき</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>だれかがホストするまで、そのゲームの共通ロビーで待ちます。見つけてもらうには、自分で対戦をホストしてください。Silta360 で作ったプライベートルームは、名前を知っているフレンド専用です。一覧に載ることはありません。</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>ガイド ボタンのメニュー</value>
   </data>

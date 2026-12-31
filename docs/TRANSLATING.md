@@ -108,8 +108,9 @@ beside the app as `Strings.<code>.resources`. The way of it is Silverdash360's. 
 - **Room.** The page is a television's, and does not grow. The checks count letters, a Chinese, Japanese or Korean one
   as two. To see the page in a language, build the app and draw it on the PC with the ADK's `adk360-preview`:
   `SILTA_LANG=de adk360-preview app/Silta360.App --view Previews.Settings` (the others are in `Previews.cs`).
-- **The guide.** Its steps (`Guide.` texts other than `Guide.Open` and `Guide.Sub`) go with pictures of the console's screens in
-  English, and stay in English with them. The website has the same steps translated, beside the same pictures.
+- **The guide.** Its pictures (`site/guide`) show the console's screens in English and are the same in every language; its
+  steps are translated, here and on the website. They name the buttons of the plugin's notice, so those names are the
+  plugin's own `Button.GotIt` and `Button.TurnOff` in that language.
 - **Characters.** The page has fonts of its own, but `Box.` and `Button.` texts, and `Settings.Slot`, are shown by the console: the
   plugin's rules for characters hold for them, and a message box shows 383 characters. The letters of `font.subst` are replaced when
   they are shown.
@@ -136,8 +137,8 @@ a visitor on to the page in their browser's language, or in the one they last pi
    `python3 -m http.server -d out/site`.
 
 A new English text in `index.html` gets a mark, `data-t=KEY`, or `data-t-NAME=KEY` for the attribute `NAME`. The texts
-that `page.js` shows are in the block of words at the end of the page. The picture guide (`guide.` texts) names the buttons of
-the plugin's notice, so those names are the plugin's own `Button.GotIt` and `Button.TurnOff` in that language. Until a language
+that `page.js` shows are in the block of words at the end of the page. The picture guide (`guide.` texts) has the
+same steps as the app's. Until a language
 has the new text, its page has it in English; the check lists those. When the meaning of an English text changes,
 give it a new key, or its old translations stay.
 

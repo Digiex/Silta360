@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Tuba pole vaja: hosti või otsi System Linki mängu oma mängus.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>{0}. samm {1}-st</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Edasi</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Tagasi</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Sulge juhend</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hosti oma mängus matši</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Ava Silta360 üks kord, et see töötaks. Siis käivita oma mäng ja hosti System Linki matši nii, nagu mängus käib. Iga mängu menüüs on see isemoodi sõnastatud.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Esimesel korral teade</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 ütleb ühe korra, mida teised mängijad näevad. Jätkamiseks vali „Selge“ või vali „Lülita välja“, et kõik jääks sinu enda võrku.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Pane oma lobile nimi</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Nime kinnitamiseks vajuta Start. Siis on su lobi näha siin ja veebilehel ning sa saad viietähelise koodi, mille võid sõpradele öelda. Kui vajutad hoopis B, jääb mäng sinu enda võrku.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Liitumine: otsi matše</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Kellegagi liitumiseks käivita sama mäng ja otsi System Linki matše. Silta360 liitub mängu lobiga sinu eest.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Vali lobi</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Kui avatud on mitu lobi, küsib Silta360, millisega liituda. Seejärel otsi matše veel kord ja host ilmub nähtavale nagu sinu enda võrgus.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Kui keegi ei hosti</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Sa ootad mängu ühises lobis, kuni keegi hakkab hostima. Et sind leitaks, hosti ise matši. Silta360-s loodud privaattoad on ainult sõpradele, kes nime teavad: neid ei näidata kunagi nimekirjas.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Guide-nupu menüü</value>
   </data>

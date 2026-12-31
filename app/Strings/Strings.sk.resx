@@ -412,6 +412,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Miestnosť nepotrebuješ: založ alebo hľadaj hru System Link priamo v hre.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Krok {0} z {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Ďalej</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Zavrieť sprievodcu</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hostuj zápas vo svojej hre</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Otvor raz Silta360, aby bežala, potom spusti svoju hru a hostuj zápas cez System Link tak, ako to hra umožňuje. Každá hra má v ponuke iné slová.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Prvýkrát sa ukáže upozornenie</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 raz oznámi, čo môžu vidieť ostatní hráči. Vyber „Rozumiem“ a pokračuj, alebo „Vypnúť“, aby všetko zostalo v tvojej vlastnej sieti.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Pomenuj svoje lobby</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Stlač Start a názov potvrď. Tvoje lobby sa potom ukáže tu aj na webe a dostaneš päťpísmenový kód, ktorý môžeš povedať kamarátom. Ak namiesto toho stlačíš B, hra zostane v tvojej vlastnej sieti.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Pripojenie: hľadaj zápasy</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Ak sa chceš k niekomu pripojiť, spusti rovnakú hru a hľadaj zápasy cez System Link. Silta360 sa do lobby hry pripojí za teba.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Vyber lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Keď je otvorených viac lobby, Silta360 sa spýta do ktorého. Potom hľadaj zápasy ešte raz a hostiteľ sa objaví ako v tvojej vlastnej sieti.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Keď nikto nehostuje</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Čakáš v spoločnom lobby hry, kým niekto nezačne hostovať. Ak chceš, aby ťa ostatní našli, hostuj zápas ty. Súkromné miestnosti vytvorené v Silta360 sú len pre kamarátov, ktorí poznajú názov: nikdy sa nezobrazujú v zozname.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Ponuka tlačidla Guide</value>
   </data>

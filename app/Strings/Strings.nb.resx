@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Du trenger ikke et rom: vær vert for eller søk etter en System Link-kamp i spillet ditt.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Steg {0} av {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Neste</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Forrige</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Ferdig</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Lukk veiledningen</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Vær vert for en kamp i spillet ditt</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Åpne Silta360 én gang, så det kjører. Start så spillet ditt, og vær vert for en System Link-kamp slik spillet gjør det. Menyen har ulike ord fra spill til spill.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Første gang: en melding</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 sier én gang hva andre spillere kan se. Velg «Skjønner» for å gå videre, eller «Slå av» for å holde alt på ditt eget nettverk.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Gi lobbyen din et navn</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Trykk på Start for å godta navnet. Da vises lobbyen din her og på nettstedet, og du får en kode på fem bokstaver som du kan gi til vennene dine. Trykker du på B i stedet, blir spillet på ditt eget nettverk.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Bli med: søk etter kamper</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Vil du bli med hos noen, starter du det samme spillet og søker etter System Link-kamper. Silta360 går inn i lobbyen til spillet for deg.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Velg en lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Når flere lobbyer er åpne, spør Silta360 hvilken. Søk så etter kamper en gang til, og verten dukker opp som på ditt eget nettverk.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Hvis ingen er vert</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Du venter i den felles lobbyen til spillet til noen er vert. Vil du bli funnet, må du være vert for en kamp selv. Private rom laget i Silta360 er bare for venner som kjenner navnet: De vises aldri i listen.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Guide-knappens meny</value>
   </data>

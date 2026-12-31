@@ -412,6 +412,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Nu ai nevoie de o cameră: găzduiește sau caută un meci System Link în jocul tău.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Pasul {0} din {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Înainte</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Gata</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Închide ghidul</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Găzduiește un meci în jocul tău</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Deschide Silta360 o dată ca să ruleze, apoi pornește jocul și găzduiește un meci System Link așa cum o face jocul. Fiecare joc are alte cuvinte în meniu.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Prima dată, un anunț</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 îți spune o singură dată ce pot vedea ceilalți jucători. Alege „Am înțeles” ca să continui sau „Dezactivează” ca totul să rămână în rețeaua ta locală.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Dă un nume lobby-ului</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Apasă Start ca să accepți numele. Lobby-ul tău apare apoi aici și pe site, iar tu primești un cod de cinci litere pe care să-l spui prietenilor. Dacă în schimb apeși B, jocul rămâne în rețeaua ta locală.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Intră în joc: caută meciuri</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Ca să intri la cineva, pornește același joc și caută meciuri System Link. Silta360 intră în lobby-ul jocului în locul tău.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Alege un lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Când sunt deschise mai multe lobby-uri, Silta360 te întreabă în care. Apoi caută meciuri încă o dată, iar gazda apare ca și cum ar fi în rețeaua ta locală.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Dacă nu găzduiește nimeni</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Aștepți în lobby-ul comun al jocului până când găzduiește cineva. Ca să te găsească alții, găzduiește tu un meci. Camerele private create în Silta360 sunt doar pentru prietenii care știu numele: nu sunt listate niciodată.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Meniul butonului Guide</value>
   </data>

@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Je hebt geen kamer nodig: host of zoek een System Link-wedstrijd in je game.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Stap {0} van {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Uitleg sluiten</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Host een wedstrijd in je game</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Open Silta360 één keer zodat het draait. Start dan je game en host een System Link-wedstrijd zoals dat in de game gaat. Elke game gebruikt andere woorden in het menu.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>De eerste keer een melding</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 vertelt één keer wat andere spelers kunnen zien. Kies ‘Begrepen’ om door te gaan, of ‘Uitzetten’ om alles op je eigen netwerk te houden.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Geef je lobby een naam</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Druk op Start om de naam te accepteren. Je lobby staat dan hier en op de website, en je krijgt een code van vijf letters om aan je vrienden te geven. Druk je op B, dan blijft de game op je eigen netwerk.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Meedoen: zoek naar wedstrijden</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Wil je met iemand meedoen, start dan dezelfde game en zoek naar System Link-wedstrijden. Silta360 gaat voor je naar de lobby van de game.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Kies een lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Als er meer lobby’s open zijn, vraagt Silta360 welke je wilt. Zoek dan nog een keer naar wedstrijden, en de host verschijnt alsof die op je eigen netwerk zit.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Als niemand host</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Je wacht in de gedeelde lobby van de game tot iemand host. Wil je gevonden worden, host dan zelf een wedstrijd. Privékamers die je in Silta360 maakt, zijn alleen voor vrienden die de naam kennen: ze komen nooit op de lijst.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Menu van de Guide-knop</value>
   </data>

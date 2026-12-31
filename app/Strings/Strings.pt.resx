@@ -394,6 +394,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Não precisas de uma sala: cria ou procura uma partida System Link no teu jogo.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Passo {0} de {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Seguinte</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Fechar o guia</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Cria uma partida no teu jogo</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Abre o Silta360 uma vez para que fique a funcionar. Depois inicia o teu jogo e cria uma partida de System Link da forma como o jogo o faz. Cada jogo usa palavras diferentes no menu.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Da primeira vez, um aviso</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>O Silta360 diz uma única vez o que os outros jogadores podem ver. Escolhe «Entendido» para continuar ou «Desativar» para que tudo fique na tua própria rede.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Dá um nome ao teu lobby</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Prime Start para aceitar o nome. O teu lobby aparece então aqui e no site, e recebes um código de cinco letras para dizeres aos teus amigos. Se, em vez disso, premires B, a partida fica na tua própria rede.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Entrar: procura partidas</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Para te juntares a alguém, inicia o mesmo jogo e procura partidas de System Link. O Silta360 entra no lobby do jogo por ti.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Escolhe um lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Quando há vários lobbies abertos, o Silta360 pergunta em qual. Depois procura partidas mais uma vez, e o anfitrião aparece como se estivesse na tua própria rede.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Se não houver anfitrião</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Esperas no lobby partilhado do jogo até alguém criar uma partida. Para que te encontrem, cria tu uma partida. As salas privadas criadas no Silta360 são só para amigos que saibam o nome: nunca são listadas.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Menu do botão Guia</value>
   </data>

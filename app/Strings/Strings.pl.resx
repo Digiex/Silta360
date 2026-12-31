@@ -430,6 +430,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Nie potrzebujesz pokoju: załóż albo wyszukaj grę System Link w swojej grze.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Krok {0} z {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Dalej</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Zamknij poradnik</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Hostuj mecz w swojej grze</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Otwórz raz Silta360, żeby działała, a potem uruchom swoją grę i hostuj mecz System Link tak, jak pozwala na to gra. W każdej grze menu brzmi inaczej.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Za pierwszym razem powiadomienie</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 raz informuje, co mogą zobaczyć inni gracze. Wybierz „Rozumiem”, aby przejść dalej, albo „Wyłącz”, aby wszystko zostało w twojej sieci.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Nazwij swoje lobby</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Naciśnij Start, aby zatwierdzić nazwę. Twoje lobby pojawi się tutaj i na stronie internetowej, a ty dostaniesz pięcioliterowy kod, który możesz przekazać znajomym. Jeśli zamiast tego naciśniesz B, gra zostanie w twojej sieci.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Dołączanie: poszukaj meczów</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Aby do kogoś dołączyć, uruchom tę samą grę i poszukaj meczów System Link. Silta360 dołączy za ciebie do lobby gry.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Wybierz lobby</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Gdy otwartych jest kilka lobby, Silta360 pyta, do którego dołączyć. Potem jeszcze raz poszukaj meczów, a host pojawi się jak we własnej sieci.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Jeśli nikt nie hostuje</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Czekasz we wspólnym lobby gry, aż ktoś zacznie hostować. Aby inni cię znaleźli, hostuj własny mecz. Prywatne pokoje utworzone w Silta360 są tylko dla znajomych, którzy znają nazwę: nigdy nie są wyświetlane na liście.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Menu przycisku Guide</value>
   </data>

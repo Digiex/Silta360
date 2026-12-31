@@ -430,6 +430,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Sobe ne potrebuješ: gosti ali poišči igro System Link v svoji igri.</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>Korak {0} od {1}</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>Naprej</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>Nazaj</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>Končano</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>Zapri vodnik</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>Gosti tekmo v svoji igri</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>Enkrat odpri Silta360, da se zažene, nato zaženi svojo igro in gosti tekmo System Link tako, kot to omogoča igra. Vsaka igra ima v meniju drugačne besede.</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>Prvič se prikaže obvestilo</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 enkrat pove, kaj lahko vidijo drugi igralci. Izberi »Razumem« za nadaljevanje ali »Izklopi«, da vse ostane v tvojem omrežju.</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>Poimenuj svoj lobi</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>Pritisni Start, da potrdiš ime. Tvoj lobi je potem naveden tukaj in na spletni strani, ti pa dobiš kodo iz petih črk, ki jo poveš prijateljem. Če namesto tega pritisneš B, igra ostane v tvojem omrežju.</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>Pridružitev: išči tekme</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>Če se želiš komu pridružiti, zaženi isto igro in išči tekme System Link. Silta360 namesto tebe vstopi v lobi igre.</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>Izberi lobi</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>Ko je odprtih več lobijev, Silta360 vpraša, v katerega. Nato še enkrat poišči tekme in gostitelj se prikaže, kot da je v tvojem omrežju.</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>Če nihče ne gosti</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>Čakaš v skupnem lobiju igre, dokler kdo ne začne gostiti. Da te drugi najdejo, gosti tekmo ti. Zasebne sobe, ustvarjene v aplikaciji Silta360, so samo za prijatelje, ki poznajo ime: nikoli niso na seznamu.</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>Meni gumba Guide</value>
   </data>

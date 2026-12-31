@@ -376,6 +376,57 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>不需要房間：在遊戲裡主持或搜尋 System Link 對戰即可。</value>
   </data>
+  <data name="Guide.Count" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="Guide.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Guide.Previous" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Guide.Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Guide.Close" xml:space="preserve">
+    <value>關閉指南</value>
+  </data>
+  <data name="Guide.Host.Title" xml:space="preserve">
+    <value>在遊戲中主持一場對戰</value>
+  </data>
+  <data name="Guide.Host.Text" xml:space="preserve">
+    <value>先開啟一次 Silta360，讓它執行，再啟動你的遊戲，依照遊戲本身的方式主持一場 System Link 對戰。每款遊戲的選單用詞都不一樣。</value>
+  </data>
+  <data name="Guide.Notice.Title" xml:space="preserve">
+    <value>第一次會有提示</value>
+  </data>
+  <data name="Guide.Notice.Text" xml:space="preserve">
+    <value>Silta360 會告訴你其他玩家能看到什麼，只說一次。選擇「知道了」繼續；選擇「關閉自動大廳」，一切就只留在你自己的網路中。</value>
+  </data>
+  <data name="Guide.Name.Title" xml:space="preserve">
+    <value>為大廳命名</value>
+  </data>
+  <data name="Guide.Name.Text" xml:space="preserve">
+    <value>按 Start 鍵確認名稱。之後你的大廳會列在這裡和網站上，你也會得到一組五個字母的代碼，讓你告訴好友。如果改按 B 鍵，遊戲就只留在你自己的網路中。</value>
+  </data>
+  <data name="Guide.Find.Title" xml:space="preserve">
+    <value>加入：搜尋對戰</value>
+  </data>
+  <data name="Guide.Find.Text" xml:space="preserve">
+    <value>想加入別人，就啟動同一款遊戲，搜尋 System Link 對戰。Silta360 會替你加入該遊戲的大廳。</value>
+  </data>
+  <data name="Guide.Choose.Title" xml:space="preserve">
+    <value>選擇大廳</value>
+  </data>
+  <data name="Guide.Choose.Text" xml:space="preserve">
+    <value>有好幾個大廳開放時，Silta360 會問你要加入哪一個。接著再搜尋一次對戰，房主就會出現，就像在你自己的網路中一樣。</value>
+  </data>
+  <data name="Guide.Nobody.Title" xml:space="preserve">
+    <value>如果沒有人主持</value>
+  </data>
+  <data name="Guide.Nobody.Text" xml:space="preserve">
+    <value>你會在該遊戲的共用大廳中等待，直到有人主持對戰。想讓別人找到你，就自己主持一場。在 Silta360 中新增的私人房間只給知道名稱的好友使用，絕不會列出來。</value>
+  </data>
   <data name="Settings.GuideMenu" xml:space="preserve">
     <value>導覽鈕選單</value>
   </data>
