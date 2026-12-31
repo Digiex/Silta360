@@ -27,6 +27,8 @@ install the update."; anything else, or no answer, brings nothing. The versions 
 The request tells GitHub the console's IP address and nothing else. A release is tagged with the version in
 `src/update.h` and a `v` before it.
 
+Installing an update from the app is designed in [UPDATER.md](UPDATER.md) and not built yet.
+
 ## Room protocol
 
 This is the test-room protocol of xenia-edge, implemented independently so that both can share a room.
