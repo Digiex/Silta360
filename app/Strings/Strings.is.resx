@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Ýttu tvisvar á Guide í leik</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Uppfærsla</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Útgáfa {0}: athuga aftur</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Útgáfa {0} er í boði</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Endurræstu leikjatölvuna til að ljúka</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Útgáfa {0} er í boði: uppfærðu í stillingum.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Leita að nýrri útgáfu.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Útgáfa {0} er sú nýjasta.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Ekki náðist samband við GitHub. Athugaðu nettenginguna og klukku leikjatölvunnar.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Ekki er hægt að setja nýjustu útgáfuna upp héðan. Sæktu hana af síðu verkefnisins.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Niðurhalið mistókst eða var ekki það sem útgáfan segir. Engu var breytt.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Niðurhalið er ekki pakki þessa forrits. Engu var breytt.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Ekki er pláss á drifinu fyrir uppfærsluna. Engu var breytt.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Ekki tókst að skipta út skrá. Skrárnar eru eins og þær voru.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Sæki útgáfu {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Set upp útgáfu {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Uppfærðu Silta360 úr Silverdash360-versluninni.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Útgáfa {0} er í boði. Niðurhalið er {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} er uppsett. Það er notað eftir að leikjatölvan er endurræst.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Uppfæra</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Seinna</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Sleppa þessari útgáfu</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Endurræsa núna</value>
+  </data>
 </root>

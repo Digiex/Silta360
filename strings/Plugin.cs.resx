@@ -29,7 +29,7 @@
     <value>s jedním hráčem v místnosti se nepodařilo spojit</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Je dostupná aktualizace, nainstaluj ji.</value>
+    <value>Je dostupná aktualizace. Nainstaluj ji v Silta360.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>připojeno do lobby této hry</value>

@@ -29,7 +29,7 @@
     <value>δεν έγινε σύνδεση με έναν παίκτη στο δωμάτιο</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Υπάρχει ενημέρωση, εγκατάστησέ την.</value>
+    <value>Υπάρχει ενημέρωση. Άνοιξε το Silta360 για εγκατάσταση.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>μπήκες στο lobby αυτού του παιχνιδιού</value>

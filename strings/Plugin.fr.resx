@@ -29,7 +29,7 @@
     <value>connexion impossible avec un joueur du salon</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Mise à jour disponible, installe-la.</value>
+    <value>Mise à jour disponible. Ouvre Silta360 pour l'installer.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>tu es dans le lobby de ce jeu</value>

@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Premi Guida due volte in un gioco</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Aggiornamento</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versione {0}: controlla di nuovo</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versione {0} disponibile</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Riavvia la console per completare</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versione {0} disponibile: aggiorna nelle impostazioni.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Ricerca di una versione più recente.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>La versione {0} è la più recente.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Impossibile raggiungere GitHub. Controlla la connessione di rete e l'orologio della console.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>La versione più recente non si può installare da qui. Scaricala dalla pagina del progetto.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Il download non è riuscito o non corrisponde a quanto indicato dalla release. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Il download non è il pacchetto di questa app. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>L'unità non ha spazio per l'aggiornamento. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Impossibile sostituire un file. I file sono rimasti com'erano.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Download della versione {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Installazione della versione {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Aggiorna Silta360 dallo store di Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>La versione {0} è disponibile. Il download è di {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} è installato. Verrà usato dopo il riavvio della console.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Salta questa versione</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Riavvia ora</value>
+  </data>
 </root>

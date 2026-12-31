@@ -29,7 +29,7 @@
     <value>fikk ikke kontakt med en spiller i rommet</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Det finnes en oppdatering. Installer den.</value>
+    <value>Oppdatering tilgjengelig. Åpne Silta360 for å installere.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>du er nå i lobbyen til spillet</value>

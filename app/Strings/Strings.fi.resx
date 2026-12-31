@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Paina Guidea kahdesti pelissä</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Päivitys</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versio {0}: tarkista uudelleen</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versio {0} on saatavilla</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Viimeistele käynnistämällä uudelleen</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versio {0} on saatavilla: päivitä asetuksista.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Etsitään uudempaa versiota.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Versio {0} on uusin.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub ei vastannut. Tarkista verkkoyhteys ja konsolin kello.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Uusinta versiota ei voi asentaa täältä. Hae se projektin sivulta.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Lataus epäonnistui tai ei vastannut julkaisun tietoja. Mitään ei muutettu.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Ladattu tiedosto ei ole tämän sovelluksen paketti. Mitään ei muutettu.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Asemalla ei ole tilaa päivitykselle. Mitään ei muutettu.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Tiedostoa ei voitu korvata. Tiedostot ovat ennallaan.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Ladataan versiota {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Asennetaan versiota {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Päivitä Silta360 Silverdash360:n kaupasta.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Versio {0} on saatavilla. Latauksen koko on {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} on asennettu. Se otetaan käyttöön, kun konsoli käynnistyy uudelleen.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Myöhemmin</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Ohita tämä versio</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Käynnistä uudelleen nyt</value>
+  </data>
 </root>

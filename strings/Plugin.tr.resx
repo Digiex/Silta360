@@ -29,7 +29,7 @@
     <value>odadaki bir oyuncuya bağlanılamadı</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Güncelleme var, lütfen yükle.</value>
+    <value>Güncelleme var. Yüklemek için Silta360'ı aç.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>bu oyunun lobisine katıldın</value>

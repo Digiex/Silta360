@@ -29,7 +29,7 @@
     <value>無法連線到房間中的一位玩家</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>有可用的更新，請安裝更新。</value>
+    <value>有可用的更新，請開啟 Silta360 安裝。</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>已加入這款遊戲的大廳</value>

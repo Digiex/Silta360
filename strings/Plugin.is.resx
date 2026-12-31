@@ -29,7 +29,7 @@
     <value>ekki náðist samband við spilara í herberginu</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Uppfærsla í boði, settu hana upp.</value>
+    <value>Uppfærsla í boði. Opnaðu Silta360 til að setja hana upp.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>þú ert í lobbíi þessa leiks</value>

@@ -436,4 +436,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>V igri dvakrat pritisni Guide</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Posodobitev</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Različica {0}: preveri znova</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Na voljo je različica {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Za dokončanje znova zaženi konzolo</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Na voljo je različica {0}: posodobi v nastavitvah.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Iskanje novejše različice.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Različica {0} je najnovejša.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub ni dosegljiv. Preveri omrežno povezavo in uro konzole.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Najnovejše različice od tu ni mogoče namestiti. Prenesi jo s strani projekta.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Prenos ni uspel ali pa ni to, kar navaja izdaja. Nič ni bilo spremenjeno.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Prenesena datoteka ni paket te aplikacije. Nič ni bilo spremenjeno.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Na pogonu ni prostora za posodobitev. Nič ni bilo spremenjeno.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Ene datoteke ni bilo mogoče zamenjati. Datoteke so takšne, kot so bile.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Prenašanje različice {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Nameščanje različice {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Posodobi Silta360 iz trgovine Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Na voljo je različica {0}. Prenos je velik {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} je nameščen. Uporabljati se začne po ponovnem zagonu konzole.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Posodobi</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Pozneje</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Preskoči to različico</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Znova zaženi zdaj</value>
+  </data>
 </root>

@@ -29,7 +29,7 @@
     <value>nie udało się połączyć z graczem w pokoju</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Dostępna aktualizacja, zainstaluj ją.</value>
+    <value>Dostępna aktualizacja. Otwórz Silta360, aby ją zainstalować.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>dołączono do lobby tej gry</value>

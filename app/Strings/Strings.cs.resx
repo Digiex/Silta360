@@ -418,4 +418,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Ve hře stiskni dvakrát Guide</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Verze {0}: zkontrolovat znovu</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Je dostupná verze {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Pro dokončení restartuj konzoli</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Je dostupná verze {0}: aktualizuj v nastavení.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Hledá se novější verze.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Verze {0} je nejnovější.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub není dostupný. Zkontroluj připojení k síti a hodiny konzole.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Nejnovější verzi odtud nelze nainstalovat. Stáhni ji ze stránky projektu.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Stahování selhalo, nebo stažený soubor neodpovídá vydání. Nic se nezměnilo.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Stažený soubor není balíček této aplikace. Nic se nezměnilo.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Na disku není místo pro aktualizaci. Nic se nezměnilo.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Některý soubor se nepodařilo nahradit. Soubory zůstaly, jak byly.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Stahuje se verze {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Instaluje se verze {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Aktualizuj Silta360 z obchodu Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Je dostupná verze {0}. Stahovaný soubor má {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Instalace Silta360 {0} je hotová. Nová verze se použije po restartu konzole.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Později</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Přeskočit tuto verzi</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Restartovat hned</value>
+  </data>
 </root>

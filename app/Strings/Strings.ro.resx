@@ -418,4 +418,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Apasă Guide de două ori în joc</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Actualizare</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versiunea {0}: verifică din nou</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versiunea {0} este disponibilă</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Repornește consola pentru a termina</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versiunea {0} este disponibilă: actualizează din setări.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Se caută o versiune mai nouă.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Versiunea {0} este cea mai nouă.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub nu a putut fi accesat. Verifică conexiunea la rețea și ceasul consolei.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Cea mai nouă versiune nu poate fi instalată de aici. Ia-o de pe pagina proiectului.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Descărcarea a eșuat sau nu este ce indică lansarea. Nu s-a schimbat nimic.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Descărcarea nu este pachetul acestei aplicații. Nu s-a schimbat nimic.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Unitatea nu are loc pentru actualizare. Nu s-a schimbat nimic.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Un fișier nu a putut fi înlocuit. Fișierele sunt așa cum erau.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Se descarcă versiunea {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Se instalează versiunea {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Actualizează Silta360 din magazinul Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Versiunea {0} este disponibilă. Descărcarea are {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} este instalat. Va fi folosit după repornirea consolei.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Actualizează</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Mai târziu</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Sari peste această versiune</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Repornește acum</value>
+  </data>
 </root>

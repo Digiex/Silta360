@@ -29,7 +29,7 @@
     <value>방의 플레이어와 연결하지 못했습니다</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>업데이트가 있습니다. 업데이트를 설치하세요.</value>
+    <value>업데이트가 있습니다. Silta360에서 설치하세요.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>이 게임의 로비에 참가했습니다</value>

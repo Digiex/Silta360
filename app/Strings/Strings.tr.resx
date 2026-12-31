@@ -382,4 +382,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Oyunda Guide'a iki kez bas</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Güncelleme</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Sürüm {0}: yeniden denetle</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Sürüm {0} kullanılabilir</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Bitirmek için konsolu yeniden başlat</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Sürüm {0} kullanılabilir: Ayarlar'dan güncelle.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Daha yeni bir sürüm aranıyor.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Sürüm {0} en yeni sürüm.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub'a ulaşılamadı. Ağ bağlantısını ve konsolun saatini kontrol et.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>En yeni sürüm buradan yüklenemiyor. Proje sayfasından indir.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>İndirme başarısız oldu veya yayında belirtilenle aynı değil. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>İndirilen dosya bu uygulamanın paketi değil. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Sürücüde güncelleme için yer yok. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Bir dosya değiştirilemedi. Dosyalar eskisi gibi.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Sürüm {0} indiriliyor: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Sürüm {0} yükleniyor: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Silta360'ı Silverdash360 mağazasından güncelle.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Sürüm {0} kullanılabilir. İndirme boyutu {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} yüklendi. Konsol yeniden başlatıldıktan sonra kullanılır.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Bu sürümü atla</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
 </root>

@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Prem Guia dues vegades en un joc</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Actualització</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versió {0}: torna a comprovar</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versió {0} disponible</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Reinicia la consola per acabar</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versió {0} disponible: actualitza a la configuració.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>S'està buscant una versió més nova.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>La versió {0} és la més nova.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>No s'ha pogut arribar a GitHub. Comprova la connexió de xarxa i el rellotge de la consola.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>La versió més nova no es pot instal·lar des d'aquí. Baixa-la de la pàgina del projecte.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>La baixada ha fallat o no és el que indica la publicació. No s'ha canviat res.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>La baixada no és el paquet d'aquesta aplicació. No s'ha canviat res.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>La unitat no té espai per a l'actualització. No s'ha canviat res.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>No s'ha pogut substituir un fitxer. Els fitxers són com eren.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>S'està baixant la versió {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>S'està instal·lant la versió {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Actualitza Silta360 des de la botiga de Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>La versió {0} està disponible. La baixada ocupa {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} està instal·lat. S'utilitzarà quan es reiniciï la consola.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Actualitza</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Més tard</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Omet aquesta versió</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Reinicia ara</value>
+  </data>
 </root>

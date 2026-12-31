@@ -29,7 +29,7 @@
     <value>无法连接到房间里的一位玩家</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>有可用更新，请安装更新。</value>
+    <value>有可用更新，请打开 Silta360 安装。</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>已加入这款游戏的大厅</value>

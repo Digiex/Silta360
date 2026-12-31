@@ -29,7 +29,7 @@
     <value>ühe mängijaga toas ei saadud ühendust</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Uuendus on saadaval, palun paigalda see.</value>
+    <value>Uuendus on saadaval. Paigaldamiseks ava Silta360.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>oled nüüd selle mängu lobis</value>

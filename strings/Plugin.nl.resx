@@ -29,7 +29,7 @@
     <value>geen verbinding met een speler in de kamer</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Update beschikbaar, installeer de update.</value>
+    <value>Update beschikbaar. Open Silta360 om te installeren.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>je bent nu in de lobby van deze game</value>

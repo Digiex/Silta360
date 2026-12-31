@@ -29,7 +29,7 @@
     <value>não foi possível ligar a um jogador da sala</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Há uma atualização disponível, instala-a.</value>
+    <value>Há uma atualização. Abre o Silta360 para a instalares.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>entraste no lobby deste jogo</value>

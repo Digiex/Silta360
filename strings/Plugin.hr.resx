@@ -29,7 +29,7 @@
     <value>povezivanje s jednim igračem u sobi nije uspjelo</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Dostupno je ažuriranje, instaliraj ga.</value>
+    <value>Dostupno je ažuriranje. Otvori Silta360 i instaliraj ga.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>sada si u lobiju ove igre</value>

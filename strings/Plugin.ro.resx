@@ -29,7 +29,7 @@
     <value>conexiunea cu un jucător din cameră nu a reușit</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Actualizare disponibilă, te rugăm să o instalezi.</value>
+    <value>Există o actualizare. Deschide Silta360 ca să o instalezi.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>ai intrat în lobby-ul acestui joc</value>

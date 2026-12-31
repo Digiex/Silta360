@@ -29,7 +29,7 @@
     <value>yhteys huoneen pelaajaan ei onnistunut</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Päivitys saatavilla, asenna päivitys.</value>
+    <value>Päivitys saatavilla. Asenna se avaamalla Silta360.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>liityttiin tämän pelin aulaan</value>

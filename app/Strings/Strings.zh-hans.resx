@@ -382,4 +382,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>在游戏中按两次导航键</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>版本 {0}：选择可再次检查</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>有新版本 {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>重启主机以完成更新</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>有新版本 {0}，请在设置里更新。</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>正在查找新版本。</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>版本 {0} 已是最新。</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>无法连接 GitHub。请检查网络连接和主机的时钟。</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>无法从这里安装最新版本。请到项目页面获取。</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>下载失败，或下载内容与发布信息不符。未做任何更改。</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>下载的不是本应用的安装包。未做任何更改。</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>驱动器空间不足，无法更新。未做任何更改。</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>有文件无法替换。文件保持原样。</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>正在下载版本 {0}：{1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>正在安装版本 {0}：{1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>请从 Silverdash360 商店更新 Silta360。</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>有新版本 {0}。下载大小为 {1} MB。</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} 已安装。主机重启后开始使用。</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>跳过此版本</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
 </root>

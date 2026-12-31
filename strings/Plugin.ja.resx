@@ -29,7 +29,7 @@
     <value>ルームのプレイヤーに接続できませんでした</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>アップデートがあります。インストールしてください。</value>
+    <value>アップデートがあります。Silta360 を開いてください。</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>このゲームのロビーに参加しました</value>

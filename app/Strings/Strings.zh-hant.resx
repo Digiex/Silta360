@@ -382,4 +382,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>在遊戲中按兩次導覽鈕</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>版本 {0}：選擇可再次檢查</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>有新版本 {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>重新啟動主機以完成更新</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>有新版本 {0}，請在設定中更新。</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>正在尋找新版本。</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>版本 {0} 已是最新。</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>無法連線到 GitHub。請檢查網路連線和主機的時鐘。</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>無法從這裡安裝最新版本。請到專案頁面取得。</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>下載失敗，或下載內容與發行資訊不符。未做任何變更。</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>下載的不是本應用程式的套件。未做任何變更。</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>磁碟機空間不足，無法更新。未做任何變更。</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>有檔案無法取代。檔案維持原狀。</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>正在下載版本 {0}：{1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>正在安裝版本 {0}：{1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>請從 Silverdash360 商店更新 Silta360。</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>有新版本 {0}。下載大小為 {1} MB。</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} 已安裝。主機重新啟動後開始使用。</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>稍後</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>略過此版本</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>立即重新啟動</value>
+  </data>
 </root>

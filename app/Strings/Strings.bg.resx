@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Натисни Guide два пъти в игра</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Актуализация</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Версия {0}: провери отново</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Налична е версия {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Рестартирай конзолата, за да завърши</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Налична е версия {0}: актуализирай от настройките.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Търси се по-нова версия.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Версия {0} е най-новата.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Няма връзка с GitHub. Провери мрежовата връзка и часовника на конзолата.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Най-новата версия не може да се инсталира оттук. Вземи я от страницата на проекта.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Изтеглянето не успя или файлът не е този, който е обявен в изданието. Нищо не е променено.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Изтегленото не е пакетът на това приложение. Нищо не е променено.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>На устройството няма място за актуализацията. Нищо не е променено.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Един файл не можа да се замени. Файловете са каквито бяха.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Изтегляне на версия {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Инсталиране на версия {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Актуализирай Silta360 от магазина на Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Налична е версия {0}. Изтеглянето е {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} е инсталиран. Ще се използва след рестартиране на конзолата.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Актуализирай</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>По-късно</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Пропусни тази версия</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Рестартирай сега</value>
+  </data>
 </root>

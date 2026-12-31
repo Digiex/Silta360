@@ -29,7 +29,7 @@
     <value>det gick inte att ansluta till en spelare i rummet</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Det finns en uppdatering. Installera den.</value>
+    <value>Det finns en uppdatering. Öppna Silta360 och installera den.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>du är nu i spelets lobby</value>

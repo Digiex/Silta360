@@ -29,7 +29,7 @@
     <value>no s’ha pogut connectar amb un jugador de la sala</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Hi ha una actualització disponible, instal·la-la.</value>
+    <value>Hi ha una actualització. Obre Silta360 per instal·lar-la.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>has entrat al lobby d’aquest joc</value>

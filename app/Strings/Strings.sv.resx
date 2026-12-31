@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Tryck två gånger på Guide i ett spel</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Uppdatering</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Version {0}: kontrollera igen</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Version {0} finns tillgänglig</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Starta om konsolen för att slutföra</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Version {0} finns tillgänglig: uppdatera i Inställningar.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Söker efter en nyare version.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Version {0} är den senaste.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Det gick inte att nå GitHub. Kontrollera nätverksanslutningen och konsolens klocka.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Den senaste versionen kan inte installeras härifrån. Hämta den från projektets sida.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Hämtningen misslyckades eller var inte det som utgåvan anger. Inget ändrades.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Den hämtade filen är inte den här appens paket. Inget ändrades.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Det finns inte plats på enheten för uppdateringen. Inget ändrades.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>En fil kunde inte ersättas. Filerna är som de var.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Hämtar version {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Installerar version {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Uppdatera Silta360 från Silverdash360-butiken.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Version {0} finns tillgänglig. Hämtningen är på {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} är installerat. Det används när konsolen har startats om.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Uppdatera</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Senare</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Hoppa över den här versionen</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Starta om nu</value>
+  </data>
 </root>

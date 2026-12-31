@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Vajuta mängus kaks korda Guide</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Uuendus</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versioon {0}: kontrolli uuesti</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versioon {0} on saadaval</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Lõpetamiseks taaskäivita konsool</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versioon {0} on saadaval: uuenda seadetes.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Otsin uuemat versiooni.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Versioon {0} on uusim.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub ei ole kättesaadav. Kontrolli võrguühendust ja konsooli kella.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Uusimat versiooni ei saa siit paigaldada. Hangi see projekti lehelt.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Allalaadimine ebaõnnestus või ei vastanud väljalaske andmetele. Midagi ei muudetud.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Allalaaditud fail ei ole selle rakenduse pakett. Midagi ei muudetud.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Kettal ei ole uuenduse jaoks ruumi. Midagi ei muudetud.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Üht faili ei saanud asendada. Failid on nagu enne.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Laadin alla versiooni {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Paigaldan versiooni {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Uuenda Silta360 Silverdash360 poest.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Versioon {0} on saadaval. Allalaadimise maht on {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} on paigaldatud. See võetakse kasutusele pärast konsooli taaskäivitamist.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Uuenda</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Hiljem</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Jäta see versioon vahele</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Taaskäivita kohe</value>
+  </data>
 </root>

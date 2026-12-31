@@ -765,7 +765,16 @@ public sealed partial class SiltaView : UserControl
     bool RestartOwed(SiltaState state) => installed.Length > 0 || launcher.UpdateFinished
         || (state.Loaded && Updater.ParseVersion(state.Version) is { } loaded && loaded < Packaged);
 
-    static string Problem(UpdateException e) => e.Problem == UpdateProblem.Cancelled ? "" : Strings.Get("Message.Update." + e.Problem);
+    static string Problem(UpdateException e) => e.Problem switch
+    {
+        UpdateProblem.Network => Strings.Get("Message.Update.Network"),
+        UpdateProblem.Release => Strings.Get("Message.Update.Release"),
+        UpdateProblem.Download => Strings.Get("Message.Update.Download"),
+        UpdateProblem.Package => Strings.Get("Message.Update.Package"),
+        UpdateProblem.Space => Strings.Get("Message.Update.Space"),
+        UpdateProblem.Files => Strings.Get("Message.Update.Files"),
+        _ => "",
+    };
 
     async Task Update(SiltaState state)
     {

@@ -29,7 +29,7 @@
     <value>connessione non riuscita con un giocatore della stanza</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Aggiornamento disponibile, installalo.</value>
+    <value>Aggiornamento disponibile. Apri Silta360 per installarlo.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>sei nella lobby di questo gioco</value>

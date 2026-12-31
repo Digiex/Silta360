@@ -29,7 +29,7 @@
     <value>няма връзка с играч в стаята</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Има нова версия, инсталирай я.</value>
+    <value>Има нова версия. Отвори Silta360, за да я инсталираш.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>влезе в лобито на тази игра</value>

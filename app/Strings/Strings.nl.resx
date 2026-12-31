@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Druk in een game twee keer op Guide</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Versie {0}: opnieuw controleren</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Versie {0} is beschikbaar</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Start opnieuw om af te ronden</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Versie {0} is beschikbaar: update bij Instellingen.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Zoeken naar een nieuwere versie.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Versie {0} is de nieuwste.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub was niet bereikbaar. Controleer de netwerkverbinding en de klok van de console.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>De nieuwste versie kan hier niet worden geïnstalleerd. Haal hem van de projectpagina.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>De download is mislukt of was niet wat de release aangeeft. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>De download is niet het pakket van deze app. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Het station heeft geen ruimte voor de update. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Een bestand kon niet worden vervangen. De bestanden zijn zoals ze waren.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Versie {0} downloaden: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Versie {0} installeren: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Update Silta360 vanuit de Silverdash360-winkel.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Versie {0} is beschikbaar. De download is {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} is geïnstalleerd. Het wordt gebruikt nadat de console opnieuw is gestart.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Updaten</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Deze versie overslaan</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Nu opnieuw starten</value>
+  </data>
 </root>

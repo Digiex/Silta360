@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Játékban nyomd meg kétszer: Guide</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>{0} verzió: ellenőrzés újra</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Elérhető verzió: {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Befejezéshez indítsd újra a konzolt</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Elérhető verzió: {0}. Frissíts a Beállításokban.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Újabb verzió keresése.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Ez a legújabb verzió: {0}.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>A GitHub nem érhető el. Ellenőrizd a hálózati kapcsolatot és a konzol óráját.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>A legújabb verzió innen nem telepíthető. Töltsd le a projekt oldaláról.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>A letöltés nem sikerült, vagy nem az, amit a kiadás megad. Semmi sem változott.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>A letöltött fájl nem ennek az alkalmazásnak a csomagja. Semmi sem változott.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>A meghajtón nincs hely a frissítéshez. Semmi sem változott.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Egy fájlt nem sikerült lecserélni. A fájlok olyanok, mint voltak.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>{0} verzió letöltése: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>{0} verzió telepítése: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Frissítsd a Silta360 alkalmazást a Silverdash360 áruházából.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Elérhető verzió: {0}. A letöltés mérete {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>A Silta360 {0} telepítve van. A konzol újraindítása után lép életbe.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Később</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Verzió kihagyása</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Újraindítás most</value>
+  </data>
 </root>

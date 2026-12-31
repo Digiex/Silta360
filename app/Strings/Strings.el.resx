@@ -400,4 +400,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Πάτα Guide δύο φορές σε παιχνίδι</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Ενημέρωση</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Έκδοση {0}: έλεγχος ξανά</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Διαθέσιμη η έκδοση {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Επανεκκίνηση κονσόλας για ολοκλήρωση</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Διαθέσιμη η έκδοση {0}: κάνε ενημέρωση από τις Ρυθμίσεις.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Αναζήτηση νεότερης έκδοσης.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Η έκδοση {0} είναι η νεότερη.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η σύνδεση με το GitHub. Έλεγξε τη σύνδεση δικτύου και το ρολόι της κονσόλας.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Η νεότερη έκδοση δεν μπορεί να εγκατασταθεί από εδώ. Πάρε την από τη σελίδα του έργου.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Η λήψη απέτυχε ή δεν ήταν αυτό που αναφέρει η κυκλοφορία. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Η λήψη δεν είναι το πακέτο αυτής της εφαρμογής. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>Η μονάδα δεν έχει χώρο για την ενημέρωση. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Ένα αρχείο δεν μπόρεσε να αντικατασταθεί. Τα αρχεία είναι όπως ήταν.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Λήψη έκδοσης {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Εγκατάσταση έκδοσης {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Ενημέρωσε το Silta360 από το κατάστημα του Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Διαθέσιμη η έκδοση {0}. Η λήψη είναι {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Το Silta360 {0} εγκαταστάθηκε. Θα χρησιμοποιηθεί μετά την επανεκκίνηση της κονσόλας.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Ενημέρωση</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Αργότερα</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Παράλειψη αυτής της έκδοσης</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Επανεκκίνηση τώρα</value>
+  </data>
 </root>

@@ -29,7 +29,7 @@
     <value>povezava z enim od igralcev v sobi ni uspela</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Na voljo je posodobitev, namesti jo.</value>
+    <value>Na voljo je posodobitev. Odpri Silta360 in jo namesti.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>zdaj si v lobiju te igre</value>

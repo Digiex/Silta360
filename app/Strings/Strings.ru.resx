@@ -436,4 +436,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>Нажми Guide дважды в игре</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Обновление</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Версия {0}: проверить снова</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Доступна версия {0}</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Перезагрузи консоль для завершения</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Доступна версия {0}: обнови в настройках.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Поиск более новой версии.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Версия {0} самая новая.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>Не удалось связаться с GitHub. Проверь сетевое подключение и часы консоли.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>Новейшую версию нельзя установить отсюда. Скачай её со страницы проекта.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>Загрузка не удалась или не совпала с тем, что указано в выпуске. Ничего не изменено.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>Загруженный файл не является пакетом этого приложения. Ничего не изменено.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>На диске нет места для обновления. Ничего не изменено.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>Не удалось заменить файл. Файлы остались прежними.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Загрузка версии {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Установка версии {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Обнови Silta360 из магазина Silverdash360.</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Доступна версия {0}. Размер загрузки: {1} MB.</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} установлен. Он заработает после перезагрузки консоли.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Пропустить эту версию</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Перезагрузить сейчас</value>
+  </data>
 </root>

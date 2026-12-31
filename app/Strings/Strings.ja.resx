@@ -382,4 +382,70 @@
   <data name="Settings.GuideMenu.Text" xml:space="preserve">
     <value>ゲーム中にガイド ボタンを 2 回押す</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>バージョン {0}：もう一度確認</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>バージョン {0} があります</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>本体を再起動すると完了します</value>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>バージョン {0} があります。設定でアップデートできます。</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>新しいバージョンを確認しています。</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>バージョン {0} が最新です。</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub に接続できませんでした。ネットワーク接続と本体の時計を確認してください。</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>最新バージョンはここからインストールできません。プロジェクトのページから入手してください。</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>ダウンロードに失敗したか、リリースの記載と一致しませんでした。何も変更されていません。</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>ダウンロードしたものはこのアプリのパッケージではありません。何も変更されていません。</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>ドライブにアップデート用の空きがありません。何も変更されていません。</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>ファイルを置き換えられませんでした。ファイルは元のままです。</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>バージョン {0} をダウンロード中：{1} %</value>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>バージョン {0} をインストール中：{1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Silta360 は Silverdash360 のストアからアップデートしてください。</value>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>バージョン {0} があります。ダウンロードサイズは {1} MB です。</value>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} をインストールしました。本体の再起動後に使われます。</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>あとで</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>このバージョンをスキップ</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>今すぐ再起動</value>
+  </data>
 </root>

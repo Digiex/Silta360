@@ -29,7 +29,7 @@
     <value>не удалось соединиться с игроком в комнате</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Вышло обновление, установи его.</value>
+    <value>Вышло обновление. Открой Silta360, чтобы установить его.</value>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">
     <value>ты в лобби этой игры</value>
