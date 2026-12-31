@@ -106,6 +106,7 @@ public sealed partial class SiltaView : UserControl
         {
             updater = new Updater(this.launcher.UpdateFolder ?? AppContext.BaseDirectory);
             skipped = updater.Skipped;
+            restartAsked = this.launcher.RestartAnswered;
         }
         catch (Exception) { }
         timer.Tick += (_, _) => Refresh();
@@ -762,7 +763,7 @@ public sealed partial class SiltaView : UserControl
     }
 
     // The plugin file in place is newer than the one loaded, which stays until the console restarts.
-    bool RestartOwed(SiltaState state) => installed.Length > 0 || launcher.UpdateFinished
+    bool RestartOwed(SiltaState state) => installed.Length > 0
         || (state.Loaded && Updater.ParseVersion(state.Version) is { } loaded && loaded < Packaged);
 
     static string Problem(UpdateException e) => e.Problem switch
@@ -856,11 +857,10 @@ public sealed partial class SiltaView : UserControl
         string version = installed.Length > 0 ? installed : Updater.Show(Packaged);
         int? answer = await Guide.ShowMessageBoxAsync("Silta360", Strings.ForConsole(Strings.Format("Box.Restart", version)),
             new[] { "Button.RestartNow", "Button.Later" }.Select(button => Strings.ForConsole(Strings.Get(button))).ToArray());
-        if (answer != 0)
-            return;
         // What was written last is on the drive before the console goes.
-        await Task.Delay(3000);
-        launcher.RestartConsole();
+        if (answer == 0)
+            await Task.Delay(3000);
+        launcher.AfterUpdate(answer == 0);
     }
 
     // A message box of the console, which shows up to 383 characters of text (tools/strings.py checks it).

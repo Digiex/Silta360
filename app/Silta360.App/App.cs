@@ -24,14 +24,17 @@ public static class Program
     {
         SplashScreen.Hold(maxSeconds: 60);
         // An update that was cut short is finished before anything else reads the folder.
-        try { ConsoleLauncher.FinishedUpdate = Updater.Recover(AppContext.BaseDirectory); }
-        catch (Exception) { }
+        if (!ConsoleLauncher.StartUpdate())
+            return 0;
         Languages.CanShow = Fonts.CanShow;
         Languages.Start(AppContext.BaseDirectory);
         return XboxApp.Run<App>(() =>
         {
             var view = new SiltaView(Silta.PluginFile, null, new ConsoleLauncher(), new Rooms(Path.Combine(AppContext.BaseDirectory, Rooms.FileName)));
             view.EnsureLoaded();
+            // One whose last step waits for the app to end: the app starts again as the new version.
+            if (ConsoleLauncher.Waiting)
+                Dispatcher.UIThread.Post(ConsoleLauncher.Finish, DispatcherPriority.Background);
             Dispatcher.UIThread.Post(SplashScreen.Dismiss, DispatcherPriority.Background);
             return view;
         }, Fonts.Use);

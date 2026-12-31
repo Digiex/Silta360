@@ -18,13 +18,19 @@ public class Launcher
     // The folder of a package that updates itself from the project's releases; null where something else does.
     public virtual string UpdateFolder => null;
 
-    // True when this start finished an update that had been cut short: the files are newer than what runs.
-    public virtual bool UpdateFinished => false;
-
     // Where the package does not update itself: opens the place it is updated from. Null when that opened, else
     // what to tell the player.
     public virtual string OpenUpdate() => Strings.Get("Message.Update.Store");
 
-    // Restarts the console, so that the newer plugin file is the one loaded. Does not return.
-    public virtual void RestartConsole() => Silta.RestartConsole();
+    // The player's answer to the question about restarting was given before this start: it is not asked again.
+    public virtual bool RestartAnswered => false;
+
+    // After an update's files are in place and the player has answered: restarts the console, which loads the newer
+    // plugin file, or lets the old one go on until the console is next started. Where the app's own program file
+    // waits to be replaced, the app ends and starts again either way.
+    public virtual void AfterUpdate(bool restart)
+    {
+        if (restart)
+            Silta.RestartConsole();
+    }
 }

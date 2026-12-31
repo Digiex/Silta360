@@ -26,7 +26,7 @@
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
     <AvaloniaXaml Include="..\Shared\*.axaml" Link="Shared\%(Filename)%(Extension)" />
     <None Include="$(SiltaCertificates)" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" Visible="false" Condition="Exists('$(SiltaCertificates)')" />
-    <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex"
+    <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex;$(SiltaOut)update.xex"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(SiltaFonts)Avalonia\NotoSans??-Avalonia.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(SiltaFonts)NotoSans??-OFL.txt" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />

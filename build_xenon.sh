@@ -54,19 +54,22 @@ ${T}objdump -d $O/silta360.elf | python3 tools/check_plugin.py
 ${T}size -A -x $O/silta360.elf | grep -E "^\.(text|data|bss|rodata)"
 python3 tools/elf2xex.py --dll $BASE $O/silta360.elf $O/silta360.xex
 TC="${T}gcc -mcpu=cell -fno-pic -std=gnu17 -O2 -g -fno-tree-loop-distribute-patterns -Wall -Wextra -Iinclude -I$S/src"
-for f in loader linktest dialogtest load load_dll control_client slot; do $TC -c $S/src/$f.c -o $O/$f.o; done
+for f in loader linktest dialogtest load load_dll control_client slot move finish; do $TC -c $S/src/$f.c -o $O/$f.o; done
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/loader.elf $O/loader.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/loader.elf $O/loader.xex
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/linktest.elf $O/linktest.o $O/control_client.o $O/load.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/linktest.elf $O/linktest.xex
 ${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/dialogtest.elf $O/dialogtest.o $O/load.o $O/control_client.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 python3 tools/elf2xex.py $O/dialogtest.elf $O/dialogtest.xex
+# update.xex: finishes an update of the app (src/finish.c).
+${T}gcc -static -nostdlib -T src/xsdk.ld -o $O/update.elf $O/finish.o $O/move.o -Wl,--start-group -lstdc++ build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+python3 tools/elf2xex.py $O/update.elf $O/update.xex
 # siltaload.dll: the same load call for apps, movable when its relocations file is beside it.
 mkdir -p $O/dll
 ${T}gcc -static -nostdlib -T src/xsdk_dll.ld -Wl,--defsym=xsdk_dll_base=${DLL_BASE:-0x8B000000} -Wl,-q \
-	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o $O/slot.o build/libxsdk.a -lgcc
+	-o $O/dll/siltaload.elf $O/load_dll.o $O/load.o $O/control_client.o $O/slot.o $O/move.o build/libxsdk.a -lgcc
 python3 tools/elf2xex.py --title-dll $O/dll/siltaload.elf $O/dll/siltaload.dll
 rm -rf $D/lang; python3 $S/tools/strings.py files $D/lang
-cp $O/silta360.xex $D/silta360.xex; cp $O/loader.xex $D/default.xex; cp $O/linktest.xex $D/linktest.xex; cp $O/dialogtest.xex $D/dialogtest.xex; cp $O/dll/siltaload.dll $D/siltaload.dll
+cp $O/silta360.xex $D/silta360.xex; cp $O/loader.xex $D/default.xex; cp $O/linktest.xex $D/linktest.xex; cp $O/dialogtest.xex $D/dialogtest.xex; cp $O/dll/siltaload.dll $D/siltaload.dll; cp $O/update.xex $D/update.xex
 if [ -n "$ADK" ]; then python3 $ADK/tools/xex-relocs.py $O/dll/siltaload.elf $D/siltaload.relocs; fi
 ls -la $D/*.xex $D/siltaload.*

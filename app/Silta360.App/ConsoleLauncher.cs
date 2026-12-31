@@ -8,16 +8,69 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Adk360.Platform;
 
 namespace Silta360;
 
 public sealed class ConsoleLauncher : Launcher
 {
-    // The app updates itself from its own folder. Set at the start, when an update cut short was finished there.
-    public static bool FinishedUpdate;
+    // The app updates itself from its own folder. Its own program file is the one thing it cannot replace while it
+    // runs: the runtime holds default.xex open. update.xex, a small program in the package, moves that file once
+    // the app has ended, and starts the app again; that start finishes the update (docs/UPDATER.md).
+    const string Finisher = "update.xex", Program = "default.xex";
+    static readonly string Home = AppContext.BaseDirectory;
+    static string Marker(bool restart) => Path.Combine(Home, Updater.StageFolder, restart ? "restart" : "later");
 
-    public override string UpdateFolder => AppContext.BaseDirectory;
-    public override bool UpdateFinished => FinishedUpdate;
+    // The player's answer, given before the app was started again by update.xex.
+    public static bool Answered;
+
+    public override string UpdateFolder => Home;
+    public override bool RestartAnswered => Answered;
+
+    // At the start, before anything else reads the folder. False when the app is about to end: the console restarts.
+    public static bool StartUpdate()
+    {
+        Updater.Deferred = new[] { Program };
+        // The runtime's rename refuses a file in use, which the running program's other files are.
+        Updater.Rename = (from, to, replace) => Silta.MoveInAppFolder(Path.GetRelativePath(Home, from), Path.GetRelativePath(Home, to), replace);
+        Updater.Log = line => Console.Error.WriteLine(line);
+        try
+        {
+            bool restart = File.Exists(Marker(true));
+            Answered = restart || File.Exists(Marker(false));
+            // Finishes what a swap left, as far as it can: all of it once update.xex has moved the program file.
+            if (Updater.Recover(Home) && restart)
+            {
+                Thread.Sleep(3000); // What was written last is on the drive before the console goes.
+                Silta.RestartConsole();
+                return false;
+            }
+        }
+        catch (Exception e) { Console.Error.WriteLine("update: " + e.Message); }
+        return true;
+    }
+
+    // An update waits for the program file to be moved, and the program that moves it is there.
+    public static bool Waiting => Updater.Pending(Home) && File.Exists(Path.Combine(Home, Finisher));
+
+    // Ends the app and starts update.xex, which starts the app again. For the page's thread.
+    public static void Finish()
+    {
+        try { XboxApp.Launch(Path.Combine(Home, Finisher)); }
+        catch (Exception e) { Console.Error.WriteLine("update: " + e.Message); }
+    }
+
+    public override void AfterUpdate(bool restart)
+    {
+        if (!Waiting)
+        {
+            base.AfterUpdate(restart);
+            return;
+        }
+        try { File.WriteAllText(Marker(restart), ""); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        Finish();
+    }
 
     const string Executable = "default.xex", Disc = @"\Device\Cdrom0";
     static readonly string[] Drives =

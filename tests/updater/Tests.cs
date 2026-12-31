@@ -269,6 +269,32 @@ static class Tests
                 Directory.CreateDirectory(Path.Combine(at, Updater.StageFolder));
                 Check("a journal cut short is dropped", !Updater.Recover(at) && !File.Exists(Path.Combine(at, Updater.Journal)) && Read(at, "default.xex") == "app 1.0.1");
             }
+
+            // A console's app cannot move its own running program: that file waits, staged, for another program to
+            // move it once the app has ended (update.xex), and the next start finishes.
+            {
+                string at = Folder("deferred", old);
+                Serve("v1.1.0", zip);
+                Updater.Deferred = new[] { "default.xex" };
+                try
+                {
+                    var one = new Updater(at);
+                    await one.Install(await one.Check(own), null);
+                    string staged = Path.Combine(at, Updater.StageFolder, "files", "default.xex");
+                    Check("the program file waits and the rest is in place", Updater.Pending(at) && File.Exists(staged)
+                        && Read(at, "default.xex") == "app 1.0.1" && Read(at, "silta360.xex") == "plugin 1.1.0");
+                    Check("a start before it is moved leaves it waiting", !Updater.Recover(at) && Updater.Pending(at) && File.Exists(staged)
+                        && Read(at, "default.xex") == "app 1.0.1");
+                    // What update.xex does.
+                    Directory.CreateDirectory(Path.Combine(at, Updater.RetiredFolder));
+                    File.Move(Path.Combine(at, "default.xex"), Path.Combine(at, Updater.RetiredFolder, "default.xex"));
+                    File.Move(staged, Path.Combine(at, "default.xex"));
+                    Check("the next start finishes it", Updater.Recover(at) && !Updater.Pending(at) && Read(at, "default.xex") == "app 1.1.0"
+                        && !Directory.Exists(Path.Combine(at, Updater.StageFolder)) && File.Exists(Path.Combine(at, Updater.Installed))
+                        && Read(Path.Combine(at, Updater.RetiredFolder), "default.xex") == "app 1.0.1");
+                }
+                finally { Updater.Deferred = Array.Empty<string>(); }
+            }
         }
         finally
         {

@@ -101,6 +101,21 @@ public sealed class Updater
         }
     }
 
+    // How a file is renamed: (from, to, replace what is there). A console app sets its own, which also renames the
+    // files the running program has open.
+    public static Action<string, string, bool> Rename = (from, to, replace) => File.Move(from, to, replace);
+
+    // Files the running program cannot rename: its own program file, where the runtime holds it open. They are left
+    // for last, staged, with the journal kept; something else moves them once the program has ended, and the next
+    // start finishes (Pending, Recover).
+    public static string[] Deferred = Array.Empty<string>();
+
+    // A swap waits for the deferred files to be moved.
+    public static bool Pending(string folder) => File.Exists(Path.Combine(folder, Journal));
+
+    // Told what went wrong, for a log.
+    public static Action<string> Log = _ => { };
+
     public string Skipped
     {
         get
@@ -253,6 +268,7 @@ public sealed class Updater
         catch (UpdateException) { if (!File.Exists(Path.Combine(folder, Journal))) DeleteTree(stage, false); throw; }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
+            Log("update: " + e.Message);
             if (!File.Exists(Path.Combine(folder, Journal)))
                 DeleteTree(stage, false);
             throw new UpdateException(IsFull(e) ? UpdateProblem.Space : UpdateProblem.Files, e.Message, e);
@@ -412,7 +428,7 @@ public sealed class Updater
         journal.Add(JournalEnd);
         string journalFile = Path.Combine(folder, Journal);
         File.WriteAllLines(journalFile + ".tmp", journal);
-        File.Move(journalFile + ".tmp", journalFile, true);
+        Rename(journalFile + ".tmp", journalFile, true);
         var moves = new Moves { StopAfter = stopAfter };
         try
         {
@@ -444,7 +460,7 @@ public sealed class Updater
                 StopAfter = left - 1;
             }
             Directory.CreateDirectory(Path.GetDirectoryName(to));
-            File.Move(from, to);
+            Rename(from, to, false);
             done.Add((from, to));
         }
 
@@ -455,7 +471,7 @@ public sealed class Updater
                 for (int i = done.Count - 1; i >= 0; i--)
                 {
                     Directory.CreateDirectory(Path.GetDirectoryName(done[i].From));
-                    File.Move(done[i].To, done[i].From);
+                    Rename(done[i].To, done[i].From, false);
                 }
                 return true;
             }
@@ -467,8 +483,10 @@ public sealed class Updater
     public sealed class PowerCut : Exception { }
 
     // Each step looks at what is there, so it can be run again from any point it was cut at.
-    static void Finish(string folder, List<string> journal, Moves moves)
+    // False when deferred files still wait.
+    static bool Finish(string folder, List<string> journal, Moves moves)
     {
+        bool waiting = false;
         string stage = Path.Combine(folder, StageFolder), unpacked = Path.Combine(stage, Unpacked), retired = Path.Combine(folder, RetiredFolder);
         foreach (string line in journal)
         {
@@ -479,6 +497,11 @@ public sealed class Updater
             {
                 if (!File.Exists(next))
                     continue; // placed already
+                if (Deferred.Contains(path, StringComparer.OrdinalIgnoreCase))
+                {
+                    waiting = true;
+                    continue;
+                }
                 if (File.Exists(place))
                 {
                     if (File.Exists(old))
@@ -490,11 +513,14 @@ public sealed class Updater
             else if (line[0] == '-' && File.Exists(place) && !File.Exists(old))
                 moves.Move(place, old);
         }
+        if (waiting)
+            return false;
         string list = Path.Combine(unpacked, Installed + ".new");
         if (File.Exists(list))
-            File.Move(list, Path.Combine(folder, Installed), true);
+            Rename(list, Path.Combine(folder, Installed), true);
         File.Delete(Path.Combine(folder, Journal));
         DeleteTree(stage, false);
+        return true;
     }
 
     // At the app's start, before anything else: finishes a swap that was cut short. True when it did, so the
@@ -516,8 +542,7 @@ public sealed class Updater
                 DeleteTree(Path.Combine(folder, StageFolder), false);
                 return false;
             }
-            Finish(folder, journal, new Moves());
-            return true;
+            return Finish(folder, journal, new Moves());
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
