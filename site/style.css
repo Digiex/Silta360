@@ -153,6 +153,7 @@ body .big.bg-ok .in>:not(.bg){position:relative;z-index:2}
 body .big.cv-ok .cv{width:153px;height:210px;margin:0 0 10px}
 body .ic-ok .ic{display:block;width:56px;height:56px;margin-left:27px;object-fit:cover;object-position:50% 15%}
 .dbg-ok #scenery{display:block;width:calc(100% + 76px);margin:-34px -38px 18px;height:220px;object-fit:cover;object-position:50% 25%}
+.dbg-ok.dcv #scenery{object-fit:contain;object-position:50% 50%;background:#0B1905;padding:14px 0;box-sizing:border-box}
 .dbg-ok .x{background:#0E160E}
 @media(max-width:900px){.rl{display:none}
 .live{grid-template-columns:1fr 1fr!important}

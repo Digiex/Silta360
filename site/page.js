@@ -116,10 +116,19 @@ function nameOf(game) {
 }
 // An original Xbox game's title id has a game number below 2000, where Xbox 360 games' start. xdb's folders are
 // the id's two publisher letters, then that number in decimal: 58580002 is XX/002.
-function originalCover(title) {
+// xdb's file for an original Xbox game: its cover (cover_front.jpg, cover_front_thumbnail.jpg) or the picture the
+// game itself carries for the console's lists (xtimage.png). '' for an Xbox 360 game.
+function originalArt(title, file) {
 	if (!/^[0-9A-F]{8}$/.test(title)) return '';
 	const letters = String.fromCharCode(parseInt(title.slice(0, 2), 16), parseInt(title.slice(2, 4), 16)), number = parseInt(title.slice(4), 16);
-	return /^[A-Z0-9]{2}$/.test(letters) && number < 2000 ? ORIGINAL_ART + letters + '/' + String(number).padStart(3, '0') + '/cover_front_thumbnail.jpg' : '';
+	return /^[A-Z0-9]{2}$/.test(letters) && number < 2000 ? ORIGINAL_ART + letters + '/' + String(number).padStart(3, '0') + '/' + file : '';
+}
+const originalCover = title => originalArt(title, 'cover_front_thumbnail.jpg');
+// One address after another, until a picture loads.
+function tryEach(picture, addresses) {
+	const next = () => { const address = addresses.shift(); if (address) picture.src = address; else picture.onerror = null; };
+	picture.onerror = next;
+	next();
 }
 // The ship stays until the picture is there, and for good if there is none.
 function art(host, title, file, name) {
@@ -127,11 +136,10 @@ function art(host, title, file, name) {
 	picture.alt = '';
 	picture.referrerPolicy = 'no-referrer';
 	picture.onload = () => host.classList.add(name + '-ok');
-	// x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others' covers, which
-	// also stand where an icon would: xdb has none.
-	const other = file !== 'background.jpg' && originalCover(title);
-	if (other) picture.onerror = () => { picture.onerror = null; picture.src = other; };
-	picture.src = ART + title + '/artwork/' + file;
+	// x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others: their covers,
+	// and for an icon the game's own picture, or the cover where xdb lacks that.
+	const others = file === 'boxart.jpg' ? [originalCover(title)] : file === 'icon.png' ? [originalArt(title, 'xtimage.png'), originalCover(title)] : [];
+	tryEach(picture, [ART + title + '/artwork/' + file].concat(others.filter(Boolean)));
 	return picture;
 }
 const ship = (title, lit) => $((lit ? 'lit' : 'dim') + parseInt(title.slice(-4), 16) % 3).content.cloneNode(true);
@@ -242,15 +250,17 @@ const box = $('game');
 let chosen = { title: '', key: '' };
 function openGame(title) {
 	chosen = { title, key: null };
-	box.classList.remove('dbg-ok');
+	box.classList.remove('dbg-ok', 'dcv');
 	$('lobbies').textContent = '';
 	$('lobbies').dataset.key = '';
 	const old = $('scenery'), picture = make('img');
 	picture.id = 'scenery';
 	picture.alt = '';
 	picture.referrerPolicy = 'no-referrer';
-	picture.onload = () => box.classList.add('dbg-ok');
-	picture.src = ART + title + '/artwork/background.jpg';
+	// xdb has no wide pictures: an original Xbox game shows its cover there, whole.
+	const cover = originalArt(title, 'cover_front.jpg');
+	picture.onload = () => { box.classList.add('dbg-ok'); box.classList.toggle('dcv', picture.src === cover); };
+	tryEach(picture, [ART + title + '/artwork/background.jpg', cover].filter(Boolean));
 	old.replaceWith(picture);
 	fillGame();
 	box.showModal();
