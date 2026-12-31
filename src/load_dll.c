@@ -6,9 +6,7 @@
 //   [DllImport("siltaload.dll", EntryPoint = "#5")] static extern int silta_load_near(string relative);
 //   [DllImport("siltaload.dll", EntryPoint = "#6")] static extern int silta_slot_state(string relative);
 //   [DllImport("siltaload.dll", EntryPoint = "#7")] static extern int silta_slot_set(string relative, int on);
-//   [DllImport("siltaload.dll", EntryPoint = "#8")] static extern int silta_move(string from, string to, int replace);
 #include "load.h"
-#include "move.h"
 #include "slot.h"
 
 #include "xsdk/export.h"
@@ -29,4 +27,3 @@ XSDK_EXPORT(4, silta_state);
 XSDK_EXPORT(5, silta_load_near);
 XSDK_EXPORT(6, silta_slot_state);
 XSDK_EXPORT(7, silta_slot_set);
-XSDK_EXPORT(8, silta_move);

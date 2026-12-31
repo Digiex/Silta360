@@ -91,8 +91,10 @@ Everything happens in the app's folder, on its drive.
 5. **Kept as they are.** Files that neither version lists stay where they are: `silta360.ini`, `rooms.txt`,
    `update.txt`, `update-skip.txt`, and the folders `covers`, `shaders` and `tmp`. `tools/package.py` lets no
    package carry them, and writes the zip's `files.txt` to list exactly what the zip has.
-6. **Done.** `bak` keeps the replaced version until the next update. The app starts again as the new version,
-   whatever the answer to the question; that start is told that an update finished and does not ask again.
+6. **Done.** `bak` keeps the replaced version until the next update. With "Later" the app starts again as the
+   new version; that start is told that an update finished and does not ask again. With "Restart now" the
+   console restarts: straight away when the app did every step itself, else after the start that follows
+   `updater.xex`.
 
 **A job cut short** (the power, the Guide) is found at the app's next start and gone on with from the step it
 stopped at. **A job that failed** is tried once more from that step and then given up; some files may then be
@@ -129,4 +131,14 @@ Tried with Silta360's own updater, which this one replaces, on a retail-mode con
 question and both answers, the row's states, the lookup of the project's real release, and in Silverdash360
 1.1.0 the row opening the store's page. Those parts of the page did not change.
 
-Not tried yet with the kit's updater in this app: an update on a console.
+Tried with the kit's updater (1.5.1) on a retail-mode console (2026-12-31), from a test version to a newer
+one served from a PC through `update.txt`:
+
+- The app did all 160 steps itself, the loaded `silta360.xex` and `siltaload.dll` and its own `default.xex`
+  among them, so nothing was left to `updater.xex`.
+- "Later": the app started again as the new version, did not ask again, and `updater\version` named it.
+- "Restart now": the console restarted, and the app's next start loaded the new plugin and asked nothing.
+- `silta360.ini` and `update.txt` stayed, `bak` held the replaced version, `_update` was gone.
+- The older version copied back over the folder by hand started and settled in without a question.
+
+Not tried: a job that `updater.xex` has to finish, a power cut during the moves, a full drive.

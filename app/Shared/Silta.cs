@@ -131,18 +131,6 @@ public static class Silta
     public const int SlotNoFile = 0, SlotOff = 1, SlotOn = 2;
     public static int SlotState(string relative = PluginFile) => silta_slot_state(relative);
 
-    [DllImport(Native, EntryPoint = "#8", CharSet = CharSet.Ansi)]
-    static extern int silta_move(string from, string to, int replace);
-
-    // Renames a file within the app's folder, both paths from that folder; a file in use too, which the runtime's
-    // own rename refuses. Throws IOException with the console's status.
-    public static void MoveInAppFolder(string from, string to, bool replace)
-    {
-        int status = silta_move(from.Replace('/', '\\'), to.Replace('/', '\\'), replace ? 1 : 0);
-        if (status != 0)
-            throw new System.IO.IOException($"{from} to {to}: status {status:X8}");
-    }
-
     // The kernel's own restart, by ordinal: 1 restarts the console.
     [DllImport("xboxkrnl.exe", EntryPoint = "#40")]
     static extern void HalReturnToFirmware(uint routine);
