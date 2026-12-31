@@ -327,6 +327,14 @@ Then the build, in this order:
   or automatic lobbies are turned on during the game, the plugin gives the emulator's registration back for
   it, takes the callbacks and stands in from there. Seen on a development console: a game started that way,
   a room entered from the menu, a PC in the room got the game's searches, and the game was left cleanly.
+
+  The build with the menu, the repeat and the step-in, on a development console (2026-12-31): a game started
+  with automatic lobbies off; they were turned on from the menu, the question came, a lobby was created; the
+  console hosted a match, xemu behind `silta.exe` listed and joined it and both played, over a thousand frames
+  each way with none dropped; the menu during the match told the lobby and one player connected. Then four
+  starts and exits of the game with a hundred made-up broadcasts a second arriving from a private room: each
+  came back to the dashboard. With `xbox=0` the callbacks were left to the emulator, and with `guide=0` two
+  presses opened only the Guide.
 - [x] **Searchers.** A game's last broadcast is kept and sent into the lobby or room again every two seconds
   while the game sends none itself, for ten seconds or until the game talks to one console. For the game that
   searches once per refresh, whose search would otherwise leave before the lobby's members are connected. Only
