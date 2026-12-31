@@ -356,6 +356,14 @@ Then the build, in this order:
   seconds after the first, when the Guide has closed itself; presses 0.8 seconds apart and a single press do
   not. Tried with a wired pad only; a wireless one is read through the same call but was not tried. After two presses 0.05 seconds apart the Guide stayed open, and the menu comes only if the player closes
   it within five seconds.
+
+  On a retail console with a boot-time plugin loaded, over an Xbox 360 game (2026-12-31, development build):
+  the menu at the dashboard and over the game; the game hosted, its lobby was named and opened, a PC joined
+  it and the menu told one player connected; hosting stopped in the game ("hosting ended") and started again
+  ("open again"); Leave the lobby closed it with one notification, and the game's next search did not join
+  anything; with a lobby listed for the game the menu offered Join (1 lobby available) and joined it. Not
+  tried on a console: the release build with these changes, the app's switch for the menu, and the new texts
+  in a language other than English.
 - [ ] **Hosts without the question.** For a PC program, which cannot ask over the game: hand a member's search
   to the game and see whether it answers (the same test from the wire).
 - [x] **Two players.** One game, hosted in the emulator on a development console with the plugin standing in,
@@ -379,7 +387,9 @@ Then the build, in this order:
   names what it does as the emulator loads: it disables the call that tells the emulator whether a network
   cable is connected, so the game's network card never comes up. Its settings file has no switch for that.
   Silta360 does not undo another plugin's changes; on such a console these games have no network with or
-  without it. With that plugin not loaded, the same console carried the game (above).
+  without it. With that plugin not loaded, the same console carried the game (above). Seen again with the
+  finished build: the notification came 90 seconds after the game started, and not again when the game was
+  left and started a second time.
 
   The notification is sent once while the plugin is loaded, and only for a game whose executable is linked
   against the original Xbox network library: a game without System Link says nothing.
