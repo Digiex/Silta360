@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Bu oyunun birkaç lobisi açık. Hangisinde aramak istiyorsun? Sayı, lobideki oyuncu sayısıdır.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Bu oyunun bir System Link lobisine katılmak veya bir lobi oluşturmak ister misin? Lobideki oyunculara gamertag'in gönderilir ve genel IP adresini görebilirler.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Bu oyun için bir System Link lobisi oluşturmak ister misin? Şu anda kuran kimse yok. Katılan oyunculara gamertag'in gönderilir ve genel IP adresini görebilirler.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Katıl ({0} lobi var)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Katıl (1 lobi var)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Lobi oluştur</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Çevrimdışı oyna</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>{0} lobisine katıldın, oyununu System Link'te ara</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>oyunun ağı başlamadı: System Link başka bir eklenti tarafından engelleniyor olabilir</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Bir lobide veya özel odada değilsin.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Bu oyunun bir lobisindesin. Bağlı diğer oyuncular: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>{0} lobisindesin. Bağlı diğer oyuncular: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>"{0}" özel odasındasın. Bağlı diğer oyuncular: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Bir özel odanın adını yaz. Aynı adı yazan herkes aynı odada olur, başka kimse olmaz: oda hiçbir yerde listelenmez.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Lobiden ayrıl</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Odadan ayrıl</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Lobiye katıl veya oluştur</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Özel odaya gir</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Otomatik lobileri kapat</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Otomatik lobileri aç</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>lobiden ayrıldın</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>özel odadan ayrıldın</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>otomatik lobiler açık</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>otomatik lobiler kapalı</value>
+  </data>
 </root>

@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Δεν χρειάζεσαι δωμάτιο: φτιάξε ή ψάξε παιχνίδι System Link μέσα στο παιχνίδι σου.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Μενού κουμπιού Guide</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Πάτα Guide δύο φορές σε παιχνίδι</value>
+  </data>
 </root>

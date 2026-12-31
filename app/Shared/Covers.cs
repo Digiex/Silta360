@@ -16,7 +16,7 @@ namespace Silta360;
 public static class Covers
 {
     const string Address = "https://xenia-manager.github.io/x360db/titles/{0:X8}/artwork/boxart.jpg";
-    // xdb's folders are the title ID's two publisher letters, then its game number in decimal: 4D530002 is MS/002.
+    // xdb's folders are the title ID's two publisher letters, then its game number in decimal: 58580002 is XX/002.
     const string OriginalAddress = "https://raw.githubusercontent.com/xemu-project/xdb/main/titles/{0}/{1:D3}/cover_front_thumbnail.jpg";
     // As it is drawn; x360db's are twice that.
     public const int Width = 110;

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Hráči hostujú niekoľko lobby tejto hry. V ktorom chceš hľadať? Číslo je počet hráčov v lobby.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Chceš sa pripojiť do System Link lobby tejto hry, alebo vytvoriť vlastné? Hráči v lobby dostanú tvoj gamertag a uvidia tvoju verejnú IP adresu.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Chceš pre túto hru vytvoriť System Link lobby? Práve teraz žiadne nikto nehostuje. Hráči, ktorí sa pripoja, dostanú tvoj gamertag a uvidia tvoju verejnú IP adresu.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Pripojiť (dostupné lobby: {0})</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Pripojiť (1 dostupné lobby)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Vytvoriť lobby</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Hrať offline</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>pripojené do lobby {0}, nájdi jeho hru v System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>sieť tejto hry sa nespustila: System Link možno blokuje iný plugin</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Nie si v žiadnom lobby ani v súkromnej miestnosti.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Si v lobby tejto hry. Ďalší pripojení hráči: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Si v lobby {0}. Ďalší pripojení hráči: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Si v súkromnej miestnosti "{0}". Ďalší pripojení hráči: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Napíš názov súkromnej miestnosti. Všetci, ktorí napíšu rovnaký názov, sú v rovnakej miestnosti, a nikto iný: miestnosť nie je nikde v zozname.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Opustiť lobby</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Opustiť miestnosť</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Pripojiť sa alebo vytvoriť lobby</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Vstúpiť do súkromnej miestnosti</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Vypnúť automatické lobby</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Zapnúť automatické lobby</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>lobby opustené</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>súkromná miestnosť opustená</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatické lobby sú zapnuté</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatické lobby sú vypnuté</value>
+  </data>
 </root>

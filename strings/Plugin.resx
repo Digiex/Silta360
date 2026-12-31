@@ -160,7 +160,67 @@
     <comment>Notification after "Silta360: ". {0} is the lobby's code.</comment>
   </data>
   <data name="Notify.XboxNoNetwork" xml:space="preserve">
-    <value>this game has no network: System Link is blocked by another plugin, or the game has none</value>
+    <value>this game's network did not start: System Link may be blocked by another plugin</value>
     <comment>Notification after "Silta360: ", when an original Xbox game runs and its network never starts.</comment>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>You are not in a lobby or a private room.</value>
+    <comment>Message box: the menu opened by pressing the Guide button twice. Buttons below it: Button.JoinLobbies, Button.JoinLobby or Button.JoinOrCreate when there is something to join, Button.PrivateRoom, Button.AutomaticOff or Button.AutomaticOn.</comment>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>You are in a lobby of this game. Other players connected: {0}.</value>
+    <comment>The menu, in a lobby without a code. {0} is a number. Buttons: Button.LeaveLobby, Button.PrivateRoom, Button.AutomaticOff.</comment>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>You are in lobby {0}. Other players connected: {1}.</value>
+    <comment>The menu, in a host's lobby. {0} is the lobby's five-letter code, {1} a number.</comment>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>You are in the private room "{0}". Other players connected: {1}.</value>
+    <comment>The menu, in a private room. {0} is the room's name, up to 48 characters, {1} a number. Buttons: Button.LeaveRoom, Button.PrivateRoom, Button.AutomaticOff or Button.AutomaticOn.</comment>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Type the name of a private room. Everyone who types the same name is in the same room, and nobody else: the room is not listed anywhere.</value>
+    <comment>The on-screen keyboard's description after Button.PrivateRoom.</comment>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Leave the lobby</value>
+    <comment>Button of the menu.</comment>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Leave the room</value>
+    <comment>Button of the menu. The room is a private room.</comment>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Join or create a lobby</value>
+    <comment>Button of the menu, for an original Xbox game: asks Box.XboxJoinOrCreate again.</comment>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Enter a private room</value>
+    <comment>Button of the menu: opens the keyboard for the room's name.</comment>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Turn automatic lobbies off</value>
+    <comment>Button of the menu. At most 32 characters.</comment>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Turn automatic lobbies on</value>
+    <comment>Button of the menu. At most 32 characters.</comment>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>left the lobby</value>
+    <comment>Notification after "Silta360: ", when the player left from the menu.</comment>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>left the private room</value>
+    <comment>Notification after "Silta360: ".</comment>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatic lobbies are on</value>
+    <comment>Notification after "Silta360: ".</comment>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatic lobbies are off</value>
+    <comment>Notification after "Silta360: ".</comment>
   </data>
 </root>

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Spelers hosten meerdere lobby's van deze game. In welke wil je zoeken? Het getal is het aantal spelers in de lobby.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Wil je meedoen in een System Link-lobby van deze game of er een maken? Spelers in een lobby krijgen je gamertag en kunnen je openbare IP-adres zien.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Wil je een System Link-lobby voor deze game maken? Niemand host er nu een. Spelers die meedoen krijgen je gamertag en kunnen je openbare IP-adres zien.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Meedoen ({0} lobby's open)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Meedoen (1 lobby open)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Lobby maken</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Offline spelen</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>je bent nu in lobby {0}, zoek de game ervan in System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>het netwerk van de game is niet gestart: System Link wordt mogelijk door een andere plug-in geblokkeerd</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Je bent niet in een lobby of privékamer.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Je bent in een lobby van deze game. Andere verbonden spelers: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Je bent in lobby {0}. Andere verbonden spelers: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Je bent in de privékamer "{0}". Andere verbonden spelers: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Typ de naam van een privékamer. Iedereen die dezelfde naam typt is in dezelfde kamer, en niemand anders: de kamer staat nergens vermeld.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Lobby verlaten</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Kamer verlaten</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Meedoen of lobby maken</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Naar een privékamer</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Automatische lobby's uitzetten</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Automatische lobby's aanzetten</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>lobby verlaten</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>privékamer verlaten</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatische lobby's staan aan</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatische lobby's staan uit</value>
+  </data>
 </root>

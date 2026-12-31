@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Du behøver ikke et rum: vær vært for eller søg efter en System Link-kamp i dit spil.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Guide-knappens menu</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Tryk to gange på Guide i et spil</value>
+  </data>
 </root>

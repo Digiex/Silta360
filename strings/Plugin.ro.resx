@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Sunt mai multe lobby-uri deschise pentru acest joc. În care vrei să cauți? Numărul arată câți jucători sunt.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Vrei să intri într-un lobby System Link al acestui joc sau să creezi unul? Jucătorii dintr-un lobby primesc gamertagul tău și îți pot vedea adresa IP publică.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Vrei să creezi un lobby System Link pentru acest joc? Acum nu găzduiește nimeni unul. Jucătorii care intră primesc gamertagul tău și îți pot vedea adresa IP publică.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Intră ({0} lobby-uri disponibile)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Intră (1 lobby disponibil)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Creează un lobby</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Joacă offline</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>ai intrat în lobby-ul {0}, caută-i jocul în System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>rețeaua jocului nu a pornit: System Link poate fi blocat de alt plugin</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Nu ești într-un lobby și nici într-o cameră privată.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Ești într-un lobby al acestui joc. Alți jucători conectați: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Ești în lobby-ul {0}. Alți jucători conectați: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Ești în camera privată „{0}”. Alți jucători conectați: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Scrie numele unei camere private. Toți cei care scriu același nume sunt în aceeași cameră, și nimeni altcineva: camera nu apare în nicio listă.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Ieși din lobby</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Ieși din cameră</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Intră sau creează un lobby</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Intră într-o cameră privată</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Dezactivează lobby-urile auto</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Activează lobby-urile auto</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>ai ieșit din lobby</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>ai ieșit din camera privată</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>lobby-urile automate sunt activate</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>lobby-urile automate sunt dezactivate</value>
+  </data>
 </root>

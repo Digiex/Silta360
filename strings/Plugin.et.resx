@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Sellel mängul on mitu lobi. Millisest neist tahad otsida? Number näitab, mitu mängijat lobis on.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Kas soovid liituda selle mängu System Linki lobiga või luua uue? Lobis olevatele mängijatele saadetakse sinu gamertag ja nad näevad sinu avalikku IP-aadressi.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Kas soovid luua selle mängu jaoks System Linki lobi? Praegu ei hosti seda keegi. Liituvatele mängijatele saadetakse sinu gamertag ja nad näevad sinu avalikku IP-aadressi.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Liitu (saadaval {0} lobi)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Liitu (saadaval 1 lobi)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Loo lobi</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Mängi võrguta</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>oled nüüd lobis {0}, otsi selle mängu System Linkist</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>mängu võrk ei käivitunud: System Linki võib blokeerida mõni teine plugin</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Sa ei ole lobis ega privaattoas.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Oled selle mängu lobis. Teisi ühendatud mängijaid: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Oled lobis {0}. Teisi ühendatud mängijaid: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Oled privaattoas "{0}". Teisi ühendatud mängijaid: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Kirjuta privaattoa nimi. Kõik, kes kirjutavad sama nime, on samas toas, ja mitte keegi teine: tuba pole üheski loendis.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Lahku lobist</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Lahku toast</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Liitu lobiga või loo uus</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Sisene privaattuppa</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Lülita automaatsed lobid välja</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Lülita automaatsed lobid sisse</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>lahkusid lobist</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>lahkusid privaattoast</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automaatsed lobid on sees</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automaatsed lobid on väljas</value>
+  </data>
 </root>

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Spilarar hýsa nokkur lobbí fyrir þennan leik. Í hverju þeirra viltu leita? Talan sýnir hve margir spilarar eru þar.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Viltu tengjast System Link lobbíi fyrir þennan leik eða búa til nýtt? Spilarar í lobbíi fá gamertagið þitt og geta séð opinberu IP-töluna þína.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Viltu búa til System Link lobbí fyrir þennan leik? Enginn hýsir slíkt núna. Spilarar sem tengjast fá gamertagið þitt og geta séð opinberu IP-töluna þína.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Tengjast ({0} lobbí í boði)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Tengjast (1 lobbí í boði)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Búa til lobbí</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Spila án nets</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>þú ert í lobbíi {0}, leitaðu að leiknum í System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>net leiksins fór ekki í gang: önnur viðbót gæti verið að loka á System Link</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Þú ert hvorki í lobbíi né einkaherbergi.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Þú ert í lobbíi þessa leiks. Aðrir tengdir spilarar: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Þú ert í lobbíi {0}. Aðrir tengdir spilarar: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Þú ert í einkaherberginu "{0}". Aðrir tengdir spilarar: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Sláðu inn nafn á einkaherbergi. Allir sem slá inn sama nafn eru í sama herbergi og enginn annar: herbergið er hvergi á lista.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Fara úr lobbíinu</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Fara úr herberginu</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Tengjast eða búa til lobbí</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Fara í einkaherbergi</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Slökkva á sjálfvirkum lobbíum</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Kveikja á sjálfvirkum lobbíum</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>þú fórst úr lobbíinu</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>þú fórst úr einkaherberginu</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>kveikt er á sjálfvirkum lobbíum</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>slökkt er á sjálfvirkum lobbíum</value>
+  </data>
 </root>

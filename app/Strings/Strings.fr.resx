@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Pas besoin de salon : héberge ou cherche une partie System Link dans ton jeu.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menu de la touche Guide</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Appuie deux fois sur Guide en jeu</value>
+  </data>
 </root>

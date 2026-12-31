@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Играчи хостват няколко лобита на тази игра. В кое искаш да търсиш? Числото показва колко играчи има в него.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Искаш ли да влезеш в System Link лоби за тази игра или да създадеш ново? Играчите в лобито получават геймъртага ти и виждат публичния ти IP адрес.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Искаш ли да създадеш System Link лоби за тази игра? В момента никой не хоства такова. Играчите, които влязат, получават геймъртага ти и виждат публичния ти IP адрес.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Влез (налични лобита: {0})</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Влез (1 налично лоби)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Създай лоби</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Играй офлайн</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>влезе в лоби {0}, потърси играта му в System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>мрежата на играта не тръгна: System Link може да е блокиран от друг плъгин</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Не си в лоби, нито в частна стая.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Ти си в лоби на тази игра. Други свързани играчи: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Ти си в лоби {0}. Други свързани играчи: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Ти си в частната стая „{0}“. Други свързани играчи: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Въведи името на частна стая. Всички, които въведат същото име, са в една и съща стая и никой друг: стаята не е в никакъв списък.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Излез от лобито</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Излез от стаята</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Влез в лоби или създай</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Влез в частна стая</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Изключи автоматичните лобита</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Включи автоматичните лобита</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>излезе от лобито</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>излезе от частната стая</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>автоматичните лобита са включени</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>автоматичните лобита са изключени</value>
+  </data>
 </root>

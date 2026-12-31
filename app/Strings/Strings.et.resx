@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Tuba pole vaja: hosti või otsi System Linki mängu oma mängus.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Guide-nupu menüü</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Vajuta mängus kaks korda Guide</value>
+  </data>
 </root>

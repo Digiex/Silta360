@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Tälle pelille on avattu useita auloja. Mistä niistä haluat hakea? Luku kertoo, montako pelaajaa aulassa on.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Haluatko liittyä tämän pelin System Link -aulaan tai luoda sellaisen? Aulan pelaajille lähetetään pelaajatunnuksesi, ja he näkevät julkisen IP-osoitteesi.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Haluatko luoda tälle pelille System Link -aulan? Kukaan ei isännöi sellaista juuri nyt. Liittyville pelaajille lähetetään pelaajatunnuksesi, ja he näkevät julkisen IP-osoitteesi.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Liity ({0} aulaa tarjolla)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Liity (1 aula tarjolla)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Luo aula</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Pelaa offline-tilassa</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>liityttiin aulaan {0}, etsi sen peli System Linkistä</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>pelin verkko ei käynnistynyt: toinen liitännäinen saattaa estää System Linkin</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Et ole aulassa etkä yksityishuoneessa.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Olet tämän pelin aulassa. Muita yhdistettyjä pelaajia: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Olet aulassa {0}. Muita yhdistettyjä pelaajia: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Olet yksityisessä huoneessa "{0}". Muita yhdistettyjä pelaajia: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Kirjoita yksityishuoneen nimi. Kaikki saman nimen kirjoittaneet ovat samassa huoneessa, eikä kukaan muu: huonetta ei näy missään listassa.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Poistu aulasta</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Poistu huoneesta</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Liity aulaan tai luo aula</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Siirry yksityishuoneeseen</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Poista automaattiset aulat</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Ota automaattiset aulat käyttöön</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>poistuttiin aulasta</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>poistuttiin yksityishuoneesta</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automaattiset aulat ovat käytössä</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automaattiset aulat ovat pois käytöstä</value>
+  </data>
 </root>

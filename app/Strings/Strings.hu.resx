@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Nem kell szoba: indíts vagy keress System Link meccset a játékodban.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>A Guide gomb menüje</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Játékban nyomd meg kétszer: Guide</value>
+  </data>
 </root>

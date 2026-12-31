@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>このゲームでは複数のロビーがホストされています。どのロビーを検索しますか？数字はロビーにいるプレイヤーの人数です。</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>このゲームの System Link ロビーに参加または作成しますか？ロビーのプレイヤーにはゲーマータグが送信され、公開 IP アドレスも見えます。</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>このゲームの System Link ロビーを作成しますか？現在ホストしている人はいません。参加したプレイヤーにはゲーマータグが送信され、公開 IP アドレスも見えます。</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>参加（ロビー {0} 件）</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>参加（ロビー 1 件）</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>ロビーを作成</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>オフラインでプレイ</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>ロビー{0}に参加しました。System Link でゲームを探してください</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>ゲームのネットワークが開始されません。ほかのプラグインが System Link をブロックしている可能性があります</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>ロビーにもプライベートルームにも参加していません。</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>このゲームのロビーに参加中です。接続中のほかのプレイヤー: {0}</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>ロビー{0}に参加中です。接続中のほかのプレイヤー: {1}</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>プライベートルーム「{0}」に参加中です。接続中のほかのプレイヤー: {1}</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>プライベートルームの名前を入力してください。同じ名前を入力した人だけが同じルームに入ります。ルームはどこにも公開されません。</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>ロビーを退出</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>ルームを退出</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>ロビーに参加または作成</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>プライベートルームに入る</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>自動ロビーをオフにする</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>自動ロビーをオンにする</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>ロビーを退出しました</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>プライベートルームを退出しました</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>自動ロビーはオンです</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>自動ロビーはオフです</value>
+  </data>
 </root>

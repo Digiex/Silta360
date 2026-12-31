@@ -291,6 +291,14 @@
   <data name="Settings.Notifications.Text" xml:space="preserve">
     <value>Pop-ups for lobbies, rooms and players</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Guide button menu</value>
+    <comment>A setting: Silta360's own menu over a game, for joining and leaving lobbies and rooms.</comment>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Press Guide twice in a game</value>
+    <comment>Under Settings.GuideMenu: how the menu is opened. The Guide button is the round Xbox button in the middle of the controller.</comment>
+  </data>
   <data name="Settings.Slot" xml:space="preserve">
     <value>Start with the console</value>
     <comment>A setting: Silta360 starts as the console starts.</comment>

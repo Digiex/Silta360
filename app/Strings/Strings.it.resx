@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Non serve una stanza: ospita o cerca una partita System Link nel tuo gioco.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menu del pulsante Guida</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Premi Guida due volte in un gioco</value>
+  </data>
 </root>

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Det finnes flere lobbyer for dette spillet. Hvilken vil du søke i? Tallet er antall spillere i lobbyen.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Vil du gå inn i en System Link-lobby for dette spillet eller opprette en? Spillere i en lobby får gamertagen din og kan se den offentlige IP-adressen din.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Vil du opprette en System Link-lobby for dette spillet? Ingen er vert for en nå. Spillere som går inn, får gamertagen din og kan se den offentlige IP-adressen din.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Gå inn ({0} lobbyer åpne)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Gå inn (1 lobby åpen)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Opprett en lobby</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Spill offline</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>du er nå i lobby {0}, finn spillet dens i System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>spillets nettverk startet ikke: System Link er kanskje blokkert av en annen plugin</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Du er ikke i en lobby eller et privat rom.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Du er i en lobby for dette spillet. Andre tilkoblede spillere: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Du er i lobby {0}. Andre tilkoblede spillere: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Du er i det private rommet "{0}". Andre tilkoblede spillere: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Skriv navnet på et privat rom. Alle som skriver det samme navnet, er i det samme rommet, og ingen andre: rommet står ikke på noen liste.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Forlat lobbyen</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Forlat rommet</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Gå inn i eller opprett lobby</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Gå inn i et privat rom</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Slå av automatiske lobbyer</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Slå på automatiske lobbyer</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>du har forlatt lobbyen</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>du har forlatt det private rommet</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatiske lobbyer er på</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatiske lobbyer er av</value>
+  </data>
 </root>

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Ehhez a játékhoz több lobbit is hostolnak. Melyikben szeretnél keresni? A szám azt mutatja, hány játékos van benne.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Szeretnél belépni a játék egyik System Link lobbijába, vagy létrehoznál egyet? A lobbiban lévők megkapják a gamertaged, és látják a nyilvános IP-címed.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Szeretnél System Link lobbit létrehozni ehhez a játékhoz? Most senki sem hostol ilyet. Aki belép, megkapja a gamertaged, és látja a nyilvános IP-címed.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Belépés ({0} elérhető lobbi)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Belépés (1 elérhető lobbi)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Lobbi létrehozása</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Offline játék</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>beléptél, lobbi: {0}, keresd a játékát a System Linkben</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>a játék hálózata nem indult el: a System Linket talán egy másik plugin blokkolja</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Nem vagy lobbiban, sem privát szobában.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>A játék egyik lobbijában vagy. További csatlakozott játékosok: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Ebben a lobbiban vagy: {0}. További csatlakozott játékosok: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Ebben a privát szobában vagy: "{0}". További csatlakozott játékosok: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Írd be egy privát szoba nevét. Mindenki, aki ugyanazt a nevet írja be, ugyanabban a szobában van, és senki más: a szoba sehol sincs listázva.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Kilépés a lobbiból</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Kilépés a szobából</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Belépés vagy lobbi létrehozása</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Belépés privát szobába</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Automatikus lobbik kikapcsolása</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Automatikus lobbik bekapcsolása</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>kiléptél a lobbiból</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>kiléptél a privát szobából</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>az automatikus lobbik bekapcsolva</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>az automatikus lobbik kikapcsolva</value>
+  </data>
 </root>

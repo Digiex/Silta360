@@ -90,6 +90,9 @@ typedef struct {
 	char version[16], update[16];
 	// The language picked with "g", "" for the console's. A plugin without this field takes no "g" from an app.
 	char language[12];
+	// 1 when the Guide button pressed twice opens the plugin's menu. guide_menu_known is 1 from every plugin that
+	// has the menu: one without it takes no "m" from an app.
+	uint32_t guide_menu, guide_menu_known;
 	// New fields go here.
 } silta_state_t;
 
@@ -98,7 +101,7 @@ typedef struct {
 // forgets it, "a 1" and "a 0" turn automatic lobbies on and off, "i 1" says the player closed the notice (and "i 0" that it
 // is owed again), "r URL" adds a relay to use in place of the
 // built-in ones (up to four, kept), "r" goes back to the built-in ones, "n 1" and "n 0" turn the pop-up
-// notifications on and off, "g CODE" picks the language of the plugin's texts and "g" goes back to the console's,
+// notifications on and off, "m 1" and "m 0" the menu behind the Guide button pressed twice, "g CODE" picks the language of the plugin's texts and "g" goes back to the console's,
 // "b" reads the public directory of hosted games for the next 90 seconds (ask again
 // to go on).
 // They are taken in order, one at a time, by the plugin's own thread.

@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>이 게임을 호스트 중인 로비가 여러 개 있습니다. 어느 로비를 검색할까요? 숫자는 로비에 있는 플레이어 수입니다.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>이 게임의 System Link 로비에 참가하거나 로비를 만들까요? 로비의 플레이어에게 내 게이머태그가 전송되며 내 공인 IP 주소가 보입니다.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>이 게임의 System Link 로비를 만들까요? 지금은 호스트하는 사람이 없습니다. 참가하는 플레이어에게 내 게이머태그가 전송되며 내 공인 IP 주소가 보입니다.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>참가 (로비 {0}개)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>참가 (로비 1개)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>로비 만들기</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>오프라인 플레이</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>{0} 로비에 참가했습니다. System Link에서 게임을 찾으세요</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>게임의 네트워크가 시작되지 않았습니다. 다른 플러그인이 System Link를 막고 있을 수 있습니다</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>로비나 비공개 방에 있지 않습니다.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>이 게임의 로비에 있습니다. 연결된 다른 플레이어: {0}</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>{0} 로비에 있습니다. 연결된 다른 플레이어: {1}</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>비공개 방 "{0}"에 있습니다. 연결된 다른 플레이어: {1}</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>비공개 방 이름을 입력하세요. 같은 이름을 입력한 사람만 같은 방에 있게 됩니다. 방은 어디에도 표시되지 않습니다.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>로비 나가기</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>방 나가기</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>로비 참가 또는 만들기</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>비공개 방 들어가기</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>자동 로비 끄기</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>자동 로비 켜기</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>로비에서 나왔습니다</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>비공개 방에서 나왔습니다</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>자동 로비가 켜져 있습니다</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>자동 로비가 꺼져 있습니다</value>
+  </data>
 </root>

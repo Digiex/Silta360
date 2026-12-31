@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>有玩家正在主持這款遊戲的多個大廳。你想搜尋哪一個？數字是大廳中的玩家人數。</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>要加入這款遊戲的 System Link 大廳，還是建立一個？大廳中的玩家會收到你的玩家代號，並能看到你的公用 IP 位址。</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>要為這款遊戲建立 System Link 大廳嗎？目前沒有人主持。加入的玩家會收到你的玩家代號，並能看到你的公用 IP 位址。</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>加入（有 {0} 個大廳）</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>加入（有 1 個大廳）</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>建立大廳</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>離線遊玩</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>已加入大廳 {0}，請在 System Link 中尋找它的遊戲</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>遊戲的網路沒有啟動：System Link 可能被其他外掛程式封鎖</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>你不在任何大廳或私人房間中。</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>你在這款遊戲的一個大廳中。已連線的其他玩家：{0}。</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>你在大廳 {0} 中。已連線的其他玩家：{1}。</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>你在私人房間「{0}」中。已連線的其他玩家：{1}。</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>輸入私人房間的名稱。輸入相同名稱的人都在同一個房間，其他人進不來：房間不會出現在任何清單中。</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>離開大廳</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>離開房間</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>加入或建立大廳</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>進入私人房間</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>關閉自動大廳</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>開啟自動大廳</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>已離開大廳</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>已離開私人房間</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>自動大廳已開啟</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>自動大廳已關閉</value>
+  </data>
 </root>

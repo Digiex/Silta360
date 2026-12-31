@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Þú þarft ekki herbergi: hýstu eða leitaðu að System Link-leik í leiknum þínum.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Valmynd Guide-hnappsins</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Ýttu tvisvar á Guide í leik</value>
+  </data>
 </root>

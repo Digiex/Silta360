@@ -121,11 +121,26 @@ console's network have played a three-player match this way.
 |---|---|
 | **Automatic lobbies** | Joins public lobbies for you, and asks before opening yours. Off: only private rooms. |
 | **Notifications** | The pop-ups for lobbies, rooms and players. |
+| **Guide button menu** | Press the Guide button twice quickly in a game for Silta360's menu (see below). Off: the Guide button is left alone. |
 | **Start with the console** | Loads the plugin from the launcher's plugin slot (see Installing). |
 | **Language** | Same as the console, or one you pick. Thirty languages besides English; the translations were made by machine and not yet read by native speakers. |
 | **Add a relay** | Relays introduce players to each other; game traffic does not pass through them. Everyone in a room must share at least one. Change them only if you know why. |
 
 Settings are kept in `silta360.ini` beside the plugin.
+
+### The Guide button menu
+
+Press the Guide button twice within about half a second. The Guide opens and closes as it always does, and
+Silta360's menu follows it, over the game or the dashboard. It says which lobby or private room you are in and
+how many other players are connected, and offers:
+
+- **Leave the lobby** or **Leave the room**. A lobby you left is not joined again by itself while the same game
+  runs; **Join** in the menu takes you back.
+- **Join** a hosted lobby of the game you are in, or for an original Xbox game **Join or create a lobby**.
+- **Enter a private room**, typed with the console's keyboard.
+- **Turn automatic lobbies off** or **on**.
+
+A single press, or two slow ones, do what they always did.
 
 ## Updates
 
@@ -155,10 +170,18 @@ settings and room, as it is. Do not delete the folder first unless you want to s
 
 ## Original Xbox games
 
-Silta360 does not carry System Link for original Xbox games that the console runs through its built-in
-compatibility. While such a game runs, Silta360 stands aside so the game's own networking works as it does
-without Silta360: System Link on the local network is unaffected. Lobbies and rooms carry nothing until the game
-is left.
+Games the console runs through its built-in compatibility for the original Xbox are carried too. When such a
+game sets its network up, usually as it starts, Silta360 asks over the game: join a hosted lobby of that game,
+create one, or play offline. A private room carries the game without asking. The question can be had again
+from the Guide button menu.
+
+- The other players can be on consoles with Silta360, or on a PC emulator of the original Xbox connected
+  through `silta.exe` ([BUILDING.md](BUILDING.md)).
+- With automatic lobbies off and no private room, Silta360 stands aside and the game's System Link works on
+  the local network as it does without Silta360. The line `xbox=0` in `silta360.ini` makes it always so.
+- Some boot-time plugins switch the network of these games off. Silta360 then says once that the game's network
+  did not start; these games have no System Link on such a console until that plugin is not loaded.
+- Tried with one game. Reports of games that work, and that do not, are welcome.
 
 ## Not tried yet
 

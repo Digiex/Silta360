@@ -376,4 +376,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Odaya gerek yok: oyununda bir System Link maçı kur ya da ara.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Guide düğmesi menüsü</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Oyunda Guide'a iki kez bas</value>
+  </data>
 </root>

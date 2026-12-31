@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Igrači hostaju više lobija ove igre. U kojem želiš tražiti? Broj pokazuje koliko je igrača u lobiju.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Želiš li ući u System Link lobi ove igre ili stvoriti novi? Igračima u lobiju šalje se tvoj gamertag i mogu vidjeti tvoju javnu IP adresu.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Želiš li stvoriti System Link lobi za ovu igru? Trenutačno ga nitko ne hosta. Igračima koji uđu šalje se tvoj gamertag i mogu vidjeti tvoju javnu IP adresu.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Uđi (dostupno lobija: {0})</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Uđi (1 dostupan lobi)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Stvori lobi</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Igraj izvan mreže</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>sada si u lobiju {0}, potraži njegovu igru u System Linku</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>mreža igre nije pokrenuta: System Link možda blokira drugi dodatak</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Nisi u lobiju ni u privatnoj sobi.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>U lobiju si ove igre. Ostali povezani igrači: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>U lobiju si {0}. Ostali povezani igrači: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>U privatnoj si sobi "{0}". Ostali povezani igrači: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Upiši ime privatne sobe. Svi koji upišu isto ime u istoj su sobi, i nitko drugi: soba nije ni na jednom popisu.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Napusti lobi</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Napusti sobu</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Uđi u lobi ili ga stvori</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Uđi u privatnu sobu</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Isključi automatske lobije</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Uključi automatske lobije</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>više nisi u lobiju</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>više nisi u privatnoj sobi</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatski lobiji su uključeni</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatski lobiji su isključeni</value>
+  </data>
 </root>

@@ -185,8 +185,9 @@ One .NET library holds the pages and the logic (room list, join, status, setting
 Both talk to the console plugin over a local control channel (below). The
 plugin keeps its settings itself, in `silta360.ini` beside it, and joins the kept room when it loads, so a room
 survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` or `auto=0` for automatic lobbies, `notice=1` once the notice was closed,
-`notify=1` or `notify=0` for the pop-up notifications, `xbox=1` to carry original Xbox games
-(off until it is tested on more consoles, [ROADMAP.md](ROADMAP.md) item 10), `lang=CODE` for a language picked over the console's
+`notify=1` or `notify=0` for the pop-up notifications, `xbox=0` to never carry original Xbox games
+(they are carried without the line, [ROADMAP.md](ROADMAP.md) item 10), `guide=1` or `guide=0` for the menu on a
+double press of the Guide button, `lang=CODE` for a language picked over the console's
 ([TRANSLATING.md](TRANSLATING.md)),
 and a `relay=wss://...` line for each relay to use in place of the built-in three (up to four). Everyone in a
 room has to share at least one relay.

@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Du brauchst keinen Raum: Hoste oder suche in deinem Spiel ein System-Link-Spiel.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menü der Guide-Taste</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Im Spiel zweimal Guide drücken</value>
+  </data>
 </root>

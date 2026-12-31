@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Для этой игры открыто несколько лобби. В каком из них искать? Число показывает, сколько в лобби игроков.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Войти в лобби System Link этой игры или создать своё? Игроки в лобби получат твой тег игрока и увидят твой публичный IP-адрес.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Создать лобби System Link для этой игры? Сейчас ни одного нет. Вошедшие игроки получат твой тег игрока и увидят твой публичный IP-адрес.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Войти (доступно лобби: {0})</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Войти (доступно 1 лобби)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Создать лобби</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Играть офлайн</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>ты в лобби {0}, найди его игру в System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>сеть игры не запустилась: возможно, System Link блокирует другой плагин</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Ты не в лобби и не в приватной комнате.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Ты в лобби этой игры. Других подключённых игроков: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Ты в лобби {0}. Других подключённых игроков: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Ты в приватной комнате «{0}». Других подключённых игроков: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Введи название приватной комнаты. Все, кто введёт то же название, окажутся в одной комнате, и больше никто: комнаты нет ни в одном списке.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Выйти из лобби</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Выйти из комнаты</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Войти в лобби или создать</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Войти в приватную комнату</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Отключить автоматические лобби</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Включить автоматические лобби</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>выход из лобби</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>выход из приватной комнаты</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>автоматические лобби включены</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>автоматические лобби отключены</value>
+  </data>
 </root>

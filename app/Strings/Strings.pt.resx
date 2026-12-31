@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Não precisas de uma sala: cria ou procura uma partida System Link no teu jogo.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menu do botão Guia</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Prime Guia duas vezes num jogo</value>
+  </data>
 </root>

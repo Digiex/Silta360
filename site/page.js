@@ -115,7 +115,7 @@ function nameOf(game) {
 	return names.get(game.title) || game.name || text('game', game.title);
 }
 // An original Xbox game's title id has a game number below 2000, where Xbox 360 games' start. xdb's folders are
-// the id's two publisher letters, then that number in decimal: 4D530002 is MS/002.
+// the id's two publisher letters, then that number in decimal: 58580002 is XX/002.
 function originalCover(title) {
 	if (!/^[0-9A-F]{8}$/.test(title)) return '';
 	const letters = String.fromCharCode(parseInt(title.slice(0, 2), 16), parseInt(title.slice(2, 4), 16)), number = parseInt(title.slice(4), 16);

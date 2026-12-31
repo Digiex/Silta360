@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Gracze hostują kilka lobby tej gry. W którym chcesz szukać? Liczba oznacza, ilu graczy w nim jest.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Chcesz dołączyć do lobby System Link tej gry czy utworzyć własne? Gracze w lobby dostają twój tag gracza i widzą twój publiczny adres IP.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Chcesz utworzyć lobby System Link dla tej gry? Teraz nikt żadnego nie hostuje. Gracze, którzy dołączą, dostają twój tag gracza i widzą twój publiczny adres IP.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Dołącz (dostępne lobby: {0})</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Dołącz (1 dostępne lobby)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Utwórz lobby</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Graj offline</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>dołączono do lobby {0}, poszukaj jego gry w System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>sieć tej gry nie wystartowała: System Link może blokować inna wtyczka</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Nie jesteś w lobby ani w prywatnym pokoju.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Jesteś w lobby tej gry. Inni połączeni gracze: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Jesteś w lobby {0}. Inni połączeni gracze: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Jesteś w prywatnym pokoju "{0}". Inni połączeni gracze: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Wpisz nazwę prywatnego pokoju. Wszyscy, którzy wpiszą tę samą nazwę, są w tym samym pokoju, i nikt inny: pokoju nie ma na żadnej liście.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Opuść lobby</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Opuść pokój</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Dołącz do lobby lub je utwórz</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Wejdź do prywatnego pokoju</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Wyłącz automatyczne lobby</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Włącz automatyczne lobby</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>opuszczono lobby</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>opuszczono prywatny pokój</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>automatyczne lobby są włączone</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>automatyczne lobby są wyłączone</value>
+  </data>
 </root>

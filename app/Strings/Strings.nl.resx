@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Je hebt geen kamer nodig: host of zoek een System Link-wedstrijd in je game.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menu van de Guide-knop</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Druk in een game twee keer op Guide</value>
+  </data>
 </root>

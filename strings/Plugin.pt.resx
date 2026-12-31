@@ -109,4 +109,73 @@
   <data name="Box.SeveralLobbies" xml:space="preserve">
     <value>Há vários lobbies abertos deste jogo. Em qual queres procurar? O número indica quantos jogadores tem.</value>
   </data>
+  <data name="Box.XboxJoinOrCreate" xml:space="preserve">
+    <value>Queres entrar num lobby de System Link deste jogo ou criar um? Os jogadores de um lobby recebem o teu gamertag e podem ver o teu endereço IP público.</value>
+  </data>
+  <data name="Box.XboxCreate" xml:space="preserve">
+    <value>Queres criar um lobby de System Link para este jogo? Neste momento ninguém tem um aberto. Quem entrar recebe o teu gamertag e pode ver o teu endereço IP público.</value>
+  </data>
+  <data name="Button.JoinLobbies" xml:space="preserve">
+    <value>Entrar ({0} lobbies disponíveis)</value>
+  </data>
+  <data name="Button.JoinLobby" xml:space="preserve">
+    <value>Entrar (1 lobby disponível)</value>
+  </data>
+  <data name="Button.CreateLobby" xml:space="preserve">
+    <value>Criar um lobby</value>
+  </data>
+  <data name="Button.PlayOffline" xml:space="preserve">
+    <value>Jogar offline</value>
+  </data>
+  <data name="Notify.JoinedLobbyLook" xml:space="preserve">
+    <value>entraste no lobby {0}, procura a partida dele no System Link</value>
+  </data>
+  <data name="Notify.XboxNoNetwork" xml:space="preserve">
+    <value>a rede do jogo não arrancou: outro plugin pode estar a bloquear o System Link</value>
+  </data>
+  <data name="Box.MenuNone" xml:space="preserve">
+    <value>Não estás num lobby nem numa sala privada.</value>
+  </data>
+  <data name="Box.MenuLobby" xml:space="preserve">
+    <value>Estás num lobby deste jogo. Outros jogadores ligados: {0}.</value>
+  </data>
+  <data name="Box.MenuLobbyCode" xml:space="preserve">
+    <value>Estás no lobby {0}. Outros jogadores ligados: {1}.</value>
+  </data>
+  <data name="Box.MenuRoom" xml:space="preserve">
+    <value>Estás na sala privada "{0}". Outros jogadores ligados: {1}.</value>
+  </data>
+  <data name="Box.MenuRoomName" xml:space="preserve">
+    <value>Escreve o nome de uma sala privada. Todos os que escreverem o mesmo nome ficam na mesma sala, e mais ninguém: a sala não aparece em nenhuma lista.</value>
+  </data>
+  <data name="Button.LeaveLobby" xml:space="preserve">
+    <value>Sair do lobby</value>
+  </data>
+  <data name="Button.LeaveRoom" xml:space="preserve">
+    <value>Sair da sala</value>
+  </data>
+  <data name="Button.JoinOrCreate" xml:space="preserve">
+    <value>Entrar ou criar um lobby</value>
+  </data>
+  <data name="Button.PrivateRoom" xml:space="preserve">
+    <value>Entrar numa sala privada</value>
+  </data>
+  <data name="Button.AutomaticOff" xml:space="preserve">
+    <value>Desativar lobbies automáticos</value>
+  </data>
+  <data name="Button.AutomaticOn" xml:space="preserve">
+    <value>Ativar lobbies automáticos</value>
+  </data>
+  <data name="Notify.LeftLobby" xml:space="preserve">
+    <value>saíste do lobby</value>
+  </data>
+  <data name="Notify.LeftRoom" xml:space="preserve">
+    <value>saíste da sala privada</value>
+  </data>
+  <data name="Notify.AutomaticOn" xml:space="preserve">
+    <value>os lobbies automáticos estão ativados</value>
+  </data>
+  <data name="Notify.AutomaticOff" xml:space="preserve">
+    <value>os lobbies automáticos estão desativados</value>
+  </data>
 </root>

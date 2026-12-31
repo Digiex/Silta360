@@ -376,4 +376,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>ルームは不要です。ゲーム内でSystem Linkの対戦をホストするか、探してください。</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>ガイド ボタンのメニュー</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>ゲーム中にガイド ボタンを 2 回押す</value>
+  </data>
 </root>

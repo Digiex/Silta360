@@ -4,9 +4,10 @@
 // writes them to that file:
 //   j ROOM   join the room ROOM, and keep it        l   leave it, and forget it        s   state and memory
 //   E 1 / E 0   original Xbox games carried or left alone (before the game starts)   F PATH   the game id in that executable
+//   m   (development) the menu, as if the Guide button had been pressed twice
 //   a 1 / a 0   automatic lobbies on / off, kept   t   TLS to the first relay alone   q   leave and unload
 //   r URL   add a relay to use in place of the built-in ones, kept        r   the built-in relays again
-//   n 1 / n 0   pop-up notifications on / off, kept
+//   n 1 / n 0   pop-up notifications on / off, kept        m 1 / m 0   the menu behind the Guide button pressed twice, kept
 //   v ROOM   join a room for a visit: not kept, and a game's lobby is left when that game ends
 //   b   read the public directory of hosted games for the next 90 seconds
 // While in a room it carries the console's System Link frames: those the console sends go to the room's peers, and
@@ -146,14 +147,16 @@ typedef uint32_t (*ReceiveCall)(void *context, uint8_t *frame, uint32_t length);
 static struct {
 	hook set, xmit;
 	int watched;
-	// 0: the callbacks are left to the emulator and the plugin carries nothing while its game runs. That is how
-	// releases behave until two consoles have played a match through this (docs/ROADMAP.md, item 10).
+	// 0: the callbacks are left to the emulator and the plugin carries nothing while its game runs ("xbox=0" in
+	// the settings).
 	volatile uint32_t carry;
+	// The emulator holds the callbacks itself: it asked while the plugin had nothing to carry its game into.
+	volatile uint32_t own;
 	volatile ReceiveCall receive; // the emulator's, while it believes it holds the callbacks
 	void *volatile context;
 	uint32_t begins[4]; // how that function starts, to know it is still there
 	uint32_t (*ending)(void); // the system's answer to "is the running title being closed"
-	volatile uint32_t asked, let_go, ended, to_game, taken, sent, title, version;
+	volatile uint32_t asked, let_go, ended, to_game, taken, sent, repeated, title, version;
 	uint32_t read_for;   // the request (asked) whose game was looked up in its executable
 	char name[64];       // the game's name from its executable, UTF-8, "" for none
 	// The player chose "Create a lobby" for the running game. Such a game makes none of the system calls a host
@@ -161,7 +164,7 @@ static struct {
 	int hosts;
 	uint64_t since_ms;     // when the emulator was first seen running
 	uint32_t asked_before; // the requests counted by then
-} emulator;
+} emulator = { .carry = 1 };
 
 // The emulator's receive function takes its own lock, so it can be called from the plugin's threads as well as
 // from the network stack. The game is gone with its title; the function is called only while it is still what
@@ -186,15 +189,44 @@ static uint32_t to_game(uint8_t *frame, uint32_t length)
 	return taken;
 }
 
-// A System Link frame the console sent: copied for the thread that sends it into the room.
-static void carry(const uint8_t *frame, uint32_t length)
+// A frame for the thread that sends into the room.
+static void queue(const uint8_t *frame, uint32_t length)
 {
-	bridge.link_seen++;
 	const uint32_t index = __sync_fetch_and_add(&bridge.next, 1) % SLOTS;
 	bridge.slot[index].length = 0;
 	for (uint32_t i = 0; i < length; i++)
 		bridge.slot[index].bytes[i] = frame[i];
 	bridge.slot[index].length = length;
+}
+
+// A System Link frame the console sent: copied for the thread that sends it into the room.
+static void carry(const uint8_t *frame, uint32_t length)
+{
+	bridge.link_seen++;
+	queue(frame, length);
+}
+
+// An original Xbox game's latest frame to everyone, which is its search for matches, kept to be sent again
+// (search_tick). Written inside the emulator's send call, read on the plugin's thread: sequence is odd meanwhile.
+static struct {
+	volatile uint32_t sequence, length;
+	volatile uint64_t at_ms, directed_ms; // when it was sent, and when the game last sent a frame to one console
+	uint8_t bytes[FRAME_BYTES];
+} search;
+
+static void search_keep(const uint8_t *frame, uint32_t length)
+{
+	if (!(frame[0] & 1)) {
+		search.directed_ms = plat_ms();
+		return;
+	}
+	search.sequence++;
+	__sync_synchronize();
+	memcpy(search.bytes, frame, length);
+	search.length = length;
+	search.at_ms = plat_ms();
+	__sync_synchronize();
+	search.sequence++;
 }
 
 static uint32_t on_transmit(void *context, uint8_t *frame, uint32_t length)
@@ -368,12 +400,21 @@ static int emulator_running(void)
 	return seen && now - seen_ms < LINGER_MS;
 }
 
+static int carrying_wanted(void);
+
 // The emulator asks for the callbacks, or gives them back. The plugin holds the real ones for it.
 static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, void *context, uint32_t unknown)
 {
 	const SetCallbacksCall original = (SetCallbacksCall)(uintptr_t)emulator.set.bridge;
 	if (caller != CALLER_TITLE || !emulator.carry || !emulator_running())
 		return original(caller, transmit, receive, context, unknown);
+	// With automatic lobbies off and no room set there is nothing to carry the game into: the emulator gets the
+	// callbacks as if the plugin were not there, and its game the whole network.
+	if (emulator.own || (receive && !bridge.registered && !carrying_wanted())) {
+		const int32_t status = original(caller, transmit, receive, context, unknown);
+		emulator.own = receive && status == 0;
+		return status;
+	}
 	if (!receive) {
 		emulator.receive = NULL;
 		emulator.let_go++;
@@ -418,6 +459,7 @@ static int32_t on_xmit(uint32_t caller, uint8_t *frame, uint32_t length, uint32_
 		emulator.sent++;
 		game_named(frame, length);
 		carry(frame, length);
+		search_keep(frame, length);
 	}
 	return ((int32_t (*)(uint32_t, uint8_t *, uint32_t, uint32_t, uint32_t))(uintptr_t)emulator.xmit.bridge)(caller, frame,
 		length, fourth, fifth);
@@ -475,8 +517,10 @@ static int emulator_carried(void)
 // The network stack's frame callbacks: one module at a time can hold them, so they are taken only while needed.
 static void callbacks(int on)
 {
-	if (on && emulator_running() && !emulator_carried())
+	if (on && emulator_running() && (!emulator_carried() || emulator.own))
 		on = 0;
+	if (emulator.own)
+		return; // They are the emulator's.
 	if (!on && (emulator.receive || (emulator_carried() && emulator_running())))
 		return; // The game's network card depends on them, or is about to.
 	if (!on) {
@@ -508,11 +552,32 @@ static room *joined;
 
 // An original Xbox executable's own account of its game: the id, the version, and the name as UTF-8 where name
 // is given. 0 for the id when the file is none or cannot be read.
+static char xbox_head[4096]; // the start of the executable last read
+static int32_t xbox_head_bytes;
+
+// The executable last read was built with the network library or the online one, which holds it.
+static int xbox_executable_networked(void)
+{
+	enum { BASE = 0x104, COUNT = 0x160, TABLE = 0x164, ENTRY = 16 };
+	const uint8_t *const h = (const uint8_t *)xbox_head;
+#define LE32(at) ((uint32_t)h[at] | (uint32_t)h[(at) + 1] << 8 | (uint32_t)h[(at) + 2] << 16 | (uint32_t)h[(at) + 3] << 24)
+	if (xbox_head_bytes < 0x180)
+		return 0;
+	const uint32_t count = LE32(COUNT), at = LE32(TABLE) - LE32(BASE);
+#undef LE32
+	for (uint32_t i = 0; i < count && i < 64 && at + (i + 1) * ENTRY <= (uint32_t)xbox_head_bytes; i++) {
+		const char *const library = xbox_head + at + i * ENTRY;
+		if (!memcmp(library, "XNET", 4) || !memcmp(library, "XONLINE", 7))
+			return 1;
+	}
+	return 0;
+}
+
 static uint32_t xbox_executable(const char *path, uint32_t *version, char *name, uint32_t name_bytes)
 {
 	enum { BASE = 0x104, CERTIFICATE = 0x118, ID = 8, NAME = 0x0C, NAME_UNITS = 40, VERSION = 0xAC, END = 0xB0 };
-	static char head[4096];
-	const int32_t got = plat_xenon_read_file(path, head, sizeof head);
+	char *const head = xbox_head;
+	const int32_t got = xbox_head_bytes = plat_xenon_read_file(path, xbox_head, sizeof xbox_head);
 	const uint8_t *const h = (const uint8_t *)head;
 #define LE32(at) ((uint32_t)h[at] | (uint32_t)h[(at) + 1] << 8 | (uint32_t)h[(at) + 2] << 16 | (uint32_t)h[(at) + 3] << 24)
 	if (name && name_bytes)
@@ -561,6 +626,8 @@ static void emulator_tick(void)
 			: "main: an original Xbox game runs: the frame callbacks are left to it");
 		if (!now) {
 			emulator.receive = NULL;
+			search.length = 0;
+			emulator.own = 0; // The system took them back as the title ended.
 			emulator.title = emulator.version = 0;
 			emulator.hosts = 0;
 		}
@@ -584,18 +651,19 @@ static void emulator_tick(void)
 			: "main: the original Xbox game set its network up: its executable could not be read (%08X %u)", (unsigned)id,
 			(unsigned)version);
 	}
-	static uint32_t logged[6];
+	static uint32_t logged[7];
 	static uint64_t logged_ms;
-	const uint32_t counts[6] = { emulator.asked, emulator.let_go, emulator.sent, emulator.to_game, emulator.taken, emulator.ended };
+	const uint32_t counts[7] = { emulator.asked, emulator.let_go, emulator.sent, emulator.to_game, emulator.taken, emulator.ended,
+		emulator.repeated };
 	if (memcmp(counts, logged, sizeof counts) && plat_ms() - logged_ms >= 5000) {
 		memcpy(logged, counts, sizeof counts);
 		logged_ms = plat_ms();
-		plat_log("main: emulator: asked %u, let go %u, ended %u, sent %u, to the game %u (taken %u), game %08X version %u, holds %d",
-			(unsigned)counts[0], (unsigned)counts[1], (unsigned)counts[5], (unsigned)counts[2], (unsigned)counts[3], (unsigned)counts[4],
-			(unsigned)emulator.title, (unsigned)emulator.version, emulator.receive != NULL);
+		plat_log("main: emulator: asked %u, let go %u, ended %u, sent %u (and %u searches repeated), to the game %u (taken %u), game %08X version %u, holds %d",
+			(unsigned)counts[0], (unsigned)counts[1], (unsigned)counts[5], (unsigned)counts[2], (unsigned)counts[6],
+			(unsigned)counts[3], (unsigned)counts[4], (unsigned)emulator.title, (unsigned)emulator.version, emulator.receive != NULL);
 	}
 	if (now)
-		callbacks(emulator_carried());
+		callbacks(emulator_carried() && carrying_wanted());
 	else if (joined && bridge.running)
 		callbacks(1);
 }
@@ -879,6 +947,8 @@ static void roots_load(void)
 
 static char room_name[SILTA_ROOM_NAME_BYTES]; // the kept room, which the player chose
 static uint32_t automatic = 1; // join a lobby of the running game by itself; on unless the player turned it off
+static uint32_t guide_menu = 1; // the Guide button pressed twice opens the plugin's menu; on unless turned off
+static uint64_t guide_owed_ms;  // when it was pressed twice and the menu is still to be shown, 0 otherwise
 // Whether the player has closed, once, the notice of what automatic lobbies share. Until then they do nothing:
 // no lobby is listened in or joined, nothing is listed and no gamertag is sent.
 static uint32_t notice_seen;
@@ -886,6 +956,12 @@ static uint32_t notice_seen;
 static int automatic_on(void)
 {
 	return automatic && notice_seen;
+}
+
+// An original Xbox game could be carried somewhere: into a lobby the player is asked about, or into their room.
+static int carrying_wanted(void)
+{
+	return automatic || room_name[0];
 }
 static uint32_t in_lobby, lobby_title;
 // A host's own lobby the plugin is in (directory.h): its code, the name its host typed, whether the game here is
@@ -998,7 +1074,9 @@ static void settings_load(void)
 		if (!strncmp(line, "notice=", 7))
 			notice_seen = line[7] == '1';
 		if (!strncmp(line, "xbox=", 5))
-			emulator.carry = line[5] == '1';
+			emulator.carry = line[5] != '0';
+		if (!strncmp(line, "guide=", 6))
+			guide_menu = line[6] != '0';
 		if (!strncmp(line, "lang=", 5) && strlen(line + 5) < sizeof language_picked)
 			strcpy(language_picked, line + 5);
 		line = last ? end + 1 : NULL;
@@ -1015,8 +1093,9 @@ static void settings_save(void)
 	strcpy(text + strlen(text), automatic ? "\r\nauto=1\r\n" : "\r\nauto=0\r\n");
 	strcpy(text + strlen(text), notifications ? "notify=1\r\n" : "notify=0\r\n");
 	strcpy(text + strlen(text), notice_seen ? "notice=1\r\n" : "notice=0\r\n");
-	if (emulator.carry)
-		strcpy(text + strlen(text), "xbox=1\r\n");
+	if (!emulator.carry)
+		strcpy(text + strlen(text), "xbox=0\r\n");
+	strcpy(text + strlen(text), guide_menu ? "guide=1\r\n" : "guide=0\r\n");
 	if (language_picked[0]) {
 		strcpy(text + strlen(text), "lang=");
 		strcpy(text + strlen(text), language_picked);
@@ -1398,7 +1477,7 @@ static void directory_tick(void)
 		(unsigned)players, joined || browsing ? "" : " (no relay connection: not sent)");
 	// A host hears when its own lobby stops being hosted, and when the same lobby is hosted again before it closed.
 	static char ended_code[SILTA_CODE_BYTES];
-	if (!hosting && published && published_code[0]) {
+	if (!hosting && published && published_code[0] && !strcmp(lobby_code, published_code)) { // Not one it has left.
 		strcpy(ended_code, published_code);
 		say(STR_Notify_HostingEnded, published_code);
 	} else if (hosting && lobby_code[0] && !strcmp(ended_code, lobby_code)) {
@@ -1532,16 +1611,204 @@ static int lobbies_ask(const directory_lobby *lobbies, int lobby_count, int *pag
 // Every original Xbox game tried starts its network within seconds of starting. Where the emulator has run for a
 // good while and never asked for the frame callbacks, its game has no network on this console: something loaded
 // before it keeps the emulator from them (a plugin that hides the console does). Said once for each game start.
+// Some of these games search once each time the player refreshes the list, and a lobby's members take a moment
+// to connect: such a search would reach nobody. So a searching game's last search is sent into the lobby again
+// every two seconds while the game sends none itself, for a minute or until the game talks to one console, which
+// is a match. Only the game's own frame is repeated; the plugin makes none up. A host's game is left alone.
+static void search_tick(void)
+{
+	enum { REPEAT_MS = 2000, KEEP_MS = 60000 };
+	static uint8_t frame[FRAME_BYTES];
+	static uint64_t sent_ms;
+	if (!xbox_game() || !emulator.receive || emulator.hosts || !joined || lobby_listening || !bridge.running)
+		return;
+	const uint64_t now = plat_ms();
+	const uint32_t before = search.sequence;
+	const uint32_t length = search.length;
+	const uint64_t at = search.at_ms;
+	if ((before & 1) || !length || length > sizeof frame || now - at < REPEAT_MS || now - at > KEEP_MS ||
+		search.directed_ms >= at || now - sent_ms < REPEAT_MS)
+		return;
+	memcpy(frame, search.bytes, length);
+	__sync_synchronize();
+	if (search.sequence != before)
+		return; // Being replaced: the game is searching by itself.
+	sent_ms = now;
+	queue(frame, length);
+	emulator.repeated++;
+}
+
 static void xbox_blocked_tick(void)
 {
 	enum { WAIT_MS = 90000 };
-	static uint64_t told_for;
-	if (!xbox_game() || !automatic_on() || emulator.asked != emulator.asked_before || told_for == emulator.since_ms ||
-		plat_ms() - emulator.since_ms < WAIT_MS)
+	static uint64_t looked_for;
+	static int told;
+	if (told || !xbox_game() || !automatic_on() || emulator.own || emulator.asked != emulator.asked_before ||
+		looked_for == emulator.since_ms || plat_ms() - emulator.since_ms < WAIT_MS)
 		return;
-	told_for = emulator.since_ms;
+	looked_for = emulator.since_ms;
+	// Only a game that has a network at all: its executable lists the libraries it was built with.
+	uint32_t version = 0;
+	if (!xbox_executable("\\??\\D:\\default.xbe", &version, NULL, 0) || !xbox_executable_networked()) {
+		plat_log("main: the original Xbox game never asked for the frame callbacks, and is not known to have a network");
+		return;
+	}
+	told = 1; // Once while the plugin is loaded: it would be the same for every game.
 	plat_log("main: the original Xbox game never asked for the frame callbacks: no network for it on this console");
 	say(STR_Notify_XboxNoNetwork, NULL);
+}
+
+// --- The plugin's menu, opened with the Guide button pressed twice (guide_poll) ---
+//
+// A message box over whatever runs: where the player is, and up to three things to do about it. What it starts
+// for the running game is done by named_tick.
+static int menu_join;            // "Join" chosen for an Xbox 360 game: served as a search of the game's is
+static int menu_xbox_ask;        // an original Xbox game's question is to be asked again
+static uint32_t menu_left_title; // the game whose lobby was left from the menu: in none until the menu says so
+static int execute(const char *command);
+
+// Nonzero while the menu or its keyboard is on screen or about to be.
+static int menu_tick(void)
+{
+	enum { NOTHING, MENU, ROOM };
+	enum { LEAVE, JOIN, XBOX_ASK, PRIVATE_ROOM, AUTOMATIC };
+	enum { RETRY_MS = 400, OWED_MS = 4000, LOBBIES = 12 };
+	static int asking, actions[ASK_BUTTONS], made;
+	static uint32_t asked_title;
+	static uint64_t room_owed_ms, retry_ms;
+	const uint64_t now = plat_ms();
+	const uint32_t title = running_title();
+	if (asking) {
+		char typed[SILTA_ROOM_NAME_BYTES * 3] = "";
+		if (title != asked_title && ask_waiting())
+			ask_abandon(); // The system may have taken the dialog down with the title.
+		const int answer = ask_poll(typed, sizeof typed);
+		if (answer == ASK_PENDING)
+			return 1;
+		const int was = asking;
+		asking = NOTHING;
+		if (was == ROOM && answer == 0 && typed[0]) {
+			// As from an app: the room is kept. As much of a long name as a room's name takes, whole characters.
+			char command[SILTA_REQUEST_BYTES] = "j ";
+			size_t length = strlen(typed);
+			while (length >= SILTA_ROOM_NAME_BYTES || (length && ((unsigned char)typed[length] & 0xC0) == 0x80))
+				length--;
+			typed[length] = 0;
+			strcpy(command + 2, typed);
+			(void)execute(command);
+		}
+		if (was != MENU || answer < 0 || answer >= made)
+			return 0;
+		plat_log("main: menu: choice %d", actions[answer]);
+		if (actions[answer] == LEAVE) {
+			if (room_name[0]) {
+				(void)execute("l");
+				say(STR_Notify_LeftRoom, NULL);
+			} else {
+				char closed[DIRECTORY_CODE_BYTES];
+				const int own = lobby_own;
+				strcpy(closed, lobby_code);
+				leave();
+				emulator.hosts = 0;
+				menu_left_title = title;
+				if (own)
+					say(STR_Notify_LobbyClosed, closed);
+				else
+					say(STR_Notify_LeftLobby, NULL);
+			}
+		} else if (actions[answer] == JOIN) {
+			menu_left_title = 0;
+			menu_join = 1;
+		} else if (actions[answer] == XBOX_ASK) {
+			menu_left_title = 0;
+			menu_xbox_ask = 1;
+		} else if (actions[answer] == PRIVATE_ROOM) {
+			room_owed_ms = now;
+			retry_ms = now + RETRY_MS; // The system is still closing the menu.
+		} else if (actions[answer] == AUTOMATIC) {
+			automatic = !automatic;
+			settings_save();
+			say(automatic ? STR_Notify_AutomaticOn : STR_Notify_AutomaticOff, NULL);
+		}
+		return room_owed_ms != 0;
+	}
+	if (room_owed_ms) {
+		if (now - room_owed_ms > OWED_MS) {
+			room_owed_ms = 0;
+		} else if (now >= retry_ms) {
+			if (ask_text("Silta360", str(STR_Box_MenuRoomName), room_visit ? "" : room_name)) {
+				retry_ms = now + RETRY_MS;
+			} else {
+				asking = ROOM;
+				asked_title = title;
+				room_owed_ms = 0;
+			}
+		}
+		return 1;
+	}
+	if (!guide_owed_ms)
+		return 0;
+	if (now - guide_owed_ms > OWED_MS || !guide_menu) {
+		guide_owed_ms = 0;
+		return 0;
+	}
+	if (now < retry_ms)
+		return 1;
+	if (ask_waiting()) { // A question of the plugin's own is up: that one first.
+		guide_owed_ms = 0;
+		return 0;
+	}
+	static char text[ASK_TEXT_CHARS * 3 + 1], first[ASK_BUTTON_CHARS * 3 + 1];
+	const char *buttons[ASK_BUTTONS];
+	char others[12], room[49];
+	buffer digits = { others, 0, sizeof others - 1, 0 };
+	const int in_room = joined && !lobby_listening;
+	put_number(&digits, in_room ? (uint32_t)room_connected(joined) : 0);
+	others[digits.length] = 0;
+	made = 0;
+	if (in_room && room_name[0] && !room_visit) {
+		strncpy(room, room_name, sizeof room - 1);
+		room[sizeof room - 1] = 0;
+		(void)str_format(text, sizeof text, str(STR_Box_MenuRoom), room, others);
+		actions[made] = LEAVE;
+		buttons[made++] = str(STR_Button_LeaveRoom);
+	} else if (in_room) {
+		(void)str_format(text, sizeof text, str(lobby_code[0] ? STR_Box_MenuLobbyCode : STR_Box_MenuLobby),
+			lobby_code[0] ? lobby_code : others, others);
+		actions[made] = LEAVE;
+		buttons[made++] = str(STR_Button_LeaveLobby);
+	} else {
+		(void)str_format(text, sizeof text, str(STR_Box_MenuNone), NULL, NULL);
+		if (title && automatic_on() && !room_name[0] && xbox_game()) {
+			actions[made] = XBOX_ASK;
+			buttons[made++] = str(STR_Button_JoinOrCreate);
+		} else if (title && automatic_on() && !room_name[0] && !game_hosts() && browsing) {
+			static directory_lobby lobbies[LOBBIES];
+			const int hosted = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
+			char number[12];
+			buffer count = { number, 0, sizeof number - 1, 0 };
+			put_number(&count, (uint32_t)hosted);
+			number[count.length] = 0;
+			if (hosted > 0) {
+				(void)str_format(first, sizeof first, str(hosted == 1 ? STR_Button_JoinLobby : STR_Button_JoinLobbies), number, NULL);
+				actions[made] = JOIN;
+				buttons[made++] = first;
+			}
+		}
+	}
+	actions[made] = PRIVATE_ROOM;
+	buttons[made++] = str(STR_Button_PrivateRoom);
+	actions[made] = AUTOMATIC;
+	buttons[made++] = str(automatic ? STR_Button_AutomaticOff : STR_Button_AutomaticOn);
+	if (ask_choice("Silta360", text, buttons, made)) {
+		retry_ms = now + RETRY_MS; // The Guide is still closing: asked again in a moment.
+		return 1;
+	}
+	plat_log("main: menu shown");
+	guide_owed_ms = 0;
+	asking = MENU;
+	asked_title = title;
+	return 1;
 }
 
 static void named_tick(void)
@@ -1576,8 +1843,22 @@ static void named_tick(void)
 	}
 	// In a private room of the player's own choosing, with a game running: see below.
 	const int private = automatic_on() && room_name[0] && !room_visit && joined && !in_lobby && title;
-	const int fresh = count != seen;
+	// "Join" from the menu is served as a search of the game's is.
+	const int fresh = count != seen || menu_join;
 	seen = count;
+	if (menu_join) {
+		menu_join = 0;
+		quiet_until_ms = 0;
+	}
+	if (menu_xbox_ask) {
+		menu_xbox_ask = 0;
+		if (xbox)
+			xbox_step = X_ASK;
+	}
+	if (!title)
+		menu_left_title = 0;
+	if (menu_tick())
+		return;
 	if (notice_tick())
 		return;
 
@@ -1812,7 +2093,8 @@ static void named_tick(void)
 		leave();
 		in_someones = 0;
 	}
-	if (hosting && !declined && !asking && !in_someones && now >= retry_ms) {
+	const int left = menu_left_title == title; // Left from the menu: nothing by itself until the menu says so.
+	if (hosting && !declined && !asking && !in_someones && now >= retry_ms && !left) {
 		char suggestion[DIRECTORY_LABEL_BYTES];
 		lobby_default_label(suggestion, sizeof suggestion);
 		if (ask_text("Silta360", str(STR_Box_NameLobby), suggestion)) {
@@ -1835,7 +2117,7 @@ static void named_tick(void)
 	// and would otherwise never get to a lobby that a host opened in the meantime.
 	const int alone_in_shared = joined && in_lobby && !lobby_listening && !lobby_code[0] && !room_connected(joined);
 	if ((fresh || ask_again) && !hosting && !asking && !lobby_code[0] && (!joined || lobby_listening || alone_in_shared) &&
-		now >= quiet_until_ms && browsing) {
+		now >= quiet_until_ms && browsing && !left) {
 		if (!ask_again) {
 			lobby_count = directory_lobbies(browsing, plat_unix_time(), title, lobbies, LOBBIES);
 			page = 0;
@@ -1869,7 +2151,7 @@ static void named_tick(void)
 			}
 		}
 	}
-	lobby_hold = asking != NOTHING || now < quiet_until_ms || (hosting && !lobby_own && !in_someones);
+	lobby_hold = asking != NOTHING || now < quiet_until_ms || (hosting && !lobby_own && !in_someones) || left;
 }
 
 // A visit to a game's lobby is for that game: it is left when the game, once started, ends. The game is the one
@@ -1917,7 +2199,7 @@ static int32_t control_request(const char *command)
 	if (!command || !command[0] || strlen(command) >= sizeof request_text)
 		return SILTA_REQUEST_BAD;
 	// Apps choose rooms; unloading and the test commands are for development builds' network port.
-	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'i' && command[0] != 'b' && command[0] != 'v' && command[0] != 'g')
+	if (command[0] != 'j' && command[0] != 'l' && command[0] != 'a' && command[0] != 'r' && command[0] != 'n' && command[0] != 'i' && command[0] != 'b' && command[0] != 'v' && command[0] != 'g' && command[0] != 'm')
 		return SILTA_REQUEST_BAD;
 	if (!__sync_bool_compare_and_swap(&request_state, 0, 1))
 		return SILTA_REQUEST_BUSY;
@@ -1992,6 +2274,8 @@ static void state_publish(void)
 	strcpy(next.lobby_label, lobby_label);
 	next.lobby_own = (uint32_t)lobby_own;
 	next.notifications = notifications;
+	next.guide_menu = guide_menu;
+	next.guide_menu_known = 1;
 	if (browsing) {
 		static directory_game games[SILTA_GAMES];
 		const int64_t now = plat_unix_time();
@@ -2102,7 +2386,8 @@ static int execute(const char *command)
 		static char name[64];
 		uint32_t version = 0;
 		const uint32_t id = xbox_executable(command + 2, &version, name, sizeof name);
-		plat_log("main: test file %s: game %08X version %u \"%s\"", command + 2, (unsigned)id, (unsigned)version, name);
+		plat_log("main: test file %s: game %08X version %u \"%s\", network library %d", command + 2, (unsigned)id,
+			(unsigned)version, name, xbox_executable_networked());
 	}
 	if (command[0] == 'S') // Development: as if the game had sent a System Link search.
 		bridge.link_seen++;
@@ -2189,6 +2474,15 @@ static int execute(const char *command)
 		notifications = command[2] == '1';
 		settings_save();
 	}
+	// The menu behind the Guide button pressed twice, on or off, kept.
+	if (command[0] == 'm' && command[1] == ' ') {
+		guide_menu = command[2] == '1';
+		settings_save();
+	}
+#ifdef SILTA_DEV_PORT
+	if (command[0] == 'm' && !command[1]) // Development: as if the Guide button had been pressed twice.
+		guide_owed_ms = plat_ms();
+#endif
 	// The player closed the notice in an app.
 	if (command[0] == 'i' && command[1] == ' ') {
 		notice_seen = command[2] == '1';
@@ -2271,6 +2565,117 @@ static int dev_command(char *command, uint32_t bytes, uint32_t wait_ms)
 }
 #endif
 
+// --- The Guide button pressed twice opens the plugin's own menu ---
+//
+// The first press opens the Guide and the second closes it, as ever. The system says whether its interface is up
+// and whether the Guide button brought it up. The pads are read the way the system itself reads them, from the
+// input driver with each pad's device handle: the reading apps get has the Guide button taken out, and the one
+// system callers get starts a quarter of a second after the Guide came up. The button pressed again within DOUBLE_MS of the Guide coming up is the double press; the Guide then
+// closes by itself, which takes it about two seconds from when it came up, and the menu is shown after it.
+// A press is over in a tenth of a second, so the button has a thread of its own that does nothing else: the
+// plugin's command loop can be busy for longer than that.
+static volatile uint32_t guide_pressed_twice, guide_stop, guide_running;
+
+static void guide_poll(void)
+{
+	enum { ORDINAL_BY_GUIDE = 0x2EA, ORDINAL_DEVICE = 0x208, ORDINAL_READ = 0x1E6, GUIDE = 0x0400, PADS = 4, DOUBLE_MS = 700,
+		CLOSED_MS = 5000 };
+	static uint32_t (*by_guide)(void);
+	static int32_t (*device_of)(uint32_t user, uint32_t kind, uint32_t *device);
+	static int32_t (*read_pad)(uint32_t device, uint32_t *packet, void *pad, uint32_t *fresh);
+	static int looked, up, counted, released, pressed;
+	static uint64_t up_ms;
+	if (!looked) {
+		HANDLE xam = 0, kernel = 0;
+		void *flag = NULL, *device = NULL, *read = NULL;
+		looked = 1;
+		if (XexGetModuleHandle("xam.xex", &xam) == 0 && XexGetModuleHandle("xboxkrnl.exe", &kernel) == 0 &&
+			NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_BY_GUIDE, &flag)) &&
+			NT_SUCCESS(XexGetProcedureAddress(xam, ORDINAL_DEVICE, &device)) &&
+			NT_SUCCESS(XexGetProcedureAddress(kernel, ORDINAL_READ, &read)) && flag && device && read) {
+			by_guide = (uint32_t (*)(void))flag;
+			device_of = (int32_t (*)(uint32_t, uint32_t, uint32_t *))device;
+			read_pad = (int32_t (*)(uint32_t, uint32_t *, void *, uint32_t *))read;
+		} else {
+			plat_log("main: the Guide button cannot be watched on this system");
+		}
+	}
+	if (!guide_menu || !by_guide)
+		return;
+	const uint64_t now = plat_ms();
+	const int active = XamIsUIActive() != 0;
+	if (active && !up) {
+		up = 1;
+		up_ms = now;
+		counted = released = pressed = 0;
+	}
+	if (active && !counted && now - up_ms < DOUBLE_MS && !ask_waiting() && by_guide()) {
+		counted = 1;
+#ifdef SILTA_DEV_PORT
+		plat_log("guide: opened by the button, seen %u ms after the interface came up", (unsigned)(now - up_ms));
+#endif
+	}
+	if (active && counted && now - up_ms < DOUBLE_MS) {
+		int down = 0;
+		for (uint32_t pad = 0; pad < PADS; pad++) {
+			uint32_t device = 0, packet = 0, fresh = 0;
+			struct {
+				uint16_t buttons;
+				uint8_t rest[30];
+			} state;
+			memset(&state, 0, sizeof state);
+			if (device_of(pad, 0, &device) >= 0 && read_pad(device, &packet, &state, &fresh) >= 0 && (state.buttons & GUIDE))
+				down = 1;
+		}
+		if (!down)
+			released = 1;
+		else if (released && !pressed) {
+			pressed = 1;
+#ifdef SILTA_DEV_PORT
+			plat_log("guide: the button again, %u ms after the interface came up", (unsigned)(now - up_ms));
+#endif
+		}
+	}
+	if (!active && up) {
+		up = 0;
+#ifdef SILTA_DEV_PORT
+		plat_log("guide: the interface went after %u ms (by the button %d, released %d, pressed again %d)",
+			(unsigned)(now - up_ms), counted, released, pressed);
+#endif
+		if (counted && pressed && now - up_ms < CLOSED_MS)
+			guide_pressed_twice = 1;
+	}
+}
+
+static void guide_run(void *context)
+{
+	enum { POLL_MS = 20, OFF_MS = 250 };
+	(void)context;
+	while (!guide_stop) {
+		guide_poll();
+		plat_sleep(guide_menu ? POLL_MS : OFF_MS);
+	}
+	guide_running = 0;
+}
+
+// On the command loop's thread: starts the watch once, and takes what it saw.
+static void guide_tick(void)
+{
+	static int tried;
+	if (!tried && guide_menu) {
+		tried = 1;
+		guide_running = 1;
+		if (plat_thread_light(guide_run, NULL)) {
+			guide_running = 0;
+			plat_log("main: the Guide button is not watched: no thread for it");
+		}
+	}
+	if (guide_pressed_twice) {
+		guide_pressed_twice = 0;
+		guide_owed_ms = plat_ms();
+	}
+}
+
 // The command loop, on a thread of its own, on hardware thread 4: hardware thread 2 gets no time while a system
 // dialog waits for the player (a title update prompt as a game starts, for one).
 static void control_run(void *context)
@@ -2297,6 +2702,7 @@ static void control_run(void *context)
 		else
 #endif
 			plat_sleep(TICK_MS);
+		guide_tick();
 		// First, before anything that can take seconds: the emulator asks for the callbacks once.
 		emulator_tick();
 		// Loaded from a launcher's slot, the plugin starts before the network does, so this is tried until it
@@ -2328,6 +2734,7 @@ static void control_run(void *context)
 			update_tick();
 		if (running && started) {
 			xbox_blocked_tick();
+			search_tick();
 			named_tick();
 			directory_tick(); // Before the lobby's: a host that stopped says so while its room is still there.
 			lobby_tick();
@@ -2343,6 +2750,9 @@ static void control_run(void *context)
 		state_publish();
 	}
 	callbacks(0);
+	guide_stop = 1;
+	for (int waited = 0; guide_running && waited < 20; waited++)
+		plat_sleep(50);
 #ifdef SILTA_DEV_PORT
 	if (dev_socket >= 0)
 		(void)NetDll_closesocket(CALLER_SYSTEM, dev_socket);

@@ -36,6 +36,9 @@ public sealed class SiltaState
     public bool Notifications = true;
     public bool HasNotifications; // false with a plugin older than the setting
     public bool HasLanguage; // the same
+    // The plugin's own menu, opened with the Guide button pressed twice.
+    public bool GuideMenu = true;
+    public bool HasGuideMenu; // false with a plugin older than the menu
     public bool HasGames; // false with a plugin older than the directory
     public bool Browsing;
     public List<SiltaGame> Games = new();
@@ -97,7 +100,8 @@ public static class Silta
     const int NoticeEnd = NamesEnd + 4;
     const int UnreachableEnd = NoticeEnd + 4;
     // Then this build's version, the newer release's and the language picked.
-    const int StateBytes = UnreachableEnd + 16 + 16 + 12;
+    const int LanguageEnd = UnreachableEnd + 16 + 16 + 12;
+    const int StateBytes = LanguageEnd + 8;
     const int LoadedAlready = 1;
 
     // SILTA_NATIVE names the DLL where the host looks for it: beside the app, or in a dashboard plugin's folder.
@@ -176,7 +180,12 @@ public static class Silta
         state.Automatic = Word(raw, 10) != 0;
         if (Word(raw, 0) >= NoticeEnd)
             state.NoticeSeen = Word(raw, NamesEnd / 4) != 0;
-        state.HasLanguage = Word(raw, 0) >= StateBytes;
+        state.HasLanguage = Word(raw, 0) >= LanguageEnd;
+        if (Word(raw, 0) >= StateBytes)
+        {
+            state.GuideMenu = Word(raw, LanguageEnd / 4) != 0;
+            state.HasGuideMenu = Word(raw, LanguageEnd / 4 + 1) != 0;
+        }
         if (Word(raw, 0) >= UnreachableEnd)
             state.Unreachable = (int)Math.Min(Word(raw, NoticeEnd / 4), 16u);
         state.InLobby = Word(raw, 11) != 0;
@@ -275,6 +284,7 @@ public static class Silta
     public const int RelayMax = 63;
     public static bool AddRelay(string url) => Request("r " + url);
     public static bool SetNotifications(bool on) => Request(on ? "n 1" : "n 0");
+    public static bool SetGuideMenu(bool on) => Request(on ? "m 1" : "m 0");
     // The language of the plugin's texts, kept for the page's too; "" goes back to the console's.
     public static bool SetLanguage(string code) => Request(code.Length > 0 ? "g " + code : "g");
     // Has the plugin read the public directory of hosted games for the next minute and a half.

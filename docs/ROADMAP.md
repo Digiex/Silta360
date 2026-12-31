@@ -312,14 +312,36 @@ Then the build, in this order:
   a lobby created, listed and still listed after the two minutes at which an idle lobby is left; a lobby
   joined from the list; Play offline; the same game started over itself (not asked again, lobby kept); and
   with no profile signed in, where the game starts as usual and the lobby gets the name used without a
-  gamertag. Not tried: a match played in a lobby made this way, a game with two executables, a retail console
-  (see "A console where it cannot work").
+  gamertag. Not tried: a game with two executables.
 
-  Carrying these games is still off unless the settings say `xbox=1`: the open points above (the game's own
-  internet traffic, the end of a game) and a retail console's test come first.
-- [ ] **Searchers.** Keep the last search and repeat it into the lobby every two seconds while it is joined,
-  for the game that searches once per refresh and for members who join later. Only real frames are repeated;
-  the plugin makes none up.
+  On a retail console with no boot-time plugin that switches the emulator's network off (2026-12-31): the
+  question came over the game, a lobby was created and listed, a PC joined it by its code with xemu behind
+  `silta.exe`, and a match hosted on the console was listed in xemu, joined and played; no frame was dropped.
+  Ten starts and exits of the game, with about a hundred made-up broadcast frames a second arriving from a
+  room all the while, each came back to the dashboard.
+
+  Carrying these games is on. `xbox=0` in the settings turns it off. With automatic lobbies off and no private
+  room, the emulator's request for the callbacks is passed to the system and the emulator holds them itself,
+  as without the plugin, until it is left; nothing is carried then.
+- [x] **Searchers.** A searching game's last broadcast is kept and sent into the lobby or room again every two
+  seconds while the game sends none itself, for a minute or until the game talks to one console. For the game
+  that searches once per refresh and for members who connect a moment later. Only the game's own frame is
+  repeated; the plugin makes none up, and a host's game is left alone. Seen on a development console with a
+  game that searches every two seconds or so by itself: the gaps were filled and a PC in the room got the
+  frames. Not tried: a game that searches once.
+- [x] **The menu on the Guide button.** Two presses of the Guide button within 0.7 seconds: the Guide opens
+  and closes as ever, and the plugin's menu follows, over Xbox 360 games, original Xbox games and the
+  dashboard. It tells the lobby or room and the players connected, and offers to leave, to join a hosted lobby
+  (for an original Xbox game: the question again), to enter a private room, and to turn automatic lobbies off
+  or on. A lobby left this way is not joined again while the same title runs. The setting `guide=0`, or
+  **Guide button menu** in the app, turns it off; the button is then not looked at.
+
+  The system tells whether its interface is up and whether the Guide button brought it up; the second press is
+  read from the pads through the input driver, on a thread that does nothing else, since a press lasts a tenth
+  of a second. Measured on a development console: presses 0.1 to 0.45 seconds apart open the menu, about two
+  seconds after the first, when the Guide has closed itself; presses 0.8 seconds apart and a single press do
+  not. After two presses 0.05 seconds apart the Guide stayed open, and the menu comes only if the player closes
+  it within five seconds.
 - [ ] **Hosts without the question.** For a PC program, which cannot ask over the game: hand a member's search
   to the game and see whether it answers (the same test from the wire).
 - [x] **Two players.** One game, hosted in the emulator on a development console with the plugin standing in,
@@ -343,7 +365,10 @@ Then the build, in this order:
   names what it does as the emulator loads: it disables the call that tells the emulator whether a network
   cable is connected, so the game's network card never comes up. Its settings file has no switch for that.
   Silta360 does not undo another plugin's changes; on such a console these games have no network with or
-  without it. Not tried: a retail console without such a plugin.
+  without it. With that plugin not loaded, the same console carried the game (above).
+
+  The notification is sent once while the plugin is loaded, and only for a game whose executable is linked
+  against the original Xbox network library: a game without System Link says nothing.
 - [ ] Guide, list of tested games, release.
 
 What this adds to item 8 (the PC program): the frame test, the id from the frame, the kept search and the

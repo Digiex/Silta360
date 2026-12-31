@@ -550,6 +550,9 @@ public sealed partial class SiltaView : UserControl
         if (state.HasNotifications)
             Row(Strings.Get("Settings.Notifications"), Strings.Get("Settings.Notifications.Text"), OnOff(state.Notifications),
                 () => { Take(silta.SetNotifications(!state.Notifications)); return Task.CompletedTask; });
+        if (state.HasGuideMenu)
+            Row(Strings.Get("Settings.GuideMenu"), Strings.Get("Settings.GuideMenu.Text"), OnOff(state.GuideMenu),
+                () => { Take(silta.SetGuideMenu(!state.GuideMenu)); return Task.CompletedTask; });
         if (slot == Silta.SlotOn || slot == Silta.SlotOff)
             Row(Strings.Get("Settings.Slot"), Strings.Get("Settings.Slot.Text"), OnOff(slot == Silta.SlotOn), () => ToggleSlot(slot == Silta.SlotOn));
         if (state.HasLanguage)

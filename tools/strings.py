@@ -26,7 +26,7 @@ GAMERTAG, CODE, ROOM, ROOM_SHOWN, ROOM_BOX = 15, 5, 79, 14, 48
 ARGUMENTS = {'Notify.PlayerConnectedLobby': GAMERTAG, 'Notify.PlayerConnected': GAMERTAG,
     'Notify.PlayerDisconnectedLobby': GAMERTAG, 'Notify.PlayerDisconnected': GAMERTAG, 'Notify.InRoom': ROOM,
     'Button.StayInRoom': ROOM_SHOWN, 'Box.PrivateRoom': ROOM_BOX, 'Text.PlayersLobby': GAMERTAG,
-    'Button.JoinLobbies': 2}
+    'Button.JoinLobbies': 2, 'Box.MenuRoom': ROOM_BOX, 'Box.MenuLobby': 2}
 # Lobby names travel as UTF-8 in 31 bytes; "a player" stands where a gamertag does.
 BYTES = {'Text.PlayersLobby': 31, 'Text.MyLobby': 31}
 UNITS = {'Text.APlayer': GAMERTAG}

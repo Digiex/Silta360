@@ -430,4 +430,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>Sobe ne potrebuješ: gosti ali poišči igro System Link v svoji igri.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Meni gumba Guide</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>V igri dvakrat pritisni Guide</value>
+  </data>
 </root>

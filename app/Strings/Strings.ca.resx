@@ -394,4 +394,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>No et cal cap sala: crea o cerca una partida System Link al teu joc.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>Menú del botó Guia</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>Prem Guia dues vegades en un joc</value>
+  </data>
 </root>

@@ -376,4 +376,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>방은 필요 없습니다. 게임에서 System Link 매치를 호스트하거나 찾으세요.</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>가이드 버튼 메뉴</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>게임 중 가이드 버튼 두 번 누르기</value>
+  </data>
 </root>

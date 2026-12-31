@@ -376,4 +376,10 @@
   <data name="Guide.Sub" xml:space="preserve">
     <value>不需要房間：在遊戲裡主持或搜尋 System Link 對戰即可。</value>
   </data>
+  <data name="Settings.GuideMenu" xml:space="preserve">
+    <value>導覽鈕選單</value>
+  </data>
+  <data name="Settings.GuideMenu.Text" xml:space="preserve">
+    <value>在遊戲中按兩次導覽鈕</value>
+  </data>
 </root>
