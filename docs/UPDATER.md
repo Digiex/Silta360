@@ -4,7 +4,7 @@ The app updates itself from the project's newest release on GitHub: one row in t
 about restarting. Before it, a release had to be unzipped over the old files on a PC. In Silverdash360 the
 plugin is updated by the dashboard's store, and the row opens the store's page.
 
-The files' part is the Xbox 360 ADK's updater (`AppUpdater` and `ReleaseDownloader`, from kit 1.5.0; the kit's
+The files' part is the Xbox 360 ADK's updater (`AppUpdater` and `ReleaseDownloader`, from kit 1.5.1; the kit's
 own documentation describes them). Silta360's code is the Update part of `app/Shared/SiltaView.axaml.cs` (what
 the player sees), `app/Shared/Updater.cs` (versions, the notes, the skipped version),
 `app/Silta360.App/ConsoleLauncher.cs` (the console app's use of the kit's updater) and `tests/updater` (tests

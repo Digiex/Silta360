@@ -1,4 +1,4 @@
-<Project Sdk="Adk360.Sdk/1.5.0">
+<Project Sdk="Adk360.Sdk/1.5.1">
   <!-- Built with the Xbox 360 ADK's NuGet packages, which the SDK named above brings in: no clone of the kit is
        needed. Build the native parts first (build_xenon.sh): they are taken from ..\..\out. A Release build is
        compiled ahead of time, from app.aotprofile beside this file (docs/BUILDING.md says how it is recorded). -->
