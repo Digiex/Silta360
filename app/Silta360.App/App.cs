@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Adk360.Controls;
 using Adk360.Platform;
 using Avalonia;
@@ -23,7 +24,7 @@ public static class Program
     public static int Main(string[] args)
     {
         SplashScreen.Hold(maxSeconds: 60);
-        // An update that was cut short is finished before anything else reads the folder.
+        // What became of an update: the console may be restarting for it.
         if (!ConsoleLauncher.StartUpdate())
             return 0;
         Languages.CanShow = Fonts.CanShow;
@@ -32,10 +33,13 @@ public static class Program
         {
             var view = new SiltaView(Silta.PluginFile, null, new ConsoleLauncher(), new Rooms(Path.Combine(AppContext.BaseDirectory, Rooms.FileName)));
             view.EnsureLoaded();
-            // One whose last step waits for the app to end: the app starts again as the new version.
-            if (ConsoleLauncher.Waiting)
-                Dispatcher.UIThread.Post(ConsoleLauncher.Finish, DispatcherPriority.Background);
             Dispatcher.UIThread.Post(SplashScreen.Dismiss, DispatcherPriority.Background);
+            // An update that was cut short, or a version that is new to this folder: the app may start again for it.
+            XboxApp.FirstPresented += () => Task.Run(() =>
+            {
+                if (ConsoleLauncher.SettleIn())
+                    Dispatcher.UIThread.Post(AppUpdater.Restart);
+            });
             return view;
         }, Fonts.Use);
     }

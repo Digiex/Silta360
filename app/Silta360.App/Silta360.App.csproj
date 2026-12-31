@@ -1,4 +1,4 @@
-<Project Sdk="Adk360.Sdk/1.4.0">
+<Project Sdk="Adk360.Sdk/1.5.0">
   <!-- Built with the Xbox 360 ADK's NuGet packages, which the SDK named above brings in: no clone of the kit is
        needed. Build the native parts first (build_xenon.sh): they are taken from ..\..\out. A Release build is
        compiled ahead of time, from app.aotprofile beside this file (docs/BUILDING.md says how it is recorded). -->
@@ -11,6 +11,8 @@
     <!-- What the console's lists show for the app: the site's icon (site\touch-icon.png) at 64 by 64. -->
     <Adk360TitleIcon>icon.png</Adk360TitleIcon>
     <!-- One file: the assemblies and their compiled images all go into default.xex. -->
+    <!-- updater\updater.xex and updater\planner.dll in the package: the kit's updater (docs/UPDATER.md). -->
+    <Adk360Updater>true</Adk360Updater>
     <Adk360SingleFile Condition="'$(Adk360SingleFile)' == ''">true</Adk360SingleFile>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- The certificate authorities covers are fetched with (Mozilla's, PEM), packaged as ssl\cert.pem, where the
@@ -26,7 +28,7 @@
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
     <AvaloniaXaml Include="..\Shared\*.axaml" Link="Shared\%(Filename)%(Extension)" />
     <None Include="$(SiltaCertificates)" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" Visible="false" Condition="Exists('$(SiltaCertificates)')" />
-    <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex;$(SiltaOut)update.xex"
+    <None Include="$(SiltaOut)siltaload.dll;$(SiltaOut)siltaload.relocs;$(SiltaOut)silta360.xex"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(SiltaFonts)Avalonia\NotoSans??-Avalonia.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(SiltaFonts)NotoSans??-OFL.txt" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />

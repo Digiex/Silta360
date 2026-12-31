@@ -4,9 +4,11 @@ The app updates itself from the project's newest release on GitHub: one row in t
 about restarting. Before it, a release had to be unzipped over the old files on a PC. In Silverdash360 the
 plugin is updated by the dashboard's store, and the row opens the store's page.
 
-The code is `app/Shared/Updater.cs` (the lookup, the download, the swap), the Update part of
-`app/Shared/SiltaView.axaml.cs` (what the player sees), `app/Silta360.App/ConsoleLauncher.cs` (the console
-app's part), `src/move.c` and `src/finish.c` (two small native pieces), and `tests/updater` (tests on a PC).
+The files' part is the Xbox 360 ADK's updater (`AppUpdater` and `ReleaseDownloader`, from kit 1.5.0; the kit's
+own documentation describes them). Silta360's code is the Update part of `app/Shared/SiltaView.axaml.cs` (what
+the player sees), `app/Shared/Updater.cs` (versions, the notes, the skipped version),
+`app/Silta360.App/ConsoleLauncher.cs` (the console app's use of the kit's updater) and `tests/updater` (tests
+of the page's part on a PC).
 
 ## What the player sees
 
@@ -27,8 +29,8 @@ app's part), `src/move.c` and `src/finish.c` (two small native pieces), and `tes
    plugin goes on as the old one until the console is next started; the row then reads "Restart the console to
    finish" and asks the same question when chosen.
 5. **When it fails**, the heading says what failed in one sentence (GitHub not reached, the download not what
-   the release says it is, no room on the drive, a file that could not be replaced), and the files are as they
-   were.
+   the release says it is, no room on the drive, a file that could not be replaced). Up to the last step, the
+   files' moves, nothing of the installed version has been touched.
 
 The question is also asked, once, whenever the console plugin that is loaded is older than the package beside
 the app: the loaded plugin's version is in the state apps read (`version` in `src/control.h`), the package's is
@@ -61,59 +63,50 @@ loses its settings once.
 
 ## Finding the release
 
-`https://api.github.com/repos/Digiex/Silta360/releases/latest`, read as JSON: the tag is the version
-(`v1.2.0`), `body` the notes, and of the assets the one named `Silta360-VERSION.zip` is taken, with its `url`,
-`size` and `digest` (`sha256:...`). A draft, a pre-release, a tag that is no version, a version that is not
-newer, a release without that asset or without its SHA-256 are not offered. The asset is fetched from its API
-address with `Accept: application/octet-stream`.
+The kit's `ReleaseDownloader` asks `https://api.github.com/repos/Digiex/Silta360/releases/latest` and reads it
+as JSON: the tag is the version (`v1.2.0`), `body` the notes, and of the assets the one named
+`Silta360-VERSION.zip` is taken (not `Silta360-Silverdash-VERSION.zip`), with its address, `size` and `digest`
+(`sha256:...`). A pre-release, a tag that is no version, a version that is not newer and a release without
+that asset are not offered; one without a size or a SHA-256 is refused.
 
-For trying an update without publishing one, a file `update.txt` beside the app holds another address for
-that JSON. `tools/package.py` refuses to package one.
+For trying an update without publishing one, a file `update.txt` beside the app holds an address to ask in
+place of `https://api.github.com`; the rest of the path is the same. `tools/package.py` refuses to package one.
 
 ## Installing (the standalone app)
 
-Everything happens in the app's folder, on its drive, so every file is put in place by a rename.
+Everything happens in the app's folder, on its drive.
 
-1. **Download** into `_update\release.zip`, written as it arrives with the SHA-256 computed on the way. A
-   download that is shorter, longer or has another SHA-256 than the release says is deleted.
-2. **Unpack** into `_update\files`. Refused as a whole: a path with `..`, a drive or a leading slash or a
-   backslash; a name over 42 characters (the drive's limit); more than 400 files or 96 MB; a zip without
-   `default.xex`, `silta360.xex` and `files.txt` (the other package's zip lacks the first); a zip that
-   carries one of the files in step 5 or writes into the updater's own folders.
-3. **The journal.** `updating.txt` is written in the app's folder: every path to be placed (`+ path`), every
-   file of the old version the new one does not have (`- path`, from the old `files.txt`), then `#end`. It is
-   there from before the first rename until after the last.
-4. **The swap.** For each path: the file in place is moved into `bak\`, the new one into its place.
-   `silta360.xex` and `default.xex` go last. Each step looks at what is there, so the swap can be taken up
-   again from any point it was cut at.
-5. **Kept as they are**, never in a package and never touched: `silta360.ini`, `rooms.txt`, `update.txt`,
-   `update-skip.txt`, the journal and `installed.txt`; the folders `covers`, `shaders` and `tmp`.
-6. **Done.** The new version's list of files becomes `installed.txt`, the journal and `_update` are deleted.
-   `bak\` keeps the replaced version until the next update.
+1. **Download** into `_update.zip`, written as it arrives with the SHA-256 computed on the way. A download
+   that is shorter, longer or has another SHA-256 than the release says is deleted.
+2. **Unpack** into `_update`. Refused as a whole, before anything is written: a zip with a path outside its
+   folder or a name the console's drive cannot hold. Then a zip without `default.xex`, `silta360.xex` and
+   `files.txt` is refused (the other package's zip lacks the first).
+3. **The job.** The kit plans the moves from the two versions' `files.txt`: `bak` is emptied; files the old
+   version lists and the new one does not go into `bak`; each file of the new version takes its place, the one
+   there before going into `bak`; `default.xex` is swapped last; `_update` is removed. The job is written to
+   the `updater` folder before its first step and its steps are counted there as they are done.
+4. **Who does it.** The app does as many steps as it can while it runs. A step that fails there, a file the
+   running app cannot move, is left to `updater\updater.xex`, the kit's small native program: the app ends,
+   that program does the rest while nothing of the app is in use, and starts the app again.
+5. **Kept as they are.** Files that neither version lists stay where they are: `silta360.ini`, `rooms.txt`,
+   `update.txt`, `update-skip.txt`, and the folders `covers`, `shaders` and `tmp`. `tools/package.py` lets no
+   package carry them, and writes the zip's `files.txt` to list exactly what the zip has.
+6. **Done.** `bak` keeps the replaced version until the next update. The app starts again as the new version,
+   whatever the answer to the question; that start is told that an update finished and does not ask again.
 
-**A failure part way** moves back what was moved and says so. **A swap cut short** (the power, the Guide) is
-finished at the app's next start, before anything else reads the folder (`Updater.Recover`); a journal without
-its `#end` means nothing was moved yet, and is dropped with the download.
+**A job cut short** (the power, the Guide) is found at the app's next start and gone on with from the step it
+stopped at. **A job that failed** is tried once more from that step and then given up; some files may then be
+the new version's and some the old one's, the log says at which step, and copying the release's files over the
+folder by hand puts it right.
 
-### Files in use, and the app's own program
+**A version that arrived by other means** than this updater (copied by hand over an older one, say) settles in
+at its first start: the kit writes down which version and which files the folder now has, for the next update
+to go by.
 
-Two things on the console shaped this, both found by trying it on a retail-mode console (2026-12-31):
-
-- **The runtime's rename refuses a file in use.** The loaded `silta360.xex` and `siltaload.dll` can be renamed,
-  as the console allows for a file in use, but only by a rename that shares the file with whoever holds it.
-  The app therefore renames through `siltaload.dll` (`silta_move`, `src/move.c`).
-- **The app cannot rename its own `default.xex` while it runs.** The app is built as one file, with its code
-  in `default.xex`, and its runtime holds that file open. So `default.xex` is left for last, staged, with the
-  journal kept. The app then starts `update.xex` (`src/finish.c`), a small program in the package: with the app
-  ended, it moves the old `default.xex` into `bak\`, the new one into its place, and starts it. That start
-  finishes the update as after any swap cut short. A file `restart` or `later` in `_update` carries the
-  player's answer across: with `restart` the new app restarts the console at once, with `later` it does not
-  ask again.
-
-  If the app ends another way before `update.xex` ran, its next start sees the swap waiting and starts
-  `update.xex` itself. If `update.xex` cannot move the file it returns to the dashboard and the old app keeps
-  working. For the moment between its two renames there is no `default.xex`; cut there, the new one is in
-  `_update\files` and the old one in `bak`, and starting `update.xex` by hand puts it right.
+**The restart answer across the app's own restart.** When *Restart now* is answered while `updater.xex` still
+has steps to do, a file `update-restart.txt` beside the app carries the answer: the new version's start finds
+it, deletes it and restarts the console at once. When every step was done in the app, the console is restarted
+straight away.
 
 ## The restart
 
@@ -129,14 +122,11 @@ updater's version only. `docs/GUIDE.md` says so.
 
 ## Tests
 
-`bash tests/updater.sh` runs the updater on a PC against a small server of its own: what is and is not
-offered, each refusal with the folder unchanged, the swap, a file that cannot be moved, the power going after
-each rename, and the program file left for another program to move.
+`bash tests/updater.sh` runs the page's part on a PC: versions, the notes cut to fit a message box, the
+skipped version. The downloading and the files' moves are the kit's, and have the kit's own tests.
 
-Tried on a retail-mode console (2026-12-31), from a folder of its own with `update.txt` naming a release
-served from a PC: the lookup, the 25 MB download, the swap, *Later* (the app came back as the new version and
-the row asked for the restart), *Restart now* from that row and straight after an install, and the new version
-reported as the newest afterwards, with the settings and the saved rooms kept. The lookup of the project's
-real release was tried without installing it. In Silverdash360 1.1.0 the row opened the store's page.
+Tried with Silta360's own updater, which this one replaces, on a retail-mode console (2026-12-31): the
+question and both answers, the row's states, the lookup of the project's real release, and in Silverdash360
+1.1.0 the row opening the store's page. Those parts of the page did not change.
 
-Not tried: a power cut during a swap on the console (on a PC only), and a drive without room.
+Not tried yet with the kit's updater in this app: an update on a console.

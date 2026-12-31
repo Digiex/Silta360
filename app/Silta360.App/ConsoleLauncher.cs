@@ -14,62 +14,175 @@ namespace Silta360;
 
 public sealed class ConsoleLauncher : Launcher
 {
-    // The app updates itself from its own folder. Its own program file is the one thing it cannot replace while it
-    // runs: the runtime holds default.xex open. update.xex, a small program in the package, moves that file once
-    // the app has ended, and starts the app again; that start finishes the update (docs/UPDATER.md).
-    const string Finisher = "update.xex", Program = "default.xex";
+    // The app updates itself from the project's releases on GitHub with the kit's updater (docs/UPDATER.md): the
+    // newest release's zip is downloaded and checked, unpacked in a folder inside the app's, and its files put in
+    // place by a job the kit plans. What the running app cannot move, the kit's updater.xex moves once the app has
+    // ended; the app starts again either way, as the new version.
+    // A fork names its own repository here and in SILTA_UPDATE_URL (src/update.h).
+    const string Repository = "Digiex/Silta360";
+    const string ZipPrefix = "Silta360-", OtherPrefix = "Silta360-Silverdash-", ZipSuffix = ".zip";
+    const string Staged = "_update", Zip = "_update.zip";
+    // For trying an update without publishing one: a file of this name beside the app, holding the address to ask
+    // in place of https://api.github.com. tools/package.py lets no package carry it.
+    const string AddressFile = "update.txt";
+    // "Restart now" was answered while updater.xex still had files to move: the next start restarts the console.
+    const string RestartMark = "update-restart.txt";
+    // Without these a zip is another package, or none of this app's.
+    static readonly string[] Needed = { "default.xex", "silta360.xex", "files.txt" };
     static readonly string Home = AppContext.BaseDirectory;
-    static string Marker(bool restart) => Path.Combine(Home, Updater.StageFolder, restart ? "restart" : "later");
+    static UpdateStart start;
 
-    // The player's answer, given before the app was started again by update.xex.
+    // The player's answer, given before the app was started again as the new version.
     public static bool Answered;
 
     public override string UpdateFolder => Home;
     public override bool RestartAnswered => Answered;
 
-    // At the start, before anything else reads the folder. False when the app is about to end: the console restarts.
+    static void Log(string line) => Console.Error.WriteLine("update: " + line);
+
+    // At the start, before the page. False when the app is about to end: the console restarts.
     public static bool StartUpdate()
     {
-        Updater.Deferred = new[] { Program };
-        // The runtime's rename refuses a file in use, which the running program's other files are.
-        Updater.Rename = (from, to, replace) => Silta.MoveInAppFolder(Path.GetRelativePath(Home, from), Path.GetRelativePath(Home, to), replace);
-        Updater.Log = line => Console.Error.WriteLine(line);
         try
         {
-            bool restart = File.Exists(Marker(true));
-            Answered = restart || File.Exists(Marker(false));
-            // Finishes what a swap left, as far as it can: all of it once update.xex has moved the program file.
-            if (Updater.Recover(Home) && restart)
+            start = AppUpdater.OnStart();
+            string mark = Path.Combine(Home, RestartMark);
+            bool restart = File.Exists(mark);
+            if (restart)
+                File.Delete(mark);
+            if (start.Log != null && start.State != UpdateState.Finished)
+                Log(start.Log.TrimEnd());
+            // The first start after an update, not after a version only settling in: the question was asked then.
+            if (start.State == UpdateState.Finished && !start.Settled)
             {
-                Thread.Sleep(3000); // What was written last is on the drive before the console goes.
-                Silta.RestartConsole();
-                return false;
+                Answered = true;
+                if (restart)
+                {
+                    Thread.Sleep(3000); // What was written last is on the drive before the console goes.
+                    Silta.RestartConsole();
+                    return false;
+                }
             }
         }
-        catch (Exception e) { Console.Error.WriteLine("update: " + e.Message); }
+        catch (Exception e) { Log(e.Message); }
         return true;
     }
 
-    // An update waits for the program file to be moved, and the program that moves it is there.
-    public static bool Waiting => Updater.Pending(Home) && File.Exists(Path.Combine(Home, Finisher));
-
-    // Ends the app and starts update.xex, which starts the app again. For the page's thread.
-    public static void Finish()
+    // Once the page is on screen, on a thread of its own: goes on with an update that was cut short, or has a
+    // version that arrived by other means than the updater (copied by hand, say) settle in. True when the app has
+    // to start again for it (AppUpdater.Restart, on the page's thread).
+    public static bool SettleIn()
     {
-        try { XboxApp.Launch(Path.Combine(Home, Finisher)); }
-        catch (Exception e) { Console.Error.WriteLine("update: " + e.Message); }
+        try
+        {
+            if (start == null)
+                return false;
+            if (start.State is UpdateState.Interrupted or UpdateState.Failed)
+            {
+                UpdateRun again = AppUpdater.Continue();
+                // One that failed is handed to updater.xex once only: it failed there before.
+                if (again.Finished || (start.State == UpdateState.Interrupted && AppUpdater.HandsOver))
+                    return true;
+                Log($"given up at step {again.DoneBefore + again.DoneNow + 1} of {again.Steps}: {again.Error}");
+                AppUpdater.Forget();
+                return false;
+            }
+            UpdateRun settle = AppUpdater.Settle();
+            return settle != null && ((!settle.Finished && AppUpdater.HandsOver) || AppUpdater.RestartAdvised);
+        }
+        catch (Exception e) { Log(e.Message); }
+        return false;
     }
 
-    public override void AfterUpdate(bool restart)
+    static ReleaseDownloader Releases()
     {
-        if (!Waiting)
+        var releases = new ReleaseDownloader(Repository, name => name.StartsWith(ZipPrefix, StringComparison.Ordinal)
+            && !name.StartsWith(OtherPrefix, StringComparison.Ordinal) && name.EndsWith(ZipSuffix, StringComparison.Ordinal));
+        try
         {
-            base.AfterUpdate(restart);
+            string named = File.ReadAllLines(Path.Combine(Home, AddressFile)).FirstOrDefault()?.Trim().TrimEnd('/');
+            if (!string.IsNullOrEmpty(named))
+                releases.Api = named;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return releases;
+    }
+
+    public override async Task<UpdateRelease> CheckUpdate(Version own)
+    {
+        AppRelease latest;
+        try { latest = await Releases().Latest(); }
+        catch (System.Text.Json.JsonException e) { throw new UpdateException(UpdateProblem.Release, e.Message, e); }
+        catch (Exception e) when (e is System.Net.Http.HttpRequestException or OperationCanceledException or IOException)
+        {
+            throw new UpdateException(UpdateProblem.Network, e.Message, e);
+        }
+        // No release, or none with the app's zip.
+        if (latest == null || latest.Prerelease || Updater.ParseVersion(latest.Tag) is not { } version || version <= own)
+            return null;
+        // The download is checked against what the release says of it.
+        if (latest.Sha256 == null || latest.Size <= 0)
+            throw new UpdateException(UpdateProblem.Release, "the release gives no size or SHA-256 for " + latest.AssetName);
+        return new UpdateRelease(version, latest.Notes, latest.Size, latest);
+    }
+
+    // The console's "disk full" and "not enough space".
+    static UpdateProblem OfFiles(Exception e) => (e.HResult & 0xFFFF) is 0x70 or 0x27 ? UpdateProblem.Space : UpdateProblem.Files;
+
+    public override async Task InstallUpdate(UpdateRelease offer, Action<double> progress)
+    {
+        var release = (AppRelease)offer.Source;
+        string zip = Path.Combine(Home, Zip), staged = Path.Combine(Home, Staged);
+        // The download is the first half of the way, unpacking the third quarter, the files' moves the last.
+        try
+        {
+            try { await Releases().Download(release, zip, (got, size) => progress?.Invoke(size > 0 ? 0.5 * got / size : 0)); }
+            catch (Exception e) when (e is InvalidDataException or System.Net.Http.HttpRequestException or OperationCanceledException)
+            {
+                throw new UpdateException(UpdateProblem.Download, e.Message, e);
+            }
+            try
+            {
+                ReleaseDownloader.Unpack(zip, staged, (done, files) => progress?.Invoke(0.5 + 0.25 * done / Math.Max(1, files)));
+                if (Needed.FirstOrDefault(name => !File.Exists(Path.Combine(staged, name))) is { } missing)
+                {
+                    Directory.Delete(staged, true);
+                    throw new UpdateException(UpdateProblem.Package, "the zip has no " + missing);
+                }
+            }
+            catch (InvalidDataException e) { throw new UpdateException(UpdateProblem.Package, e.Message, e); }
+            finally { File.Delete(zip); }
+            UpdateRun run = AppUpdater.Apply(Staged, step => progress?.Invoke(0.75 + 0.25 * step.Done / Math.Max(1, step.Steps)));
+            // What is left with updater.xex to do it is done when the app starts again.
+            if (!run.Finished && !AppUpdater.HandsOver)
+                throw new UpdateException(UpdateProblem.Files, run.Error ?? "the update's job stopped");
+            progress?.Invoke(1);
+        }
+        catch (UpdateException e)
+        {
+            Log(e.Message);
+            throw;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException)
+        {
+            Log(e.Message);
+            throw new UpdateException(OfFiles(e), e.Message, e);
+        }
+    }
+
+    // On the page's thread.
+    public override void AfterUpdate(bool restart, bool updated)
+    {
+        // The console's restart loads the new version of everything, once every file is in place.
+        if (!updated || (restart && !AppUpdater.HandsOver))
+        {
+            base.AfterUpdate(restart, updated);
             return;
         }
-        try { File.WriteAllText(Marker(restart), ""); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        Finish();
+        if (restart)
+            try { File.WriteAllText(Path.Combine(Home, RestartMark), ""); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        AppUpdater.Restart();
     }
 
     const string Executable = "default.xex", Disc = @"\Device\Cdrom0";

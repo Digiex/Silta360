@@ -145,7 +145,7 @@ the README's table.
 - [x] The first release: 1.0.0, 2026-12-29.
 - [ ] The store listing. The store lists the Silverdash plugin, for Silverdash's users;
   the standalone app is a download for everyone else.
-- [x] The app compiled ahead of time and made one file, on the kit's NuGet packages (1.4.0), from a profile
+- [x] The app compiled ahead of time and made one file, on the kit's NuGet packages (1.5.0), from a profile
   recorded on xenia-edge, with the console parts rebuilt against xsdk's `adk` branch of 2026-12-28. On xenia-edge
   (2026-12-29) the app started, loaded `siltaload.dll` and the plugin, and the plugin read its settings. On a
   console the same day, from the zips: the app started and showed the plugin's state, the plugin joined a

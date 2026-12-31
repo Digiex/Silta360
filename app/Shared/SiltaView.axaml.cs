@@ -53,7 +53,6 @@ public sealed partial class SiltaView : UserControl
     // Updating (docs/UPDATER.md): the release found, the version this run put in place, and whether the question
     // about restarting was asked.
     static readonly Version Packaged = typeof(SiltaView).Assembly.GetName().Version ?? new Version(0, 0);
-    Updater updater;
     UpdateRelease offered;
     string installed = "", skipped = "";
     bool restartAsked;
@@ -104,8 +103,7 @@ public sealed partial class SiltaView : UserControl
         });
         try
         {
-            updater = new Updater(this.launcher.UpdateFolder ?? AppContext.BaseDirectory);
-            skipped = updater.Skipped;
+            skipped = Updater.ReadSkipped(SkipFolder);
             restartAsked = this.launcher.RestartAnswered;
         }
         catch (Exception) { }
@@ -582,7 +580,6 @@ public sealed partial class SiltaView : UserControl
         if (state.HasLanguage)
             Row(Strings.Get("Settings.Language"), Languages.Picked.Length > 0 ? Languages.NameOf(Strings.Language) : Strings.Get("Settings.Language.Console"), "",
                 () => { (languagesOpen, languageRow) = (true, Settings.SelectedIndex); return Task.CompletedTask; });
-        if (updater != null)
         {
             string newer = Newer(state);
             Row(Strings.Get("Settings.Update"), RestartOwed(state) ? Strings.Get("Settings.Update.Restart")
@@ -752,6 +749,8 @@ public sealed partial class SiltaView : UserControl
 
     // ---- Updating ----
 
+    string SkipFolder => launcher.UpdateFolder ?? AppContext.BaseDirectory;
+
     // The newer version there is to have, "" for none: the release looked up here, or what the plugin's own check
     // at its start found.
     string Newer(SiltaState state)
@@ -792,7 +791,7 @@ public sealed partial class SiltaView : UserControl
         }
         message = Strings.Get("Message.Update.Checking");
         Refresh();
-        try { offered = await Task.Run(() => updater.Check(Packaged)); }
+        try { offered = await Task.Run(() => launcher.CheckUpdate(Packaged)); }
         catch (UpdateException e)
         {
             message = Problem(e);
@@ -812,7 +811,7 @@ public sealed partial class SiltaView : UserControl
         int? answer = await Guide.ShowMessageBoxAsync(Strings.ForConsole("Silta360 " + version), Strings.ForConsole(notes.Length > 0 ? lead + "\n\n" + notes : lead),
             new[] { "Button.Update", "Button.Later", "Button.Skip" }.Select(button => Strings.ForConsole(Strings.Get(button))).ToArray());
         if (answer == 2)
-            updater.Skipped = skipped = version;
+            Updater.WriteSkipped(SkipFolder, skipped = version);
         if (answer != 0)
             return;
         int shown = -1;
@@ -828,7 +827,7 @@ public sealed partial class SiltaView : UserControl
                 Refresh();
             });
         }
-        try { await Task.Run(() => updater.Install(release, Progress)); }
+        try { await Task.Run(() => launcher.InstallUpdate(release, Progress)); }
         catch (UpdateException e)
         {
             // Posted, so that it comes after the last of the progress.
@@ -855,7 +854,7 @@ public sealed partial class SiltaView : UserControl
         // What was written last is on the drive before the console goes.
         if (answer == 0)
             await Task.Delay(3000);
-        launcher.AfterUpdate(answer == 0);
+        launcher.AfterUpdate(answer == 0, installed.Length > 0);
     }
 
     // A message box of the console, which shows up to 383 characters of text (tools/strings.py checks it).

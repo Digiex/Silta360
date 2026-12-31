@@ -36,11 +36,13 @@ NATIVE = ['mbedtls.txt', 'libjuice.txt', 'secp256k1.txt', 'xsdk.txt', 'newlib.tx
 # What the app adds: the files of the kit's runtime\licenses are all taken as well.
 MANAGED = ['avalonia.txt', 'microcom.txt', 'inter-ofl.txt', 'skiasharp.txt', 'harfbuzzsharp.txt']
 # Never in a package: settings, logs and what only development uses.
-# update.txt points the updater at another address than the project's releases: for trying an update only.
+# update.txt points the updater at another address than the project's releases: for trying an update only. update.*
+# and version in the updater folder are an update's own marks, written on the console.
 STRAYS = re.compile(r'(?i)(^|/)(silta360\.ini|.*\.log|linktest\.xex|dialogtest\.xex|.*\.pdb|launch\.ini.*|.*\.aotprofile'
-                    r'|update\.txt|update-skip\.txt|updating\.txt|installed\.txt|rooms\.txt)$')
+                    r'|update\.txt|update-skip\.txt|update-restart\.txt|_update\.zip|rooms\.txt|updater/(update\..*|version))$')
 # Left out of a package: what the app fetched while it ran in a build folder.
 LEFT_OUT = re.compile(r'(?i)^(covers|shaders|tmp|bak|_update)/')
+FILE_LIST = 'files.txt'
 DEV_MARK = b'main: development port'  # the log line of a plugin built with DEV_PORT
 
 
@@ -164,11 +166,17 @@ def write_zip(path, folder, extras, licences, sources):
         for part in rel.split('/'):
             if len(part) > 42 or re.search(r'[\\/:*?"<>|\x00-\x1f\x7f]', part) or part != part.strip() or part.endswith('.'):
                 stop('%s: a name the console\'s drives do not take' % rel)
+    # files.txt, where the build wrote one: the app's updater tells from it which files a version has, so it lists
+    # what the zip has, the files added here too, as the build writes it.
+    listed = sorted((rel for rel, _ in entries if rel.lower() != FILE_LIST), key=str.lower)
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, source in sorted(entries):
             info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))  # the same bytes from the same files, whenever built
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
+            if rel.lower() == FILE_LIST:
+                z.writestr(info, ''.join(name + '\r\n' for name in listed).encode('ascii'))
+                continue
             with open(source, 'rb') as f:
                 z.writestr(info, f.read())
     return len(entries)
@@ -212,14 +220,14 @@ def main():
 
     app = os.path.join(ROOT, 'app', 'Silta360.App', 'bin', 'Release', 'xbox')
     dash = os.path.join(ROOT, 'app', 'Silta360.Plugin', 'bin', 'Release', 'Plugins', 'silta360')
-    check_layout('the app', app, ['default.xex', 'update.xex', 'silta360.xex', 'siltaload.dll', 'siltaload.relocs',
-                                  'lang', 'ssl/cert.pem', 'Fonts', 'Strings.fi.resources'], plugin)
+    check_layout('the app', app, ['default.xex', 'updater/updater.xex', 'updater/planner.dll', 'files.txt', 'silta360.xex',
+                                  'siltaload.dll', 'siltaload.relocs', 'lang', 'ssl/cert.pem', 'Fonts', 'Strings.fi.resources'], plugin)
     check_layout('the Silverdash plugin', dash, ['plugin.json', 'plugin.dll', 'silta360.xex', 'siltaload.dll', 'lang',
                                                  'Strings.fi.resources'], plugin)
     if sha(os.path.join(app, 'default.xex')) == sha(os.path.join(ROOT, 'out', 'default.xex')):
         stop('the app\'s default.xex is the development loader')
     # One file: the assemblies and their compiled images are all in default.xex, and the build is not a recording one.
-    loose = [rel for rel, _ in files_of(app) if re.search(r'(?i)\.dll$', rel) and rel.lower() != 'siltaload.dll']
+    loose = [rel for rel, _ in files_of(app) if re.search(r'(?i)^[^/]+\.dll$', rel) and rel.lower() != 'siltaload.dll']
     if loose:
         stop('the app has assemblies beside default.xex (%s...): it is not a single-file build' % loose[0])
     if 'XSDK_AOT_PROFILE' in open(os.path.join(app, 'app.txt'), encoding='utf-8').read():

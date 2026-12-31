@@ -22,13 +22,20 @@ public class Launcher
     // what to tell the player.
     public virtual string OpenUpdate() => Strings.Get("Message.Update.Store");
 
+    // The newest release when it is newer than |own|, else null. Throws UpdateException.
+    public virtual Task<UpdateRelease> CheckUpdate(Version own) => Task.FromResult<UpdateRelease>(null);
+
+    // Downloads the release and puts its files in place, telling how far it is from 0 to 1. Throws UpdateException.
+    public virtual Task InstallUpdate(UpdateRelease release, Action<double> progress) => Task.CompletedTask;
+
     // The player's answer to the question about restarting was given before this start: it is not asked again.
     public virtual bool RestartAnswered => false;
 
-    // After an update's files are in place and the player has answered: restarts the console, which loads the newer
-    // plugin file, or lets the old one go on until the console is next started. Where the app's own program file
-    // waits to be replaced, the app ends and starts again either way.
-    public virtual void AfterUpdate(bool restart)
+    // After an update's files are in place and the player has answered, or after the question asked because the
+    // plugin loaded is older than the one in place (updated false): restarts the console, which loads the newer
+    // plugin file, or lets the old one go on until the console is next started. After an update the app starts again
+    // either way, as the new version.
+    public virtual void AfterUpdate(bool restart, bool updated)
     {
         if (restart)
             Silta.RestartConsole();
