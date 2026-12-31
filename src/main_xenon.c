@@ -2295,7 +2295,8 @@ static void state_publish(void)
 	memset(&next, 0, sizeof next);
 	next.bytes = sizeof next;
 	next.in_room = joined != NULL && !lobby_listening;
-	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : 0;
+	// In no room the relays the list of games is read from are the ones in use: 0 there would read as a fault.
+	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : browsing ? (uint32_t)directory_relays_up(browsing) : 0;
 	int relay_count = 0;
 	const char *const *const relay_names = relays_in_use(&relay_count);
 	next.relays = (uint32_t)relay_count;

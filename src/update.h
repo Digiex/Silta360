@@ -3,7 +3,7 @@
 #define SILTA_UPDATE_H
 
 // This build's version: the release's tag is this with a "v" before it.
-#define SILTA_VERSION "1.0.1"
+#define SILTA_VERSION "1.1.0"
 // The page of the newest release: it redirects to .../releases/tag/<tag>.
 #define SILTA_UPDATE_URL "https://github.com/Digiex/Silta360/releases/latest"
 
