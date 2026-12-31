@@ -178,7 +178,9 @@ from the Guide button menu.
 - The other players can be on consoles with Silta360, or on a PC emulator of the original Xbox connected
   through `silta.exe` ([BUILDING.md](BUILDING.md)).
 - With automatic lobbies off and no private room, Silta360 stands aside and the game's System Link works on
-  the local network as it does without Silta360. The line `xbox=0` in `silta360.ini` makes it always so.
+  the local network as it does without Silta360. Entering a private room or turning automatic lobbies on from
+  the Guide button menu brings Silta360 in during the game. The line `xbox=0` in `silta360.ini` makes it stand
+  aside always.
 - Some boot-time plugins switch the network of these games off. Silta360 then says once that the game's network
   did not start; these games have no System Link on such a console until that plugin is not loaded.
 - Tried with one game. Reports of games that work, and that do not, are welcome.

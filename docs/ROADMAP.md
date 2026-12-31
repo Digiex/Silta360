@@ -322,7 +322,11 @@ Then the build, in this order:
 
   Carrying these games is on. `xbox=0` in the settings turns it off. With automatic lobbies off and no private
   room, the emulator's request for the callbacks is passed to the system and the emulator holds them itself,
-  as without the plugin, until it is left; nothing is carried then.
+  as without the plugin. Nothing is carried then, and the console's own network hears nothing while the game
+  runs, the plugin's connections included; the Guide button menu still works. When a private room is entered
+  or automatic lobbies are turned on during the game, the plugin gives the emulator's registration back for
+  it, takes the callbacks and stands in from there. Seen on a development console: a game started that way,
+  a room entered from the menu, a PC in the room got the game's searches, and the game was left cleanly.
 - [x] **Searchers.** A searching game's last broadcast is kept and sent into the lobby or room again every two
   seconds while the game sends none itself, for a minute or until the game talks to one console. For the game
   that searches once per refresh and for members who connect a moment later. Only the game's own frame is

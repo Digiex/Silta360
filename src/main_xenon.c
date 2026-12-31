@@ -152,6 +152,8 @@ static struct {
 	volatile uint32_t carry;
 	// The emulator holds the callbacks itself: it asked while the plugin had nothing to carry its game into.
 	volatile uint32_t own;
+	void *volatile own_receive, *volatile own_context, *volatile own_transmit; // what it registered then, for taking over later
+	volatile uint32_t own_unknown;
 	volatile ReceiveCall receive; // the emulator's, while it believes it holds the callbacks
 	void *volatile context;
 	uint32_t begins[4]; // how that function starts, to know it is still there
@@ -412,6 +414,10 @@ static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, 
 	// callbacks as if the plugin were not there, and its game the whole network.
 	if (emulator.own || (receive && !bridge.registered && !carrying_wanted())) {
 		const int32_t status = original(caller, transmit, receive, context, unknown);
+		emulator.own_receive = receive;
+		emulator.own_context = context;
+		emulator.own_transmit = transmit;
+		emulator.own_unknown = unknown;
 		emulator.own = receive && status == 0;
 		return status;
 	}
@@ -610,6 +616,36 @@ static uint32_t xbox_executable(const char *path, uint32_t *version, char *name,
 #undef LE32
 }
 
+// The emulator got the callbacks for itself, and now there is somewhere to carry its game: a private room is
+// being entered, or automatic lobbies were turned on. The plugin takes the callbacks and stands in from here on,
+// with what the emulator registered, as if it had been asked at the start. Until then the console's own network
+// hears nothing, the plugin's connections included: that is how the emulator runs a game without the plugin.
+static void emulator_take_over(void)
+{
+	if (!emulator.own || !emulator.own_receive || !emulator_running())
+		return;
+	const SetCallbacksCall original = (SetCallbacksCall)(uintptr_t)emulator.set.bridge;
+	const uint32_t let_go = emulator.let_go;
+	void *const receive = emulator.own_receive;
+	emulator.own = 0; // From here the emulator's giving them back is counted in let_go.
+	// The emulator's registration is given back for it first, as it would do itself: the system keeps a title's
+	// apart from its own, and frames go to the title's while there is one.
+	(void)original(CALLER_TITLE, NULL, NULL, NULL, 0);
+	if (original(CALLER_SYSTEM, (void *)on_transmit, (void *)on_receive, &bridge, 0) != 0) {
+		// Back as it was.
+		emulator.own = original(CALLER_TITLE, emulator.own_transmit, receive, emulator.own_context, emulator.own_unknown) == 0;
+		return;
+	}
+	bridge.registered = 1;
+	memcpy(emulator.begins, receive, sizeof emulator.begins);
+	emulator.context = emulator.own_context;
+	if (emulator.let_go == let_go) {
+		emulator.receive = (ReceiveCall)(uintptr_t)receive;
+		emulator.asked++;
+	}
+	plat_log("main: the callbacks taken over from the emulator: its game is carried from here");
+}
+
 // Gives the frame callbacks up as soon as an original Xbox game starts, before its network card does, and takes
 // them back for a room that is still joined once the game is left.
 static void emulator_tick(void)
@@ -632,6 +668,14 @@ static void emulator_tick(void)
 			emulator.hosts = 0;
 		}
 	}
+	static uint32_t own_logged;
+	if (emulator.own != own_logged) {
+		own_logged = emulator.own;
+		if (own_logged)
+			plat_log("main: the emulator holds the frame callbacks itself: nothing is carried");
+	}
+	if (now && carrying_wanted())
+		emulator_take_over();
 	// The emulator asked for the callbacks: the game has started its network. Which game it is stands in its
 	// executable, long before the game sends a frame that names it. Read here and not where the request is seen:
 	// that is the emulator's own thread.
@@ -2351,6 +2395,8 @@ static int execute(const char *command)
 	}
 	if (command[0] == 's')
 		report(joined);
+	if (command[0] == 'j' || command[0] == 'v')
+		emulator_take_over(); // A room needs the console's own network, which an emulator holding the callbacks cuts off.
 #ifdef SILTA_DEV_PORT
 	if (command[0] == 'U' && command[1] == ' ') { // Development: as if the release page had redirected to this.
 		const int newer = update_newer(command + 2, SILTA_VERSION, update_latest);
