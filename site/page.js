@@ -103,14 +103,19 @@ document.addEventListener('visibilitychange', () => {
 // --- Names and pictures from x360db ---
 
 const names = new Map();
-// The game's real name. What the host called it is used only where x360db doesn't know the game.
+// The game's real name. What the host called it is used only where neither list knows the game: x360db, and for
+// an original Xbox game xdb, whose info.json has it as "name".
 function nameOf(game) {
 	if (!names.has(game.title)) {
 		names.set(game.title, '');
-		fetch(ART + game.title + '/info.json').then(r => r.ok ? r.json() : null).then(info => {
-			const full = info && info.title && info.title.full;
-			if (typeof full === 'string' && full.trim()) { names.set(game.title, SiltaGames.clean(full, 80)); soon(); }
-		}).catch(() => {});
+		const read = (address, pick) => fetch(address).then(r => r.ok ? r.json() : null).then(info => {
+			const name = info && pick(info);
+			return typeof name === 'string' && name.trim() ? SiltaGames.clean(name, 80) : '';
+		}).catch(() => '');
+		const original = originalArt(game.title, 'info.json');
+		read(ART + game.title + '/info.json', info => info.title && info.title.full)
+			.then(name => name || (original ? read(original, info => info.name) : ''))
+			.then(name => { if (name) { names.set(game.title, name); soon(); } });
 	}
 	return names.get(game.title) || game.name || text('game', game.title);
 }
