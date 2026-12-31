@@ -144,12 +144,22 @@ A single press, or two slow ones, do what they always did.
 
 ## Updates
 
-When the plugin starts it checks this project's releases once and shows "Update available, please install the
-update." if there is a newer one. The check tells GitHub your console's IP address and nothing else.
+When the plugin starts it checks this project's releases once and shows "Update available. Open Silta360 to
+install it." if there is a newer one. The check tells GitHub your console's IP address and nothing else.
 
-To update, copy the new package's files over the old ones, then restart the console: the new plugin runs from
-the next start, and until then the old one stays loaded. Copying over leaves `silta360.ini`, which holds your
-settings and room, as it is. Do not delete the folder first unless you want to start afresh.
+To update, open Silta360, go to its settings and choose **Update**:
+
+- **The app** shows the new version and what changed, downloads it from GitHub and puts it in place. It then
+  asks whether to restart the console now or later. The new version of the bridge runs from the console's next
+  start; until then the old one stays loaded and keeps working. Your settings, your room and your saved rooms
+  stay. The version you had is kept in the folder `bak`.
+- **In Silverdash360** the row opens Silta360's page in the dashboard's store, which updates it.
+
+The download tells GitHub your console's IP address and nothing else.
+
+You can still update by hand: copy the new package's files over the old ones, then restart the console.
+Copying over leaves `silta360.ini`, which holds your settings and room, as it is. Do not delete the folder
+first unless you want to start afresh.
 
 ## When something does not work
 

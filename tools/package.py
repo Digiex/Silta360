@@ -212,7 +212,7 @@ def main():
 
     app = os.path.join(ROOT, 'app', 'Silta360.App', 'bin', 'Release', 'xbox')
     dash = os.path.join(ROOT, 'app', 'Silta360.Plugin', 'bin', 'Release', 'Plugins', 'silta360')
-    check_layout('the app', app, ['default.xex', 'silta360.xex', 'siltaload.dll', 'siltaload.relocs',
+    check_layout('the app', app, ['default.xex', 'update.xex', 'silta360.xex', 'siltaload.dll', 'siltaload.relocs',
                                   'lang', 'ssl/cert.pem', 'Fonts', 'Strings.fi.resources'], plugin)
     check_layout('the Silverdash plugin', dash, ['plugin.json', 'plugin.dll', 'silta360.xex', 'siltaload.dll', 'lang',
                                                  'Strings.fi.resources'], plugin)

@@ -153,10 +153,10 @@ the README's table.
   page. The profile has no controller use in it.
 - [ ] A release workflow that builds the packages on GitHub.
 
-- [ ] **Updating from the app.** Designed in [UPDATER.md](UPDATER.md): the standalone app installs the newest
-  release itself, the Silverdash360 plugin opens the dashboard's store page, and either asks whether to restart
-  the console now or later. First to settle: what the dashboard's update does to the loaded plugin file and
-  the settings in the plugin's folder.
+- [x] **Updating from the app** ([UPDATER.md](UPDATER.md)): the standalone app installs the newest release
+  itself, the Silverdash360 plugin opens the dashboard's store page, and the app asks whether to restart the
+  console now or later. Tried on a retail-mode console with a release served from a PC (2026-12-31). The first
+  release that has it cannot be reached by it: 1.0.1 and older are updated by hand once more.
 
 ## 7. Title updates
 

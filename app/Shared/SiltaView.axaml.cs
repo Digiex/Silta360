@@ -784,8 +784,8 @@ public sealed partial class SiltaView : UserControl
             await AskRestart();
             return;
         }
-        // Where the dashboard's store updates the package, that is where a known newer version is got.
-        if (launcher.UpdateFolder == null && Newer(state).Length > 0)
+        // Where the dashboard's store updates the package, that is where a newer version is looked for and got.
+        if (launcher.UpdateFolder == null)
         {
             message = launcher.OpenUpdate() ?? "";
             return;
@@ -801,11 +801,6 @@ public sealed partial class SiltaView : UserControl
         if (offered == null)
         {
             message = Strings.Format("Message.Update.Newest", Updater.Show(Packaged));
-            return;
-        }
-        if (launcher.UpdateFolder == null)
-        {
-            message = launcher.OpenUpdate() ?? "";
             return;
         }
         UpdateRelease release = offered;

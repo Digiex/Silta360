@@ -22,12 +22,12 @@
 
 When the plugin starts it asks GitHub once for the page of the newest release (`.../releases/latest`, headers
 only) and reads the tag from where that redirects to. A tag `v` plus up to four numbers that is higher than the
-build's own (`SILTA_VERSION` in `src/update.h`) brings the notification "Silta360: Update available, please
-install the update."; anything else, or no answer, brings nothing. The versions are also in the state apps read.
+build's own (`SILTA_VERSION` in `src/update.h`) brings the notification "Silta360: Update available. Open
+Silta360 to install it."; anything else, or no answer, brings nothing. The versions are also in the state apps read.
 The request tells GitHub the console's IP address and nothing else. A release is tagged with the version in
 `src/update.h` and a `v` before it.
 
-Installing an update from the app is designed in [UPDATER.md](UPDATER.md) and not built yet.
+The app installs an update itself, and the Silverdash360 plugin opens the dashboard's store: [UPDATER.md](UPDATER.md).
 
 ## Room protocol
 
