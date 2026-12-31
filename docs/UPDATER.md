@@ -40,8 +40,7 @@ The plugin's notification changes to "Silta360: update available. Open Silta360 
 shows "Update to VERSION", downloads the release's zip checked against the store's manifest
 (`silverdash-app.json`, a release's asset), puts a plugin's files in place at the dashboard's next start and
 offers that restart. The Silta360 plugin's **Update** opens that page (`StorePages.OpenApp` with the
-dashboard's context, which the plugin already uses to start games), for the store's entry whose plugin is
-`silta360`. The call is kept in a method of its own and tried, so a dashboard that does not have it leaves the
+dashboard's context, which the plugin already uses to start games), for the store's entry `Digiex/Silta360`. The call is kept in a method of its own and tried, so a dashboard that does not have it leaves the
 plugin working; the package asks for Silverdash360 1.1, which has the store.
 
 The page is opened when the store's list has been read and holds the entry. What the page then shows is the
@@ -52,20 +51,20 @@ says where the update is instead: "Update from Silverdash360's store when it lis
 not replace files in the dashboard's Plugins folder itself: the dashboard keeps its own record of what it
 installed there, and two updaters writing one folder would leave that record wrong.
 
-**What stands in the way there, and must be settled first.** At its start the dashboard deletes a plugin's
-folder and renames the new one into its place. Silta360's folder holds two things that does not suit:
+**What stands in the way there.** At its start the dashboard deletes a plugin's folder and renames the new one
+into its place. Tried on a retail-mode console (2026-12-31) with Silverdash360 1.1.0 run from a folder of its
+own and the plugin 1.0.1 installed from its store, then updated by the store:
 
-- `silta360.xex`, which is loaded as a system module whenever the plugin ran since the console started. If
-  the system refuses to delete it, the folder is left partly deleted and the update is not put in place.
-- `silta360.ini` and `rooms.txt`, the player's settings and saved rooms, which a deleted folder takes along.
+- `silta360.xex`, loaded as a system module at that moment, was deleted and replaced without an error. The
+  loaded copy kept running; the new file is used from the next console start.
+- `silta360.ini` was deleted with the folder. The saved room, the switches and the read notice are then
+  forgotten at the next console start, and `rooms.txt` in the same folder would go the same way.
 
-So before the store is relied on: (a) try a store update of the plugin on a console (the store's test
-commands make an installed app look older) and see what happens to both; (b) most likely, move what must
-outlive an update out of the folder: the console plugin and its settings into a folder of Silta360's own
-beside the dashboard's Plugins folder, copied there by the managed plugin when its packaged copy is newer, and
-loaded from there. Then the store may delete and replace the plugin's folder freely, the loaded file is never
-in it, and the settings stay. The first version that does this moves the old settings over once. Whether the
-store should rather move a folder aside than delete it is a question for Silverdash360, not decided here.
+This is reported to Silverdash360 ([issue 4](https://github.com/Digiex/Silverdash360/issues/4)). Whatever it
+decides, Silta360 should not depend on it: the console plugin's settings and the saved rooms move out of the
+plugin's folder into one of Silta360's own beside the dashboard's Plugins folder, which the store does not
+touch. The first version that does this moves the old files over once. The console plugin itself can stay in
+the package's folder.
 
 The dashboard's restart starts the new page's code, but the console plugin (`silta360.xex`) is a system module
 and stays loaded from the old file until the console restarts. So the question in step 4 is not tied to the
@@ -181,8 +180,8 @@ that is the first thing to try.
 
 ## To find out before building
 
-1. The store's update of the plugin on a console, as above: the loaded `silta360.xex` and the settings in a
-   folder the dashboard deletes. This decides where the console plugin and its settings live.
+1. Done: the store's update of the plugin on a console (above). The settings are lost; the loaded file is
+   replaced without trouble.
 2. Whether the loaded `silta360.xex` can be renamed while it is loaded, as a running title's files can. If not,
    the new file is placed under another name and the loader and the launcher's slot are pointed at it.
 3. Whether the runtime's zip reader and HTTPS client manage a 25 MB download on the console without holding
