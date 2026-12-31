@@ -149,5 +149,19 @@
  "install.app": "Zonder Silverdash360",
  "install.app.text": "Download Silta360 en pak het uit. Kopieer de map naar de harde schijf van je console of naar een USB-station en start de <b>default.xex</b> erin.",
  "install.app.download": "Silta360 downloaden",
- "install.guide": "In de <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">gebruikershandleiding</a> staat elke stap. Die is in het Engels."
+ "install.guide": "In de <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">gebruikershandleiding</a> staat elke stap. Die is in het Engels.",
+ "guide.title": "Stap voor stap, in beelden",
+ "guide.host": "<b>Host een potje in je game</b>Open Silta360 één keer zodat het draait. Start dan je game en host een System Link-potje zoals dat in de game gaat. Elke game gebruikt andere woorden in het menu.",
+ "guide.notice": "<b>De eerste keer een melding</b>Silta360 vertelt één keer wat andere spelers kunnen zien. Kies ‘Begrepen’ om door te gaan, of ‘Uitzetten’ om alles op je eigen netwerk te houden.",
+ "guide.name": "<b>Geef je lobby een naam</b>Druk op Start om de naam te accepteren. Je lobby staat dan op deze pagina en in Silta360, en je krijgt een code van vijf letters om aan je vrienden te geven. Druk je op B, dan blijft de game op je eigen netwerk.",
+ "guide.find": "<b>Meedoen: zoek naar potjes</b>Wil je met iemand meedoen, start dan dezelfde game en zoek naar System Link-potjes. Silta360 gaat voor je naar de lobby van de game.",
+ "guide.choose": "<b>Kies een lobby</b>Als er meer lobby’s open zijn, vraagt Silta360 welke je wilt. Zoek dan nog een keer naar potjes, en de host verschijnt alsof die op je eigen netwerk zit.",
+ "guide.nobody": "<b>Als niemand host</b>Je wacht in de gedeelde lobby van de game tot iemand host. Wil je gevonden worden, host dan zelf een potje. Privékamers die je in Silta360 maakt, zijn alleen voor vrienden die de naam kennen: ze komen nooit op de lijst.",
+ "guide.fine": "De beelden zijn in het Engels. De gamemenu’s zijn getekend, omdat elke game een eigen menu heeft; de vensters van Silta360 zijn schermafbeeldingen van een console.",
+ "guide.host.picture": "Een verzonnen gamemenu waarin het hosten van een potje is gekozen",
+ "guide.notice.picture": "De melding van Silta360 over wat andere spelers zien, met ‘Begrepen’ en ‘Uitzetten’",
+ "guide.name.picture": "Het toetsenbord van de console vraagt om een naam voor de lobby",
+ "guide.find.picture": "Een verzonnen gamemenu waarin het zoeken naar een potje is gekozen",
+ "guide.choose.picture": "Silta360 vraagt in welke van drie lobby’s er gezocht moet worden",
+ "guide.nobody.picture": "Silta360 meldt dat niemand deze game host"
 }

@@ -154,5 +154,19 @@
  "install.app": "Bez Silverdash360",
  "install.app.text": "Stiahni Silta360 a rozbaľ ho. Skopíruj priečinok na pevný disk konzoly alebo na USB disk a spusti jeho <b>default.xex</b>.",
  "install.app.download": "Stiahnuť Silta360",
- "install.guide": "V <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">používateľskej príručke</a> je každý krok. Je v angličtine."
+ "install.guide": "V <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">používateľskej príručke</a> je každý krok. Je v angličtine.",
+ "guide.title": "Krok za krokom v obrázkoch",
+ "guide.host": "<b>Hostuj zápas vo svojej hre</b>Otvor raz Silta360, aby bežala, potom spusti svoju hru a hostuj zápas cez System Link tak, ako to hra umožňuje. Každá hra má v ponuke iné slová.",
+ "guide.notice": "<b>Prvýkrát sa ukáže upozornenie</b>Silta360 raz oznámi, čo môžu vidieť ostatní hráči. Vyber „Rozumiem“ a pokračuj, alebo „Vypnúť“, aby všetko zostalo v tvojej vlastnej sieti.",
+ "guide.name": "<b>Pomenuj svoje lobby</b>Stlač Start a názov potvrď. Tvoje lobby sa potom ukáže na tejto stránke aj v Silta360 a dostaneš päťpísmenový kód, ktorý môžeš povedať kamarátom. Ak namiesto toho stlačíš B, hra zostane v tvojej vlastnej sieti.",
+ "guide.find": "<b>Pripojenie: hľadaj zápasy</b>Ak sa chceš k niekomu pripojiť, spusti rovnakú hru a hľadaj zápasy cez System Link. Silta360 sa do lobby hry pripojí za teba.",
+ "guide.choose": "<b>Vyber lobby</b>Keď je otvorených viac lobby, Silta360 sa spýta do ktorého. Potom hľadaj zápasy ešte raz a hostiteľ sa objaví ako v tvojej vlastnej sieti.",
+ "guide.nobody": "<b>Keď nikto nehostuje</b>Čakáš v spoločnom lobby hry, kým niekto nezačne hostovať. Ak chceš, aby ťa ostatní našli, hostuj zápas ty. Súkromné miestnosti vytvorené v Silta360 sú len pre kamarátov, ktorí poznajú názov: nikdy sa nezobrazujú v zozname.",
+ "guide.fine": "Obrázky sú v angličtine. Ponuky hier sú nakreslené, pretože každá hra má vlastnú; okná Silta360 sú snímky obrazovky z konzoly.",
+ "guide.host.picture": "Vymyslená ponuka hry s vybraným hostovaním zápasu",
+ "guide.notice.picture": "Upozornenie Silta360 na to, čo vidia ostatní hráči, s tlačidlami „Rozumiem“ a „Vypnúť“",
+ "guide.name.picture": "Klávesnica konzoly sa pýta na názov lobby",
+ "guide.find.picture": "Vymyslená ponuka hry s vybraným hľadaním zápasu",
+ "guide.choose.picture": "Silta360 sa pýta, v ktorom z troch lobby hľadať",
+ "guide.nobody.picture": "Silta360 oznamuje, že túto hru nikto nehostuje"
 }

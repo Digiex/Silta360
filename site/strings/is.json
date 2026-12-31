@@ -149,5 +149,19 @@
  "install.app": "Án Silverdash360",
  "install.app.text": "Sæktu Silta360 og afþjappaðu það. Afritaðu möppuna á harða disk leikjatölvunnar eða á USB-drif og ræstu <b>default.xex</b> í henni.",
  "install.app.download": "Sækja Silta360",
- "install.guide": "Í <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">notendahandbókinni</a> er hvert skref. Hún er á ensku."
+ "install.guide": "Í <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">notendahandbókinni</a> er hvert skref. Hún er á ensku.",
+ "guide.title": "Skref fyrir skref í myndum",
+ "guide.host": "<b>Hýstu viðureign í leiknum þínum</b>Opnaðu Silta360 einu sinni svo að það sé í gangi. Ræstu svo leikinn þinn og hýstu System Link viðureign eins og leikurinn gerir það. Orðalagið í valmyndinni er misjafnt eftir leikjum.",
+ "guide.notice": "<b>Tilkynning í fyrsta skiptið</b>Silta360 segir einu sinni hvað aðrir spilarar geta séð. Veldu „Ég skil“ til að halda áfram eða „Slökkva“ til að halda öllu á þínu eigin neti.",
+ "guide.name": "<b>Gefðu lobbíinu þínu nafn</b>Ýttu á Start til að samþykkja nafnið. Lobbíið þitt er þá skráð á þessari síðu og í Silta360, og þú færð fimm stafa kóða til að segja vinum þínum. Ef þú ýtir á B í staðinn verður leikurinn áfram á þínu eigin neti.",
+ "guide.find": "<b>Að vera með: leitaðu að viðureignum</b>Til að spila með einhverjum skaltu ræsa sama leik og leita að System Link viðureignum. Silta360 tengist lobbíi leiksins fyrir þig.",
+ "guide.choose": "<b>Veldu lobbí</b>Þegar nokkur lobbí eru opin spyr Silta360 hvaða lobbíi eigi að tengjast. Leitaðu svo að viðureignum einu sinni enn og þá birtist hýsandinn eins og á þínu eigin neti.",
+ "guide.nobody": "<b>Ef enginn er að hýsa</b>Þú bíður í sameiginlegu lobbíi leiksins þar til einhver hýsir. Hýstu viðureign ef þú vilt að aðrir finni þig. Einkaherbergi sem eru búin til í Silta360 eru aðeins fyrir vini sem vita heitið: þau eru aldrei skráð á listann.",
+ "guide.fine": "Myndirnar eru á ensku. Valmyndir leikjanna eru teikningar, því að hver leikur hefur sína eigin; Silta360 gluggarnir eru skjámyndir úr leikjatölvu.",
+ "guide.host.picture": "Tilbúin leikjavalmynd þar sem valið er að hýsa viðureign",
+ "guide.notice.picture": "Tilkynning Silta360 um það sem aðrir spilarar sjá, með „Ég skil“ og „Slökkva“",
+ "guide.name.picture": "Lyklaborð leikjatölvunnar biður um nafn á lobbíið",
+ "guide.find.picture": "Tilbúin leikjavalmynd þar sem valið er að finna viðureign",
+ "guide.choose.picture": "Silta360 spyr í hverju af þremur lobbíum eigi að leita",
+ "guide.nobody.picture": "Silta360 segir að enginn sé að hýsa þennan leik"
 }

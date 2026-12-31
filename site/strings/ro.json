@@ -154,5 +154,19 @@
  "install.app": "Fără Silverdash360",
  "install.app.text": "Descarcă Silta360 și dezarhivează-l. Copiază folderul pe hard diskul consolei sau pe o unitate USB și pornește fișierul <b>default.xex</b> din el.",
  "install.app.download": "Descarcă Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Ghidul utilizatorului</a> are fiecare pas. E în engleză."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Ghidul utilizatorului</a> are fiecare pas. E în engleză.",
+ "guide.title": "Pas cu pas, în imagini",
+ "guide.host": "<b>Găzduiește un meci în jocul tău</b>Deschide Silta360 o dată ca să ruleze, apoi pornește jocul și găzduiește un meci System Link așa cum o face jocul. Fiecare joc are alte cuvinte în meniu.",
+ "guide.notice": "<b>Prima dată, un anunț</b>Silta360 îți spune o singură dată ce pot vedea ceilalți jucători. Alege „Am înțeles” ca să continui sau „Dezactivează” ca totul să rămână în rețeaua ta locală.",
+ "guide.name": "<b>Dă un nume lobby-ului</b>Apasă Start ca să accepți numele. Lobby-ul tău apare apoi pe această pagină și în Silta360, iar tu primești un cod de cinci litere pe care să-l spui prietenilor. Dacă în schimb apeși B, jocul rămâne în rețeaua ta locală.",
+ "guide.find": "<b>Intră în joc: caută meciuri</b>Ca să intri la cineva, pornește același joc și caută meciuri System Link. Silta360 intră în lobby-ul jocului în locul tău.",
+ "guide.choose": "<b>Alege un lobby</b>Când sunt deschise mai multe lobby-uri, Silta360 te întreabă în care. Apoi caută meciuri încă o dată, iar gazda apare ca și cum ar fi în rețeaua ta locală.",
+ "guide.nobody": "<b>Dacă nu găzduiește nimeni</b>Aștepți în lobby-ul comun al jocului până când găzduiește cineva. Ca să te găsească alții, găzduiește tu un meci. Camerele private create în Silta360 sunt doar pentru prietenii care știu numele: nu sunt listate niciodată.",
+ "guide.fine": "Imaginile sunt în engleză. Meniurile jocurilor sunt desenate, pentru că fiecare joc îl are pe al său; ferestrele Silta360 sunt capturi de ecran de pe o consolă.",
+ "guide.host.picture": "Un meniu de joc inventat, cu găzduirea unui meci selectată",
+ "guide.notice.picture": "Anunțul Silta360 despre ce văd ceilalți jucători, cu „Am înțeles” și „Dezactivează”",
+ "guide.name.picture": "Tastatura consolei cere un nume pentru lobby",
+ "guide.find.picture": "Un meniu de joc inventat, cu căutarea unui meci selectată",
+ "guide.choose.picture": "Silta360 întreabă în care dintre cele trei lobby-uri să caute",
+ "guide.nobody.picture": "Silta360 anunță că nimeni nu găzduiește acest joc"
 }

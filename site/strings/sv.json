@@ -149,5 +149,19 @@
  "install.app": "Utan Silverdash360",
  "install.app.text": "Hämta Silta360 och packa upp den. Kopiera mappen till konsolens hårddisk eller en USB-enhet och starta dess <b>default.xex</b>.",
  "install.app.download": "Hämta Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Användarhandboken</a> har varje steg. Den är på engelska."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Användarhandboken</a> har varje steg. Den är på engelska.",
+ "guide.title": "Steg för steg i bilder",
+ "guide.host": "<b>Var värd för en match i ditt spel</b>Öppna Silta360 en gång så att det körs. Starta sedan ditt spel och var värd för en System Link-match på spelets eget sätt. Varje spel har olika ord i sin meny.",
+ "guide.notice": "<b>Första gången: ett meddelande</b>Silta360 berättar en gång vad andra spelare kan se. Välj ”Jag förstår” för att fortsätta eller ”Stäng av” för att hålla allt i ditt eget nätverk.",
+ "guide.name": "<b>Ge din lobby ett namn</b>Tryck på Start för att godkänna namnet. Då listas din lobby på den här sidan och i Silta360, och du får en kod på fem bokstäver att ge till dina vänner. Trycker du på B i stället stannar spelet i ditt eget nätverk.",
+ "guide.find": "<b>Gå med: sök efter matcher</b>Vill du gå med hos någon startar du samma spel och söker efter System Link-matcher. Silta360 går in i spelets lobby åt dig.",
+ "guide.choose": "<b>Välj en lobby</b>När flera lobbyer är öppna frågar Silta360 vilken. Sök sedan efter matcher en gång till, så dyker värden upp som i ditt eget nätverk.",
+ "guide.nobody": "<b>Om ingen är värd</b>Du väntar i spelets gemensamma lobby tills någon är värd. Vill du bli hittad får du själv vara värd för en match. Privata rum som skapats i Silta360 är bara för vänner som känner till namnet: de listas aldrig.",
+ "guide.fine": "Bilderna är på engelska. Spelmenyerna är tecknade, eftersom varje spel har sin egen; Silta360-rutorna är skärmbilder från en konsol.",
+ "guide.host.picture": "En påhittad spelmeny där det är valt att vara värd för en match",
+ "guide.notice.picture": "Silta360:s meddelande om vad andra spelare ser, med ”Jag förstår” och ”Stäng av”",
+ "guide.name.picture": "Konsolens tangentbord ber om ett namn på lobbyn",
+ "guide.find.picture": "En påhittad spelmeny där det är valt att hitta en match",
+ "guide.choose.picture": "Silta360 frågar vilken av tre lobbyer som ska genomsökas",
+ "guide.nobody.picture": "Silta360 berättar att ingen är värd för det här spelet"
 }

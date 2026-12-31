@@ -149,5 +149,19 @@
  "install.app": "Sem o Silverdash360",
  "install.app.text": "Transfere o Silta360 e descompacta-o. Copia a pasta para o disco rígido da consola ou para uma unidade USB e inicia o <b>default.xex</b> que lá está.",
  "install.app.download": "Transferir o Silta360",
- "install.guide": "O <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guia do utilizador</a> tem todos os passos. Está em inglês."
+ "install.guide": "O <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guia do utilizador</a> tem todos os passos. Está em inglês.",
+ "guide.title": "Passo a passo, em imagens",
+ "guide.host": "<b>Cria uma partida no teu jogo</b>Abre o Silta360 uma vez para que fique a funcionar. Depois inicia o teu jogo e cria uma partida de System Link da forma como o jogo o faz. Cada jogo usa palavras diferentes no menu.",
+ "guide.notice": "<b>Da primeira vez, um aviso</b>O Silta360 diz uma única vez o que os outros jogadores podem ver. Escolhe «Entendido» para continuar ou «Desativar» para que tudo fique na tua própria rede.",
+ "guide.name": "<b>Dá um nome ao teu lobby</b>Prime Start para aceitar o nome. O teu lobby aparece então nesta página e no Silta360, e recebes um código de cinco letras para dizeres aos teus amigos. Se, em vez disso, premires B, a partida fica na tua própria rede.",
+ "guide.find": "<b>Entrar: procura partidas</b>Para te juntares a alguém, inicia o mesmo jogo e procura partidas de System Link. O Silta360 entra no lobby do jogo por ti.",
+ "guide.choose": "<b>Escolhe um lobby</b>Quando há vários lobbies abertos, o Silta360 pergunta em qual. Depois procura partidas mais uma vez, e o anfitrião aparece como se estivesse na tua própria rede.",
+ "guide.nobody": "<b>Se não houver anfitrião</b>Esperas no lobby partilhado do jogo até alguém criar uma partida. Para que te encontrem, cria tu uma partida. As salas privadas criadas no Silta360 são só para amigos que saibam o nome: nunca são listadas.",
+ "guide.fine": "As imagens estão em inglês. Os menus dos jogos são desenhos, porque cada jogo tem o seu; as caixas do Silta360 são capturas de ecrã de uma consola.",
+ "guide.host.picture": "Um menu de jogo inventado com a opção de criar uma partida selecionada",
+ "guide.notice.picture": "O aviso do Silta360 sobre o que os outros jogadores veem, com «Entendido» e «Desativar»",
+ "guide.name.picture": "O teclado da consola a pedir um nome para o lobby",
+ "guide.find.picture": "Um menu de jogo inventado com a opção de procurar uma partida selecionada",
+ "guide.choose.picture": "O Silta360 a perguntar em qual de três lobbies procurar",
+ "guide.nobody.picture": "O Silta360 a dizer que ninguém criou uma partida deste jogo"
 }

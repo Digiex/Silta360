@@ -144,5 +144,19 @@
  "install.app": "Silverdash360 olmadan",
  "install.app.text": "Silta360’ı indir ve zip’ten çıkar. Klasörü konsolunun sabit diskine veya bir USB sürücüye kopyala ve içindeki <b>default.xex</b> dosyasını başlat.",
  "install.app.download": "Silta360’ı indir",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kullanım kılavuzunda</a> her adım var. Kılavuz İngilizce."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kullanım kılavuzunda</a> her adım var. Kılavuz İngilizce.",
+ "guide.title": "Resimlerle adım adım",
+ "guide.host": "<b>Oyununda bir maç kur</b>Çalışması için Silta360’ı bir kez aç, sonra oyununu başlat ve oyunun kendi yöntemiyle bir System Link maçı kur. Her oyunun menüsünde farklı sözcükler vardır.",
+ "guide.notice": "<b>İlk seferde bir bildirim</b>Silta360, diğer oyuncuların neleri görebildiğini bir kez söyler. Devam etmek için “Anladım”, her şeyin kendi ağında kalması için “Devre dışı bırak” seçeneğini seç.",
+ "guide.name": "<b>Lobine ad ver</b>Adı kabul etmek için Start’a bas. Lobin bu sayfada ve Silta360’ta listelenir, sen de arkadaşlarına söylemen için beş harfli bir kod alırsın. Bunun yerine B’ye basarsan oyun kendi ağında kalır.",
+ "guide.find": "<b>Katılma: maç ara</b>Birine katılmak için aynı oyunu başlat ve System Link maçlarını ara. Silta360 oyunun lobisine senin yerine katılır.",
+ "guide.choose": "<b>Bir lobi seç</b>Birden fazla lobi açıksa Silta360 hangisi olduğunu sorar. Sonra maçları bir kez daha ara; kurucu, kendi ağındaymış gibi görünür.",
+ "guide.nobody": "<b>Kimse oyun kurmamışsa</b>Biri maç kurana kadar oyunun ortak lobisinde beklersin. Bulunmak için kendin bir maç kur. Silta360’ta oluşturulan özel odalar yalnızca adı bilen arkadaşlar içindir: asla listelenmez.",
+ "guide.fine": "Resimler İngilizcedir. Her oyunun menüsü farklı olduğu için oyun menüleri çizimdir; Silta360 kutuları ise bir konsoldan alınmış ekran görüntüleridir.",
+ "guide.host.picture": "Maç kurma seçeneğinin seçili olduğu uydurma bir oyun menüsü",
+ "guide.notice.picture": "Silta360’ın diğer oyuncuların neleri gördüğüne dair bildirimi, “Anladım” ve “Devre dışı bırak” seçenekleriyle",
+ "guide.name.picture": "Lobi adını soran konsol klavyesi",
+ "guide.find.picture": "Maç bulma seçeneğinin seçili olduğu uydurma bir oyun menüsü",
+ "guide.choose.picture": "Üç lobiden hangisinde arama yapılacağını soran Silta360",
+ "guide.nobody.picture": "Bu oyunu kimsenin kurmadığını söyleyen Silta360"
 }

@@ -149,5 +149,19 @@
  "install.app": "Ohne Silverdash360",
  "install.app.text": "Lade Silta360 herunter und entpacke es. Kopiere den Ordner auf die Festplatte deiner Konsole oder auf ein USB-Laufwerk und starte die <b>default.xex</b> darin.",
  "install.app.download": "Silta360 herunterladen",
- "install.guide": "Im <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Benutzerhandbuch</a> steht jeder Schritt. Es ist auf Englisch."
+ "install.guide": "Im <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Benutzerhandbuch</a> steht jeder Schritt. Es ist auf Englisch.",
+ "guide.title": "Schritt für Schritt in Bildern",
+ "guide.host": "<b>Hoste eine Partie in deinem Spiel</b>Öffne Silta360 einmal, damit es läuft. Starte dann dein Spiel und hoste eine System Link-Partie, so wie es das Spiel vorsieht. Jedes Spiel nennt das in seinem Menü anders.",
+ "guide.notice": "<b>Beim ersten Mal ein Hinweis</b>Silta360 sagt dir einmal, was andere Spieler sehen können. Wähl „Verstanden“, um weiterzumachen, oder „Ausschalten“, damit alles in deinem eigenen Netzwerk bleibt.",
+ "guide.name": "<b>Gib deiner Lobby einen Namen</b>Drück Start, um den Namen zu übernehmen. Deine Lobby steht dann auf dieser Seite und in Silta360, und du bekommst einen Code aus fünf Buchstaben für deine Freunde. Drückst du stattdessen B, bleibt das Spiel in deinem eigenen Netzwerk.",
+ "guide.find": "<b>Beitreten: Such nach Partien</b>Um bei jemandem mitzuspielen, starte dasselbe Spiel und such nach System Link-Partien. Silta360 tritt der Lobby des Spiels für dich bei.",
+ "guide.choose": "<b>Wähl eine Lobby</b>Sind mehrere Lobbys offen, fragt Silta360, welche es sein soll. Such dann noch einmal nach Partien, und der Host erscheint wie in deinem eigenen Netzwerk.",
+ "guide.nobody": "<b>Wenn niemand hostet</b>Du wartest in der gemeinsamen Lobby des Spiels, bis jemand hostet. Damit andere dich finden, hoste selbst eine Partie. Private Räume aus Silta360 sind nur für Freunde, die den Namen kennen: Sie werden nie aufgelistet.",
+ "guide.fine": "Die Bilder sind auf Englisch. Die Spielmenüs sind gezeichnet, weil jedes Spiel sein eigenes hat; die Fenster von Silta360 sind Screenshots von einer Konsole.",
+ "guide.host.picture": "Ein erfundenes Spielmenü, in dem das Hosten einer Partie ausgewählt ist",
+ "guide.notice.picture": "Der Hinweis von Silta360, was andere Spieler sehen, mit „Verstanden“ und „Ausschalten“",
+ "guide.name.picture": "Die Tastatur der Konsole fragt nach einem Namen für die Lobby",
+ "guide.find.picture": "Ein erfundenes Spielmenü, in dem die Suche nach einer Partie ausgewählt ist",
+ "guide.choose.picture": "Silta360 fragt, in welcher von drei Lobbys gesucht werden soll",
+ "guide.nobody.picture": "Silta360 meldet, dass niemand dieses Spiel hostet"
 }

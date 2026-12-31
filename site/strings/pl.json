@@ -159,5 +159,19 @@
  "install.app": "Bez Silverdash360",
  "install.app.text": "Pobierz Silta360 i rozpakuj. Skopiuj folder na dysk twardy konsoli lub na dysk USB i uruchom znajdujący się w nim <b>default.xex</b>.",
  "install.app.download": "Pobierz Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Podręcznik użytkownika</a> opisuje każdy krok. Jest po angielsku."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Podręcznik użytkownika</a> opisuje każdy krok. Jest po angielsku.",
+ "guide.title": "Krok po kroku, na obrazkach",
+ "guide.host": "<b>Hostuj mecz w swojej grze</b>Otwórz raz Silta360, żeby działała, a potem uruchom swoją grę i hostuj mecz System Link tak, jak pozwala na to gra. W każdej grze menu brzmi inaczej.",
+ "guide.notice": "<b>Za pierwszym razem powiadomienie</b>Silta360 raz informuje, co mogą zobaczyć inni gracze. Wybierz „Rozumiem”, aby przejść dalej, albo „Wyłącz”, aby wszystko zostało w twojej sieci.",
+ "guide.name": "<b>Nazwij swoje lobby</b>Naciśnij Start, aby zatwierdzić nazwę. Twoje lobby pojawi się na tej stronie i w Silta360, a ty dostaniesz pięcioliterowy kod, który możesz przekazać znajomym. Jeśli zamiast tego naciśniesz B, gra zostanie w twojej sieci.",
+ "guide.find": "<b>Dołączanie: poszukaj meczów</b>Aby do kogoś dołączyć, uruchom tę samą grę i poszukaj meczów System Link. Silta360 dołączy za ciebie do lobby gry.",
+ "guide.choose": "<b>Wybierz lobby</b>Gdy otwartych jest kilka lobby, Silta360 pyta, do którego dołączyć. Potem jeszcze raz poszukaj meczów, a host pojawi się jak we własnej sieci.",
+ "guide.nobody": "<b>Jeśli nikt nie hostuje</b>Czekasz we wspólnym lobby gry, aż ktoś zacznie hostować. Aby inni cię znaleźli, hostuj własny mecz. Prywatne pokoje utworzone w Silta360 są tylko dla znajomych, którzy znają nazwę: nigdy nie są wyświetlane na liście.",
+ "guide.fine": "Obrazki są po angielsku. Menu gier są narysowane, bo każda gra ma własne; okna Silta360 to zrzuty ekranu z konsoli.",
+ "guide.host.picture": "Zmyślone menu gry z wybranym hostowaniem meczu",
+ "guide.notice.picture": "Powiadomienie Silta360 o tym, co widzą inni gracze, z opcjami „Rozumiem” i „Wyłącz”",
+ "guide.name.picture": "Klawiatura konsoli prosi o nazwę lobby",
+ "guide.find.picture": "Zmyślone menu gry z wybranym szukaniem meczu",
+ "guide.choose.picture": "Silta360 pyta, które z trzech lobby przeszukać",
+ "guide.nobody.picture": "Silta360 informuje, że nikt nie hostuje tej gry"
 }

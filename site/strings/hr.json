@@ -154,5 +154,19 @@
  "install.app": "Bez Silverdash360",
  "install.app.text": "Preuzmi Silta360 i raspakiraj ga. Kopiraj mapu na tvrdi disk konzole ili na USB pogon i pokreni njezin <b>default.xex</b>.",
  "install.app.download": "Preuzmi Silta360",
- "install.guide": "U <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">korisničkom vodiču</a> opisan je svaki korak. Na engleskom je."
+ "install.guide": "U <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">korisničkom vodiču</a> opisan je svaki korak. Na engleskom je.",
+ "guide.title": "Korak po korak, u slikama",
+ "guide.host": "<b>Hostaj meč u svojoj igri</b>Otvori Silta360 jednom da se pokrene, zatim pokreni svoju igru i hostaj System Link meč onako kako to igra nudi. Svaka igra u izborniku ima drukčije riječi.",
+ "guide.notice": "<b>Prvi put: obavijest</b>Silta360 jednom kaže što drugi igrači mogu vidjeti. Odaberi „U redu” za nastavak ili „Isključi” da sve ostane na tvojoj mreži.",
+ "guide.name": "<b>Daj ime svojem lobiju</b>Pritisni Start da prihvatiš ime. Tvoj je lobi tada naveden na ovoj stranici i u aplikaciji Silta360, a ti dobivaš kod od pet slova koji možeš javiti prijateljima. Ako umjesto toga pritisneš B, igra ostaje na tvojoj mreži.",
+ "guide.find": "<b>Pridruživanje: traži mečeve</b>Da se nekome pridružiš, pokreni istu igru i traži System Link mečeve. Silta360 umjesto tebe ulazi u lobi igre.",
+ "guide.choose": "<b>Odaberi lobi</b>Kad je otvoreno više lobija, Silta360 pita u koji. Zatim još jednom potraži mečeve i host se pojavljuje kao da je na tvojoj mreži.",
+ "guide.nobody": "<b>Ako nitko ne hosta</b>Čekaš u zajedničkom lobiju igre dok netko ne počne hostati. Da te drugi nađu, hostaj meč ti. Privatne sobe napravljene u aplikaciji Silta360 samo su za prijatelje koji znaju ime: nikad se ne objavljuju na popisu.",
+ "guide.fine": "Slike su na engleskom. Izbornici igara su nacrtani jer svaka igra ima svoj; prozori aplikacije Silta360 snimke su zaslona s konzole.",
+ "guide.host.picture": "Izmišljeni izbornik igre u kojem je odabrano hostanje meča",
+ "guide.notice.picture": "Obavijest aplikacije Silta360 o tome što drugi igrači vide, s opcijama „U redu” i „Isključi”",
+ "guide.name.picture": "Tipkovnica konzole traži ime lobija",
+ "guide.find.picture": "Izmišljeni izbornik igre u kojem je odabrano traženje meča",
+ "guide.choose.picture": "Silta360 pita u kojem od tri lobija tražiti",
+ "guide.nobody.picture": "Silta360 javlja da nitko ne hosta ovu igru"
 }

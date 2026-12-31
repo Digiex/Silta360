@@ -149,5 +149,19 @@
  "install.app": "Ilma Silverdash360-ta",
  "install.app.text": "Laadi Silta360 alla ja paki lahti. Kopeeri kaust konsooli kõvakettale või USB-draivile ja käivita selle <b>default.xex</b>.",
  "install.app.download": "Laadi Silta360 alla",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kasutusjuhendis</a> on iga samm kirjas. See on inglise keeles."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Kasutusjuhendis</a> on iga samm kirjas. See on inglise keeles.",
+ "guide.title": "Samm-sammult piltidega",
+ "guide.host": "<b>Hosti oma mängus matši</b>Ava Silta360 üks kord, et see töötaks. Siis käivita oma mäng ja hosti System Linki matši nii, nagu mängus käib. Iga mängu menüüs on see isemoodi sõnastatud.",
+ "guide.notice": "<b>Esimesel korral teade</b>Silta360 ütleb ühe korra, mida teised mängijad näevad. Jätkamiseks vali „Selge“ või vali „Lülita välja“, et kõik jääks sinu enda võrku.",
+ "guide.name": "<b>Pane oma lobile nimi</b>Nime kinnitamiseks vajuta Start. Siis on su lobi näha sellel lehel ja Silta360-s ning sa saad viietähelise koodi, mille võid sõpradele öelda. Kui vajutad hoopis B, jääb mäng sinu enda võrku.",
+ "guide.find": "<b>Liitumine: otsi matše</b>Kellegagi liitumiseks käivita sama mäng ja otsi System Linki matše. Silta360 liitub mängu lobiga sinu eest.",
+ "guide.choose": "<b>Vali lobi</b>Kui avatud on mitu lobi, küsib Silta360, millisega liituda. Seejärel otsi matše veel kord ja host ilmub nähtavale nagu sinu enda võrgus.",
+ "guide.nobody": "<b>Kui keegi ei hosti</b>Sa ootad mängu ühises lobis, kuni keegi hakkab hostima. Et sind leitaks, hosti ise matši. Silta360-s loodud privaattoad on ainult sõpradele, kes nime teavad: neid ei näidata kunagi nimekirjas.",
+ "guide.fine": "Pildid on inglise keeles. Mängude menüüd on joonistatud, sest igal mängul on oma; Silta360 aknad on konsoolist tehtud kuvatõmmised.",
+ "guide.host.picture": "Väljamõeldud mängumenüü, kus on valitud matši hostimine",
+ "guide.notice.picture": "Silta360 teade selle kohta, mida teised mängijad näevad, valikutega „Selge“ ja „Lülita välja“",
+ "guide.name.picture": "Konsooli klaviatuur küsib lobi nime",
+ "guide.find.picture": "Väljamõeldud mängumenüü, kus on valitud matši otsimine",
+ "guide.choose.picture": "Silta360 küsib, millises kolmest lobist otsida",
+ "guide.nobody.picture": "Silta360 teatab, et keegi ei hosti seda mängu"
 }

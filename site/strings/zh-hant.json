@@ -144,5 +144,19 @@
  "install.app": "不使用 Silverdash360",
  "install.app.text": "下載 Silta360 並解壓縮。把資料夾複製到主機的硬碟或 USB 磁碟機，然後啟動其中的 <b>default.xex</b>。",
  "install.app.download": "下載 Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">使用指南</a>裡有每個步驟的說明，內容為英文。"
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">使用指南</a>裡有每個步驟的說明，內容為英文。",
+ "guide.title": "圖解步驟",
+ "guide.host": "<b>在遊戲中主持一場比賽</b>先開啟一次 Silta360，讓它執行，再啟動你的遊戲，依照遊戲本身的方式主持一場 System Link 比賽。每款遊戲的選單用詞都不一樣。",
+ "guide.notice": "<b>第一次會有提示</b>Silta360 會告訴你其他玩家能看到什麼，只說一次。選擇「知道了」繼續；選擇「關閉自動大廳」，一切就只留在你自己的網路中。",
+ "guide.name": "<b>為大廳命名</b>按 Start 鍵確認名稱。之後你的大廳會列在本頁面和 Silta360 中，你也會得到一組五個字母的代碼，讓你告訴好友。如果改按 B 鍵，遊戲就只留在你自己的網路中。",
+ "guide.find": "<b>加入：搜尋比賽</b>想加入別人，就啟動同一款遊戲，搜尋 System Link 比賽。Silta360 會替你加入該遊戲的大廳。",
+ "guide.choose": "<b>選擇大廳</b>有好幾個大廳開放時，Silta360 會問你要加入哪一個。接著再搜尋一次比賽，房主就會出現，就像在你自己的網路中一樣。",
+ "guide.nobody": "<b>如果沒有人主持</b>你會在該遊戲的共用大廳中等待，直到有人主持比賽。想讓別人找到你，就自己主持一場。在 Silta360 中新增的私人房間只給知道名稱的好友使用，絕不會列出來。",
+ "guide.fine": "圖片是英文的。每款遊戲的選單都不同，所以遊戲選單是畫出來的；Silta360 的對話方塊是主機上的螢幕擷取畫面。",
+ "guide.host.picture": "虛構的遊戲選單，選取了主持比賽",
+ "guide.notice.picture": "Silta360 關於其他玩家能看到什麼的提示，附有「知道了」和「關閉自動大廳」",
+ "guide.name.picture": "主機鍵盤正在詢問大廳名稱",
+ "guide.find.picture": "虛構的遊戲選單，選取了搜尋比賽",
+ "guide.choose.picture": "Silta360 詢問要搜尋三個大廳中的哪一個",
+ "guide.nobody.picture": "Silta360 提示目前沒有人主持這款遊戲"
 }

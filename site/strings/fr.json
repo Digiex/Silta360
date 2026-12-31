@@ -149,5 +149,19 @@
  "install.app": "Sans Silverdash360",
  "install.app.text": "Télécharge Silta360 et décompresse-le. Copie le dossier sur le disque dur de ta console ou sur un lecteur USB, puis lance son <b>default.xex</b>.",
  "install.app.download": "Télécharger Silta360",
- "install.guide": "Le <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guide d’utilisation</a> détaille chaque étape. Il est en anglais."
+ "install.guide": "Le <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guide d’utilisation</a> détaille chaque étape. Il est en anglais.",
+ "guide.title": "Pas à pas, en images",
+ "guide.host": "<b>Héberge une partie dans ton jeu</b>Ouvre Silta360 une fois pour qu’il tourne, puis lance ton jeu et héberge une partie System Link à la manière du jeu. Chaque jeu a ses propres mots dans son menu.",
+ "guide.notice": "<b>La première fois, un avis</b>Silta360 te dit une seule fois ce que les autres joueurs peuvent voir. Choisis « Compris » pour continuer, ou « Désactiver » pour que tout reste sur ton réseau local.",
+ "guide.name": "<b>Nomme ton lobby</b>Appuie sur Start pour accepter le nom. Ton lobby apparaît alors sur cette page et dans Silta360, et tu reçois un code de cinq lettres à passer à tes amis. Si tu appuies plutôt sur B, la partie reste sur ton réseau local.",
+ "guide.find": "<b>Rejoindre : cherche des parties</b>Pour rejoindre quelqu’un, lance le même jeu et cherche des parties System Link. Silta360 rejoint le lobby du jeu pour toi.",
+ "guide.choose": "<b>Choisis un lobby</b>Quand plusieurs lobbys sont ouverts, Silta360 te demande lequel. Relance ensuite la recherche de parties : l’hôte apparaît comme s’il était sur ton réseau local.",
+ "guide.nobody": "<b>Si personne n’héberge</b>Tu attends dans le lobby commun du jeu jusqu’à ce que quelqu’un héberge. Pour qu’on te trouve, héberge toi-même une partie. Les salons privés créés dans Silta360 sont réservés aux amis qui en connaissent le nom : ils ne sont jamais listés.",
+ "guide.fine": "Les images sont en anglais. Les menus de jeu sont des dessins, car chaque jeu a le sien ; les fenêtres de Silta360 sont des captures d’écran d’une console.",
+ "guide.host.picture": "Un menu de jeu inventé, avec l’option d’héberger une partie sélectionnée",
+ "guide.notice.picture": "L’avis de Silta360 sur ce que voient les autres joueurs, avec « Compris » et « Désactiver »",
+ "guide.name.picture": "Le clavier de la console demandant un nom de lobby",
+ "guide.find.picture": "Un menu de jeu inventé, avec l’option de chercher une partie sélectionnée",
+ "guide.choose.picture": "Silta360 demandant dans lequel de trois lobbys chercher",
+ "guide.nobody.picture": "Silta360 indiquant que personne n’héberge ce jeu"
 }

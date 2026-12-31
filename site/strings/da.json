@@ -149,5 +149,19 @@
  "install.app": "Uden Silverdash360",
  "install.app.text": "Hent Silta360, og pak den ud. Kopiér mappen til konsollens harddisk eller et USB-drev, og start dens <b>default.xex</b>.",
  "install.app.download": "Hent Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Brugervejledningen</a> har hvert trin. Den er på engelsk."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Brugervejledningen</a> har hvert trin. Den er på engelsk.",
+ "guide.title": "Trin for trin i billeder",
+ "guide.host": "<b>Vær vært for en kamp i dit spil</b>Åbn Silta360 én gang, så det kører. Start så dit spil, og vær vært for en System Link-kamp på spillets egen måde. Menuen er formuleret forskelligt fra spil til spil.",
+ "guide.notice": "<b>Første gang: en besked</b>Silta360 fortæller én gang, hvad andre spillere kan se. Vælg “Forstået” for at fortsætte eller “Slå fra” for at holde alt på dit eget netværk.",
+ "guide.name": "<b>Giv din lobby et navn</b>Tryk på Start for at godkende navnet. Så vises din lobby på denne side og i Silta360, og du får en kode på fem bogstaver, som du kan give dine venner. Trykker du i stedet på B, bliver spillet på dit eget netværk.",
+ "guide.find": "<b>Vær med: søg efter kampe</b>Vil du spille med hos en anden, så start det samme spil, og søg efter System Link-kampe. Silta360 går ind i spillets lobby for dig.",
+ "guide.choose": "<b>Vælg en lobby</b>Når flere lobbyer er åbne, spørger Silta360 hvilken. Søg så efter kampe en gang til, og værten dukker op som på dit eget netværk.",
+ "guide.nobody": "<b>Hvis ingen er vært</b>Du venter i spillets fælles lobby, indtil nogen er vært. Vil du findes af andre, så vær selv vært for en kamp. Private rum lavet i Silta360 er kun for venner, der kender navnet: de vises aldrig på listen.",
+ "guide.fine": "Billederne er på engelsk. Spilmenuerne er tegninger, fordi hvert spil har sin egen; Silta360-boksene er skærmbilleder fra en konsol.",
+ "guide.host.picture": "En opdigtet spilmenu, hvor det at være vært for en kamp er valgt",
+ "guide.notice.picture": "Silta360’s besked om, hvad andre spillere ser, med “Forstået” og “Slå fra”",
+ "guide.name.picture": "Konsollens tastatur beder om et navn til lobbyen",
+ "guide.find.picture": "En opdigtet spilmenu, hvor det at finde en kamp er valgt",
+ "guide.choose.picture": "Silta360 spørger, hvilken af tre lobbyer der skal søges i",
+ "guide.nobody.picture": "Silta360 fortæller, at ingen er vært for dette spil"
 }

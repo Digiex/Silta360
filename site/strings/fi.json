@@ -149,5 +149,19 @@
  "install.app": "Ilman Silverdash360:tä",
  "install.app.text": "Lataa Silta360 ja pura se. Kopioi kansio konsolin kiintolevylle tai USB-asemaan ja käynnistä sen <b>default.xex</b>.",
  "install.app.download": "Lataa Silta360",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Käyttöoppaassa</a> on jokainen vaihe. Se on englanniksi."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">Käyttöoppaassa</a> on jokainen vaihe. Se on englanniksi.",
+ "guide.title": "Vaihe vaiheelta kuvina",
+ "guide.host": "<b>Isännöi ottelua pelissäsi</b>Avaa Silta360 kerran, jotta se on käynnissä. Käynnistä sitten pelisi ja isännöi System Link -ottelua pelin omalla tavalla. Jokaisen pelin valikossa on eri sanat.",
+ "guide.notice": "<b>Ensimmäisellä kerralla ilmoitus</b>Silta360 kertoo kerran, mitä muut pelaajat voivat nähdä. Jatka valitsemalla ”Selvä” tai pidä kaikki omassa verkossasi valitsemalla ”Poista käytöstä”.",
+ "guide.name": "<b>Nimeä aulasi</b>Hyväksy nimi painamalla Start. Aulasi näkyy sitten tällä sivulla ja Silta360:ssä, ja saat viiden kirjaimen koodin, jonka voit kertoa kavereillesi. Jos painat B, peli pysyy omassa verkossasi.",
+ "guide.find": "<b>Liittyminen: hae otteluita</b>Kun haluat liittyä jonkun peliin, käynnistä sama peli ja hae System Link -otteluita. Silta360 liittyy pelin aulaan puolestasi.",
+ "guide.choose": "<b>Valitse aula</b>Kun auloja on auki useita, Silta360 kysyy, mihin niistä liitytään. Hae sitten otteluita vielä kerran, niin isäntä näkyy kuin omassa verkossasi.",
+ "guide.nobody": "<b>Jos kukaan ei isännöi</b>Odotat pelin yhteisessä aulassa, kunnes joku isännöi. Jos haluat, että sinut löydetään, isännöi ottelua itse. Silta360:ssä tehdyt yksityiset huoneet ovat vain kavereille, jotka tietävät nimen: niitä ei koskaan listata.",
+ "guide.fine": "Kuvat ovat englanniksi. Pelien valikot ovat piirroksia, koska jokaisella pelillä on omansa. Silta360:n ikkunat ovat kuvakaappauksia konsolista.",
+ "guide.host.picture": "Keksitty pelivalikko, jossa on valittuna ottelun isännöinti",
+ "guide.notice.picture": "Silta360:n ilmoitus siitä, mitä muut pelaajat näkevät, vaihtoehtoina ”Selvä” ja ”Poista käytöstä”",
+ "guide.name.picture": "Konsolin näppäimistö kysyy aulan nimeä",
+ "guide.find.picture": "Keksitty pelivalikko, jossa on valittuna ottelun haku",
+ "guide.choose.picture": "Silta360 kysyy, mistä kolmesta aulasta haetaan",
+ "guide.nobody.picture": "Silta360 kertoo, ettei kukaan isännöi tätä peliä"
 }

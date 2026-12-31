@@ -144,5 +144,19 @@
  "install.app": "Silverdash360 없이",
  "install.app.text": "Silta360을 다운로드해 압축을 푸세요. 폴더를 본체의 하드 드라이브나 USB 드라이브에 복사한 다음 그 안의 <b>default.xex</b>를 실행하세요.",
  "install.app.download": "Silta360 다운로드",
- "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">사용자 가이드</a>에 모든 단계가 있습니다. 영어로 되어 있습니다."
+ "install.guide": "<a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">사용자 가이드</a>에 모든 단계가 있습니다. 영어로 되어 있습니다.",
+ "guide.title": "그림으로 보는 단계별 안내",
+ "guide.host": "<b>게임에서 매치를 호스트하세요</b>Silta360을 한 번 열어 실행해 둔 다음, 게임을 시작하고 그 게임의 방식대로 System Link 매치를 호스트하세요. 메뉴에 쓰인 말은 게임마다 다릅니다.",
+ "guide.notice": "<b>처음 한 번 나오는 안내</b>Silta360이 다른 플레이어에게 무엇이 보이는지 한 번 알려 줍니다. 계속하려면 ‘알겠습니다’, 모든 것을 내 네트워크에만 두려면 ‘끄기’를 선택하세요.",
+ "guide.name": "<b>로비 이름을 정하세요</b>Start 버튼을 누르면 이름이 정해집니다. 그러면 로비가 이 페이지와 Silta360의 목록에 올라가고, 친구에게 알려 줄 다섯 글자 코드가 나옵니다. 대신 B 버튼을 누르면 게임은 내 네트워크에만 머뭅니다.",
+ "guide.find": "<b>참가: 매치를 찾으세요</b>다른 사람의 게임에 참가하려면 같은 게임을 시작하고 System Link 매치를 찾으세요. Silta360이 게임의 로비에 대신 참가합니다.",
+ "guide.choose": "<b>로비를 고르세요</b>열린 로비가 여러 개면 Silta360이 어느 로비인지 물어봅니다. 그런 다음 매치를 한 번 더 찾으면 호스트가 내 네트워크에 있는 것처럼 나타납니다.",
+ "guide.nobody": "<b>호스트하는 사람이 없다면</b>누군가 호스트할 때까지 게임의 공용 로비에서 기다립니다. 다른 사람이 나를 찾게 하려면 직접 매치를 호스트하세요. Silta360에서 만든 비공개 방은 이름을 아는 친구만을 위한 것이며, 목록에 절대 올라가지 않습니다.",
+ "guide.fine": "그림은 영어로 되어 있습니다. 게임 메뉴는 게임마다 달라서 그림으로 그렸고, Silta360 창은 콘솔에서 찍은 스크린샷입니다.",
+ "guide.host.picture": "매치 호스트하기가 선택된 가상의 게임 메뉴",
+ "guide.notice.picture": "다른 플레이어에게 보이는 정보를 알리는 Silta360의 안내, ‘알겠습니다’와 ‘끄기’ 버튼이 있음",
+ "guide.name.picture": "로비 이름을 묻는 콘솔 키보드",
+ "guide.find.picture": "매치 찾기가 선택된 가상의 게임 메뉴",
+ "guide.choose.picture": "세 로비 중 어디에서 찾을지 묻는 Silta360",
+ "guide.nobody.picture": "이 게임을 호스트하는 사람이 없다고 알리는 Silta360"
 }

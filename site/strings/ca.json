@@ -149,5 +149,19 @@
  "install.app": "Sense Silverdash360",
  "install.app.text": "Baixa Silta360 i descomprimeix-lo. Copia la carpeta al disc dur de la consola o a una unitat USB i inicia el seu <b>default.xex</b>.",
  "install.app.download": "Baixa Silta360",
- "install.guide": "La <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guia d’usuari</a> explica cada pas. És en anglès."
+ "install.guide": "La <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guia d’usuari</a> explica cada pas. És en anglès.",
+ "guide.title": "Pas a pas, en imatges",
+ "guide.host": "<b>Allotja una partida al teu joc</b>Obre Silta360 una vegada perquè funcioni, després inicia el teu joc i allotja una partida System Link tal com ho fa el joc. Cada joc té un menú amb paraules diferents.",
+ "guide.notice": "<b>El primer cop, un avís</b>Silta360 diu una sola vegada què poden veure els altres jugadors. Tria «Entesos» per continuar o «Desactiva» perquè tot es quedi a la teva xarxa local.",
+ "guide.name": "<b>Posa nom al teu lobby</b>Prem Start per acceptar el nom. Llavors el teu lobby surt en aquesta pàgina i a Silta360, i reps un codi de cinc lletres per dir-lo als amics. Si en canvi prems B, la partida es queda a la teva xarxa local.",
+ "guide.find": "<b>Unir-s’hi: cerca partides</b>Per unir-te a algú, inicia el mateix joc i cerca partides System Link. Silta360 entra al lobby del joc per tu.",
+ "guide.choose": "<b>Tria un lobby</b>Quan hi ha més d’un lobby obert, Silta360 et pregunta quin. Després cerca partides un altre cop, i l’amfitrió surt com si fos a la teva xarxa local.",
+ "guide.nobody": "<b>Si no hi ha cap amfitrió</b>Esperes al lobby compartit del joc fins que algú allotgi una partida. Perquè et trobin, allotja’n una tu. Les sales privades fetes a Silta360 són només per als amics que en saben el nom: no es llisten mai.",
+ "guide.fine": "Les imatges són en anglès. Els menús dels jocs són dibuixos, perquè cada joc té el seu; els quadres de Silta360 són captures de pantalla d’una consola.",
+ "guide.host.picture": "Un menú de joc inventat amb l’opció d’allotjar una partida seleccionada",
+ "guide.notice.picture": "L’avís de Silta360 sobre què veuen els altres jugadors, amb «Entesos» i «Desactiva»",
+ "guide.name.picture": "El teclat de la consola demanant un nom per al lobby",
+ "guide.find.picture": "Un menú de joc inventat amb l’opció de cercar una partida seleccionada",
+ "guide.choose.picture": "Silta360 preguntant en quin de tres lobbys vols cercar",
+ "guide.nobody.picture": "Silta360 dient que ningú allotja aquest joc"
 }

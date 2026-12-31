@@ -149,5 +149,19 @@
  "install.app": "Silverdash360 nélkül",
  "install.app.text": "Töltsd le a Silta360-at, és csomagold ki. Másold a mappát a konzol merevlemezére vagy egy USB-meghajtóra, és indítsd el a benne lévő <b>default.xex</b> fájlt.",
  "install.app.download": "A Silta360 letöltése",
- "install.guide": "A <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">felhasználói útmutató</a> minden lépést leír. Angol nyelvű."
+ "install.guide": "A <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">felhasználói útmutató</a> minden lépést leír. Angol nyelvű.",
+ "guide.title": "Lépésről lépésre, képekben",
+ "guide.host": "<b>Hostolj egy meccset a játékodban</b>Nyisd meg egyszer a Silta360-at, hogy fusson, aztán indítsd el a játékodat, és hostolj egy System Link-meccset úgy, ahogy a játékban szokás. Minden játék menüje más szavakat használ.",
+ "guide.notice": "<b>Első alkalommal egy értesítés</b>A Silta360 egyszer elmondja, mit láthatnak a többi játékosok. A folytatáshoz válaszd ezt: „Értem”, vagy ha azt szeretnéd, hogy minden a saját hálózatodon maradjon, ezt: „Kikapcsolás”.",
+ "guide.name": "<b>Nevezd el a lobbidat</b>A név elfogadásához nyomd meg a Start gombot. A lobbid ezután megjelenik ezen az oldalon és a Silta360-ban, te pedig kapsz egy ötbetűs kódot, amelyet elmondhatsz a barátaidnak. Ha inkább a B gombot nyomod meg, a játék a saját hálózatodon marad.",
+ "guide.find": "<b>Csatlakozás: keress meccseket</b>Ha csatlakoznál valakihez, indítsd el ugyanazt a játékot, és keress System Link-meccseket. A Silta360 belép helyetted a játék lobbijába.",
+ "guide.choose": "<b>Válassz lobbit</b>Ha több lobbi is nyitva van, a Silta360 megkérdezi, melyikbe lépjen be. Ezután keress meccseket még egyszer, és a host úgy jelenik meg, mintha a saját hálózatodon lenne.",
+ "guide.nobody": "<b>Ha senki sem hostol</b>A játék közös lobbijában vársz, amíg valaki hostolni nem kezd. Ha azt szeretnéd, hogy megtaláljanak, hostolj te egy meccset. A Silta360-ban létrehozott privát szobák csak azoknak a barátoknak szólnak, akik tudják a nevet: soha nem kerülnek fel a listára.",
+ "guide.fine": "A képek angol nyelvűek. A játékmenük rajzok, mert minden játéknak saját menüje van; a Silta360 ablakai egy konzolról készült képernyőképek.",
+ "guide.host.picture": "Kitalált játékmenü, amelyben a meccs hostolása van kiválasztva",
+ "guide.notice.picture": "A Silta360 értesítése arról, mit látnak a többi játékosok, ezekkel: „Értem” és „Kikapcsolás”",
+ "guide.name.picture": "A konzol billentyűzete a lobbi nevét kéri",
+ "guide.find.picture": "Kitalált játékmenü, amelyben a meccskeresés van kiválasztva",
+ "guide.choose.picture": "A Silta360 megkérdezi, hogy három lobbi közül melyikben keressen",
+ "guide.nobody.picture": "A Silta360 közli, hogy senki sem hostolja ezt a játékot"
 }

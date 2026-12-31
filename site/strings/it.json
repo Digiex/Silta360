@@ -149,5 +149,19 @@
  "install.app": "Senza Silverdash360",
  "install.app.text": "Scarica Silta360 e decomprimilo. Copia la cartella sul disco rigido della console o su un’unità USB e avvia il suo <b>default.xex</b>.",
  "install.app.download": "Scarica Silta360",
- "install.guide": "La <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guida per l’utente</a> spiega ogni passaggio. È in inglese."
+ "install.guide": "La <a href=\"https://github.com/Digiex/Silta360/blob/main/docs/GUIDE.md\">guida per l’utente</a> spiega ogni passaggio. È in inglese.",
+ "guide.title": "Passo dopo passo, in immagini",
+ "guide.host": "<b>Ospita una partita nel tuo gioco</b>Apri Silta360 una volta per avviarlo, poi avvia il tuo gioco e ospita una partita System Link nel modo previsto dal gioco. Ogni gioco usa parole diverse nel suo menu.",
+ "guide.notice": "<b>La prima volta, un avviso</b>Silta360 ti dice una sola volta che cosa possono vedere gli altri giocatori. Scegli «Ho capito» per continuare o «Disattiva» perché tutto resti sulla tua rete locale.",
+ "guide.name": "<b>Dai un nome alla tua lobby</b>Premi Start per accettare il nome. La tua lobby compare allora in questa pagina e in Silta360, e ricevi un codice di cinque lettere da dire agli amici. Se invece premi B, la partita resta sulla tua rete locale.",
+ "guide.find": "<b>Unirsi: cerca partite</b>Per unirti a qualcuno, avvia lo stesso gioco e cerca partite System Link. Silta360 entra nella lobby del gioco al posto tuo.",
+ "guide.choose": "<b>Scegli una lobby</b>Quando ci sono più lobby aperte, Silta360 ti chiede quale. Poi cerca le partite ancora una volta, e l’host compare come se fosse sulla tua rete locale.",
+ "guide.nobody": "<b>Se nessuno ospita</b>Aspetti nella lobby comune del gioco finché qualcuno non ospita una partita. Per farti trovare, ospitane una tu. Le stanze private create in Silta360 sono solo per gli amici che ne conoscono il nome: non sono mai elencate.",
+ "guide.fine": "Le immagini sono in inglese. I menu dei giochi sono disegni, perché ogni gioco ha il suo; i riquadri di Silta360 sono schermate di una console.",
+ "guide.host.picture": "Un menu di gioco inventato con l’opzione per ospitare una partita selezionata",
+ "guide.notice.picture": "L’avviso di Silta360 su ciò che vedono gli altri giocatori, con «Ho capito» e «Disattiva»",
+ "guide.name.picture": "La tastiera della console che chiede un nome per la lobby",
+ "guide.find.picture": "Un menu di gioco inventato con l’opzione per cercare una partita selezionata",
+ "guide.choose.picture": "Silta360 che chiede in quale di tre lobby cercare",
+ "guide.nobody.picture": "Silta360 che avvisa che nessuno ospita questo gioco"
 }
