@@ -54,6 +54,8 @@ public sealed class Updater
     // For trying an update without publishing one: a file of this name beside the app, holding another address for
     // the release's description. tools/package.py lets no package carry it.
     public const string AddressFile = "update.txt";
+    // The version the player chose not to be told of again.
+    public const string SkipFile = "update-skip.txt";
     public const string StageFolder = "_update", RetiredFolder = "bak", Journal = "updating.txt";
     // Every file the last update put in place, a path a line: what the next one retires when it no longer has it.
     public const string Installed = "installed.txt";
@@ -66,7 +68,7 @@ public sealed class Updater
     // Placed last, once everything they load is there: a swap cut short before them starts as the old version.
     static readonly string[] Last = { "silta360.xex", "default.xex" };
     // The player's own, which no package may bring or take away.
-    static readonly string[] Kept = { "silta360.ini", "rooms.txt", AddressFile, Journal, Installed };
+    static readonly string[] Kept = { "silta360.ini", "rooms.txt", AddressFile, SkipFile, Journal, Installed };
     static readonly string[] KeptFolders = { "covers/", "shaders/", "tmp/", StageFolder + "/", RetiredFolder + "/" };
 
     readonly string folder;
@@ -97,6 +99,48 @@ public sealed class Updater
             catch (UnauthorizedAccessException) { }
             return Latest;
         }
+    }
+
+    public string Skipped
+    {
+        get
+        {
+            try { return File.ReadAllText(Path.Combine(folder, SkipFile)).Trim(); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return ""; }
+        }
+        set
+        {
+            try { File.WriteAllText(Path.Combine(folder, SkipFile), value); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    // A release's notes as a message box can show them: no Markdown, nothing after the list of downloads.
+    public static string PlainNotes(string notes, int most)
+    {
+        var plain = new StringBuilder();
+        foreach (string raw in (notes ?? "").Replace("\r", "").Split('\n'))
+        {
+            string line = raw.Trim();
+            if (line.StartsWith("## Downloads", StringComparison.OrdinalIgnoreCase))
+                break;
+            if (line.Length == 0 || line.StartsWith("#"))
+                continue;
+            // [text](address) is its text.
+            for (int open = line.IndexOf('['); open >= 0; open = line.IndexOf('[', open + 1))
+            {
+                int close = line.IndexOf("](", open, StringComparison.Ordinal), end = close < 0 ? -1 : line.IndexOf(')', close);
+                if (end < 0)
+                    break;
+                line = line.Substring(0, open) + line.Substring(open + 1, close - open - 1) + line.Substring(end + 1);
+            }
+            line = line.Replace("**", "").Replace("`", "");
+            if (plain.Length > 0)
+                plain.Append('\n');
+            plain.Append(line);
+        }
+        string text = plain.ToString();
+        return text.Length <= most ? text : most < 4 ? "" : text.Substring(0, most - 3).TrimEnd() + "...";
     }
 
     // "v1.2.3" or "1.2.3", up to four numbers; null for anything else.

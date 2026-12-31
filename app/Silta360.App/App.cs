@@ -23,6 +23,9 @@ public static class Program
     public static int Main(string[] args)
     {
         SplashScreen.Hold(maxSeconds: 60);
+        // An update that was cut short is finished before anything else reads the folder.
+        try { ConsoleLauncher.FinishedUpdate = Updater.Recover(AppContext.BaseDirectory); }
+        catch (Exception) { }
         Languages.CanShow = Fonts.CanShow;
         Languages.Start(AppContext.BaseDirectory);
         return XboxApp.Run<App>(() =>

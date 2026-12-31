@@ -514,4 +514,77 @@
   <data name="Guide.Nobody.Text" xml:space="preserve">
     <value>You wait in the game’s shared lobby until someone hosts. To be found, host a match yourself. Private rooms made here are only for friends who know the name: they are never listed.</value>
   </data>
+  <data name="Settings.Update" xml:space="preserve">
+    <value>Update</value>
+    <comment>A setting: installs a newer version of Silta360.</comment>
+  </data>
+  <data name="Settings.Update.Current" xml:space="preserve">
+    <value>Version {0}: choose to check again</value>
+    <comment>{0} is the version in use, such as 1.2.0.</comment>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Version {0} is available</value>
+  </data>
+  <data name="Settings.Update.Restart" xml:space="preserve">
+    <value>Restart the console to finish</value>
+    <comment>The update's files are in place; the console must restart to use them.</comment>
+  </data>
+  <data name="Idle.Update" xml:space="preserve">
+    <value>Version {0} is available: update in the settings.</value>
+  </data>
+  <data name="Message.Update.Checking" xml:space="preserve">
+    <value>Looking for a newer version.</value>
+  </data>
+  <data name="Message.Update.Newest" xml:space="preserve">
+    <value>Version {0} is the newest.</value>
+  </data>
+  <data name="Message.Update.Network" xml:space="preserve">
+    <value>GitHub could not be reached. Check the network connection and the console's clock.</value>
+  </data>
+  <data name="Message.Update.Release" xml:space="preserve">
+    <value>The newest version cannot be installed from here. Get it from the project's page.</value>
+  </data>
+  <data name="Message.Update.Download" xml:space="preserve">
+    <value>The download failed or was not what the release says it is. Nothing was changed.</value>
+  </data>
+  <data name="Message.Update.Package" xml:space="preserve">
+    <value>The download is not this app's package. Nothing was changed.</value>
+  </data>
+  <data name="Message.Update.Space" xml:space="preserve">
+    <value>The drive has no room for the update. Nothing was changed.</value>
+  </data>
+  <data name="Message.Update.Files" xml:space="preserve">
+    <value>A file could not be replaced. The files are as they were.</value>
+  </data>
+  <data name="Message.Update.Downloading" xml:space="preserve">
+    <value>Downloading version {0}: {1} %</value>
+    <comment>{1} is a number from 0 to 100.</comment>
+  </data>
+  <data name="Message.Update.Installing" xml:space="preserve">
+    <value>Installing version {0}: {1} %</value>
+  </data>
+  <data name="Message.Update.Store" xml:space="preserve">
+    <value>Update Silta360 from the Silverdash360 store.</value>
+    <comment>Shown in the Silverdash360 plugin when the store's page could not be opened.</comment>
+  </data>
+  <data name="Box.Update" xml:space="preserve">
+    <value>Version {0} is available. The download is {1} MB.</value>
+    <comment>A message box; the release's notes follow it, in English.</comment>
+  </data>
+  <data name="Box.Restart" xml:space="preserve">
+    <value>Silta360 {0} is installed. It is used after the console restarts.</value>
+  </data>
+  <data name="Button.Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Button.Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Button.Skip" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="Button.RestartNow" xml:space="preserve">
+    <value>Restart now</value>
+    <comment>Restarts the console.</comment>
+  </data>
 </root>

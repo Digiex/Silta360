@@ -13,6 +13,12 @@ namespace Silta360;
 
 public sealed class ConsoleLauncher : Launcher
 {
+    // The app updates itself from its own folder. Set at the start, when an update cut short was finished there.
+    public static bool FinishedUpdate;
+
+    public override string UpdateFolder => AppContext.BaseDirectory;
+    public override bool UpdateFinished => FinishedUpdate;
+
     const string Executable = "default.xex", Disc = @"\Device\Cdrom0";
     static readonly string[] Drives =
     {

@@ -34,7 +34,7 @@
     <value>couldn't connect to a player in the room</value>
   </data>
   <data name="Notify.Update" xml:space="preserve">
-    <value>Update available, please install the update.</value>
+    <value>Update available. Open Silta360 to install it.</value>
     <comment>A newer release of Silta360 exists.</comment>
   </data>
   <data name="Notify.JoinedGameLobby" xml:space="preserve">

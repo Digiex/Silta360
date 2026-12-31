@@ -45,6 +45,9 @@ public sealed class SiltaState
     // The host's own lobby the plugin is in: its code, the name its host typed, whether the game here opened it.
     public string LobbyCode = "", LobbyLabel = "";
     public bool LobbyOwn;
+    // The loaded plugin's version, and the newer release's when its check at start found one; "" from a plugin
+    // older than these.
+    public string Version = "", UpdateVersion = "";
 }
 
 // A title from the public directory of hosted games. The name is text a stranger published.
@@ -127,6 +130,13 @@ public static class Silta
     // Starting with the console, on consoles whose launcher has plugin slots (src/slot.h).
     public const int SlotNoFile = 0, SlotOff = 1, SlotOn = 2;
     public static int SlotState(string relative = PluginFile) => silta_slot_state(relative);
+
+    // The kernel's own restart, by ordinal: 1 restarts the console.
+    [DllImport("xboxkrnl.exe", EntryPoint = "#40")]
+    static extern void HalReturnToFirmware(uint routine);
+
+    // Restarts the console, which loads a newer plugin file. Does not return.
+    public static void RestartConsole() => HalReturnToFirmware(1);
     // Null when done, else why not.
     public static string SetSlot(bool on, string relative = PluginFile)
     {
@@ -181,6 +191,11 @@ public static class Silta
         if (Word(raw, 0) >= NoticeEnd)
             state.NoticeSeen = Word(raw, NamesEnd / 4) != 0;
         state.HasLanguage = Word(raw, 0) >= LanguageEnd;
+        if (state.HasLanguage)
+        {
+            state.Version = Text(raw, UnreachableEnd, 16);
+            state.UpdateVersion = Text(raw, UnreachableEnd + 16, 16);
+        }
         if (Word(raw, 0) >= StateBytes)
         {
             state.GuideMenu = Word(raw, LanguageEnd / 4) != 0;

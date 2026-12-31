@@ -36,9 +36,11 @@ NATIVE = ['mbedtls.txt', 'libjuice.txt', 'secp256k1.txt', 'xsdk.txt', 'newlib.tx
 # What the app adds: the files of the kit's runtime\licenses are all taken as well.
 MANAGED = ['avalonia.txt', 'microcom.txt', 'inter-ofl.txt', 'skiasharp.txt', 'harfbuzzsharp.txt']
 # Never in a package: settings, logs and what only development uses.
-STRAYS = re.compile(r'(?i)(^|/)(silta360\.ini|.*\.log|linktest\.xex|dialogtest\.xex|.*\.pdb|launch\.ini.*|.*\.aotprofile)$')
+# update.txt points the updater at another address than the project's releases: for trying an update only.
+STRAYS = re.compile(r'(?i)(^|/)(silta360\.ini|.*\.log|linktest\.xex|dialogtest\.xex|.*\.pdb|launch\.ini.*|.*\.aotprofile'
+                    r'|update\.txt|update-skip\.txt|updating\.txt|installed\.txt|rooms\.txt)$')
 # Left out of a package: what the app fetched while it ran in a build folder.
-LEFT_OUT = re.compile(r'(?i)^(covers|shaders|tmp)/')
+LEFT_OUT = re.compile(r'(?i)^(covers|shaders|tmp|bak|_update)/')
 DEV_MARK = b'main: development port'  # the log line of a plugin built with DEV_PORT
 
 

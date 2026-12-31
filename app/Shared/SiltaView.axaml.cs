@@ -50,6 +50,13 @@ public sealed partial class SiltaView : UserControl
     long messageAt;
     Control lastFocus;
     int slot = -1, browseTick;
+    // Updating (docs/UPDATER.md): the release found, the version this run put in place, and whether the question
+    // about restarting was asked.
+    static readonly Version Packaged = typeof(SiltaView).Assembly.GetName().Version ?? new Version(0, 0);
+    Updater updater;
+    UpdateRelease offered;
+    string installed = "", skipped = "";
+    bool restartAsked;
 
     public SiltaView() : this(Silta.PluginFile) { }
 
@@ -95,6 +102,12 @@ public sealed partial class SiltaView : UserControl
             else
                 lastFocus = e.Source as Control;
         });
+        try
+        {
+            updater = new Updater(this.launcher.UpdateFolder ?? AppContext.BaseDirectory);
+            skipped = updater.Skipped;
+        }
+        catch (Exception) { }
         timer.Tick += (_, _) => Refresh();
         AttachedToVisualTree += (_, _) => { ReadSlot(); Refresh(); timer.Start(); FocusDefault(); };
         DetachedFromVisualTree += (_, _) => { timer.Stop(); StopSpark(); };
@@ -217,6 +230,13 @@ public sealed partial class SiltaView : UserControl
         }
         if (now == Screen.Settings)
             ShowSettings(state);
+        // Asked once, where the newer plugin file waits for the console's restart: after an update by the dashboard's
+        // store, or by this app before it was started again.
+        if (now == Screen.Bridge && !restartAsked && !busy && RestartOwed(state) && TopLevel.GetTopLevel(this) != null)
+        {
+            restartAsked = true;
+            Dispatcher.UIThread.Post(() => _ = Invoke(AskRestart));
+        }
         if (now == Screen.Notice)
         {
             NoticeListedTitle.Text = Strings.Get(state.HostWatch ? "Notice.ListedTitle" : "Notice.JoinsTitle");
@@ -293,6 +313,9 @@ public sealed partial class SiltaView : UserControl
         {
             title = Strings.Get("Idle.Title");
             sub = Strings.Get(!state.Automatic ? "Idle.Off" : state.Hosting ? "Idle.Hosting" : "Idle.Waiting");
+            string newer = Newer(state);
+            if (now == Screen.Bridge && newer.Length > 0 && newer != skipped && !RestartOwed(state))
+                sub = Strings.Sentences(sub, Strings.Format("Idle.Update", newer));
         }
         if (now is Screen.Bridge or Screen.Settings && !state.ClockFromNetwork && haze != Haze.Private && haze != Haze.Lobby)
             sub = Strings.Sentences(sub.Split('\n')[0], Strings.Get("Idle.Clock"));
@@ -558,6 +581,13 @@ public sealed partial class SiltaView : UserControl
         if (state.HasLanguage)
             Row(Strings.Get("Settings.Language"), Languages.Picked.Length > 0 ? Languages.NameOf(Strings.Language) : Strings.Get("Settings.Language.Console"), "",
                 () => { (languagesOpen, languageRow) = (true, Settings.SelectedIndex); return Task.CompletedTask; });
+        if (updater != null)
+        {
+            string newer = Newer(state);
+            Row(Strings.Get("Settings.Update"), RestartOwed(state) ? Strings.Get("Settings.Update.Restart")
+                : newer.Length > 0 ? Strings.Format("Settings.Update.Available", newer) : Strings.Format("Settings.Update.Current", Updater.Show(Packaged)), "",
+                () => Update(state));
+        }
         bool builtIn = state.RelayList.Count == 0 || state.RelayList[0] == BuiltInFirst;
         Row(Strings.Get("Settings.AddRelay"), Strings.Get("Settings.AddRelay.Text"), "+", AddRelay);
         if (!builtIn)
@@ -718,6 +748,111 @@ public sealed partial class SiltaView : UserControl
     }
 
     Task ExplainUnreachable() => Ask(Strings.Get("Box.UnreachableTitle"), "Box.Unreachable", "Button.OK");
+
+    // ---- Updating ----
+
+    // The newer version there is to have, "" for none: the release looked up here, or what the plugin's own check
+    // at its start found.
+    string Newer(SiltaState state)
+    {
+        if (offered != null)
+            return Updater.Show(offered.Version);
+        Version found = Updater.ParseVersion(state.UpdateVersion);
+        return found != null && found > Packaged ? Updater.Show(found) : "";
+    }
+
+    // The plugin file in place is newer than the one loaded, which stays until the console restarts.
+    bool RestartOwed(SiltaState state) => installed.Length > 0 || launcher.UpdateFinished
+        || (state.Loaded && Updater.ParseVersion(state.Version) is { } loaded && loaded < Packaged);
+
+    static string Problem(UpdateException e) => e.Problem == UpdateProblem.Cancelled ? "" : Strings.Get("Message.Update." + e.Problem);
+
+    async Task Update(SiltaState state)
+    {
+        if (RestartOwed(state))
+        {
+            await AskRestart();
+            return;
+        }
+        // Where the dashboard's store updates the package, that is where a known newer version is got.
+        if (launcher.UpdateFolder == null && Newer(state).Length > 0)
+        {
+            message = launcher.OpenUpdate() ?? "";
+            return;
+        }
+        message = Strings.Get("Message.Update.Checking");
+        Refresh();
+        try { offered = await Task.Run(() => updater.Check(Packaged)); }
+        catch (UpdateException e)
+        {
+            message = Problem(e);
+            return;
+        }
+        if (offered == null)
+        {
+            message = Strings.Format("Message.Update.Newest", Updater.Show(Packaged));
+            return;
+        }
+        if (launcher.UpdateFolder == null)
+        {
+            message = launcher.OpenUpdate() ?? "";
+            return;
+        }
+        UpdateRelease release = offered;
+        string version = Updater.Show(release.Version);
+        string lead = Strings.Format("Box.Update", version, Math.Max(1, (release.ZipSize + (1 << 19)) >> 20));
+        const int BoxMost = 383;
+        string notes = Updater.PlainNotes(release.Notes, BoxMost - lead.Length - 2);
+        message = "";
+        int? answer = await Guide.ShowMessageBoxAsync(Strings.ForConsole("Silta360 " + version), Strings.ForConsole(notes.Length > 0 ? lead + "\n\n" + notes : lead),
+            new[] { "Button.Update", "Button.Later", "Button.Skip" }.Select(button => Strings.ForConsole(Strings.Get(button))).ToArray());
+        if (answer == 2)
+            updater.Skipped = skipped = version;
+        if (answer != 0)
+            return;
+        int shown = -1;
+        void Progress(double done)
+        {
+            int percent = (int)(done * 100);
+            if (percent == shown)
+                return;
+            shown = percent;
+            Dispatcher.UIThread.Post(() =>
+            {
+                message = Strings.Format(done < 0.5 ? "Message.Update.Downloading" : "Message.Update.Installing", version, Math.Min(100, done < 0.5 ? percent * 2 : (percent - 50) * 2));
+                Refresh();
+            });
+        }
+        try { await Task.Run(() => updater.Install(release, Progress)); }
+        catch (UpdateException e)
+        {
+            // Posted, so that it comes after the last of the progress.
+            string problem = Problem(e);
+            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+            message = problem;
+            return;
+        }
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        installed = version;
+        offered = null;
+        message = "";
+        Refresh();
+        await AskRestart();
+    }
+
+    // "Restart now" or "Later": the files are in place either way.
+    async Task AskRestart()
+    {
+        restartAsked = true;
+        string version = installed.Length > 0 ? installed : Updater.Show(Packaged);
+        int? answer = await Guide.ShowMessageBoxAsync("Silta360", Strings.ForConsole(Strings.Format("Box.Restart", version)),
+            new[] { "Button.RestartNow", "Button.Later" }.Select(button => Strings.ForConsole(Strings.Get(button))).ToArray());
+        if (answer != 0)
+            return;
+        // What was written last is on the drive before the console goes.
+        await Task.Delay(3000);
+        launcher.RestartConsole();
+    }
 
     // A message box of the console, which shows up to 383 characters of text (tools/strings.py checks it).
     static Task<int?> Ask(string title, string text, params string[] buttons) => Guide.ShowMessageBoxAsync(Strings.ForConsole(title),
