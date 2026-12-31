@@ -127,8 +127,9 @@ function art(host, title, file, name) {
 	picture.alt = '';
 	picture.referrerPolicy = 'no-referrer';
 	picture.onload = () => host.classList.add(name + '-ok');
-	// x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others' covers.
-	const other = file === 'boxart.jpg' && originalCover(title);
+	// x360db has the original Xbox games that were sold again for the Xbox 360; xdb has the others' covers, which
+	// also stand where an icon would: xdb has none.
+	const other = file !== 'background.jpg' && originalCover(title);
 	if (other) picture.onerror = () => { picture.onerror = null; picture.src = other; };
 	picture.src = ART + title + '/artwork/' + file;
 	return picture;
@@ -282,7 +283,8 @@ function fillGame() {
 	set($('xbox'), closed ? text('closed') : sentences(text('start'), !lobby ? text('wait')
 		: lobbies.length > 1 && lobby.code ? text('pick', lobby.code) : lobby.code ? text('joins', lobby.code) : text('rest')));
 	const room = closed ? '' : roomName(game.title, lobby);
-	$('xenia').hidden = !!closed;
+	// xenia-edge runs Xbox 360 games only.
+	$('xenia').hidden = !!closed || !!originalCover(game.title);
 	if ($('room').textContent !== room) { $('room').textContent = room; set($('copy').firstChild, text('copy')); }
 }
 $('close').onclick = () => box.close();
