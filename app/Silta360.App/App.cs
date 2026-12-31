@@ -23,6 +23,7 @@ public static class Program
 {
     public static int Main(string[] args)
     {
+        SplashScreen.FadeOutMs = 700;
         SplashScreen.Hold(maxSeconds: 60);
         // What became of an update: the console may be restarting for it.
         if (!ConsoleLauncher.StartUpdate())
@@ -33,7 +34,8 @@ public static class Program
         {
             var view = new SiltaView(Silta.PluginFile, null, new ConsoleLauncher(), new Rooms(Path.Combine(AppContext.BaseDirectory, Rooms.FileName)));
             view.EnsureLoaded();
-            Dispatcher.UIThread.Post(SplashScreen.Dismiss, DispatcherPriority.Background);
+            // The splash stays until the page shows the plugin's own state, and fades over it then.
+            view.Shown += () => Dispatcher.UIThread.Post(SplashScreen.Dismiss, DispatcherPriority.Background);
             // An update that was cut short, or a version that is new to this folder: the app may start again for it.
             XboxApp.FirstPresented += () => Task.Run(() =>
             {

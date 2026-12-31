@@ -24,6 +24,7 @@ public sealed partial class SiltaView : UserControl
 
     readonly SiltaSource silta;
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
+    bool stateRead;
     // The dashboard's covers, or x360db's.
     readonly Action<uint, Action<IImage>> covers;
     readonly Launcher launcher;
@@ -108,8 +109,35 @@ public sealed partial class SiltaView : UserControl
         }
         catch (Exception) { }
         timer.Tick += (_, _) => Refresh();
-        AttachedToVisualTree += (_, _) => { ReadSlot(); Refresh(); timer.Start(); FocusDefault(); };
-        DetachedFromVisualTree += (_, _) => { timer.Stop(); StopSpark(); };
+        AttachedToVisualTree += (_, _) => { ReadSlot(); Refresh(); timer.Start(); FocusDefault(); AwaitFirstState(); };
+        DetachedFromVisualTree += (_, _) => { timer.Stop(); firstState?.Stop(); StopSpark(); };
+    }
+
+    // Raised once, when the page shows what the plugin says: a plugin loaded a moment ago answers with an empty
+    // state until it has read its settings, and the page would show the bridge before the notice. A host that
+    // covers the page while it starts uncovers it then.
+    public event Action Shown;
+    const int FirstStateMs = 3000;
+    DispatcherTimer firstState;
+    bool shownRaised;
+
+    void AwaitFirstState()
+    {
+        if (shownRaised || firstState != null)
+            return;
+        long since = Environment.TickCount64;
+        firstState = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        firstState.Tick += (_, _) =>
+        {
+            Refresh();
+            // A plugin older than its version in the state never says: the wait ends by the clock.
+            if (!stateRead && Environment.TickCount64 - since < FirstStateMs)
+                return;
+            firstState.Stop();
+            shownRaised = true;
+            Shown?.Invoke();
+        };
+        firstState.Start();
     }
 
     // The texts that stay as they are, once and again when another language is picked. Refresh has the others.
@@ -211,6 +239,7 @@ public sealed partial class SiltaView : UserControl
             if (message.Length == 0)
                 message = Strings.Format("Message.Library", e.Message);
         }
+        stateRead = !state.Loaded || state.Version.Length > 0;
         // Until the plugin hears that the notice was closed, automatic lobbies do nothing.
         Screen now = !state.Loaded ? Screen.Off : !state.NoticeSeen && !noticeClosed ? Screen.Notice : guideOpen ? Screen.Guide
             : settingsOpen ? Screen.Settings : Screen.Bridge;
@@ -231,7 +260,8 @@ public sealed partial class SiltaView : UserControl
             ShowSettings(state);
         // Asked once, where the newer plugin file waits for the console's restart: after an update by the dashboard's
         // store, or by this app before it was started again.
-        if (now == Screen.Bridge && !restartAsked && !busy && RestartOwed(state) && TopLevel.GetTopLevel(this) != null)
+        // Not under a host's splash: the question waits for the page to be seen.
+        if (now == Screen.Bridge && shownRaised && !restartAsked && !busy && RestartOwed(state) && TopLevel.GetTopLevel(this) != null)
         {
             restartAsked = true;
             Dispatcher.UIThread.Post(() => _ = Invoke(AskRestart));
