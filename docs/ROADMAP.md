@@ -361,9 +361,14 @@ Then the build, in this order:
   the menu at the dashboard and over the game; the game hosted, its lobby was named and opened, a PC joined
   it and the menu told one player connected; hosting stopped in the game ("hosting ended") and started again
   ("open again"); Leave the lobby closed it with one notification, and the game's next search did not join
-  anything; with a lobby listed for the game the menu offered Join (1 lobby available) and joined it. Not
-  tried on a console: the release build with these changes, the app's switch for the menu, and the new texts
-  in a language other than English.
+  anything; with a lobby listed for the game the menu offered Join (1 lobby available) and joined it.
+
+  The release build, from the app's package on the same console set to Finnish (2026-12-31): the app's
+  settings showed the menu's switch in Finnish; turned off, two presses of the Guide button opened nothing
+  and the settings file said the switch was off; turned on again, they opened the menu with its texts in Finnish, and
+  its button for automatic lobbies turned them on and saved that. A private room made in the app connected
+  to all three relays. Not tried with the release build: a game running, and a first start without a
+  settings file.
 - [ ] **Hosts without the question.** For a PC program, which cannot ask over the game: hand a member's search
   to the game and see whether it answers (the same test from the wire).
 - [x] **Two players.** One game, hosted in the emulator on a development console with the plugin standing in,
