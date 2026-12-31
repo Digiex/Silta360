@@ -24,7 +24,7 @@
  "offline.again": "Próbáld újra egy pillanat múlva",
  "offline.again.text": "Ha ez többször előfordul, lehet, hogy a hálózatod letiltja a közvetítők címeit.",
  "offline.button": "Újra",
- "now.fine": "Csak a nyilvános lobbik szerepelnek a listán, azzal a névvel, amelyet a hostjuk adott nekik. A privát szobák soha nem jelennek meg itt, és senkinek a címe sem. A játékosok számát a hostok adják meg. A játékok neve és borítója innen származik: <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, a képek pedig a tulajdonosaikéi.",
+ "now.fine": "Csak a nyilvános lobbik szerepelnek a listán, azzal a névvel, amelyet a hostjuk adott nekik. A privát szobák soha nem jelennek meg itt, és senkinek a címe sem. A játékosok számát a hostok adják meg. A játékok neve és borítója innen származik: <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> és <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, a képek pedig a tulajdonosaikéi.",
  "earlier.title": "Korábban, az elmúlt három napban",
  "join.1": "<b>Nyisd meg egyszer a Silta360-at</b>Ezzel elindul a konzolodon. Onnantól a nyilvános lobbik automatikusak, és ezt a beállításaiban kikapcsolhatod.",
  "join.2": "<b>Indítsd el a játékodat</b>Bármelyiket erről az oldalról, vagy egy másikat, amelyikben van System Link.",

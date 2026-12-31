@@ -24,7 +24,7 @@
  "offline.again": "請稍後再試",
  "offline.again.text": "如果一直發生，可能是你的網路封鎖了中繼站的位址。",
  "offline.button": "再試一次",
- "now.fine": "這裡只列出公開大廳，並顯示房主取的名稱。私人房間絕不會出現在這裡，任何人的位址也不會。玩家人數由房主提供。遊戲名稱和封面圖來自 <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>，封面圖的權利屬於其擁有者。",
+ "now.fine": "這裡只列出公開大廳，並顯示房主取的名稱。私人房間絕不會出現在這裡，任何人的位址也不會。玩家人數由房主提供。遊戲名稱和封面圖來自 <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>和<a href=\"https://github.com/xemu-project/xdb\">xdb</a>，封面圖的權利屬於其擁有者。",
  "earlier.title": "稍早，過去三天",
  "join.1": "<b>開啟一次 Silta360</b>這樣它就會在你的主機上啟動。之後公開大廳會自動運作，你也可以在設定中關閉。",
  "join.2": "<b>啟動你的遊戲</b>這個頁面上的任何遊戲，或其他有 System Link 的遊戲都可以。",

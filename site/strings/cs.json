@@ -24,7 +24,7 @@
  "offline.again": "Zkus to za chvíli znovu",
  "offline.again.text": "Pokud se to opakuje, tvoje síť možná blokuje adresy relayů.",
  "offline.button": "Zkusit znovu",
- "now.fine": "V seznamu jsou jen veřejná lobby, pod názvem, který jim dal hostitel. Soukromé místnosti se tu nikdy neobjeví a ničí adresa také ne. Počty hráčů pocházejí od hostitelů. Názvy her a obaly jsou z <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> a obaly patří svým vlastníkům.",
+ "now.fine": "V seznamu jsou jen veřejná lobby, pod názvem, který jim dal hostitel. Soukromé místnosti se tu nikdy neobjeví a ničí adresa také ne. Počty hráčů pocházejí od hostitelů. Názvy her a obaly jsou z <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> a <a href=\"https://github.com/xemu-project/xdb\">xdb</a> a obaly patří svým vlastníkům.",
  "earlier.title": "Dříve, poslední tři dny",
  "join.1": "<b>Jednou otevři Silta360</b>Tím se na konzoli spustí. Veřejná lobby jsou od té chvíle automatická a vypnout je můžeš v nastavení.",
  "join.2": "<b>Spusť hru</b>Kteroukoli z této stránky, nebo jinou, která má System Link.",

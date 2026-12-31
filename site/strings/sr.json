@@ -24,7 +24,7 @@
  "offline.again": "Probaj ponovo za koji trenutak",
  "offline.again.text": "Ako se ovo ponavlja, tvoja mreža možda blokira adrese releja.",
  "offline.button": "Probaj ponovo",
- "now.fine": "Na spisku su samo javni lobiji, pod imenom koje im je dao host. Privatne sobe se nikad ne pojavljuju ovde, kao ni bilo čija adresa. Broj igrača javljaju hostovi. Imena igara i omoti su sa <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, a slike pripadaju svojim vlasnicima.",
+ "now.fine": "Na spisku su samo javni lobiji, pod imenom koje im je dao host. Privatne sobe se nikad ne pojavljuju ovde, kao ni bilo čija adresa. Broj igrača javljaju hostovi. Imena igara i omoti su sa <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> i <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, a slike pripadaju svojim vlasnicima.",
  "earlier.title": "Ranije, poslednja tri dana",
  "join.1": "<b>Otvori Silta360 jednom</b>Time se pokreće na tvojoj konzoli. Javni lobiji od tada rade automatski, a to možeš da isključiš u podešavanjima.",
  "join.2": "<b>Pokreni igru</b>Bilo koju sa ove stranice ili neku drugu koja ima System Link.",

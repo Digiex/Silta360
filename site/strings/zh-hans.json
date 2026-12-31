@@ -24,7 +24,7 @@
  "offline.again": "请稍后再试",
  "offline.again.text": "如果一直这样，可能是你的网络屏蔽了中继节点的地址。",
  "offline.button": "重试",
- "now.fine": "这里只列出公共大厅，显示的是房主起的名字。私人房间绝不会出现在这里，任何人的地址也不会。玩家人数由房主提供。游戏名称和封面图来自 <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>，封面图版权归其所有者所有。",
+ "now.fine": "这里只列出公共大厅，显示的是房主起的名字。私人房间绝不会出现在这里，任何人的地址也不会。玩家人数由房主提供。游戏名称和封面图来自 <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>和<a href=\"https://github.com/xemu-project/xdb\">xdb</a>，封面图版权归其所有者所有。",
  "earlier.title": "早些时候，最近三天",
  "join.1": "<b>打开一次 Silta360</b>这样它就会在你的主机上启动。此后公共大厅会自动运行，你也可以在设置里关闭。",
  "join.2": "<b>启动你的游戏</b>本页面上的任何游戏，或其他支持 System Link 的游戏都行。",

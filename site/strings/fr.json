@@ -24,7 +24,7 @@
  "offline.again": "Réessaie dans un instant",
  "offline.again.text": "Si ça continue, ton réseau bloque peut-être les adresses des relais.",
  "offline.button": "Réessayer",
- "now.fine": "Seuls les lobbys publics sont listés, avec le nom donné par leur hôte. Les salons privés n’apparaissent jamais ici, et l’adresse de personne non plus. Le nombre de joueurs vient des hôtes. Les noms et jaquettes des jeux viennent de <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, et les visuels appartiennent à leurs propriétaires.",
+ "now.fine": "Seuls les lobbys publics sont listés, avec le nom donné par leur hôte. Les salons privés n’apparaissent jamais ici, et l’adresse de personne non plus. Le nombre de joueurs vient des hôtes. Les noms et jaquettes des jeux viennent de <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> et <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, et les visuels appartiennent à leurs propriétaires.",
  "earlier.title": "Plus tôt, ces trois derniers jours",
  "join.1": "<b>Ouvre Silta360 une fois</b>Il démarre alors sur ta console. Les lobbys publics sont ensuite automatiques, et tu peux désactiver ça dans ses paramètres.",
  "join.2": "<b>Lance ton jeu</b>N’importe quel jeu de cette page, ou un autre qui a System Link.",

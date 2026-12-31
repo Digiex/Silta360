@@ -17,7 +17,7 @@
  "quiet.spot.text": "Abra o Silta360 no seu console, crie uma partida de System Link e dê um nome ao seu lobby. Ele aparece aqui pouco depois.",
  "offline.again": "Tente de novo daqui a pouco",
  "offline.again.text": "Se continuar acontecendo, sua rede pode estar bloqueando os endereços dos relays.",
- "now.fine": "Só os lobbies públicos são listados, com o nome que o anfitrião deu a eles. As salas privadas nunca aparecem aqui, nem o endereço de ninguém. O número de jogadores vem dos anfitriões. Os nomes e as capas dos jogos são do <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, e as capas pertencem aos seus donos.",
+ "now.fine": "Só os lobbies públicos são listados, com o nome que o anfitrião deu a eles. As salas privadas nunca aparecem aqui, nem o endereço de ninguém. O número de jogadores vem dos anfitriões. Os nomes e as capas dos jogos são do <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> e <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, e as capas pertencem aos seus donos.",
  "join.1": "<b>Abra o Silta360 uma vez</b>Isso o inicia no seu console. A partir daí, os lobbies públicos são automáticos, e você pode desativá-los nas configurações.",
  "join.2": "<b>Inicie seu jogo</b>Qualquer um desta página, ou outro que tenha System Link.",
  "join.3": "<b>Procure partidas de System Link</b>O Silta360 entra no lobby desse jogo e, se houver vários, pergunta em qual. Depois procure mais uma vez, e o anfitrião aparece como se estivesse na sua própria rede.",

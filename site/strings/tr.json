@@ -24,7 +24,7 @@
  "offline.again": "Birazdan yeniden dene",
  "offline.again.text": "Bu sürekli oluyorsa ağın aktarıcıların adreslerini engelliyor olabilir.",
  "offline.button": "Yeniden dene",
- "now.fine": "Yalnızca herkese açık lobiler, kurucularının verdiği adla listelenir. Özel odalar burada asla görünmez, kimsenin adresi de görünmez. Oyuncu sayıları kuruculardan gelir. Oyun adları ve kapak görselleri <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> kaynaklıdır; görseller sahiplerine aittir.",
+ "now.fine": "Yalnızca herkese açık lobiler, kurucularının verdiği adla listelenir. Özel odalar burada asla görünmez, kimsenin adresi de görünmez. Oyuncu sayıları kuruculardan gelir. Oyun adları ve kapak görselleri <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> ve <a href=\"https://github.com/xemu-project/xdb\">xdb</a> kaynaklıdır; görseller sahiplerine aittir.",
  "earlier.title": "Daha önce, son üç gün",
  "join.1": "<b>Silta360’ı bir kez aç</b>Bu, onu konsolunda başlatır. Bundan sonra herkese açık lobiler otomatiktir; istersen ayarlarından kapatabilirsin.",
  "join.2": "<b>Oyununu başlat</b>Bu sayfadaki herhangi bir oyun veya System Link’i olan başka bir oyun.",

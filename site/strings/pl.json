@@ -24,7 +24,7 @@
  "offline.again": "Spróbuj ponownie za chwilę",
  "offline.again.text": "Jeśli to się powtarza, twoja sieć może blokować adresy przekaźników.",
  "offline.button": "Spróbuj ponownie",
- "now.fine": "Na liście są tylko publiczne lobby, z nazwą nadaną przez hosta. Prywatne pokoje nigdy się tu nie pojawiają, podobnie jak niczyj adres. Liczby graczy pochodzą od hostów. Nazwy gier i okładki pochodzą z <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, a okładki należą do ich właścicieli.",
+ "now.fine": "Na liście są tylko publiczne lobby, z nazwą nadaną przez hosta. Prywatne pokoje nigdy się tu nie pojawiają, podobnie jak niczyj adres. Liczby graczy pochodzą od hostów. Nazwy gier i okładki pochodzą z <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> i <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, a okładki należą do ich właścicieli.",
  "earlier.title": "Wcześniej, ostatnie trzy dni",
  "join.1": "<b>Otwórz raz Silta360</b>To uruchamia Silta360 na twojej konsoli. Od tej pory publiczne lobby są automatyczne, a wyłączysz je w ustawieniach.",
  "join.2": "<b>Uruchom grę</b>Dowolną z tej strony albo inną, która ma System Link.",

@@ -24,7 +24,7 @@
  "offline.again": "Proovi hetke pärast uuesti",
  "offline.again.text": "Kui see kordub, võib su võrk vahendajate aadresse blokeerida.",
  "offline.button": "Proovi uuesti",
- "now.fine": "Nimekirjas on ainult avalikud lobid, hosti antud nimega. Privaattoad ei ilmu siia kunagi, samuti mitte kellegi aadress. Mängijate arvud tulevad hostidelt. Mängude nimed ja kaanepildid on pärit <a href=\"https://github.com/xenia-manager/x360db\">x360db-st</a> ning pildid kuuluvad nende omanikele.",
+ "now.fine": "Nimekirjas on ainult avalikud lobid, hosti antud nimega. Privaattoad ei ilmu siia kunagi, samuti mitte kellegi aadress. Mängijate arvud tulevad hostidelt. Mängude nimed ja kaanepildid on pärit <a href=\"https://github.com/xenia-manager/x360db\">x360db-st</a> ja <a href=\"https://github.com/xemu-project/xdb\">xdb-st</a> ning pildid kuuluvad nende omanikele.",
  "earlier.title": "Varem, viimased kolm päeva",
  "join.1": "<b>Ava Silta360 üks kord</b>See käivitub sinu konsoolis. Sealtpeale on avalikud lobid automaatsed ja selle saad seadetes välja lülitada.",
  "join.2": "<b>Käivita oma mäng</b>Ükskõik milline mäng sellelt lehelt või mõni muu, millel on System Link.",

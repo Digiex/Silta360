@@ -24,7 +24,7 @@
  "offline.again": "Probeer het zo nog eens",
  "offline.again.text": "Als dit blijft gebeuren, blokkeert je netwerk misschien de adressen van de relays.",
  "offline.button": "Opnieuw proberen",
- "now.fine": "Alleen openbare lobby’s staan op de lijst, met de naam die hun host ze gaf. Privékamers verschijnen hier nooit, en iemands adres ook niet. De aantallen spelers komen van de hosts. Namen en covers van games komen uit <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, en de afbeeldingen zijn van hun eigenaren.",
+ "now.fine": "Alleen openbare lobby’s staan op de lijst, met de naam die hun host ze gaf. Privékamers verschijnen hier nooit, en iemands adres ook niet. De aantallen spelers komen van de hosts. Namen en covers van games komen uit <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> en <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, en de afbeeldingen zijn van hun eigenaren.",
  "earlier.title": "Eerder, laatste drie dagen",
  "join.1": "<b>Open Silta360 één keer</b>Daarmee start het op je console. Vanaf dan gaan openbare lobby’s vanzelf, en dat kun je uitzetten in de instellingen.",
  "join.2": "<b>Start je game</b>Een game van deze pagina, of een andere met System Link.",

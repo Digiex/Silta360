@@ -24,7 +24,7 @@
  "offline.again": "Torna-ho a provar d’aquí a un moment",
  "offline.again.text": "Si continua passant, potser la teva xarxa bloca les adreces dels repetidors.",
  "offline.button": "Torna-ho a provar",
- "now.fine": "Només es llisten els lobbys públics, amb el nom que els ha posat l’amfitrió. Les sales privades no surten mai aquí, i l’adreça de ningú tampoc. El nombre de jugadors ve dels amfitrions. Els noms i les caràtules dels jocs són de <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, i les imatges pertanyen als seus propietaris.",
+ "now.fine": "Només es llisten els lobbys públics, amb el nom que els ha posat l’amfitrió. Les sales privades no surten mai aquí, i l’adreça de ningú tampoc. El nombre de jugadors ve dels amfitrions. Els noms i les caràtules dels jocs són de <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> i <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, i les imatges pertanyen als seus propietaris.",
  "earlier.title": "Abans, els darrers tres dies",
  "join.1": "<b>Obre Silta360 un cop</b>Així s’inicia a la consola. A partir d’aquí els lobbys públics són automàtics, i ho pots desactivar a la configuració.",
  "join.2": "<b>Inicia el teu joc</b>Qualsevol joc d’aquesta pàgina, o un altre que tingui System Link.",

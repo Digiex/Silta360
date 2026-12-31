@@ -24,7 +24,7 @@
  "offline.again": "Încearcă din nou peste puțin timp",
  "offline.again.text": "Dacă se tot întâmplă, poate că rețeaua ta blochează adresele releelor.",
  "offline.button": "Încearcă din nou",
- "now.fine": "Sunt listate doar lobby-urile publice, cu numele dat de gazda lor. Camerele private nu apar niciodată aici, și nici adresa cuiva. Numărul de jucători vine de la gazde. Numele și coperțile jocurilor sunt de la <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, iar imaginile aparțin proprietarilor lor.",
+ "now.fine": "Sunt listate doar lobby-urile publice, cu numele dat de gazda lor. Camerele private nu apar niciodată aici, și nici adresa cuiva. Numărul de jucători vine de la gazde. Numele și coperțile jocurilor sunt de la <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> și <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, iar imaginile aparțin proprietarilor lor.",
  "earlier.title": "Mai devreme, în ultimele trei zile",
  "join.1": "<b>Deschide Silta360 o dată</b>Așa pornește pe consola ta. De atunci lobby-urile publice sunt automate, iar asta o poți dezactiva din setări.",
  "join.2": "<b>Pornește jocul</b>Orice joc de pe această pagină sau altul care are System Link.",

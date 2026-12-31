@@ -24,7 +24,7 @@
  "offline.again": "Prøv igjen om litt",
  "offline.again.text": "Hvis det fortsetter, kan det hende at nettverket ditt blokkerer adressene til releene.",
  "offline.button": "Prøv igjen",
- "now.fine": "Bare offentlige lobbyer vises, med navnet verten har gitt dem. Private rom vises aldri her, og det gjør heller ingens adresse. Antall spillere kommer fra vertene. Spillnavn og omslag er fra <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, og bildene tilhører eierne sine.",
+ "now.fine": "Bare offentlige lobbyer vises, med navnet verten har gitt dem. Private rom vises aldri her, og det gjør heller ingens adresse. Antall spillere kommer fra vertene. Spillnavn og omslag er fra <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> og <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, og bildene tilhører eierne sine.",
  "earlier.title": "Tidligere, siste tre dager",
  "join.1": "<b>Åpne Silta360 én gang</b>Da starter det på konsollen din. Fra da av er offentlige lobbyer automatiske, og du kan slå det av i innstillingene.",
  "join.2": "<b>Start spillet ditt</b>Et hvilket som helst spill på denne siden, eller et annet som har System Link.",

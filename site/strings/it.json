@@ -24,7 +24,7 @@
  "offline.again": "Riprova tra un attimo",
  "offline.again.text": "Se continua a succedere, forse la tua rete blocca gli indirizzi dei relay.",
  "offline.button": "Riprova",
- "now.fine": "Sono elencate solo le lobby pubbliche, con il nome dato dal loro host. Le stanze private non compaiono mai qui, e nemmeno l’indirizzo di nessuno. Il numero di giocatori arriva dagli host. I nomi e le copertine dei giochi vengono da <a href=\"https://github.com/xenia-manager/x360db\">x360db</a>, e le immagini appartengono ai rispettivi proprietari.",
+ "now.fine": "Sono elencate solo le lobby pubbliche, con il nome dato dal loro host. Le stanze private non compaiono mai qui, e nemmeno l’indirizzo di nessuno. Il numero di giocatori arriva dagli host. I nomi e le copertine dei giochi vengono da <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> e <a href=\"https://github.com/xemu-project/xdb\">xdb</a>, e le immagini appartengono ai rispettivi proprietari.",
  "earlier.title": "Prima, negli ultimi tre giorni",
  "join.1": "<b>Apri Silta360 una volta</b>Così si avvia sulla tua console. Da lì in poi le lobby pubbliche sono automatiche, e puoi disattivarle nelle impostazioni.",
  "join.2": "<b>Avvia il tuo gioco</b>Uno qualsiasi di questa pagina, o un altro che abbia System Link.",

@@ -24,7 +24,7 @@
  "offline.again": "Reyndu aftur eftir smástund",
  "offline.again.text": "Ef þetta gerist ítrekað gæti netið þitt lokað á vistföng endurvarpanna.",
  "offline.button": "Reyna aftur",
- "now.fine": "Aðeins opinber lobbí eru á listanum, með nafninu sem hýsandinn gaf þeim. Einkaherbergi birtast aldrei hér og ekki heldur IP-tölur neinna. Fjöldi spilara kemur frá hýsendum. Heiti leikja og kápumyndir eru frá <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> og myndirnar tilheyra eigendum sínum.",
+ "now.fine": "Aðeins opinber lobbí eru á listanum, með nafninu sem hýsandinn gaf þeim. Einkaherbergi birtast aldrei hér og ekki heldur IP-tölur neinna. Fjöldi spilara kemur frá hýsendum. Heiti leikja og kápumyndir eru frá <a href=\"https://github.com/xenia-manager/x360db\">x360db</a> og <a href=\"https://github.com/xemu-project/xdb\">xdb</a> og myndirnar tilheyra eigendum sínum.",
  "earlier.title": "Áður, síðustu þrjá daga",
  "join.1": "<b>Opnaðu Silta360 einu sinni</b>Þá fer það í gang á leikjatölvunni þinni. Eftir það eru opinber lobbí sjálfvirk og þú getur slökkt á því í stillingunum.",
  "join.2": "<b>Ræstu leikinn þinn</b>Hvaða leik sem er á þessari síðu, eða annan sem er með System Link.",

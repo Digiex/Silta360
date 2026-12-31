@@ -24,7 +24,7 @@
  "offline.again": "Yritä hetken päästä uudelleen",
  "offline.again.text": "Jos tämä toistuu, verkkosi saattaa estää välittäjien osoitteet.",
  "offline.button": "Yritä uudelleen",
- "now.fine": "Listalla ovat vain julkiset aulat, isännän antamalla nimellä. Yksityiset huoneet eivät koskaan näy täällä, eikä kenenkään osoite. Pelaajamäärät tulevat isänniltä. Pelien nimet ja kansikuvat ovat <a href=\"https://github.com/xenia-manager/x360db\">x360db:stä</a>, ja kuvat kuuluvat omistajilleen.",
+ "now.fine": "Listalla ovat vain julkiset aulat, isännän antamalla nimellä. Yksityiset huoneet eivät koskaan näy täällä, eikä kenenkään osoite. Pelaajamäärät tulevat isänniltä. Pelien nimet ja kansikuvat ovat <a href=\"https://github.com/xenia-manager/x360db\">x360db:stä</a> ja <a href=\"https://github.com/xemu-project/xdb\">xdb:stä</a>, ja kuvat kuuluvat omistajilleen.",
  "earlier.title": "Aiemmin, viimeiset kolme päivää",
  "join.1": "<b>Avaa Silta360 kerran</b>Se käynnistyy konsolillasi. Siitä lähtien julkiset aulat toimivat itsestään, ja voit poistaa ne käytöstä asetuksista.",
  "join.2": "<b>Käynnistä pelisi</b>Mikä tahansa tämän sivun peli tai muu, jossa on System Link.",
