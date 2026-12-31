@@ -154,6 +154,7 @@ static struct {
 	volatile uint32_t own;
 	void *volatile own_receive, *volatile own_context, *volatile own_transmit; // what it registered then, for taking over later
 	volatile uint32_t own_unknown;
+	uint32_t own_begins[4]; // how its receive function started then
 	volatile ReceiveCall receive; // the emulator's, while it believes it holds the callbacks
 	void *volatile context;
 	uint32_t begins[4]; // how that function starts, to know it is still there
@@ -418,6 +419,8 @@ static int32_t on_set_callbacks(uint32_t caller, void *transmit, void *receive, 
 		emulator.own_context = context;
 		emulator.own_transmit = transmit;
 		emulator.own_unknown = unknown;
+		if (receive)
+			memcpy(emulator.own_begins, receive, sizeof emulator.own_begins);
 		emulator.own = receive && status == 0;
 		return status;
 	}
@@ -622,11 +625,14 @@ static uint32_t xbox_executable(const char *path, uint32_t *version, char *name,
 // hears nothing, the plugin's connections included: that is how the emulator runs a game without the plugin.
 static void emulator_take_over(void)
 {
-	if (!emulator.own || !emulator.own_receive || !emulator_running())
+	void *const receive = emulator.own_receive;
+	// Only while the emulator is the title that runs now, with the function it registered still what it was: a
+	// moment after it was left, another title's registration would be given back in its place.
+	if (!emulator.own || !receive || (xam_title() != EMULATOR_TITLE && executable_title() != EMULATOR_TITLE) ||
+		!MmIsAddressValid(receive) || memcmp(receive, emulator.own_begins, sizeof emulator.own_begins))
 		return;
 	const SetCallbacksCall original = (SetCallbacksCall)(uintptr_t)emulator.set.bridge;
 	const uint32_t let_go = emulator.let_go;
-	void *const receive = emulator.own_receive;
 	emulator.own = 0; // From here the emulator's giving them back is counted in let_go.
 	// The emulator's registration is given back for it first, as it would do itself: the system keeps a title's
 	// apart from its own, and frames go to the title's while there is one.
@@ -1656,15 +1662,18 @@ static int lobbies_ask(const directory_lobby *lobbies, int lobby_count, int *pag
 // good while and never asked for the frame callbacks, its game has no network on this console: something loaded
 // before it keeps the emulator from them (a plugin that hides the console does). Said once for each game start.
 // Some of these games search once each time the player refreshes the list, and a lobby's members take a moment
-// to connect: such a search would reach nobody. So a searching game's last search is sent into the lobby again
-// every two seconds while the game sends none itself, for a minute or until the game talks to one console, which
-// is a match. Only the game's own frame is repeated; the plugin makes none up. A host's game is left alone.
+// to connect: such a search would reach nobody. So a game's last frame to everyone is sent into the lobby again
+// every two seconds while the game sends none itself, for ten seconds or until the game talks to one console,
+// which is a match. Only the game's own frame is repeated; the plugin makes none up. A host in a private room
+// is not known to be one, and its last answer is repeated as well: for those ten seconds a match that was just
+// closed may still be listed elsewhere. The game that hosts a lobby of its own is left alone.
 static void search_tick(void)
 {
-	enum { REPEAT_MS = 2000, KEEP_MS = 60000 };
+	enum { REPEAT_MS = 2000, KEEP_MS = 10000 };
 	static uint8_t frame[FRAME_BYTES];
 	static uint64_t sent_ms;
-	if (!xbox_game() || !emulator.receive || emulator.hosts || !joined || lobby_listening || !bridge.running)
+	if (!xbox_game() || !emulator.receive || emulator.hosts || !joined || lobby_listening || !bridge.running ||
+		(xam_title() != EMULATOR_TITLE && executable_title() != EMULATOR_TITLE))
 		return;
 	const uint64_t now = plat_ms();
 	const uint32_t before = search.sequence;

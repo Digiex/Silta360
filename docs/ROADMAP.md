@@ -327,12 +327,14 @@ Then the build, in this order:
   or automatic lobbies are turned on during the game, the plugin gives the emulator's registration back for
   it, takes the callbacks and stands in from there. Seen on a development console: a game started that way,
   a room entered from the menu, a PC in the room got the game's searches, and the game was left cleanly.
-- [x] **Searchers.** A searching game's last broadcast is kept and sent into the lobby or room again every two
-  seconds while the game sends none itself, for a minute or until the game talks to one console. For the game
-  that searches once per refresh and for members who connect a moment later. Only the game's own frame is
-  repeated; the plugin makes none up, and a host's game is left alone. Seen on a development console with a
-  game that searches every two seconds or so by itself: the gaps were filled and a PC in the room got the
-  frames. Not tried: a game that searches once.
+- [x] **Searchers.** A game's last broadcast is kept and sent into the lobby or room again every two seconds
+  while the game sends none itself, for ten seconds or until the game talks to one console. For the game that
+  searches once per refresh, whose search would otherwise leave before the lobby's members are connected. Only
+  the game's own frame is repeated; the plugin makes none up. The host of a lobby of its own is left alone; a
+  host in a private room is not known to be one, so its last answer is repeated too and a match just closed
+  can stay listed elsewhere for those ten seconds. Seen on a development console with a game that searches
+  every two seconds or so by itself: the gaps were filled and a PC in the room got the frames. Not tried: a
+  game that searches once.
 - [x] **The menu on the Guide button.** Two presses of the Guide button within 0.7 seconds: the Guide opens
   and closes as ever, and the plugin's menu follows, over Xbox 360 games, original Xbox games and the
   dashboard. It tells the lobby or room and the players connected, and offers to leave, to join a hosted lobby
@@ -344,7 +346,7 @@ Then the build, in this order:
   read from the pads through the input driver, on a thread that does nothing else, since a press lasts a tenth
   of a second. Measured on a development console: presses 0.1 to 0.45 seconds apart open the menu, about two
   seconds after the first, when the Guide has closed itself; presses 0.8 seconds apart and a single press do
-  not. After two presses 0.05 seconds apart the Guide stayed open, and the menu comes only if the player closes
+  not. Tried with a wired pad only; a wireless one is read through the same call but was not tried. After two presses 0.05 seconds apart the Guide stayed open, and the menu comes only if the player closes
   it within five seconds.
 - [ ] **Hosts without the question.** For a PC program, which cannot ask over the game: hand a member's search
   to the game and see whether it answers (the same test from the wire).
