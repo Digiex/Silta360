@@ -385,6 +385,10 @@ static void hello(room *r, uint64_t from)
 	if (now - r->last_hello_reply_ms >= HELLO_REPLY_GAP_MS) {
 		r->last_hello_reply_ms = now;
 		publish(r, "hello", 0, 0, NULL);
+	} else if (r->next_hello_ms > r->last_hello_reply_ms + HELLO_REPLY_GAP_MS) {
+		// A reply too soon after the last one is owed, not dropped: a member that began to listen after that one
+		// would otherwise wait for the next regular hello. Same thread as the loop that sends it.
+		r->next_hello_ms = r->last_hello_reply_ms + HELLO_REPLY_GAP_MS;
 	}
 }
 
