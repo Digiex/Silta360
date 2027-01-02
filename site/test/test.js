@@ -103,7 +103,7 @@ const checks = {
 		}
 		console.log('ok  ' + n + ' BIP 340 vectors');
 	}
-	if (process.argv.includes('--live')) for (const url of ['wss://nos.lol', 'wss://relay.nostr.net', 'wss://relay.snort.social']) {
+	if (process.argv.includes('--live')) for (const url of ['wss://nos.lol', 'wss://relay.nostr.net', 'wss://relay.snort.social', 'wss://relay.ditto.pub', 'wss://nostr.mom']) {
 		const all = await new Promise((done, fail) => {
 			const w = new WebSocket(url), got = [];
 			setTimeout(() => fail(new Error(url + ' timed out')), 12000).unref();

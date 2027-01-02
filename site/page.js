@@ -1,7 +1,9 @@
 // Asks the public relays who is hosting and shows it. There is no server behind this page.
 'use strict';
 (() => {
-const RELAYS = ['wss://nos.lol', 'wss://relay.nostr.net', 'wss://relay.snort.social'];
+// The built-in list of src/relay.c. A console uses three at a time and the rest as spares; this page reads them all.
+const RELAYS = ['wss://nos.lol', 'wss://relay.nostr.net', 'wss://relay.snort.social', 'wss://relay.ditto.pub',
+	'wss://nostr.mom'];
 const ART = 'https://xenia-manager.github.io/x360db/titles/';
 // Original Xbox games' covers, from xdb (github.com/xemu-project/xdb).
 const ORIGINAL_ART = 'https://raw.githubusercontent.com/xemu-project/xdb/main/titles/';

@@ -17,7 +17,7 @@
  "loading.title": "Si scruta l’orizzonte…",
  "loading.text": "Chiediamo ai relay pubblici chi sta ospitando. Ci vuole un secondo o due.",
  "offline.title": "Relay non raggiungibili",
- "offline.text": "Nessuno dei tre relay pubblici ha risposto, quindi questa pagina non può sapere chi sta giocando. Le partite già in corso non ne risentono.",
+ "offline.text": "Nessuno dei relay pubblici ha risposto, quindi questa pagina non può sapere chi sta giocando. Le partite già in corso non ne risentono.",
  "now.title": "In corso ora",
  "quiet.spot": "Questo posto è tuo",
  "quiet.spot.text": "Apri Silta360 sulla tua console, ospita una partita System Link e dai un nome alla lobby. Poco dopo compare qui.",

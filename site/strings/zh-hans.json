@@ -17,7 +17,7 @@
  "loading.title": "正在眺望水面…",
  "loading.text": "正在向公共中继节点查询谁创建了游戏，需要一两秒钟。",
  "offline.title": "连不上中继节点",
- "offline.text": "三个公共中继节点都没有响应，所以本页面无法知道谁在玩。已经在进行的游戏不受影响。",
+ "offline.text": "公共中继节点都没有响应，所以本页面无法知道谁在玩。已经在进行的游戏不受影响。",
  "now.title": "正在进行",
  "quiet.spot": "这个位置留给你",
  "quiet.spot.text": "在主机上打开 Silta360，创建一局 System Link 游戏并给大厅起名，很快就会出现在这里。",

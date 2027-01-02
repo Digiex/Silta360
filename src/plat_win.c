@@ -103,12 +103,14 @@ int plat_tcp_connect(const char *host, uint16_t port, uint32_t timeout_ms)
 	if (s != INVALID_SOCKET) {
 		ioctlsocket(s, FIONBIO, &non_blocking);
 		connect(s, found->ai_addr, (int)found->ai_addrlen);
-		fd_set writable;
+		fd_set writable, failed; // A refusal shows in the second only.
 		struct timeval limit = { (long)(timeout_ms / 1000), (long)(timeout_ms % 1000) * 1000 };
 		FD_ZERO(&writable);
 		FD_SET(s, &writable);
+		FD_ZERO(&failed);
+		FD_SET(s, &failed);
 		int error = 0, error_size = sizeof error;
-		connected = select(0, NULL, &writable, NULL, &limit) == 1 &&
+		connected = select(0, NULL, &writable, &failed, &limit) == 1 && FD_ISSET(s, &writable) &&
 			!getsockopt(s, SOL_SOCKET, SO_ERROR, (char *)&error, &error_size) && !error;
 		non_blocking = 0;
 		ioctlsocket(s, FIONBIO, &non_blocking);

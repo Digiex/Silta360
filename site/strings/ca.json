@@ -17,7 +17,7 @@
  "loading.title": "Escrutant l’horitzó…",
  "loading.text": "Preguntem als repetidors públics qui allotja partides. És cosa d’un segon o dos.",
  "offline.title": "No s’arriba als repetidors",
- "offline.text": "Cap dels tres repetidors públics no ha respost, i per això aquesta pàgina no pot saber qui juga. Les partides en curs no se’n ressenten.",
+ "offline.text": "Cap dels repetidors públics no ha respost, i per això aquesta pàgina no pot saber qui juga. Les partides en curs no se’n ressenten.",
  "now.title": "En joc ara",
  "quiet.spot": "Aquest lloc és teu",
  "quiet.spot.text": "Obre Silta360 a la consola, allotja una partida System Link i posa nom al teu lobby. Sortirà aquí al cap de poc.",

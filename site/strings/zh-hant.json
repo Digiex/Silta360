@@ -17,7 +17,7 @@
  "loading.title": "正在眺望水面…",
  "loading.text": "正在向公開中繼站查詢有誰在主持，需要一兩秒鐘。",
  "offline.title": "連不上中繼站",
- "offline.text": "三個公開中繼站都沒有回應，所以這個頁面無法得知有誰在玩。已經在進行的遊戲不受影響。",
+ "offline.text": "公開中繼站都沒有回應，所以這個頁面無法得知有誰在玩。已經在進行的遊戲不受影響。",
  "now.title": "現在正在玩",
  "quiet.spot": "這個位置留給你",
  "quiet.spot.text": "在主機上開啟 Silta360，主持一場 System Link 遊戲並為大廳命名，不久後就會出現在這裡。",

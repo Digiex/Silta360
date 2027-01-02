@@ -17,7 +17,7 @@
  "loading.title": "Kémleljük a vizet…",
  "loading.text": "Megkérdezzük a nyilvános közvetítőket, ki hostol. Ez egy-két másodperc.",
  "offline.title": "A közvetítők nem érhetők el",
- "offline.text": "A három nyilvános közvetítő közül egyik sem válaszolt, ezért ez az oldal nem tudja, ki játszik. A már futó játékokat ez nem érinti.",
+ "offline.text": "A nyilvános közvetítők közül egyik sem válaszolt, ezért ez az oldal nem tudja, ki játszik. A már futó játékokat ez nem érinti.",
  "now.title": "Most játsszák",
  "quiet.spot": "Ez a hely a tiéd",
  "quiet.spot.text": "Nyisd meg a Silta360-at a konzolodon, hostolj egy System Link-játékot, és nevezd el a lobbidat. Kicsivel később megjelenik itt.",

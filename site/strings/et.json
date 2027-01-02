@@ -17,7 +17,7 @@
  "loading.title": "Vaatan üle vee…",
  "loading.text": "Küsin avalikelt vahendajatelt, kes hostib. Selleks kulub sekund või paar.",
  "offline.title": "Vahendajatega ei saa ühendust",
- "offline.text": "Ükski kolmest avalikust vahendajast ei vastanud, seega ei tea see leht, kes mängib. Juba käimasolevaid mänge see ei mõjuta.",
+ "offline.text": "Ükski avalikest vahendajatest ei vastanud, seega ei tea see leht, kes mängib. Juba käimasolevaid mänge see ei mõjuta.",
  "now.title": "Praegu mängitakse",
  "quiet.spot": "See koht on sinu",
  "quiet.spot.text": "Ava oma konsoolis Silta360, hosti System Linki mängu ja pane oma lobile nimi. Peagi ilmub see siia.",

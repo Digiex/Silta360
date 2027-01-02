@@ -17,7 +17,7 @@
  "loading.title": "Katsellaan veden yli…",
  "loading.text": "Kysytään julkisilta välittäjiltä, kuka isännöi. Tähän menee sekunti tai pari.",
  "offline.title": "Välittäjiin ei saada yhteyttä",
- "offline.text": "Yksikään kolmesta julkisesta välittäjästä ei vastannut, joten sivu ei tiedä, kuka pelaa. Käynnissä oleviin peleihin tämä ei vaikuta.",
+ "offline.text": "Yksikään julkisista välittäjistä ei vastannut, joten sivu ei tiedä, kuka pelaa. Käynnissä oleviin peleihin tämä ei vaikuta.",
  "now.title": "Nyt pelataan",
  "quiet.spot": "Tämä paikka on sinun",
  "quiet.spot.text": "Avaa Silta360 konsolillasi, isännöi System Link -peliä ja nimeä aulasi. Se ilmestyy tähän hetken päästä.",

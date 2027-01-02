@@ -37,6 +37,8 @@ It joins the room, lists peers and counts their frames. Environment variables:
 | `SILTA_LOG` | Write the log to this file |
 | `SILTA_DEBUG`, `SILTA_ICE_DEBUG` | More log output |
 | `SILTA_NO_STUN` | Use host addresses only |
+| `SILTA_RELAY` | Relays to use in place of the built-in ones, with spaces between |
+| `SILTA_RELAY_FAST` | With `SILTA_RELAY`: a failed relay rests for 8 s at first in place of 5 min, for tests |
 | `SILTA_BIND` | Local IPv4 address for the ICE socket |
 | `SILTA_TUNNEL` | Address to listen on as the peer of a xenia instance's LAN tunnel on this PC |
 | `SILTA_RAW` | `OWN:THEIR`, two UDP ports: whole Ethernet frames with no tag, one per datagram, between port OWN here and port THEIR on the address given after the room. For an original Xbox emulator's UDP network mode (xemu: `bind_addr` the address and THEIR, `remote_addr` this PC and OWN); only its System Link frames go to the room |
@@ -92,6 +94,7 @@ not use.
 python tests/check_upstream.py PATH_TO_XENIA_EDGE   # the room protocol's constants, as xenia-edge's source has them
 bash tests/loopback.sh                              # three members of out/silta.exe in a made-up room; needs the internet
 bash tests/relay.sh                                 # two members and a relay on this PC that closes subscriptions
+bash tests/fallback.sh                              # relays on this PC that are down or refuse, and the spares
 bash tests/strings.sh                               # the texts and languages (docs/TRANSLATING.md); no network. Run it where out/silta.exe runs
 bash tests/directory.sh                             # an entry in the directory of hosted games, published and read back
 gcc -Itests/fake -Isrc tests/slot_test.c src/slot.c -o slot_test && ./slot_test   # the launcher-slot code

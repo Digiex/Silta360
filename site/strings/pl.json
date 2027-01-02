@@ -17,7 +17,7 @@
  "loading.title": "Wypatrujemy po drugiej stronie wody…",
  "loading.text": "Pytamy publiczne przekaźniki, kto hostuje. To potrwa sekundę lub dwie.",
  "offline.title": "Brak połączenia z przekaźnikami",
- "offline.text": "Żaden z trzech publicznych przekaźników nie odpowiedział, więc ta strona nie wie, kto gra. Na trwające gry to nie wpływa.",
+ "offline.text": "Żaden z publicznych przekaźników nie odpowiedział, więc ta strona nie wie, kto gra. Na trwające gry to nie wpływa.",
  "now.title": "Teraz grają",
  "quiet.spot": "To miejsce czeka na ciebie",
  "quiet.spot.text": "Otwórz Silta360 na konsoli, hostuj grę System Link i nazwij swoje lobby. Pojawi się tu po chwili.",

@@ -17,7 +17,7 @@
  "loading.title": "Hľadíme ponad vodu…",
  "loading.text": "Pýtame sa verejných relayov, kto hostuje. Potrvá to sekundu alebo dve.",
  "offline.title": "Relaye sú nedostupné",
- "offline.text": "Žiadny z troch verejných relayov neodpovedal, takže táto stránka nevie, kto hrá. Rozohraných hier sa to netýka.",
+ "offline.text": "Žiadny z verejných relayov neodpovedal, takže táto stránka nevie, kto hrá. Rozohraných hier sa to netýka.",
  "now.title": "Teraz sa hrá",
  "quiet.spot": "Toto miesto čaká na teba",
  "quiet.spot.text": "Otvor na konzole Silta360, hostuj hru cez System Link a pomenuj svoje lobby. O chvíľu sa tu objaví.",

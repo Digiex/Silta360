@@ -65,7 +65,7 @@ typedef struct {
 	uint32_t lobby_number; // which of the game's lobbies, from 1; above 1 when the ones before were full
 	uint32_t peer_count; // members being connected to or connected; the first SILTA_PEERS of them follow
 	silta_peer_t peer[SILTA_PEERS];
-	char relay[SILTA_RELAYS][SILTA_RELAY_BYTES]; // the relays in use, "" for none
+	char relay[SILTA_RELAYS][SILTA_RELAY_BYTES]; // the player's own relays, or the first built-in ones; "" for none
 	uint32_t notifications; // 1 when the plugin shows the system's pop-up notifications
 	uint32_t browsing; // 1 while the plugin reads the public directory of hosted games
 	uint32_t game_count; // how many of |game| are filled in, the latest hosted first

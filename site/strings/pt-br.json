@@ -11,7 +11,7 @@
  "loading.title": "Olhando para o outro lado da água…",
  "loading.text": "Perguntando aos relays públicos quem está com uma partida aberta. Leva um ou dois segundos.",
  "offline.title": "Não foi possível acessar os relays",
- "offline.text": "Nenhum dos três relays públicos respondeu, então esta página não tem como saber quem está jogando. As partidas em andamento não são afetadas.",
+ "offline.text": "Nenhum dos relays públicos respondeu, então esta página não tem como saber quem está jogando. As partidas em andamento não são afetadas.",
  "now.title": "Sendo jogado agora",
  "quiet.spot": "Este lugar é seu",
  "quiet.spot.text": "Abra o Silta360 no seu console, crie uma partida de System Link e dê um nome ao seu lobby. Ele aparece aqui pouco depois.",

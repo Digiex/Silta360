@@ -42,8 +42,15 @@ This is the test-room protocol of xenia-edge, implemented independently so that 
 - **Flow.** A member says hello on joining and every 30 s. Of two members, the one with the larger id sends the
   offer. Events older than 60 s are ignored, so clocks must be roughly right. A connection attempt gives up
   after 30 s and is retried on the next hello.
-- **Relays.** TLS websocket connections with certificate checks. The built-in list is `wss://nos.lol`,
-  `wss://relay.nostr.net` and `wss://relay.snort.social`; a room needs one relay in common between members.
+- **Relays.** TLS websocket connections with certificate checks. The built-in list (`relay_defaults` in
+  `src/relay.c`, and the website's own copy in `site/page.js`) is `wss://nos.lol`, `wss://relay.nostr.net`,
+  `wss://relay.snort.social`, `wss://relay.ditto.pub` and `wss://nostr.mom`. Three are used at a time, in that order;
+  the others are spares. A room needs one relay in common between members, so the list is the same for everyone, and
+  its first three stay first: versions up to 1.1.1 know only those.
+  A relay that fails twice in a row, or says that it will always refuse, rests for 5 min and the first one that is
+  free takes its place. The rest doubles each time, up to an hour. After it the earlier relay is gone back to, but
+  only while the other two connections work. When nothing was connected, the network was at fault, and all rests end.
+  The website reads all five at once.
   A relay that closes the subscription is asked again after 2 s, then at doubling intervals up to 5 min, unless it
   says that it will always refuse. Until it takes the subscription it is not counted as up, as it delivers nothing.
 
@@ -193,7 +200,7 @@ survives a title change and a restart. The file's lines: `room=NAME`, `auto=1` o
 (they are carried without the line, [ROADMAP.md](ROADMAP.md) item 10), `guide=1` or `guide=0` for the menu on a
 double press of the Guide button, `lang=CODE` for a language picked over the console's
 ([TRANSLATING.md](TRANSLATING.md)),
-and a `relay=wss://...` line for each relay to use in place of the built-in three (up to four). Everyone in a
+and a `relay=wss://...` line for each relay to use in place of the built-in ones (up to four, all used at once). Everyone in a
 room has to share at least one relay.
 
 Relays are checked against ten built-in root certificates. A relay that chains to another root needs that root,

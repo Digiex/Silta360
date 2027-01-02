@@ -17,7 +17,7 @@
  "loading.title": "Pogled preko vode…",
  "loading.text": "Pitamo javne releje tko hosta. To traje sekundu-dvije.",
  "offline.title": "Releji nisu dostupni",
- "offline.text": "Nijedan od tri javna releja nije odgovorio, pa stranica ne zna tko igra. Na igre koje su već u tijeku to ne utječe.",
+ "offline.text": "Nijedan od javnih releja nije odgovorio, pa stranica ne zna tko igra. Na igre koje su već u tijeku to ne utječe.",
  "now.title": "Upravo se igra",
  "quiet.spot": "Ovo je mjesto tvoje",
  "quiet.spot.text": "Otvori Silta360 na konzoli, hostaj System Link igru i daj ime lobiju. Ubrzo će se pojaviti ovdje.",

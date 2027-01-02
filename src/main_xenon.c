@@ -24,6 +24,7 @@
 #include "host.h"
 #include "directory.h"
 #include "nostr.h"
+#include "relay.h"
 #include "room.h"
 #include "ping.h"
 #include "texts.h"
@@ -82,7 +83,6 @@ typedef struct {
 	uint8_t zero[8];
 } ADDRESS;
 
-static const char *const default_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
 // The player's own relays, from the settings; none: the built-in ones.
 static char own_relay[SILTA_RELAYS][SILTA_RELAY_BYTES];
 static const char *own_relays[SILTA_RELAYS];
@@ -94,8 +94,8 @@ static const char *const *relays_in_use(int *count)
 		*count = own_relay_count;
 		return own_relays;
 	}
-	*count = (int)(sizeof default_relays / sizeof default_relays[0]);
-	return default_relays;
+	*count = RELAY_DEFAULTS;
+	return relay_defaults;
 }
 
 static int relay_add(const char *url)
@@ -2299,6 +2299,8 @@ static void state_publish(void)
 	next.relays_up = joined ? (uint32_t)room_relays_up(joined) : browsing ? (uint32_t)directory_relays_up(browsing) : 0;
 	int relay_count = 0;
 	const char *const *const relay_names = relays_in_use(&relay_count);
+	if (relay_count > RELAY_LIMIT)
+		relay_count = RELAY_ACTIVE; // The rest are spares.
 	next.relays = (uint32_t)relay_count;
 	for (int i = 0; i < relay_count && i < SILTA_RELAYS; i++)
 		strcpy(next.relay[i], relay_names[i]);

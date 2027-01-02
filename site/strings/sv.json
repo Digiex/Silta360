@@ -17,7 +17,7 @@
  "loading.title": "Blickar ut över vattnet…",
  "loading.text": "Frågar de offentliga reläerna vem som är värd. Det tar någon sekund.",
  "offline.title": "Når inte reläerna",
- "offline.text": "Inget av de tre offentliga reläerna svarade, så sidan kan inte se vem som spelar. Spel som redan är igång påverkas inte.",
+ "offline.text": "Inget av de offentliga reläerna svarade, så sidan kan inte se vem som spelar. Spel som redan är igång påverkas inte.",
  "now.title": "Spelas nu",
  "quiet.spot": "Den här platsen är din",
  "quiet.spot.text": "Öppna Silta360 på din konsol, var värd för ett System Link-spel och ge din lobby ett namn. Den dyker upp här strax efter.",

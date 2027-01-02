@@ -17,7 +17,7 @@
  "loading.title": "Blick übers Wasser…",
  "loading.text": "Die öffentlichen Relays werden gefragt, wer hostet. Das dauert ein, zwei Sekunden.",
  "offline.title": "Relays nicht erreichbar",
- "offline.text": "Keins der drei öffentlichen Relays hat geantwortet, also weiß diese Seite nicht, wer spielt. Laufende Spiele sind nicht betroffen.",
+ "offline.text": "Keins der öffentlichen Relays hat geantwortet, also weiß diese Seite nicht, wer spielt. Laufende Spiele sind nicht betroffen.",
  "now.title": "Wird gerade gespielt",
  "quiet.spot": "Dieser Platz gehört dir",
  "quiet.spot.text": "Öffne Silta360 auf deiner Konsole, hoste ein System Link-Spiel und benenne deine Lobby. Kurz darauf erscheint sie hier.",

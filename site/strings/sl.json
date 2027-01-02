@@ -17,7 +17,7 @@
  "loading.title": "Gledamo čez vodo…",
  "loading.text": "Javne posrednike sprašujemo, kdo gosti. To traja sekundo ali dve.",
  "offline.title": "Posredniki niso dosegljivi",
- "offline.text": "Nobeden od treh javnih posrednikov ni odgovoril, zato stran ne ve, kdo igra. Na igre, ki že tečejo, to ne vpliva.",
+ "offline.text": "Nobeden od javnih posrednikov ni odgovoril, zato stran ne ve, kdo igra. Na igre, ki že tečejo, to ne vpliva.",
  "now.title": "Prav zdaj se igra",
  "quiet.spot": "To mesto je tvoje",
  "quiet.spot.text": "Odpri Silta360 na konzoli, gosti igro System Link in poimenuj lobi. Kmalu zatem se prikaže tukaj.",

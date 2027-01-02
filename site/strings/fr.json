@@ -17,7 +17,7 @@
  "loading.title": "On scrute l’horizon…",
  "loading.text": "On demande aux relais publics qui héberge. Ça prend une seconde ou deux.",
  "offline.title": "Relais injoignables",
- "offline.text": "Aucun des trois relais publics n’a répondu, cette page ne peut donc pas savoir qui joue. Les parties déjà en cours ne sont pas touchées.",
+ "offline.text": "Aucun des relais publics n’a répondu, cette page ne peut donc pas savoir qui joue. Les parties déjà en cours ne sont pas touchées.",
  "now.title": "En cours",
  "quiet.spot": "Cette place est pour toi",
  "quiet.spot.text": "Ouvre Silta360 sur ta console, héberge une partie System Link et nomme ton lobby. Il apparaît ici peu après.",

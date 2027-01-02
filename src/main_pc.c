@@ -14,6 +14,7 @@
 
 #include "directory.h"
 #include "plat.h"
+#include "relay.h"
 #include "room.h"
 #include "texts.h"
 #include "update.h"
@@ -92,7 +93,22 @@ static void on_gone(void *context, uint64_t peer, const char *reason)
 	LeaveCriticalSection(&helper.section);
 }
 
-static const char *const directory_relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
+// The built-in relays, or for tests those in SILTA_RELAY, with spaces between.
+static const char *const *relay_list(int *count)
+{
+	static char text[1000];
+	static const char *list[RELAY_LIST];
+	const char *own = getenv("SILTA_RELAY");
+	*count = RELAY_DEFAULTS;
+	if (!own || strlen(own) >= sizeof text)
+		return relay_defaults;
+	if (getenv("SILTA_RELAY_FAST"))
+		relay_rest_ms = 8000, relay_steady_ms = 4000;
+	*count = 0;
+	for (char *url = strtok(strcpy(text, own), " "); url && *count < RELAY_LIST; url = strtok(NULL, " "))
+		list[(*count)++] = url;
+	return list;
+}
 
 // silta --strings FILE|- [PICKED LANGUAGE COUNTRY]: every text as a language file gives it, with A and B for its
 // placeholders, as UTF-8 and as 16-bit units; then the languages looked for. For tests.
@@ -130,10 +146,13 @@ static int strings_mode(int argc, char **argv)
 // silta --host TITLE NAME [PLAYERS] [LOBBY] [ended]: publishes an entry, for tests. TITLE is eight hex digits.
 static int directory_mode(int argc, char **argv)
 {
-	directory *d = directory_open(directory_relays, 3);
+	int listed;
+	const char *const *const list = relay_list(&listed);
+	const int active = listed > RELAY_LIMIT ? RELAY_ACTIVE : listed;
+	directory *d = directory_open(list, listed);
 	if (!d)
 		return 1;
-	for (int waited = 0; waited < 100 && directory_relays_up(d) < 3; waited++)
+	for (int waited = 0; waited < 100 && directory_relays_up(d) < active; waited++)
 		Sleep(100);
 	if (!strcmp(argv[1], "--host")) {
 		if (argc < 4)
@@ -250,14 +269,10 @@ int main(int argc, char **argv)
 		helper.has_console = 1;
 	}
 
-	static const char *const relays[] = { "wss://nos.lol", "wss://relay.nostr.net", "wss://relay.snort.social" };
 	room_config config = { 0 };
 	config.secret = (const uint8_t *)argv[1];
 	config.secret_bytes = strlen(argv[1]);
-	// For tests: one relay in place of the built-in ones.
-	const char *const own_relay = getenv("SILTA_RELAY");
-	config.relays = own_relay ? &own_relay : relays;
-	config.relay_count = own_relay ? 1 : 3;
+	config.relays = relay_list(&config.relay_count);
 	config.stun_host = getenv("SILTA_NO_STUN") ? NULL : "stun.cloudflare.com";
 	config.stun_port = 3478;
 	config.frame = on_frame;
