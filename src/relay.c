@@ -5,7 +5,10 @@
 #include "plat.h"
 #include "ws.h"
 
-enum { OUTBOX = 8, MESSAGE_LIMIT = 16 * 1024, SEEN = 64, PING_MS = 30000, RETRY_MS = 5000 };
+enum { OUTBOX = 8, MESSAGE_LIMIT = 16 * 1024, SEEN = 64, PING_MS = 30000, RETRY_MS = 5000,
+	ASK_FIRST_MS = 2000, ASK_MOST_MS = 300000, // Before asking again for a subscription the relay closed, doubled each time.
+	ASK_STEADY_MS = 60000, // One that lasted this long starts that over.
+};
 
 typedef struct {
 	relays *pool;
@@ -14,6 +17,11 @@ typedef struct {
 	size_t outbox_length[OUTBOX];
 	int queued;
 	volatile int up, running;
+	// Of this connection, on the relay's own thread but for |closed|.
+	char subscription[16];
+	volatile int closed;              // The relay ended the subscription, so no events come.
+	uint64_t ask_ms, asked_ms;        // When to ask again, 0 for not at all, and when it was last asked for.
+	uint32_t ask_wait_ms;
 } relay;
 
 struct relays {
@@ -42,6 +50,47 @@ static int seen_before(relays *pool, const char *id)
 	return before;
 }
 
+// The relay closed a subscription. Only the pool's own is asked for again here: whoever publishes others repeats them.
+static void subscription_closed(relay *r, json message)
+{
+	// These would be answered the same each time.
+	static const char *const final[] = { "blocked:", "restricted:", "auth-required:", "pow:" };
+	json value;
+	char name[sizeof r->subscription];
+	if (json_item(message, 1, &value) || json_string(value, name, sizeof name) < 0 || strcmp(name, r->subscription) ||
+		r->closed)
+		return;
+	r->closed = 1;
+	r->ask_ms = 0;
+	if (!json_item(message, 2, &value) && json_is_string(value))
+		for (size_t i = 0; i < sizeof final / sizeof *final; i++)
+			// |at| is at the opening quote.
+			if (value.length > strlen(final[i]) && !memcmp(value.at + 1, final[i], strlen(final[i])))
+				return;
+	const uint64_t now = plat_ms();
+	if (!r->ask_wait_ms || now - r->asked_ms >= ASK_STEADY_MS)
+		r->ask_wait_ms = ASK_FIRST_MS;
+	r->ask_ms = now + r->ask_wait_ms;
+	r->ask_wait_ms = r->ask_wait_ms * 2 < ASK_MOST_MS ? r->ask_wait_ms * 2 : ASK_MOST_MS;
+}
+
+// Sends the pool's subscription, with |space| to write it in. 0 when it went out.
+static int subscribe(relay *r, ws *socket, char *space)
+{
+	buffer request = { space, 0, MESSAGE_LIMIT, 0 };
+	json message, name;
+	r->pool->handlers.request(r->pool->handlers.context, &request);
+	if (request.overflow || ws_send_text(socket, request.text, request.length))
+		return -1;
+	if (json_parse(&message, request.text, request.length) || json_item(message, 1, &name) ||
+		json_string(name, r->subscription, sizeof r->subscription) < 0)
+		r->subscription[0] = 0;
+	r->asked_ms = plat_ms();
+	r->ask_ms = 0;
+	r->closed = 0;
+	return 0;
+}
+
 static void handle(relay *r, const char *text, size_t length)
 {
 	relays *pool = r->pool;
@@ -65,6 +114,8 @@ static void handle(relay *r, const char *text, size_t length)
 		memcpy(shown, text, shown_length);
 		shown[shown_length] = 0;
 		plat_log("relay %s: %s", r->url, shown);
+		if (name[0] == 'C')
+			subscription_closed(r, message);
 	} else if (!strcmp(name, "OK")) {
 		json accepted;
 		if (!json_item(message, 2, &accepted) && accepted.length == 5) { // false
@@ -85,9 +136,8 @@ static void run(void *context)
 	while (message && !pool->stopping) {
 		ws *socket = ws_open(r->url, 10000);
 		if (socket) {
-			buffer request = { message, 0, MESSAGE_LIMIT, 0 };
-			pool->handlers.request(pool->handlers.context, &request);
-			if (request.overflow || ws_send_text(socket, request.text, request.length)) {
+			r->ask_wait_ms = 0;
+			if (subscribe(r, socket, message)) {
 				ws_close(socket);
 				socket = NULL;
 			}
@@ -116,6 +166,10 @@ static void run(void *context)
 				if (alive && plat_ms() >= next_ping) {
 					next_ping = plat_ms() + PING_MS;
 					alive = !ws_ping(socket);
+				}
+				if (alive && r->ask_ms && plat_ms() >= r->ask_ms) {
+					plat_log("relay %s: subscribing again", r->url);
+					alive = !subscribe(r, socket, message);
 				}
 				const int got = alive ? ws_receive(socket, message, MESSAGE_LIMIT, 100) : -1;
 				if (got < 0)
@@ -184,7 +238,7 @@ int relays_up(relays *pool)
 {
 	int up = 0;
 	for (int i = 0; i < pool->count; i++)
-		up += pool->relay[i].up;
+		up += pool->relay[i].up && !pool->relay[i].closed;
 	return up;
 }
 

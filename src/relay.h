@@ -18,6 +18,6 @@ typedef struct {
 
 relays *relays_start(const char *const *urls, int count, relay_handlers handlers);
 void relays_publish(relays *pool, const char *message, size_t length); // To every relay, queued for those not up.
-int relays_up(relays *pool);                                          // How many are connected.
+int relays_up(relays *pool);                                          // How many are connected and deliver events.
 void relays_stop(relays *pool);                                       // Waits for the threads; frees the pool.
 #endif

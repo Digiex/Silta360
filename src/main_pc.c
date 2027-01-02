@@ -254,8 +254,10 @@ int main(int argc, char **argv)
 	room_config config = { 0 };
 	config.secret = (const uint8_t *)argv[1];
 	config.secret_bytes = strlen(argv[1]);
-	config.relays = relays;
-	config.relay_count = 3;
+	// For tests: one relay in place of the built-in ones.
+	const char *const own_relay = getenv("SILTA_RELAY");
+	config.relays = own_relay ? &own_relay : relays;
+	config.relay_count = own_relay ? 1 : 3;
 	config.stun_host = getenv("SILTA_NO_STUN") ? NULL : "stun.cloudflare.com";
 	config.stun_port = 3478;
 	config.frame = on_frame;

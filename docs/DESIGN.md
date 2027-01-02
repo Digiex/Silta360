@@ -44,6 +44,8 @@ This is the test-room protocol of xenia-edge, implemented independently so that 
   after 30 s and is retried on the next hello.
 - **Relays.** TLS websocket connections with certificate checks. The built-in list is `wss://nos.lol`,
   `wss://relay.nostr.net` and `wss://relay.snort.social`; a room needs one relay in common between members.
+  A relay that closes the subscription is asked again after 2 s, then at doubling intervals up to 5 min, unless it
+  says that it will always refuse. Until it takes the subscription it is not counted as up, as it delivers nothing.
 
 Relays only ever see the tag and sealed signalling. Game traffic never passes through them.
 
